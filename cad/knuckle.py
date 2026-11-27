@@ -1,0 +1,90 @@
+"""Steering knuckle (MJF PA12, or metal print): ARRMA-style pivot ball upright made of rectangles and triangles.
+
+- a vertical plate inboard of the wheel, as tall as the distance between the wishbones,
+- a socket for a pivot ball at the bottom and at the top. The balls are screwed horizontally into the wishbone
+  tips; they go into the sockets from the wheel side and a square retainer cap with two screws holds each one,
+- a square block around the two wheel bearings in the middle, on the wheel side,
+- a steering arm behind the axle.
+The kingpin axis runs through the two ball centres; the centre of the outer CVD joint lies on it.
+
+Steering angle: the knuckle turns around the fixed studs of the pivot balls. Two things make room for that:
+- each socket is open toward the wishbone through a horizontal groove across the whole inboard side, so the
+  socket itself never stops the steering. Lips above and below the groove hold the ball.
+- the plate is wedge-shaped in plan: narrow at its inboard face, full width at the ball plane, so its
+  corners stay clear of the wishbone tips.
+Built for the x > 0 side in car coordinates; the other side is the mirrored part.
+"""
+import math
+from shapely.geometry import Polygon
+from cqkit import *
+import params as P
+
+RB = P.BALL_D / 2
+X0, X1 = P.KP_X - P.KN_IN, P.KP_X + P.KN_OUT          # inboard / outboard face of the plate
+XS = X0 + P.KN_FLANK                                  # the plate has its full width from here outward
+
+
+def stud_groove(z):
+    """cutter: a horizontal groove across the whole inboard side of a socket. The neck of the fixed pivot ball
+    lies in it; the knuckle can turn around it without a stop. The groove opens toward the wishbone
+    (GROOVE_FLARE) for the suspension travel, has triangles in its two inside corners and broken edges."""
+    wy, tr = P.KN_Y, 1.0
+    h0 = P.BALL_NECK_D / 2 + P.SLOT_PLAY + (P.KP_X - XS) * math.tan(math.radians(P.SLOT_TRAVEL)) + 0.3
+    xe = X0 - 1.0
+    h1 = h0 + (XS - tr - xe) * math.tan(math.radians(P.GROOVE_FLARE))
+    prof = [(XS, z - h0 + tr), (XS, z + h0 - tr), (XS - tr, z + h0), (xe, z + h1), (xe, z - h1), (XS - tr, z - h0)]
+    return union(prism("xz", prof, -wy - 1, wy + 1),
+                 edge_cut("z", (XS, wy), (1, -1), 1.0, z - h0, z + h0),        # the two ends of the groove floor
+                 edge_cut("z", (XS, -wy), (1, 1), 1.0, z - h0, z + h0))
+
+
+def knuckle():
+    hb = P.DONOR_HUB_BRG
+    wy, b, e, t = P.KN_Y, P.KN_BARREL, 2.0, 2.5
+    z0, z1 = P.Z_LO - P.KN_END, P.Z_UP + P.KN_END
+    bx0, bx1 = P.KN_BRG_X, P.KN_BRG_X + P.KN_BARREL_L
+    ay, at = P.STEER_ARM
+    az0, az1 = P.AXLE_Z - at / 2, P.AXLE_Z + at / 2
+    xa = X1 - at                                                                # steering arm: flush with the wheel side
+    plan = Polygon([(X0, -P.KN_NOSE), (X0, P.KN_NOSE), (XS, wy), (X1, wy), (X1, -wy), (XS, -wy)])
+    s = union(
+        extrude2d(bevel2d(plan, 0.8), z0, z1, CH),                             # the plate: a wedge in plan
+        chbox(X1 - e, bx1, -wy, wy, P.AXLE_Z - b, P.AXLE_Z + b),               # bearing block, as wide as the plate
+        tri_prism("y", (X1, P.AXLE_Z + b), (1, 1), TRI, -wy, wy),              # triangles: bearing block <-> plate
+        tri_prism("y", (X1, P.AXLE_Z - b), (1, -1), TRI, -wy, wy),
+        chbox(xa, X1, ay - 5, -wy + e, az0, az1),                              # steering arm
+        tri_prism("x", (-wy, az1), (-1, 1), t, xa, X1),                        # triangles: steering arm <-> plate
+        tri_prism("x", (-wy, az0), (-1, -1), t, xa, X1),
+        tri_prism("z", (X1, -wy), (1, -1), t, az0, az1),                       # ... and <-> bearing block
+    )
+    cuts = [
+        chole("x", (0, P.AXLE_Z), hb[1] / 2, bx0, bx0 + hb[2], ca=0, cb=0),    # inner wheel bearing
+        chole("x", (0, P.AXLE_Z), hb[1] / 2, bx1 - hb[2], bx1, ca=0),          # outer wheel bearing
+        cyl("x", (0, P.AXLE_Z), hb[1] / 2 - 2, bx0 - 1, bx1 + 1),
+        chole("x", (0, P.AXLE_Z), P.CUP_D / 2 + 1.5, X0, bx0, cb=0),           # room for the joint cup of the axle
+        chole("z", ((xa + X1) / 2, ay), 1.6, az0, az1),                        # M3 for the tie rod ball
+    ]
+    k = P.KN_CAP_SCREW
+    for z in (P.Z_LO, P.Z_UP):
+        cuts += [
+            sphere((P.KP_X, 0, z), RB, "x"),                                   # socket
+            cyl("x", (0, z), RB + 0.1, P.KP_X, X1 + 1),                        # the ball goes in from the wheel side
+            stud_groove(z),                                                    # groove for the stud
+            chole("x", (k, z + k), P.INSERT_D / 2, X1 - P.INSERT_L, X1, ca=0),     # M3 inserts for the cap screws
+            chole("x", (-k, z - k), P.INSERT_D / 2, X1 - P.INSERT_L, X1, ca=0),
+        ]
+    return s.cut(union(*cuts))
+
+
+def retainer_cap():
+    """square cap that holds a pivot ball in its socket. Part coordinates: ball centre at the origin,
+    +x toward the wheel. The same part fits all four sockets."""
+    x0, x1, h, k = P.KN_OUT, P.KN_OUT + P.KN_CAP_T, P.KN_Y, P.KN_CAP_SCREW
+    s = chbox(x0, x1, -h, h, -h, h)
+    d = P.SCREW_D * 1.9
+    cuts = [sphere((0, 0, 0), RB, "x")]                                        # the ball seats in a shallow dish
+    for y, z in ((k, k), (-k, -k)):
+        cuts.append(cyl("x", (y, z), P.SCREW_D / 2, x0 - 1, x1 + 1))
+        cuts.append(wp(cq.Solid.makeCone(P.SCREW_D / 2, d / 2, (d - P.SCREW_D) / 2,
+                                         Vector(x1 - (d - P.SCREW_D) / 2, y, z), AX["x"])))   # countersink
+    return s.cut(union(*cuts))
