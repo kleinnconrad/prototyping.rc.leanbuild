@@ -65,18 +65,19 @@ def hub_bearings():
     return ring("x", c, od, idd, x0, x0 + w).union(ring("x", c, od, idd, x1 - w, x1))
 
 
-def pivot_ball(z):
-    """14 mm pivot ball (x > 0 side), screwed horizontally into the tip of the wishbone at height z"""
+def pivot_ball(z, y=0.0):
+    """14 mm pivot ball (x > 0 side), screwed horizontally into the tip of the wishbone at height z;
+    y = its position across the wishbone (caster)"""
     xt = P.HINGE_X + P.ARM_L                      # tip face of the wishbones
-    return union(sphere((P.KP_X, 0, z), P.BALL_D / 2 - 0.03),
-                 cyl("x", (0, z), P.BALL_NECK_D / 2, xt, P.KP_X),                      # neck
-                 cyl("x", (0, z), P.BALL_NECK_D / 2 + 1.5, xt, xt + 2.0),              # collar on the tip face
-                 cyl("x", (0, z), P.BALL_THREAD_D / 2 - 0.55, xt - P.BALL_THREAD_L, xt))    # M6 thread
+    return union(sphere((P.KP_X, y, z), P.BALL_D / 2 - 0.03),
+                 cyl("x", (y, z), P.BALL_NECK_D / 2, xt, P.KP_X),                      # neck
+                 cyl("x", (y, z), P.BALL_NECK_D / 2 + 1.5, xt, xt + 2.0),              # collar on the tip face
+                 cyl("x", (y, z), P.BALL_THREAD_D / 2 - 0.55, xt - P.BALL_THREAD_L, xt))    # M6 thread
 
 
 def kingpin():
     """point on the kingpin axis and its direction (lower pivot ball -> upper pivot ball)"""
-    a, b = Vector(P.KP_X, 0, P.Z_LO), Vector(P.KP_X, 0, P.Z_UP)
+    a, b = Vector(P.KP_X, P.BALL_Y_LO, P.Z_LO), Vector(P.KP_X, P.BALL_Y_UP, P.Z_UP)
     return a, (b - a).normalized()
 
 
@@ -85,21 +86,32 @@ def _nut(y, x, z, af=5.5, h=2.4):
     return wp(cq.Workplane("XZ").polygon(6, af / math.cos(math.pi / 6)).extrude(-h).val()).translate((x, y, z))
 
 
+def hinge_pin(x, z):
+    """plain hinge pin: 4 mm, head at the rear ear, M3 thread with locknut on the front end"""
+    oy, r, rt = P.OUT_Y, P.PIN_D / 2 - 0.02, P.PIN_THREAD / 2
+    hd, hh = P.PIN_HEAD
+    return union(cyl("y", (x, z), hd / 2, -oy - hh, -oy),
+                 cyl("y", (x, z), r, -oy, oy + 0.3),
+                 cyl("y", (x, z), rt, oy + 0.3, oy + 5.3),
+                 _nut(oy + 0.3, x, z, h=4.0))
+
+
 def pins():
     """hinge pins (x > 0 side): 4 mm, head at the rear ear, M3 thread on the front end.
     lower pin: M3 locknut on the thread. upper pin: prolonged to the shock, the ball head is screwed on."""
     oy, r, rt = P.OUT_Y, P.PIN_D / 2 - 0.02, P.PIN_THREAD / 2
     hd, hh = P.PIN_HEAD
     yb = P.SHOCK_Y - P.SHOCK_BALL_D / 2 - 0.2                  # shoulder of the upper pin = seat of the ball head
-    lo = union(cyl("y", (P.HINGE_X, P.Z_LO), hd / 2, -oy - hh, -oy),
-               cyl("y", (P.HINGE_X, P.Z_LO), r, -oy, oy + 0.3),
-               cyl("y", (P.HINGE_X, P.Z_LO), rt, oy + 0.3, oy + 5.3),
-               _nut(oy + 0.3, P.HINGE_X, P.Z_LO, h=4.0))
     up = union(cyl("y", (P.HINGE_X, P.Z_UP), hd / 2, -oy - hh, -oy),
                cyl("y", (P.HINGE_X, P.Z_UP), r, -oy, yb),
                cyl("y", (P.HINGE_X, P.Z_UP), rt, yb, P.SHOCK_Y + 1),
                sphere((P.HINGE_X, P.SHOCK_Y, P.Z_UP), P.SHOCK_BALL_D / 2))
-    return lo.union(up)
+    return hinge_pin(P.HINGE_X, P.Z_LO).union(up)
+
+
+def outer_pins():
+    """rear section: the two hinge pins of the hub carrier (x > 0 side) - the same pin as the lower one in the housing"""
+    return hinge_pin(P.RP_X, P.Z_LO).union(hinge_pin(P.RP_X, P.Z_UP))
 
 
 def shock_ball_screw():
@@ -108,6 +120,12 @@ def shock_ball_screw():
     return union(sphere((x, P.SHOCK_Y, P.Z_LO), P.SHOCK_BALL_D / 2),
                  cyl("y", (x, P.Z_LO), 1.5, P.LUG_Y - P.INSERT_L, P.SHOCK_Y),
                  _nut(P.LUG_Y, x, P.Z_LO, h=1.5))                              # collar on the lug face
+
+
+def dogbone_end():
+    """the end of the centre driveshaft in the input cup of the diff (envelope, as in centre.dogbones)"""
+    y = P.PIN_END_Y - 0.5 - P.CUP_L * 0.75
+    return union(cyl("y", C, 3.75, P.FRONT_SPLIT_Y - P.FRONT_Y, y), sphere((0, y, P.Z_AX), P.CVD_BALL_D / 2))
 
 
 def screws():
@@ -119,7 +137,7 @@ def screws():
             b = cyl("z", (sx * x, sy * y), 1.5, 0.2, P.T_PLATE + P.INSERT_L - 0.5)
             x, y = P.CAP_SCREWS[0]
             zt = P.Z_TOP + P.T_BRACE
-            t = cyl("z", (sx * x, sy * y), 1.5, zt - 45.0, zt).union(
+            t = cyl("z", (sx * x, sy * y), 1.5, zt - P.CAP_SCREW_L, zt).union(
                 cyl("z", (sx * x, sy * y), 2.7, zt, zt + 3.0))
             out = b.union(t) if out is None else out.union(b).union(t)
     return out

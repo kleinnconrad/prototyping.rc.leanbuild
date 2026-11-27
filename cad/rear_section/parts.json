@@ -1,0 +1,161 @@
+{
+ "parts": [
+  {
+   "part": "diff_housing",
+   "qty": 1,
+   "process": "MJF PA12 - same part as on the front bulkhead",
+   "volume_cm3": 153.6,
+   "mass_g": 155,
+   "size_mm": [
+    92,
+    65,
+    67
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 4,
+    "straight_short": 44,
+    "round": 25
+   }
+  },
+  {
+   "part": "bearing_cap",
+   "qty": 2,
+   "process": "MJF PA12 - same part as on the front bulkhead",
+   "volume_cm3": 7.1,
+   "mass_g": 7,
+   "size_mm": [
+    7,
+    38,
+    33
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 2,
+    "straight_short": 8,
+    "round": 8
+   }
+  },
+  {
+   "part": "rear_lower_wishbone",
+   "qty": 2,
+   "process": "MJF PA12",
+   "volume_cm3": 18.5,
+   "mass_g": 19,
+   "size_mm": [
+    69,
+    59,
+    11
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 8
+   }
+  },
+  {
+   "part": "rear_upper_wishbone",
+   "qty": 2,
+   "process": "MJF PA12",
+   "volume_cm3": 17.2,
+   "mass_g": 17,
+   "size_mm": [
+    69,
+    44,
+    11
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 4
+   }
+  },
+  {
+   "part": "hub_carrier_L",
+   "qty": 1,
+   "process": "MJF PA12 (or metal print)",
+   "volume_cm3": 33.0,
+   "mass_g": 33,
+   "size_mm": [
+    31,
+    60,
+    66
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 4,
+    "round": 6
+   }
+  },
+  {
+   "part": "hub_carrier_R",
+   "qty": 1,
+   "process": "MJF PA12 (or metal print), mirrored",
+   "volume_cm3": 33.0,
+   "mass_g": 33,
+   "size_mm": [
+    31,
+    60,
+    66
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 4,
+    "round": 6
+   }
+  }
+ ],
+ "upper_pin_z": 64,
+ "top_z": 71.0,
+ "outer_pin_x": 96.69141837903992,
+ "arm_hinge_to_hinge": 58.441418379039916,
+ "gaps_mm": {
+  "ride height": {
+   "hub_carrier - lower_wishbone": 0.2,
+   "hub_carrier - upper_wishbone": 0.2,
+   "hub_carrier - tyre": 1.5,
+   "hub_carrier - shock_spring": 11.7,
+   "hub_carrier - driveshaft": 4.5,
+   "outer_pins - shock_rod": 6.7,
+   "tyre - lower_wishbone": 10.7,
+   "tyre - upper_wishbone": 12.8
+  },
+  "full compression": {
+   "hub_carrier - lower_wishbone": 0.2,
+   "hub_carrier - upper_wishbone": 0.2,
+   "hub_carrier - tyre": 1.5,
+   "hub_carrier - shock_spring": 11.1,
+   "hub_carrier - driveshaft": 4.5,
+   "outer_pins - shock_rod": 6.8,
+   "tyre - lower_wishbone": 10.5,
+   "tyre - upper_wishbone": 13.0
+  },
+  "full droop": {
+   "hub_carrier - lower_wishbone": 0.2,
+   "hub_carrier - upper_wishbone": 0.2,
+   "hub_carrier - tyre": 1.5,
+   "hub_carrier - shock_spring": 12.7,
+   "hub_carrier - driveshaft": 4.5,
+   "outer_pins - shock_rod": 6.8,
+   "tyre - lower_wishbone": 10.8,
+   "tyre - upper_wishbone": 12.4
+  }
+ },
+ "travel_checked_mm": [
+  10.0,
+  -14.0
+ ],
+ "driveshaft_length_change_mm": {
+  "full compression": 0.08,
+  "full droop": -0.75
+ },
+ "reserve_checked_mm": 20.0,
+ "shock_compression_mm": {
+  "at full compression": 23.5,
+  "at the reserve": 30.3
+ }
+}

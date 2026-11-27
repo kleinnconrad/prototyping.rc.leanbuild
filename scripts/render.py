@@ -1,7 +1,13 @@
-"""Cycles renders of the front bulkhead (uses Blender as a Python module: pip install bpy).
+"""Cycles renders of the modules and of the whole car (uses Blender as a Python module: pip install bpy).
 
 usage: python3 scripts/render.py <stl_dir> <out.png> <view> [WxH] [samples]
-views: hero, rear, top, front, wheels, knuckle, detail, exploded; steer, steertop (use out/stl_steer)
+views: hero, rear, top, front, wheels, knuckle, knucklein, detail, exploded, steering; steer, steertop, steerlink (use
+       out/stl_steer);
+       car, carrear, carchassis, cartop, carside (use the STLs of build_car.py; cartop is a portrait image, e.g.
+       1070x1600; out_car/stl_steer holds the car at full lock);
+       centre, centrerear, centretop, centrehousing, centreexploded (use the STLs of build_centre.py);
+       rearhero, rearfront, reartop, rearback, rearwheels, rearcarrier, rearcarrierin, rearexploded
+       (use the STLs of build_rear.py; out_rear/stl_bump and stl_droop hold the left wheel at the travel limits)
 """
 import sys, math, os, glob
 import bpy
@@ -56,6 +62,7 @@ MATS = {
     "spring": mat("spring", (0.9, 0.28, 0.04), rough=0.4, metal=0.6),
     "arm": mat("pa12arm", (0.33, 0.34, 0.36), rough=0.7),
     "knuckle": mat("pa12kn", (0.50, 0.51, 0.53), rough=0.7),
+    "motor": mat("motor", (0.15, 0.16, 0.18), rough=0.35, metal=1.0),
     "tyre": mat("tyre", (0.015, 0.015, 0.016), rough=0.85),
     "rim": mat("rim", (0.08, 0.08, 0.09), rough=0.4, metal=0.8),
 }
@@ -69,11 +76,39 @@ VIEWS = {
     "front":    (NO_WHEELS, (0, 600, 45), (0, 0, 45), 0),
     "wheels":   (None, (330, 560, 260), (0, 10, 40), 50),
     "knuckle":  (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_L"), (330, -200, 150), (88, 0, 42), 50),
+    "knucklein": (lambda g, n: n in ("knuckle_R", "retainer_caps_R", "pivot_ball_lo_R", "pivot_ball_up_R"),
+                 (-45, -150, 105), (97, 0, 43), 50),          # the inboard side of the knuckle: bores for the studs
     "steer":    (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_L"), (330, -260, 210), (80, 0, 42), 50),
     "steertop": (lambda g, n: not n.endswith("_L"), (70, 0, 600), (70, 0, 0), 0),
+    "steering": (lambda g, n: g not in ("tyre", "rim") and n != "top_brace", (230, -360, 250), (30, -60, 20), 50),
+    "steerlink": (lambda g, n: n != "top_brace", (0, -40, 600), (0, -40, 0), 0),
+    # whole car (use the STLs of scripts/build_car.py)
+    "car":        (None, (560, 640, 430), (0, 0, 30), 50),
+    "carrear":    (None, (-560, -640, 430), (0, 0, 30), 50),
+    "carchassis": (NO_WHEELS, (-470, 560, 400), (0, 0, 35), 50),
+    "cartop":     (None, (0, 0, 800), (0, 0, 0), 0),
+    "carside":    (None, (-800, 0, 40), (0, 0, 40), 0),
+    # centre section (use the STLs of scripts/build_centre.py)
+    "centre":         (None, (-250, 330, 250), (-25, 30, 40), 50),
+    "centrerear":     (None, (250, -300, 240), (-20, 10, 40), 50),
+    "centretop":      (None, (-25, 50, 600), (-25, 50, 0), 0),
+    "centrehousing":  (lambda g, n: n in ("centre_housing", "centre_plate", "bearing_cap_F", "bearing_cap_B", "spool",
+                                          "spool_bearings"), (-230, -260, 260), (-20, 0, 42), 50),
+    "centreexploded": (lambda g, n: n != "dogbones", (-500, 660, 560), (-25, 45, 125), 50),
+    # rear section (use the STLs of scripts/build_rear.py): pinion toward +y, shocks on the rear face
+    "rearhero":      (NO_WHEELS, (300, -400, 290), (0, -5, 40), 50),
+    "rearfront":     (NO_WHEELS, (-320, 400, 270), (0, 0, 40), 50),
+    "reartop":       (NO_WHEELS, (0, 0, 600), (0, 0, 0), 0),
+    "rearback":      (NO_WHEELS, (0, -600, 45), (0, 0, 45), 0),
+    "rearwheels":    (None, (330, -560, 260), (0, -10, 40), 50),
+    "rearcarrier":   (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_R"), (-330, -200, 150), (-88, 0, 42), 50),
+    "rearcarrierin": (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_R") and n not in ("diff_housing", "top_brace",
+                      "diff", "bearings", "screws", "bearing_cap_L", "bearing_cap_R"), (40, -210, 170), (-88, 0, 42), 50),
+    "rearexploded":  (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "screws") or n.startswith(("pins", "outer_pins", "shock_ball")),
+                      (520, -690, 520), (0, 0, 130), 50),
     "detail":   (lambda g, n: n in ("diff_housing", "chassis_plate", "bearing_cap_R", "bearing_cap_L", "diff", "bearings"),
                  (150, -85, 150), (20, 0, 52), 60),
-    "exploded": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "screws") or n.startswith(("pivot_ball", "pins", "shock_ball")),
+    "exploded": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "screws", "servo", "servo_screws", "servo_horn", "servo_link", "bridge_joints") or n.startswith(("pivot_ball", "pins", "shock_ball", "tie_rod", "post_hardware")),
                  (520, 690, 520), (0, 0, 130), 50),
 }
 
@@ -85,13 +120,20 @@ def lift(group, name):
             "pivot_ball_up_R": 35, "pivot_ball_up_L": 35,
             "knuckle_R": 35, "knuckle_L": 35, "retainer_caps_R": 35, "retainer_caps_L": 35, "diff": 95, "bearings": 95,
             "bearing_cap_R": 150, "bearing_cap_L": 150, "top_brace": 200, "screws": 235,
+            "steering_post_R": 35, "steering_post_L": 35, "bell_crank_R": 70, "bell_crank_L": 70, "post_hardware_R": 70,
+            "post_hardware_L": 70, "steering_bridge": 100, "bridge_joints": 125, "servo_mount_in": 35, "servo_mount_out": 35,
+            "servo": 35, "servo_screws": 35, "servo_horn": 35, "servo_link": 100, "tie_rod_R": 70, "tie_rod_L": 70,
+            "centre_plate": 0, "centre_housing": 35, "spool": 95, "spool_bearings": 95, "bearing_cap_F": 150,
+            "bearing_cap_B": 150, "centre_top_brace": 200, "centre_screws": 235, "motor": 35, "motor_pinion": 35,
+            "motor_bolts": 35,
+            "hub_carrier_R": 35, "hub_carrier_L": 35, "outer_pins_R": 35, "outer_pins_L": 35,
             "pins_R": 35, "pins_L": 35, "shock_ball_screw_R": 35, "shock_ball_screw_L": 35}.get(name, 0)
 
 
 def shift(group, name):
     """x offset in the exploded view: wishbones and knuckles pulled off sideways"""
     d = {"lower_wishbone": 35, "upper_wishbone": 35, "pivot_ball_lo": 35, "pivot_ball_up": 35, "shock_ball_screw": 35, "knuckle": 75,
-         "retainer_caps": 105}.get(name[:-2], 0)
+         "retainer_caps": 105, "hub_carrier": 75, "outer_pins": 75}.get(name[:-2], 0)
     return d if name.endswith("_R") else -d
 
 
@@ -104,9 +146,10 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.stl"))):
     ob = bpy.context.selected_objects[0]
     ob.name = name
     ob.scale = (S, S, S)
-    if VIEW == "exploded":
+    if VIEW in ("exploded", "centreexploded", "rearexploded"):
         ob.location.z = lift(group, name) * S
         ob.location.x = shift(group, name) * S
+        ob.location.y = {"motor": 70, "motor_pinion": -45, "motor_bolts": -75}.get(name, 0) * S
     ob.data.materials.append(MATS[group])
     bpy.context.view_layer.objects.active = ob
     try:
@@ -114,7 +157,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.stl"))):
     except Exception:
         bpy.ops.object.shade_flat()
 
-ground_z = -10.0 if VIEW == "wheels" else 0.0      # with wheels: the car stands on its tyres
+ground_z = -10.0 if VIEW in ("wheels", "rearwheels", "car", "carrear", "cartop", "carside") else 0.0      # with wheels: the car stands on its tyres
 bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, ground_z * S - 0.0005))
 bpy.context.object.data.materials.append(mat("ground", (0.80, 0.81, 0.82), rough=0.9))
 
@@ -156,11 +199,11 @@ if lens:
     cd.lens = lens
 else:
     cd.type = "ORTHO"
-    cd.ortho_scale = 3.2 if VIEW == "top" else (2.2 if VIEW == "steertop" else 3.0)
+    cd.ortho_scale = 5.6 if VIEW in ("cartop", "carside") else 3.2 if VIEW in ("top", "reartop", "steerlink") else (2.2 if VIEW == "steertop" else 3.0)
 c = cam.constraints.new("TRACK_TO")
 c.target = tgt
 c.track_axis, c.up_axis = "TRACK_NEGATIVE_Z", "UP_Y"
-if VIEW in ("top", "steertop"):
+if VIEW in ("top", "steertop", "centretop", "reartop", "steerlink", "cartop"):
     cam.constraints.remove(c)
     cam.rotation_euler = (0, 0, 0)                          # front of the car at the top of the image
 scn.camera = cam

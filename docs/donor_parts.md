@@ -8,7 +8,7 @@ Donor: **ARRMA Limitless V2 roller** (wheelbase 406 mm). Additional ARRMA parts 
 | | ring gear | ARA311017 |
 | | input gear 15T GP5 | ARA311016 |
 | input | Safe-D input cup / cup sleeve / set screw | ARA310977 / ARA311151 / ARA724405 |
-| centre | spool 39T Mod 1 | ARA311070 |
+| centre | spool, spur 34T (Conrad, Nov 2026; this list had 39T Mod 1 before) | ARA311070 |
 | | outdrives | ARA311068 / ARA311069 |
 | | centre dogbones 116 mm (×2) | ARAC4032 |
 | CVDs | front CVD / axle / rebuild kit | ARAC3983 / ARAC3980 / ARAC3990 |
@@ -16,7 +16,8 @@ Donor: **ARRMA Limitless V2 roller** (wheelbase 406 mm). Additional ARRMA parts 
 | hexes | Limitless | ARA311035 / ARAC9416 |
 | | Infraction 13.6 mm | ARAC9413 |
 | small parts | hinge pins / nuts | ARAC8005 / ARAC9763 |
-| motor | sliding motor mount + 56-series plate | ARA320664 + ARA320722 |
+| motor | 4274 motor (Ø42 × 74 mm), own motor mount in the centre section | – |
+| | ARRMA sliding motor mount + 56-series plate (not used: the mount is designed here) | ARA320664 + ARA320722 |
 | bearings | 8×16×5 | ARA610037 |
 | | diff bearings 15×21×4 (from 6S bearing kits; diff case is the "29 mm" type) | – |
 | shocks | shock set 16 mm bore, 87 mm length | ARA330628 |
