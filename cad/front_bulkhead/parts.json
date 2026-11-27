@@ -4,12 +4,12 @@
    "part": "diff_housing",
    "qty": 1,
    "process": "MJF PA12",
-   "volume_cm3": 175.9,
-   "mass_g": 178,
+   "volume_cm3": 153.6,
+   "mass_g": 155,
    "size_mm": [
     92,
     65,
-    78
+    67
    ],
    "valid_single_solid": true,
    "sharp_edges": {
@@ -22,12 +22,12 @@
    "part": "bearing_cap",
    "qty": 2,
    "process": "MJF PA12",
-   "volume_cm3": 9.8,
-   "mass_g": 10,
+   "volume_cm3": 7.1,
+   "mass_g": 7,
    "size_mm": [
     7,
     38,
-    44
+    33
    ],
    "valid_single_solid": true,
    "sharp_edges": {
@@ -58,7 +58,7 @@
    "part": "upper_wishbone",
    "qty": 2,
    "process": "MJF PA12",
-   "volume_cm3": 11.4,
+   "volume_cm3": 11.5,
    "mass_g": 12,
    "size_mm": [
     57,
@@ -68,7 +68,7 @@
    "valid_single_solid": true,
    "sharp_edges": {
     "straight_over_2mm": 0,
-    "straight_short": 20,
+    "straight_short": 18,
     "round": 3
    }
   },
@@ -76,12 +76,12 @@
    "part": "steering_knuckle_R",
    "qty": 1,
    "process": "MJF PA12 (or metal print)",
-   "volume_cm3": 22.9,
-   "mass_g": 23,
+   "volume_cm3": 20.4,
+   "mass_g": 21,
    "size_mm": [
     27,
-    44,
-    88
+    54,
+    82
    ],
    "valid_single_solid": true,
    "sharp_edges": {
@@ -94,12 +94,12 @@
    "part": "steering_knuckle_L",
    "qty": 1,
    "process": "MJF PA12 (or metal print), mirrored",
-   "volume_cm3": 22.9,
-   "mass_g": 23,
+   "volume_cm3": 20.4,
+   "mass_g": 21,
    "size_mm": [
     27,
-    44,
-    88
+    54,
+    82
    ],
    "valid_single_solid": true,
    "sharp_edges": {
@@ -127,32 +127,50 @@
    }
   },
   {
-   "part": "servo_mount",
-   "qty": 1,
-   "process": "MJF PA12",
-   "volume_cm3": 8.9,
-   "mass_g": 9,
+   "part": "steering_post",
+   "qty": 2,
+   "process": "MJF PA12 (or metal print)",
+   "volume_cm3": 2.7,
+   "mass_g": 3,
    "size_mm": [
-    30,
-    59,
-    12
+    17,
+    17,
+    16
    ],
    "valid_single_solid": true,
    "sharp_edges": {
     "straight_over_2mm": 0,
-    "straight_short": 32,
+    "straight_short": 0,
+    "round": 1
+   }
+  },
+  {
+   "part": "bell_crank",
+   "qty": 2,
+   "process": "MJF PA12",
+   "volume_cm3": 4.9,
+   "mass_g": 5,
+   "size_mm": [
+    22,
+    52,
+    8
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
     "round": 0
    }
   },
   {
-   "part": "steering_plate",
+   "part": "steering_bridge",
    "qty": 1,
    "process": "3 mm carbon plate, 2D cut",
-   "volume_cm3": 1.6,
-   "mass_g": 3,
+   "volume_cm3": 3.7,
+   "mass_g": 6,
    "size_mm": [
-    27,
-    29,
+    106,
+    12,
     3
    ],
    "valid_single_solid": true,
@@ -161,57 +179,112 @@
     "straight_short": 0,
     "round": 0
    }
+  },
+  {
+   "part": "servo_mount",
+   "qty": 2,
+   "process": "MJF PA12",
+   "volume_cm3": 2.3,
+   "mass_g": 2,
+   "size_mm": [
+    8,
+    16,
+    20
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 3
+   }
   }
  ],
- "upper_pin_z": 75,
- "top_z": 82.0,
+ "upper_pin_z": 64,
+ "top_z": 71.0,
  "arm_hinge_to_tip": 51.25,
  "kingpin_x": 101.0,
  "steering_checked_deg": 30.0,
  "travel_checked_mm": [
   10.0,
-  -15.4
+  -15.0
  ],
  "steering_free_deg": [
-  32.5,
-  40.0
+  37.5,
+  42.5
  ],
  "servo_travel_deg": 40.0,
- "tie_rod_mm": 102.5,
+ "tie_rod_mm": 64.5,
+ "caster_deg": 15.0,
  "ackermann": [
   {
    "servo_deg": 10.0,
-   "inner_deg": 7.2,
-   "outer_deg": 6.8,
-   "ideal_outer_deg": 6.8,
-   "ackermann_pct": 101
+   "bell_crank_deg": 8.3,
+   "inner_deg": 7.6,
+   "outer_deg": 7.1,
+   "ideal_outer_deg": 7.1,
+   "ackermann_pct": 89
   },
   {
    "servo_deg": 20.0,
-   "inner_deg": 14.8,
-   "outer_deg": 13.1,
-   "ideal_outer_deg": 13.1,
-   "ackermann_pct": 105
+   "bell_crank_deg": 16.6,
+   "inner_deg": 15.5,
+   "outer_deg": 13.7,
+   "ideal_outer_deg": 13.7,
+   "ackermann_pct": 97
   },
   {
    "servo_deg": 30.0,
-   "inner_deg": 22.8,
-   "outer_deg": 18.7,
-   "ideal_outer_deg": 19.1,
-   "ackermann_pct": 111
+   "bell_crank_deg": 24.4,
+   "inner_deg": 23.7,
+   "outer_deg": 19.4,
+   "ideal_outer_deg": 19.8,
+   "ackermann_pct": 110
   },
   {
    "servo_deg": 40.0,
-   "inner_deg": 31.2,
-   "outer_deg": 23.7,
-   "ideal_outer_deg": 24.9,
-   "ackermann_pct": 120
+   "bell_crank_deg": 31.4,
+   "inner_deg": 32.0,
+   "outer_deg": 23.9,
+   "ideal_outer_deg": 25.5,
+   "ackermann_pct": 125
+  },
+  {
+   "servo_deg": -10.0,
+   "bell_crank_deg": -8.3,
+   "inner_deg": 7.5,
+   "outer_deg": 7.1,
+   "ideal_outer_deg": 7.1,
+   "ackermann_pct": 89
+  },
+  {
+   "servo_deg": -20.0,
+   "bell_crank_deg": -16.6,
+   "inner_deg": 15.5,
+   "outer_deg": 13.7,
+   "ideal_outer_deg": 13.7,
+   "ackermann_pct": 97
+  },
+  {
+   "servo_deg": -30.0,
+   "bell_crank_deg": -24.9,
+   "inner_deg": 24.2,
+   "outer_deg": 19.7,
+   "ideal_outer_deg": 20.2,
+   "ackermann_pct": 111
+  },
+  {
+   "servo_deg": -40.0,
+   "bell_crank_deg": -33.5,
+   "inner_deg": 34.9,
+   "outer_deg": 25.1,
+   "ideal_outer_deg": 27.4,
+   "ackermann_pct": 131
   }
  ],
  "toe_change_deg": {
-  "+3.0 mm": 0.05,
-  "-3.0 mm": 0.05,
-  "+10.0 mm": 0.56,
-  "-15.4 mm": 1.36
+  "+3.0 mm": -0.0,
+  "-3.0 mm": -0.0,
+  "+10.0 mm": -0.0,
+  "-15.0 mm": -0.0
  }
 }

@@ -42,11 +42,13 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
 - Every sharp edge gets a chamfer, every sharp (inside) corner gets a stabilising triangle. Build parts from
   chamfered blocks (`chbox`) and add `tri_prism` gussets (`scripts/cqkit.py`); the build prints the sharp edges left.
 - Top brace and chassis plate in carbon, everything else MJF PA12.
-- Servo mount + Ackermann steering (Conrad): direct steering. One servo on the centre line hangs under the top
-  brace behind the diff housing (shaft down, bottom flush in an opening of the brace); `servo_mount` is the frame
-  between brace and servo ears. A carbon `steering_plate` under the servo horn carries two ball studs; one tie rod
-  each to the steering arms of the knuckles. Ackermann comes from the position of the two ball studs
-  (`STEER_R`, `STEER_S`); `steering.ackermann()` and the build print it. Servo dimensions are assumed (low profile).
+- Caster (Conrad): 15 deg at the front (`CASTER`). The hinge pins stay level; the pivot balls are shifted along
+  the wishbone tips (`BALL_Y_LO`, `BALL_Y_UP`) and the knuckle is built upright and tilted about the axle.
+- Steering (Conrad): NOT direct steering - he rejected a servo on the centre line with two tie rods. Servo on the
+  right side; steering posts (with bores in the chassis plate), bell cranks and a steering bridge; Ackermann
+  geometry. `scripts/steering.py`: posts, bell cranks (same part left/right), bridge (carbon), two servo mount
+  blocks, kinematics. The ball stud on each bell crank sits where a wishbone would hinge (no bump steer);
+  `BELL_T` tunes Ackermann. The build prints wheel angles, Ackermann and toe change. Servo dimensions are assumed.
 
 ## Centre section – what applies
 - Follows the bulkhead's principles: rectangular walls, carbon chassis plate below and carbon top brace above,
@@ -74,6 +76,11 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
 ## Whole car – what applies
 - Conrad: join all three sections; ONE top brace that is fixed on each module. There is also one chassis plate.
   Both live in `scripts/chassis.py`; the modules have no brace or plate of their own any more.
+- Conrad: the chassis plate is as wide as the car over the tyres (310 mm) - between the wheels; wheel arches at
+  the axles. The top brace is CLOSED where it does not cover a module (openings only over diffs and spur gear).
+- Conrad: module height no more than absolutely necessary. `Z_TOP` follows from `SHOCK_L_RIDE` (upper hinge pin =
+  upper shock mount); 70 mm gives 71 mm, the limit set by the largest pinion (69 mm + 2). Needs 23 mm shock
+  stroke and a droop limit inside the shock (`DROOP_LIMIT`) - both to be confirmed on the donor shock.
 - Car coordinates: origin = spool centre, front axle at `FRONT_Y`, rear axle at `REAR_Y` (wheelbase 406 mm).
 - The module builds check and render against the piece of the two plates that lies over them
   (`chassis.section`, split at `SPLIT_Y`); `build_car.py` checks the whole car.
@@ -90,7 +97,8 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
 - `scripts/params.py` – every dimension, with its source. ARRMA values are placeholders until the roller is measured.
 - `scripts/bulkhead.py` – diff housing, bearing cap (CadQuery, exact solids).
 - `scripts/chassis.py` – the one top brace and the one chassis plate, their DXF export.
-- `scripts/steering.py` – servo mount, steering plate, steering kinematics, servo / horn / tie rods (context).
+- `scripts/steering.py` – steering posts, bell cranks, steering bridge, servo mounts, steering kinematics,
+  servo / horn / links / tie rods (context).
 - `scripts/wishbones.py` – lower and upper wishbone, front and rear. `scripts/knuckle.py` – steering knuckle and
   retainer cap. `scripts/hub_carrier.py` – rear hub carrier.
 - `scripts/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.
@@ -105,8 +113,8 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
 
 ```bash
 pip install -r requirements.txt
-python3 scripts/build.py out                                        # ~8 min; must end with ALL CHECKS PASSED (incl. steering lock + linkage)
-python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded steering
+python3 scripts/build.py out                                        # ~3 min; must end with ALL CHECKS PASSED (incl. steering lock + linkage)
+python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle knucklein detail exploded steering
 python3 scripts/build_centre.py out_centre                          # centre section, ~1 min
 python3 scripts/render.py out_centre/stl out_centre/c.png centre    # views: centre centrerear centretop centrehousing centreexploded
 python3 scripts/build_rear.py out_rear                              # rear section, ~1 min (travel checks, no steering)

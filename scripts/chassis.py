@@ -3,13 +3,13 @@
 Car coordinates: origin = centre of the spool, y forward; front axle at FRONT_Y, rear axle at REAR_Y.
 
 top brace (3 mm): one plate from the front diff housing to the rear one, screwed to each module with the screws
-    that also clamp its bearing caps (4 per module), 2 more into the motor plate and 4 through the servo mount.
-    Rectangular openings over the two diffs, the spur gear and the servo; between the modules a frame with
-    triangular windows.
-chassis plate (4 mm): narrow at the axles (the lower wishbones droop past it), wider between them, with 45 deg
-    tapers. M3 countersunk screws from below into every module.
+    that also clamp its bearing caps (4 per module) and 2 more into the motor plate. It has openings only over
+    the modules: over the two diffs and over the spur gear. Between the modules it is closed.
+chassis plate (4 mm): as wide as the car over the tyres between the wheels; narrow at the axles, where wheels
+    and lower wishbones move through its plane. A stabilising triangle in the inside corner of each wheel arch.
+    M3 countersunk screws from below into every module, the steering posts and the servo mounts.
 """
-from shapely.geometry import Polygon, LineString, box as sbox
+from shapely.geometry import Polygon, box as sbox
 from shapely.affinity import translate, rotate
 from shapely.ops import unary_union
 from cqkit import *
@@ -20,22 +20,6 @@ YF, YR = P.FRONT_Y, P.REAR_Y
 
 
 # ---------------------------------------------------------------- top brace
-def _truss(y0, y1):
-    """triangular windows in the frame between two modules: panels of about 40 mm, each split by one diagonal"""
-    x, rim = P.BRACE_X - P.BRACE_RIM, P.BRACE_RIM
-    n = max(1, round((y1 - y0 + rim) / 44.0))
-    ln = (y1 - y0 - (n - 1) * rim) / n
-    out = []
-    for i in range(n):
-        a = y0 + i * (ln + rim)
-        d = [(-x - 9, a - 9 * ln / (2 * x)), (x + 9, a + ln + 9 * ln / (2 * x))]
-        if i % 2:
-            d = [(-d[0][0], d[0][1]), (-d[1][0], d[1][1])]
-        g = sbox(-x, a, x, a + ln).difference(LineString(d).buffer(rim / 2, cap_style="flat"))
-        out.append(g.buffer(-2, join_style="mitre").buffer(2, join_style="bevel"))
-    return unary_union(out)
-
-
 def brace_2d():
     """outline of the top brace with its openings"""
     ox, ex, oy, ny = P.BRACE_X, P.EAR_X, P.OUT_Y, P.CAV_Y - P.STEP
@@ -48,11 +32,7 @@ def brace_2d():
     wx, wy = P.BRACE_WIN
     win = bevel2d(sbox(-wx, -wy, wx, wy), TRI, 0)                              # opening over a diff
     spur = bevel2d(sbox(-(ox - P.BRACE_RIM), -yi, M.XC - 4.0, yi), TRI, 0)     # ... over spur gear and pinion
-    servo = bevel2d(sbox(-S.OPEN_X, S.OPEN_Y[0], S.OPEN_X, S.OPEN_Y[1]), S.OPEN_TRI, 0)     # ... for the servo
-    y_servo = YF + S.OPEN_Y[0] - P.SERVO_MOUNT_BAR                             # rear end of the servo mount
-    cuts = [translate(win, 0, YF), translate(win, 0, YR), spur, translate(servo, 0, YF),
-            _truss(yo + P.BRACE_RIM, y_servo - P.BRACE_RIM),                   # centre section -> servo
-            _truss(YR + oy + P.BRACE_RIM, -yo - P.BRACE_RIM)]                  # rear diff housing -> centre section
+    cuts = [translate(win, 0, YF), translate(win, 0, YR), spur]
     return outline.difference(unary_union(cuts))
 
 
@@ -60,8 +40,7 @@ def brace_holes():
     """every screw through the top brace (M3)"""
     x, y = P.CAP_SCREWS[0]
     h = [(sx * x, yc + sy * y) for yc in (YF, YR) for sx in (1, -1) for sy in (1, -1)]      # diff bearing caps
-    h += M.cap_screws() + list(P.MID_BRACE_SCREWS)                                           # spool caps, motor plate
-    return h + [(x, YF + y) for x, y in S.mount_holes()]                                     # servo mount
+    return h + M.cap_screws() + list(P.MID_BRACE_SCREWS)                                     # spool caps, motor plate
 
 
 def top_brace():
@@ -72,17 +51,19 @@ def top_brace():
 
 # ---------------------------------------------------------------- chassis plate
 def plate_2d():
-    a, b, e, m = P.PLATE_X, P.PLATE_MID_X, YF + P.PLATE_END, P.PLATE_MID_Y
-    t = m + (b - a)                                                            # end of the 45 deg taper
-    q = [(a, e), (a, t), (b, m), (b, -m), (a, -t), (a, -e)]
+    """narrow at the axles, full width between the wheels; a triangle in the inside corner of each wheel arch"""
+    a, b, e, t = P.PLATE_X, P.PLATE_MID_X, YF + P.PLATE_END, P.PLATE_TRI
+    yf, yr = YF - P.PLATE_ARCH_F, YR + P.PLATE_ARCH_R
+    q = [(a, e), (a, yf + t), (a + t, yf), (b, yf), (b, yr), (a + t, yr), (a, yr - t), (a, -e)]
     return bevel2d(Polygon(q + [(-x, y) for x, y in reversed(q)]), 5.0)
 
 
 def plate_holes():
     """every countersunk screw from below (M3)"""
     x, y = P.BASE_SCREWS[0]
-    h = [(sx * x, yc + sy * y) for yc in (YF, YR) for sx in (1, -1) for sy in (1, -1)]
-    return h + list(P.MID_BASE_SCREWS)
+    h = [(sx * x, yc + sy * y) for yc in (YF, YR) for sx in (1, -1) for sy in (1, -1)]      # diff housings
+    h += list(P.MID_BASE_SCREWS)                                                             # spool housing
+    return h + [(x, YF + y) for x, y in S.chassis_holes()]                                   # steering posts, servo mounts
 
 
 def chassis_plate():
@@ -96,7 +77,7 @@ def chassis_plate():
 def section(shape, module):
     """the part of a plate (a Shape in car coordinates) that belongs to one module, in the coordinates the
     module is built in. Only for the checks and the renders of a single module."""
-    y0, y1 = {"front": (P.SPLIT_Y, 400), "centre": (-P.SPLIT_Y, P.SPLIT_Y), "rear": (-400, -P.SPLIT_Y)}[module]
+    y0, y1 = {"front": (P.FRONT_SPLIT_Y, 400), "centre": (-P.SPLIT_Y, P.SPLIT_Y), "rear": (-400, -P.SPLIT_Y)}[module]
     piece = shape.intersect(solid(box(-200, 200, y0, y1, -1, 100)))
     if module == "front":
         return piece.moved(T(0, -YF, 0))
@@ -119,10 +100,3 @@ def write_dxf(path, outline, holes):
     for x, y, d in holes:
         msp.add_circle((x, y), d / 2)
     doc.saveas(path)
-
-
-def write_all_dxf(folder):
-    d = P.SCREW_D
-    write_dxf(f"{folder}/top_brace.dxf", brace_2d(), [(x, y, d) for x, y in brace_holes()])
-    write_dxf(f"{folder}/chassis_plate.dxf", plate_2d(), [(x, y, d) for x, y in plate_holes()])   # + countersinks
-    write_dxf(f"{folder}/steering_plate.dxf", S.plate_2d(), S.plate_holes())

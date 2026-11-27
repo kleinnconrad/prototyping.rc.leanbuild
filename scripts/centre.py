@@ -119,6 +119,6 @@ def motor(teeth=P.PINION_NOM, can_d=P.MOTOR_D, can_l=P.MOTOR_L):
 def screws():
     zt = P.Z_TOP + P.T_BRACE
     out = [cyl("z", p, 1.5, 0.2, P.T_PLATE + P.INSERT_L - 0.5) for p in P.MID_BASE_SCREWS]
-    out += [cyl("z", p, 1.5, zt - 45.0, zt).union(cyl("z", p, 2.7, zt, zt + 3.0)) for p in cap_screws()]
+    out += [cyl("z", p, 1.5, zt - P.CAP_SCREW_L, zt).union(cyl("z", p, 2.7, zt, zt + 3.0)) for p in cap_screws()]
     out += [cyl("z", p, 1.5, zt - 9.0, zt).union(cyl("z", p, 2.7, zt, zt + 3.0)) for p in P.MID_BRACE_SCREWS]
     return union(*out)

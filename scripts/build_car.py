@@ -58,12 +58,12 @@ for phi in (P.STEER_PHI, -P.STEER_PHI):
     print(f"servo {phi:+.0f} deg: {len(bad)} overlapping pairs {bad or ''}; {gaps}")
     ok &= not bad
     if phi < 0:
-        A.export_stl({"front_" + n: s.moved(FRONT) for n, s in A.front_both(front, phi).items()}, INST, f"{OUT}/stl_steer")
+        A.export_stl({n: s for n, _g, s, _d in inst}, INST, f"{OUT}/stl_steer")
 
 d = {n: s for n, _g, s, _d in INST}
 gaps = {"servo - motor": round(d["front_servo"].distance(d["motor"]), 1),
-        "tie rod - centre driveshaft": round(d["front_tie_rod_R"].distance(d["centre_dogbones"]), 1),
-        "steering plate - centre driveshaft": round(d["front_steering_plate"].distance(d["centre_dogbones"]), 1),
+        "steering bridge - centre driveshaft": round(d["front_steering_bridge"].distance(d["centre_dogbones"]), 1),
+        "largest pinion - top brace": round(P.Z_TOP - (P.Z_AX + P.PINION_T[1] * P.SPUR_MOD / 2 + P.SPUR_MOD), 1),
         "motor - top brace": round(d["motor"].distance(d["top_brace"]), 1),
         "motor - chassis plate": round(d["motor"].distance(d["chassis_plate"]), 1)}
 print("gaps:", gaps)
@@ -77,6 +77,6 @@ print(f"car: {bb.xlen:.0f} wide, {bb.ylen:.0f} long, {bb.zlen:.0f} tall (with wh
 print(f"centre driveshafts: {bone:.1f} mm between the joint centres in this model")
 json.dump(dict(parts=rows, wheelbase=P.WHEELBASE, size_mm=[round(bb.xlen), round(bb.ylen), round(bb.zlen)],
                mass_designed_parts_g=designed, gaps_mm=gaps, centre_driveshaft_joint_to_joint_mm=round(bone, 1),
-               screws_top_brace=len(C.brace_holes()), screws_chassis_plate=len(C.plate_holes())),
+               top_z=P.Z_TOP, screws_top_brace=len(C.brace_holes()), screws_chassis_plate=len(C.plate_holes())),
           open(f"{OUT}/parts.json", "w"), indent=1)
 print("ALL CHECKS PASSED" if ok else "CHECKS FAILED")

@@ -4,8 +4,8 @@
    "part": "top_brace",
    "qty": 1,
    "process": "3 mm carbon plate, 2D cut",
-   "volume_cm3": 61.0,
-   "mass_g": 95,
+   "volume_cm3": 78.1,
+   "mass_g": 121,
    "size_mm": [
     123,
     466,
@@ -22,10 +22,10 @@
    "part": "chassis_plate",
    "qty": 1,
    "process": "4 mm carbon plate, 2D cut",
-   "volume_cm3": 246.9,
-   "mass_g": 383,
+   "volume_cm3": 429.5,
+   "mass_g": 666,
    "size_mm": [
-    163,
+    310,
     486,
     4
    ],
@@ -44,19 +44,20 @@
   100
  ],
  "mass_designed_parts_g": {
-  "front": 326,
-  "centre": 134,
-  "rear": 344,
-  "car": 477
+  "front": 307,
+  "centre": 115,
+  "rear": 308,
+  "car": 787
  },
  "gaps_mm": {
-  "servo - motor": 25.8,
-  "tie rod - centre driveshaft": 5.0,
-  "steering plate - centre driveshaft": 11.2,
-  "motor - top brace": 23.0,
+  "servo - motor": 76.3,
+  "steering bridge - centre driveshaft": 10.4,
+  "largest pinion - top brace": 2.0,
+  "motor - top brace": 12.0,
   "motor - chassis plate": 13.0
  },
  "centre_driveshaft_joint_to_joint_mm": 134.4,
- "screws_top_brace": 18,
- "screws_chassis_plate": 14
+ "top_z": 71.0,
+ "screws_top_brace": 14,
+ "screws_chassis_plate": 18
 }

@@ -41,8 +41,10 @@ def front_parts():
         "steering_knuckle_R": (solid(K.knuckle()), "pa12", 1, "MJF PA12 (or metal print)"),
         "steering_knuckle_L": (solid(K.knuckle().mirror("YZ")), "pa12", 1, "MJF PA12 (or metal print), mirrored"),
         "retainer_cap":       (solid(K.retainer_cap()), "pa12", 4, "MJF PA12 (or metal print)"),
-        "servo_mount":        (solid(S.servo_mount()), "pa12", 1, "MJF PA12"),
-        "steering_plate":     (solid(S.steering_plate()), "carbon", 1, "3 mm carbon plate, 2D cut"),
+        "steering_post":      (solid(S.steering_post()), "pa12", 2, "MJF PA12 (or metal print)"),
+        "bell_crank":         (solid(S.bell_crank()), "pa12", 2, "MJF PA12"),
+        "steering_bridge":    (solid(S.steering_bridge()), "carbon", 1, "3 mm carbon plate, 2D cut"),
+        "servo_mount":        (solid(S.servo_mount()), "pa12", 2, "MJF PA12"),
     }
 
 
@@ -50,6 +52,7 @@ def front_instances(parts, plates=True):
     cap, lo, up, rcap = (parts[n][0] for n in ("bearing_cap", "lower_wishbone", "upper_wishbone", "retainer_cap"))
     body, spring, rod = CX.shocks()
     tyre, rim = CX.wheel()
+    post, bell = parts["steering_post"][0], parts["bell_crank"][0]
     inst = [
         ("diff_housing", "pa12", parts["diff_housing"][0], True),
         ("bearing_cap_R", "cap", cap, True),
@@ -60,16 +63,23 @@ def front_instances(parts, plates=True):
         ("upper_wishbone_L", "arm", up.moved(T(-P.HINGE_X, 0, P.Z_UP) * R("y", 180)), True),
         ("knuckle_R", "knuckle", parts["steering_knuckle_R"][0], True),
         ("knuckle_L", "knuckle", parts["steering_knuckle_L"][0], True),
-        ("retainer_caps_R", "cap", cq.Compound.makeCompound([rcap.moved(T(P.KP_X, 0, z)) for z in (P.Z_LO, P.Z_UP)]), True),
-        ("retainer_caps_L", "cap", cq.Compound.makeCompound([rcap.moved(T(-P.KP_X, 0, z) * R("z", 180)) for z in (P.Z_LO, P.Z_UP)]), True),
-        ("servo_mount", "cap", parts["servo_mount"][0], True),
-        ("steering_plate", "carbon", parts["steering_plate"][0], True),
+        # the retainer caps are tilted with the knuckle (caster); on the left the same cap sits a quarter turn further
+        ("retainer_caps_R", "cap", cq.Compound.makeCompound([rcap.moved(T(P.KP_X, y, z) * R("x", P.CASTER)) for y, z in BALLS]), True),
+        ("retainer_caps_L", "cap", cq.Compound.makeCompound(
+            [rcap.moved(T(-P.KP_X, y, z) * R("x", P.CASTER) * R("z", 180) * R("x", 90)) for y, z in BALLS]), True),
+        ("steering_post_R", "cap", post, True), ("steering_post_L", "cap", post.mirror("YZ"), True),
+        ("bell_crank_R", "arm", bell, True), ("bell_crank_L", "arm", bell.mirror("YZ"), True),        # same part, turned over
+        ("steering_bridge", "carbon", parts["steering_bridge"][0], True),
+        ("servo_mount_in", "cap", parts["servo_mount"][0], True),
+        ("servo_mount_out", "cap", solid(S.servo_mount(outer=True)), True),
         ("diff", "steel", solid(CX.diff_unit()), False),
         ("bearings", "bearing", solid(CX.bearings()), False),
         ("screws", "hardware", solid(CX.screws()), False),
         ("servo", "motor", solid(S.servo()), False),
         ("servo_horn", "hardware", solid(S.servo_horn()), False),
         ("servo_screws", "hardware", solid(S.servo_screws()), False),
+        ("servo_link", "pin", solid(S.servo_link()), False),
+        ("bridge_screws", "hardware", solid(S.bridge_screws()), False),
     ]
     if plates:
         brace, plate = plate_sections("front")
@@ -78,14 +88,16 @@ def front_instances(parts, plates=True):
     for nm, grp, w in (("pins", "pin", CX.pins()), ("shock_ball_screw", "pin", CX.shock_ball_screw()),
                        ("driveshaft", "steel", CX.driveshafts()), ("axle", "steel", CX.axle()),
                        ("hub_bearings", "bearing", CX.hub_bearings()),
-                       ("pivot_ball_lo", "pin", CX.pivot_ball(P.Z_LO)), ("pivot_ball_up", "pin", CX.pivot_ball(P.Z_UP)),
-                       ("tie_rod", "pin", S.tie_rod()),
+                       ("pivot_ball_lo", "pin", CX.pivot_ball(P.Z_LO, P.BALL_Y_LO)),
+                       ("pivot_ball_up", "pin", CX.pivot_ball(P.Z_UP, P.BALL_Y_UP)),
+                       ("tie_rod", "pin", S.tie_rod()), ("post_hardware", "bearing", S.post_hardware()),
                        ("shock_body", "shock", body), ("shock_spring", "spring", spring), ("shock_rod", "steel", rod),
                        ("tyre", "tyre", tyre), ("rim", "rim", rim)):
         inst += [(nm + "_R", grp, solid(w), False), (nm + "_L", grp, MIR(w), False)]
     return inst
 
 
+BALLS = ((P.BALL_Y_LO, P.Z_LO), (P.BALL_Y_UP, P.Z_UP))             # (y, z) of the two pivot balls
 STEERED = ("knuckle_R", "retainer_caps_R", "axle_R", "hub_bearings_R", "tyre_R", "rim_R")      # turn about the right kingpin
 WITH_ARM = {"lower_wishbone_R": P.Z_LO, "pivot_ball_lo_R": P.Z_LO, "shock_ball_screw_R": P.Z_LO,
             "upper_wishbone_R": P.Z_UP, "pivot_ball_up_R": P.Z_UP}
@@ -123,22 +135,28 @@ def front_posed(inst, steer, bump=0.0):
     return out
 
 
-def front_linked(inst, phi, bump=0.0):
-    """right side with the servo turned by phi (deg, + = left turn) and the wheel moved by bump: the steering
-    plate turns, the tie rod sets the angle of the knuckle. Returns (instances, wheel angle)."""
-    steer = S.steer_angle(1, phi, bump)
-    turn = R("z", phi, about=(0, S.YP, 0))
-    out = [(n, g, s.moved(turn) if n in ("steering_plate", "servo_horn") else s, d) for n, g, s, d in front_posed(inst, steer, bump)]
-    out.append(("tie_rod_R", "pin", solid(S.tie_rod(1, phi, steer, bump)), False))
+def front_linked(inst, theta, bump=0.0):
+    """right side and the middle of the steering with the bell cranks turned by theta (deg, + = left turn) and
+    the right wheel moved by bump: the bridge shifts, servo horn and link follow, the tie rod sets the angle of
+    the knuckle. Returns (instances, wheel angle)."""
+    steer = S.steer_angle(1, theta, bump)
+    phi = S.servo_angle(theta)
+    dx, dy = S.bridge_shift(theta)
+    new = {"bell_crank_R": lambda s: s.moved(R("z", -theta, about=(S.PX, S.PY, 0))),
+           "steering_bridge": lambda s: s.moved(T(dx, dy, 0)), "bridge_screws": lambda s: s.moved(T(dx, dy, 0)),
+           "servo_horn": lambda s: solid(S.servo_horn(phi)), "servo_link": lambda s: solid(S.servo_link(phi, theta))}
+    out = [(n, g, new[n](s) if n in new else s, d) for n, g, s, d in front_posed(inst, steer, bump)]
+    out.append(("tie_rod_R", "pin", solid(S.tie_rod(1, theta, steer, bump)), False))
     return out, steer
 
 
 def front_both(inst, phi):
-    """the whole front section with the servo turned by phi: {name: shape}. The left side at phi is the mirror
-    image of the right side at -phi."""
+    """the whole front section with the servo turned by phi: {name: shape}. Both bell cranks turn by the same
+    angle; the left side is the mirror image of the right side with the bell crank turned the other way."""
+    theta = S.bell_angle(phi)
     shapes = {n: s for n, _g, s, _d in inst}
-    right, _ = front_linked(inst, phi)
-    left, _ = front_linked(inst, -phi)
+    right, _ = front_linked(inst, theta)
+    left, _ = front_linked(inst, -theta)
     for n, _g, s, _d in right:
         shapes[n] = s
     for n, _g, s, _d in left:
@@ -280,8 +298,8 @@ def expected(a, b):
         return True
     if {a[1], b[1]} == {"tyre", "rim"}:
         return True
-    if "servo" in na and "servo" in nb:                         # horn on the spline, screws through the ears
-        return True
+    if {na.replace("front_", ""), nb.replace("front_", "")} <= {"servo", "servo_horn", "servo_screws", "servo_link"}:
+        return True                                             # horn on the spline, screws in the ears
     if "motor" in na and "motor" in nb:                         # shaft and screws in the motor
         return True
     return "axle" in na + nb and "rim" in na + nb               # the wheel sits on the axle

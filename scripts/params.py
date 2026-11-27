@@ -37,7 +37,11 @@ CVD_IN_X = DIFF_LIP_X + CUP_L * 0.75   # inner CVD joint centre, in the outdrive
 
 # ---------------------------------------------------------------- donor: shock (ARRMA ARA330628: 16 mm bore, 87 mm long)
 DONOR_SHOCK_L = 87.0                   # eye to eye, fully extended
-SHOCK_L_RIDE = 78.0                    # assumed length at ride height
+SHOCK_L_RIDE = 70.0                    # length at ride height. This sets the height of the diff housings (upper hinge
+                                       # pin = upper shock mount): 70 mm is as short as the largest pinion of the
+                                       # centre section allows the modules to be (see Z_TOP). The shock then needs
+                                       # 23 mm of stroke up to full compression - to be checked on the donor shock.
+DROOP_LIMIT = 15.0                     # droop of the wheel, limited inside the shock (spacer on the shaft)
 DONOR_SHOCK_BODY_R, DONOR_SHOCK_SPRING_R = 9.5, 11.0
 
 # ---------------------------------------------------------------- donor: car and wheels (ARRMA Limitless V2 data sheet)
@@ -98,7 +102,7 @@ STEER_ARM = (-27.0, 8.0)               # steering arm: y of the tie rod ball (be
 STEER_LOCK = 30.0                      # steering angle the parts must clear, both ways (deg)
 KN_NOSE = 5.5                          # half width of the plate's inboard face: the plate is wedge-shaped in plan
 KN_FLANK = 4.0                         # ... and reaches its full width this far outboard of the inboard face
-SLOT_STEER = 34.0                      # the bores for the studs of the pivot balls widen sideways by this angle,
+SLOT_STEER = 37.0                      # the bores for the studs of the pivot balls widen sideways by this angle,
                                        # both ways: a little more than the steering lock (deg)
 GROOVE_FLARE = 20.0                    # ... and up and down by this angle, for the suspension travel (deg)
 SLOT_PLAY = 0.7                        # clearance around the neck of the pivot ball
@@ -119,12 +123,20 @@ SHOCK_Y = OUT_Y + DONOR_SHOCK_SPRING_R + 1.0     # shock plane: the spring just 
 SHOCK_BALL_D = 6.8                     # ball heads for both shock ends (to be matched to the ARRMA shock eyes)
 LUG_Y = SHOCK_Y - 4.5                  # front face of the shock lug on the lower wishbone: seat of the ball head screw
 Z_UP = round(Z_LO + math.sqrt(SHOCK_L_RIDE ** 2 - SHOCK_RUN ** 2))   # upper hinge pin = upper shock mount
-Z_TOP = Z_UP + 7.0                     # top of housing and ears = underside of the top brace
+Z_TOP = Z_UP + 7.0                     # top of housing and ears = underside of the top brace. Lower limits: the tips of
+                                       # the largest pinion reach Z_AX + 31 = 69, the ring gears of the diffs 58.
 
 # suspension travel of the wheel, from ride height (checked by the build together with full steering lock)
 TRAVEL_BUMP = RIDE_H                   # compression: until the chassis plate touches the ground
 _v = Z_UP - Z_LO                       # droop: until the shock is fully extended
-TRAVEL_DROOP = (KP_X - HINGE_X) * (DONOR_SHOCK_L ** 2 - SHOCK_RUN ** 2 - _v ** 2) / (2 * _v * SHOCK_RUN)
+TRAVEL_DROOP = min(DROOP_LIMIT, (KP_X - HINGE_X) * (DONOR_SHOCK_L ** 2 - SHOCK_RUN ** 2 - _v ** 2) / (2 * _v * SHOCK_RUN))
+
+# caster: the kingpin axis leans back at the top. The hinge pins stay level; the pivot ball of the lower wishbone
+# sits in front of the axle, the one of the upper wishbone behind it. The axis passes through the axle centre.
+CASTER = 15.0                          # Conrad (deg)
+BALL_Y_LO = (AXLE_Z - Z_LO) * math.tan(math.radians(CASTER))       # lower pivot ball, y
+BALL_Y_UP = -(Z_UP - AXLE_Z) * math.tan(math.radians(CASTER))      # upper pivot ball, y
+CAP_SCREW_L = 40.0                     # M3 screws through top brace and bearing cap into the insert below the cap
 
 # ---------------------------------------------------------------- rear section
 # The rear section is the front one turned by 180 deg: the same diff housing, bearing caps, top brace and hinge
@@ -141,30 +153,48 @@ HC_TRI = 8.0                           # stabilising triangle at the foot of eac
 REAR_TRAVEL_DROOP = TRAVEL_DROOP * REAR_ARM_L / (KP_X - HINGE_X)     # same shock, slightly shorter arm
 
 # ---------------------------------------------------------------- steering (front section)
-# Direct steering: one servo on the centre line, hanging under the top brace with its shaft pointing down. A
-# triangular steering plate on the servo horn carries two ball studs; one tie rod runs from each of them to the
-# steering arm of a knuckle. No bellcranks, no servo saver.
-# Servo: low-profile size, ASSUMED (no model chosen yet): case 40.8 x 20.2 x 25.4, ears 6.85 beyond each end.
-SERVO_L, SERVO_W, SERVO_H = 40.8, 20.2, 25.4
-SERVO_EAR = (6.85, 2.5, 8.4)           # ear: length beyond the case, thickness, distance of its face from the case top
-SERVO_HOLE = (4.35, 5.0)               # mounting holes: distance from the case end, +- from the centre line
-SERVO_SHAFT = 10.2                     # output shaft: distance from the front end of the case
+# Conrad: servo on the right side; steering with steering posts, bell cranks and a steering bridge; Ackermann.
+# Everything sits low, between the chassis plate and the centre driveshaft:
+#   two steering posts stand on the chassis plate behind the front diff housing, one M3 screw from below each;
+#   a bell crank turns on each post (two bearings). Its front arm carries the tie rod, its rear arm the bridge;
+#   the steering bridge joins the two rear arms: both bell cranks turn by the same angle (a parallelogram);
+#   the servo lies on the chassis plate on the right, shaft pointing forward; a short link runs from its horn
+#   to the right end of the bridge.
+# The y values are in front bulkhead coordinates.
+# Servo: standard size, ASSUMED (no model chosen yet): case 40.5 x 20.2 x 38, ears 6.85 beyond each end.
+SERVO_L, SERVO_W, SERVO_H = 40.5, 20.2, 38.0
+SERVO_EAR = (6.85, 2.5, 10.5)          # ear: length beyond the case, thickness, distance of its face from the case top
+SERVO_HOLE = (4.35, 5.0)               # mounting holes: distance from the case end, +- from the middle of the width
+SERVO_SHAFT = 10.2                     # output shaft: distance from the inner end of the case
 SERVO_SPLINE = (5.9, 4.0)              # 25T spline: diameter, height
-SERVO_GAP = 1.0                        # clearance around the case in the mount and in the top brace
-SERVO_Z = Z_TOP + T_BRACE              # the bottom of the servo is flush with the top of the brace
-SERVO_Y0 = -OUT_Y - 10.5               # front end of the case (y in front bulkhead coordinates)
-SERVO_YP = SERVO_Y0 - SERVO_SHAFT      # output shaft = pivot of the steering plate
-SERVO_MOUNT_X = 15.0                   # half width of the servo mount
-SERVO_MOUNT_BAR = 8.0                  # its front and rear bar (over the ears of the servo)
-TIE_BALL_D, TIE_ROD_D, TIE_END_R = 5.8, 4.0, 4.5      # ball studs, tie rods, their ball cups
+TIE_BALL_D, TIE_ROD_D, TIE_END_R = 5.8, 4.0, 4.5      # ball studs, tie rods and links, their ball cups
 TIE_BALL_H = 4.5                       # ball centre above / below the face the ball stud is screwed to
-TIE_Z = AXLE_Z + STEER_ARM[1] / 2 + TIE_BALL_H        # plane of the tie rods: horizontal, as the wishbones
-STEER_PLATE_T = 3.0                    # steering plate (carbon), under the arm of the servo horn
-STEER_PLATE_Z = TIE_Z + TIE_BALL_H     # its underside
-STEER_R, STEER_S = 16.0, 8.0           # ball studs on the steering plate: behind the shaft, +- from the centre line.
-                                       # Tuned for Ackermann geometry (see steering.ackermann)
+# ball stud on the steering arm of the knuckle, hanging below the arm; in the coordinates of the upright knuckle
+STEER_BALL = (KP_X + (KN_OUT - STEER_ARM[1] / 2), STEER_ARM[0], AXLE_Z - STEER_ARM[1] / 2 - TIE_BALL_H)
+_c = math.radians(CASTER)              # ... and where it ends up with the caster (the knuckle is tilted about the axle)
+TIE_OUT = (STEER_BALL[0], STEER_BALL[1] * math.cos(_c) - (STEER_BALL[2] - AXLE_Z) * math.sin(_c),
+           AXLE_Z + STEER_BALL[1] * math.sin(_c) + (STEER_BALL[2] - AXLE_Z) * math.cos(_c))
+TIE_Z = TIE_OUT[2]                     # plane of the tie rods: horizontal at ride height, as the wishbones
+# bell cranks. The ball stud for the tie rod sits where a wishbone of the same length as the real ones would have
+# its hinge: KP_X - HINGE_X inboard of the outer ball stud. The tie rod then moves exactly like the wishbones and
+# the wheel does not steer when the suspension moves (no bump steer).
+BELL_T = (-0.5, 24.0)                  # front arm: ball stud for the tie rod, from the post (x outward, y forward).
+                                       # The small x offset tunes the Ackermann geometry (see steering.ackermann)
+BELL_B = 18.0                          # rear arm: pivot of the steering bridge, behind the post
+BELL_H = 8.0                           # thickness of the bell cranks = two bearings
+BELL_BRG = (10.0, 15.0, 4.0)           # bearings of the bell cranks (6700)
+POST_X = TIE_OUT[0] - (KP_X - HINGE_X) - BELL_T[0]     # steering posts, x
+POST_Y = -OUT_Y - 9.0 - BELL_T[1]      # ... y: the ball cups of the tie rods stay 4.5 mm behind the ears
+POST_FOOT = (8.5, 7.0)                 # foot of a post: half size of the square, height
+BELL_Z = TIE_Z - TIE_BALL_H - BELL_H   # underside of the bell cranks
+BRIDGE_T = 3.0                         # steering bridge (carbon), on top of the rear arms
+BRIDGE_Z = BELL_Z + BELL_H + 0.5       # its underside (a 0.5 mm washer under it)
+BRIDGE_W = 6.0                         # half width of the bridge
+BRIDGE_BALL = 13.0                     # ball stud for the servo link on the bridge: this far outside the right pivot
+SERVO_HORN_R = 15.0                    # servo horn: shaft -> ball stud
+SERVO_LINK = 26.0                      # servo link, ball centre to ball centre
 STEER_PHI = 40.0                       # servo travel used, both ways (deg)
-STEER_BALL = (KP_X + (KN_OUT - STEER_ARM[1] / 2), STEER_ARM[0])     # ball stud on the steering arm of the knuckle (x, y)
+SERVO_MOUNT = (8.0, 16.0)              # servo mount blocks: width (along the servo), depth (behind the ear)
 
 RHO = {"carbon": 1.55, "pa12": 1.01}
 
@@ -218,11 +248,16 @@ MID_BRACE_SCREWS = [(-50.0, CAV_X + WALL_X / 2), (MOTOR_PLATE_X + 4.0, CAV_X + W
 # Car coordinates: origin = centre of the spool, y forward. The three modules stand on one chassis plate and
 # under one top brace.
 FRONT_Y, REAR_Y = WHEELBASE / 2, -WHEELBASE / 2      # front / rear axle
-SPLIT_Y = 105.0                        # the modules meet here (+- y): used for the checks and renders of one module
+SPLIT_Y = 105.0                        # centre and rear section meet here (-y); the front section reaches back to
+FRONT_SPLIT_Y = 72.0                   # this y. Used only for the checks and renders of one module.
 BRACE_WIN = (CAV_X - 2.0, CAV_Y - 4.0) # half size of the opening over each diff
 BRACE_X = OUT_X + 3.5                  # half width of the top brace between the modules = over the diff housings
-BRACE_RIM = 8.0                        # frame of the top brace around its windows
-PLATE_X = EAR_X + 0.25                 # chassis plate at the axles: no wider than the ears, the lower wishbones droop past it
-PLATE_MID_X = -(MOTOR_PLATE_X - 4.0)   # ... and between the axles: as wide as the motor plate needs, both sides
+BRACE_RIM = 8.0                        # frame of the top brace around the opening over the spur gear
+# chassis plate. Conrad: as wide as the car over the tyres. It is that wide between the wheels; at the axles it is
+# narrow, because wheels and lower wishbones move through the plane of the plate.
+PLATE_X = EAR_X + 0.25                 # half width at the axles: no wider than the ears
+PLATE_MID_X = CAR_WIDTH / 2            # half width between the wheels
 PLATE_END = 40.0                       # the plate ends this far beyond the axles
-PLATE_MID_Y = 104.0                    # full width up to here; then it tapers at 45 deg to the width at the axles
+PLATE_ARCH_F = 72.0                    # front wheel arches: from the axle back to here (tyre at full lock and full droop + 5)
+PLATE_ARCH_R = 51.0                    # rear wheel arches: from the axle forward to here (tyre at full droop + 5)
+PLATE_TRI = 26.0                       # stabilising triangle in the inside corner of each wheel arch

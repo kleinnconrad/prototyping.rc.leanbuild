@@ -4,12 +4,12 @@
    "part": "centre_housing",
    "qty": 1,
    "process": "MJF PA12 or metal print (motor heat)",
-   "volume_cm3": 112.8,
-   "mass_g": 114,
+   "volume_cm3": 99.3,
+   "mass_g": 100,
    "size_mm": [
     109,
     64,
-    78
+    67
    ],
    "valid_single_solid": true,
    "sharp_edges": {
@@ -22,12 +22,12 @@
    "part": "bearing_cap",
    "qty": 2,
    "process": "MJF PA12 - same part as on the front bulkhead",
-   "volume_cm3": 9.8,
-   "mass_g": 10,
+   "volume_cm3": 7.1,
+   "mass_g": 7,
    "size_mm": [
     7,
     38,
-    44
+    33
    ],
    "valid_single_solid": true,
    "sharp_edges": {
@@ -55,7 +55,7 @@
    "motor_to_spool": 1.8,
    "motor_to_plate": 13.0,
    "pinion_to_plate": 21.0,
-   "pinion_to_brace": 31.0,
+   "pinion_to_brace": 20.0,
    "pinion_to_housing": 0.5
   },
   "34T, 42 mm can": {
@@ -63,7 +63,7 @@
    "motor_to_spool": 6.8,
    "motor_to_plate": 13.0,
    "pinion_to_plate": 16.0,
-   "pinion_to_brace": 26.0,
+   "pinion_to_brace": 15.0,
    "pinion_to_housing": 0.5
   },
   "60T, 42 mm can": {
@@ -71,9 +71,9 @@
    "motor_to_spool": 14.5,
    "motor_to_plate": 13.0,
    "pinion_to_plate": 3.0,
-   "pinion_to_brace": 13.0,
+   "pinion_to_brace": 2.0,
    "pinion_to_housing": 0.5
   }
  },
- "top_z": 82.0
+ "top_z": 71.0
 }
