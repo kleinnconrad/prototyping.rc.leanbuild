@@ -10,8 +10,11 @@ import params as P
 import bulkhead as B, wishbones as W, knuckle as K, context as CX
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
-for d in ("step", "stl", "dxf"):
+for d in ("step", "stl", "dxf", "stl_steer"):
     os.makedirs(f"{OUT}/{d}", exist_ok=True)
+    for f in os.listdir(f"{OUT}/{d}"):              # no leftovers from parts that no longer exist: the renders
+        if f.endswith((".stl", ".step", ".dxf")):    # load every STL in the folder
+            os.remove(f"{OUT}/{d}/{f}")
 
 # designed parts: name -> (shape, material, quantity, process)
 cap, lo, up = solid(B.bearing_cap()), solid(W.lower_wishbone()), solid(W.upper_wishbone())
@@ -174,7 +177,7 @@ for sgn in (1, -1):                                         # how far could it t
         a += 2.5
     free[sgn] = a
 print(f"free steering angle at ride height: +{free[1]:.1f} / -{free[-1]:.1f} deg (step 2.5)")
-os.makedirs(f"{OUT}/stl_steer", exist_ok=True)              # the same assembly with the right wheel at full lock
+# the same assembly with the right wheel at full lock
 right = {n: sh for n, _g, sh, _d in posed(-P.STEER_LOCK)}
 for name, group, sh, _d in INST:
     right.get(name, sh).exportStl(f"{OUT}/stl_steer/{group}__{name}.stl", tolerance=0.02, angularTolerance=0.1)
