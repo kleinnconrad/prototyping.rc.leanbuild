@@ -63,7 +63,7 @@ def housing():
         cyl("y", C, P.PIN_RIB[1] / 2, y2 - 0.1, y1 + 0.1),                     # rib = the only axial stop
         cyl("y", C, PR, ny0 - 1, y2),                                          # outer pinion bearing, from outside
         at_corners(P.BASE_SCREWS, lambda x, y: cyl("z", (x, y), P.INSERT_D / 2, Z0 - 1, Z0 + P.INSERT_L)),   # inserts, bottom
-        cap_screw_holes(P.Z_AX - P.INSERT_L, P.Z_AX + 1, P.INSERT_D),          # inserts under the bearing caps
+        cap_screw_holes(P.Z_AX - P.INSERT_L - 2, P.Z_AX + 1, P.INSERT_D),      # inserts under the bearing caps (+2 for M3x45)
         mirror_x(cyl("y", (P.HINGE_X, P.Z_LO), P.PIN_D / 2, -oy - 1, oy + 1)),  # lower hinge pins
         mirror_x(cyl("y", (P.HINGE_X, P.Z_UP), P.PIN_D / 2, -oy - 1, oy + 1)),  # upper hinge pins
     )

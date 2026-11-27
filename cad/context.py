@@ -114,7 +114,7 @@ def screws():
             b = cyl("z", (sx * x, sy * y), 1.5, 0.2, P.T_PLATE + P.INSERT_L - 0.5)
             x, y = P.CAP_SCREWS[0]
             zt = P.Z_TOP + P.T_BRACE
-            t = cyl("z", (sx * x, sy * y), 1.5, P.Z_AX - P.INSERT_L + 0.5, zt).union(
+            t = cyl("z", (sx * x, sy * y), 1.5, zt - 45.0, zt).union(
                 cyl("z", (sx * x, sy * y), 2.7, zt, zt + 3.0))
             out = b.union(t) if out is None else out.union(b).union(t)
     return out
