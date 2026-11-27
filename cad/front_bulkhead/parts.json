@@ -76,7 +76,7 @@
    "part": "steering_knuckle_R",
    "qty": 1,
    "process": "MJF PA12 (or metal print)",
-   "volume_cm3": 22.8,
+   "volume_cm3": 22.9,
    "mass_g": 23,
    "size_mm": [
     27,
@@ -85,8 +85,8 @@
    ],
    "valid_single_solid": true,
    "sharp_edges": {
-    "straight_over_2mm": 8,
-    "straight_short": 34,
+    "straight_over_2mm": 0,
+    "straight_short": 10,
     "round": 30
    }
   },
@@ -94,7 +94,7 @@
    "part": "steering_knuckle_L",
    "qty": 1,
    "process": "MJF PA12 (or metal print), mirrored",
-   "volume_cm3": 22.8,
+   "volume_cm3": 22.9,
    "mass_g": 23,
    "size_mm": [
     27,
@@ -103,8 +103,8 @@
    ],
    "valid_single_solid": true,
    "sharp_edges": {
-    "straight_over_2mm": 8,
-    "straight_short": 34,
+    "straight_over_2mm": 0,
+    "straight_short": 10,
     "round": 30
    }
   },
@@ -174,7 +174,7 @@
  ],
  "steering_free_deg": [
   32.5,
-  47.5
+  40.0
  ],
  "servo_travel_deg": 40.0,
  "tie_rod_mm": 102.5,

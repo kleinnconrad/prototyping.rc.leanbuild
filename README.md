@@ -39,7 +39,7 @@ They stand on one chassis plate and under one top brace.
 | step/chassis_plate.step, dxf/chassis_plate.dxf | chassis plate | 4 mm carbon | 486 × 163 | 383 g |
 
 `step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 1.3 kg
-(front 325 g, centre 134 g, rear 344 g, the two plates 477 g).
+(front 326 g, centre 134 g, rear 344 g, the two plates 477 g).
 
 **What you should know**
 - **The centre driveshafts do not fit yet.** With the wheelbase of 406 mm this model needs 134 mm between the
@@ -95,13 +95,16 @@ the top brace, straight ahead and at full lock.
   thread; the pivot ball is screwed in horizontally, as on the ARRMA arms. Each is the same part left and right.
 - **Steering knuckle** (MJF PA12 or metal print), built like the ARRMA pivot ball upright: a vertical plate inboard
   of the wheel, with a socket for a pivot ball at the bottom and at the top, the wheel bearings in a square block in
-  the middle and a steering arm behind the axle. The balls go into the sockets from the wheel side; a square
-  **retainer cap** with two diagonal M3 screws holds each one. Screwing a ball in or out sets the camber.
+  the middle and a steering arm behind the axle. Screwing a ball in or out sets the camber.
+- **Mounting the knuckle:** on the wheel side each socket is as wide as the ball, so the ball goes in from
+  there; a square **retainer cap** with two diagonal M3 screws closes it. On the inboard side only the stud of
+  the pivot ball passes, through a slim bore.
 - **Steering angle: 30° both ways,** checked at ride height, at full compression (+10 mm, chassis plate on the
   ground) and at full droop (−15.4 mm, shock fully extended). Two features make room for it.
-  Each socket is open toward the wishbone through a horizontal groove across the whole inboard side, so the
-  socket itself never stops the steering; lips above and below the groove hold the ball. And the plate is a wedge
-  in plan: 11 mm wide at its inboard face, 24 mm at the ball plane, so its corners stay clear of the wishbone tips.
+  The bore for the stud is slim at the ball and widens toward the wishbone like a fan: 34° to each side for the
+  steering, 20° up and down for the suspension travel. The knuckle turns around the fixed stud inside this fan;
+  around the bore the socket stays closed and holds the ball. And the plate is a wedge in plan: 11 mm wide at
+  its inboard face, 24 mm at the ball plane, so its corners stay clear of the wishbone tips.
 - **Driveshafts:** 3 mm, with 7.5 mm end balls.
 - **Steering: direct, with Ackermann geometry.** One servo on the centre line turns a triangular **steering
   plate**; a tie rod runs from each of its two ball studs to the steering arm of a knuckle. No bellcranks, no
@@ -188,9 +191,9 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
 
 **What you should know about this sketch**
 - **What is still sharp:** bearing seats, the bottoms of blind holes and the mouths of the ball sockets, on purpose.
-  The build also counts short edges under 3 mm where chamfers meet (44 on the housing, 42 on each knuckle, 28
-  and 20 on the wishbones, 8 on each bearing cap), and a few longer ones: 4 on the housing and 2 on each bearing
-  cap at the split line of the bearing seats, 4 on the lower wishbone at its tip.
+  The build also counts short edges under 3 mm where chamfers meet (44 on the housing, 10 on each knuckle, 28
+  and 20 on the wishbones, 8 on each bearing cap, 32 on the servo mount), and a few longer ones: 4 on the housing
+  and 2 on each bearing cap at the split line of the bearing seats, 4 on the lower wishbone at its tip.
 - **The wishbones lost their inboard corners.** A 45° cut on each end of the hinge barrel makes room for the
   triangles at the ears.
 - **The diff is an estimate.** A 1:8-class diff is bigger than a 1:10 diff, but 1.25 is a round factor, not a
@@ -205,16 +208,19 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
   the hinge pin. With the 87 mm shock that puts the upper hinge pin 64 mm above the lower one; the housing is now
   78 mm tall and the knuckle 88 mm.
 - **The pivot ball dimensions are assumed** from the ARRMA part name (14 mm ball; I took a 6 mm neck and M6
-  thread). A thicker neck needs a taller groove, which leaves thinner lips to hold the ball. The M6 thread is cut
+  thread). A thicker neck needs a wider bore, which leaves less socket to hold the ball. The M6 thread is cut
   directly into the PA12 wishbone tip, as ARRMA does.
 - **Tightest spots at full compression and 30° steering:** knuckle to wishbone tips 2.1 mm, driveshaft to knuckle
   2.3 mm, tyre to shock spring 3.4 mm. The upper wishbone passes 1.5 mm under the top brace.
 - **The compression limit is the ground, not the shock.** At +10 mm the shock is 72 mm long; whether the ARRMA
-  shock can go that short has to be measured. The wishbones are then at 9° and the stud grooves allow 12°.
+  shock can go that short has to be measured. The wishbones are then at 9° (14° at full droop) and the bores
+  for the studs allow 20°.
 - **What limits the steering now:** at ride height the wheel can turn 32.5° one way (then the tyre reaches the
-  shock spring, 2.5 mm away at 30°) and 47.5° the other way. The driveshaft joint is not checked; it is a placeholder.
-- **The ball is held by less material than before.** Toward the wishbone only the two lips above and below the
-  groove hold it (about 2 mm of the ball's height each). That needs a test print or a metal knuckle.
+  shock spring, 2.5 mm away at 30°) and 40° the other way (then the stud reaches the side of its bore). The
+  driveshaft joint is not checked; it is a placeholder.
+- **How the ball is held:** toward the wishbone the socket is closed all round the bore. The bore is 9 mm wide
+  and 8 mm tall at the ball centre, the ball is 14 mm. Above and below the bore the socket overlaps the ball by
+  about 1.5 mm, at the sides by 0.6 mm. That needs a test print or a metal knuckle.
 - The bottom of the knuckle is 1 mm below the underside of the chassis plate.
 - **The lower hinge pin is low:** its barrel clears the chassis plate by 1.5 mm.
 - **The 3 mm driveshaft is drawn, not calculated.**

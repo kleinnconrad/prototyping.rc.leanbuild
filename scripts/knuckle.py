@@ -2,14 +2,15 @@
 
 - a vertical plate inboard of the wheel, as tall as the distance between the wishbones,
 - a socket for a pivot ball at the bottom and at the top. The balls are screwed horizontally into the wishbone
-  tips; they go into the sockets from the wheel side and a square retainer cap with two screws holds each one,
+  tips. On the wheel side each socket is as wide as the ball: the ball goes in from there and a square retainer
+  cap with two screws holds it. On the inboard side only the stud passes, through a slim bore,
 - a square block around the two wheel bearings in the middle, on the wheel side,
 - a steering arm behind the axle.
 The kingpin axis runs through the two ball centres; the centre of the outer CVD joint lies on it.
 
 Steering angle: the knuckle turns around the fixed studs of the pivot balls. Two things make room for that:
-- each socket is open toward the wishbone through a horizontal groove across the whole inboard side, so the
-  socket itself never stops the steering. Lips above and below the groove hold the ball.
+- the bore for the stud on the inboard side of each socket is slim at the ball and widens toward the wishbone
+  like a fan (stud_bore). Around it the socket stays closed and holds the ball,
 - the plate is wedge-shaped in plan: narrow at its inboard face, full width at the ball plane, so its
   corners stay clear of the wishbone tips.
 Built for the x > 0 side in car coordinates; the other side is the mirrored part.
@@ -24,18 +25,20 @@ X0, X1 = P.KP_X - P.KN_IN, P.KP_X + P.KN_OUT          # inboard / outboard face 
 XS = X0 + P.KN_FLANK                                  # the plate has its full width from here outward
 
 
-def stud_groove(z):
-    """cutter: a horizontal groove across the whole inboard side of a socket. The neck of the fixed pivot ball
-    lies in it; the knuckle can turn around it without a stop. The groove opens toward the wishbone
-    (GROOVE_FLARE) for the suspension travel, has triangles in its two inside corners and broken edges."""
-    wy, tr = P.KN_Y, 1.0
-    h0 = P.BALL_NECK_D / 2 + P.SLOT_PLAY + (P.KP_X - XS) * math.tan(math.radians(P.SLOT_TRAVEL)) + 0.3
-    xe = X0 - 1.0
-    h1 = h0 + (XS - tr - xe) * math.tan(math.radians(P.GROOVE_FLARE))
-    prof = [(XS, z - h0 + tr), (XS, z + h0 - tr), (XS - tr, z + h0), (xe, z + h1), (xe, z - h1), (XS - tr, z - h0)]
-    return union(prism("xz", prof, -wy - 1, wy + 1),
-                 edge_cut("z", (XS, wy), (1, -1), 1.0, z - h0, z + h0),        # the two ends of the groove floor
-                 edge_cut("z", (XS, -wy), (1, 1), 1.0, z - h0, z + h0))
+def stud_bore(z):
+    """cutter: the bore for the stud of a pivot ball on the inboard side of its socket. The ball goes into the
+    socket from the wheel side; on the inboard side only its stud passes. The bore is slim at the ball and
+    widens toward the wishbone like a fan, so the knuckle can turn around the fixed stud: sideways by
+    SLOT_STEER both ways for the steering, up and down by GROOVE_FLARE for the suspension travel.
+    Its section is a rectangle with a triangle in each of the four inside corners."""
+    r, t = P.BALL_NECK_D / 2 + P.SLOT_PLAY, 1.0
+    a, f = math.radians(P.SLOT_STEER), math.radians(P.GROOVE_FLARE)
+
+    def section(d):                                   # d = distance from the ball centre toward the wishbone
+        w, h = r / math.cos(a) + d * math.tan(a), r + 0.3 + d * math.tan(f)
+        pts = [(w, h - t), (w - t, h), (t - w, h), (-w, h - t), (-w, t - h), (t - w, -h), (w - t, -h), (w, t - h)]
+        return cq.Wire.makePolygon([Vector(P.KP_X - d, y, z + dz) for y, dz in pts], close=True)
+    return wp(cq.Solid.makeLoft([section(0.0), section(P.KN_IN + 1.0)], True))
 
 
 def knuckle():
@@ -70,7 +73,7 @@ def knuckle():
         cuts += [
             sphere((P.KP_X, 0, z), RB, "x"),                                   # socket
             cyl("x", (0, z), RB + 0.1, P.KP_X, X1 + 1),                        # the ball goes in from the wheel side
-            stud_groove(z),                                                    # groove for the stud
+            stud_bore(z),                                                      # slim bore for the stud
             chole("x", (k, z + k), P.INSERT_D / 2, X1 - P.INSERT_L, X1, ca=0),     # M3 inserts for the cap screws
             chole("x", (-k, z - k), P.INSERT_D / 2, X1 - P.INSERT_L, X1, ca=0),
         ]

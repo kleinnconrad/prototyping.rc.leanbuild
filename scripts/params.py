@@ -98,8 +98,9 @@ STEER_ARM = (-27.0, 8.0)               # steering arm: y of the tie rod ball (be
 STEER_LOCK = 30.0                      # steering angle the parts must clear, both ways (deg)
 KN_NOSE = 5.5                          # half width of the plate's inboard face: the plate is wedge-shaped in plan
 KN_FLANK = 4.0                         # ... and reaches its full width this far outboard of the inboard face
-SLOT_TRAVEL = 12.0                     # the stud grooves of the sockets allow this much wishbone angle (deg)
-GROOVE_FLARE = 20.0                    # the grooves open toward the wishbone at this angle (deg)
+SLOT_STEER = 34.0                      # the bores for the studs of the pivot balls widen sideways by this angle,
+                                       # both ways: a little more than the steering lock (deg)
+GROOVE_FLARE = 20.0                    # ... and up and down by this angle, for the suspension travel (deg)
 SLOT_PLAY = 0.7                        # clearance around the neck of the pivot ball
 
 # ---------------------------------------------------------------- wishbones

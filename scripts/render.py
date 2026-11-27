@@ -1,7 +1,7 @@
 """Cycles renders of the modules and of the whole car (uses Blender as a Python module: pip install bpy).
 
 usage: python3 scripts/render.py <stl_dir> <out.png> <view> [WxH] [samples]
-views: hero, rear, top, front, wheels, knuckle, detail, exploded, steering; steer, steertop, steerlink (use
+views: hero, rear, top, front, wheels, knuckle, knucklein, detail, exploded, steering; steer, steertop, steerlink (use
        out/stl_steer);
        car, carrear, carchassis, cartop, carside (use the STLs of build_car.py; cartop is a portrait image, e.g.
        1070x1600; out_car/stl_steer holds the car at full lock);
@@ -76,6 +76,8 @@ VIEWS = {
     "front":    (NO_WHEELS, (0, 600, 45), (0, 0, 45), 0),
     "wheels":   (None, (330, 560, 260), (0, 10, 40), 50),
     "knuckle":  (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_L"), (330, -200, 150), (88, 0, 42), 50),
+    "knucklein": (lambda g, n: n in ("knuckle_R", "retainer_caps_R", "pivot_ball_lo_R", "pivot_ball_up_R", "lower_wishbone_R",
+                                     "upper_wishbone_R"), (-40, -150, 120), (92, 0, 43), 50),
     "steer":    (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_L"), (330, -260, 210), (80, 0, 42), 50),
     "steertop": (lambda g, n: not n.endswith("_L"), (70, 0, 600), (70, 0, 0), 0),
     "steering": (lambda g, n: g not in ("tyre", "rim") and n != "top_brace", (190, -330, 260), (15, -40, 45), 50),

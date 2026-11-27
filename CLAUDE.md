@@ -35,7 +35,10 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   sockets by retainer caps. Built from rectangles and triangles.
 - The knuckle must allow sufficient steering angle: 30 deg both ways (`STEER_LOCK`), also with the shocks fully
   compressed (`TRAVEL_BUMP`) and fully extended (`TRAVEL_DROOP`). The build checks all of these.
-  Do not close the stud grooves of the sockets or widen the inboard face of the plate without re-checking.
+  Mounting (Conrad): on the outer face the socket bores are wide enough for the pivot ball (it goes in from the
+  wheel side); on the inner face the bore is slim, only the stud passes, but shaped so that the knuckle can steer
+  freely: a fan that widens toward the wishbone (`knuckle.stud_bore`, `SLOT_STEER`, `GROOVE_FLARE`).
+  Do not widen the inboard face of the plate or narrow the bores without re-checking.
 - Every sharp edge gets a chamfer, every sharp (inside) corner gets a stabilising triangle. Build parts from
   chamfered blocks (`chbox`) and add `tri_prism` gussets (`scripts/cqkit.py`); the build prints the sharp edges left.
 - Top brace and chassis plate in carbon, everything else MJF PA12.
