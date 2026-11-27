@@ -66,10 +66,12 @@ of the car, straight ahead and with the servo at both ends of its travel.
 | ![](renders/front_bulkhead/9_full_lock.png) | ![](renders/front_bulkhead/10_full_lock_top.png) |
 | ![](renders/front_bulkhead/3_exploded.png) | ![](renders/front_bulkhead/8_detail.png) |
 | ![](renders/front_bulkhead/11_steering.png) | ![](renders/front_bulkhead/12_steering_top.png) |
+| ![](renders/front_bulkhead/13_knuckle_bore.png) | ![](renders/front_bulkhead/14_knuckle_bore_full_lock.png) |
 
 Diff, driveshafts, axles, pivot balls, pins, shocks, wheels, servo, servo horn and tie rods are context only.
-The images show the front part of the chassis plate and of the top brace. The last two show the steering without
-the top brace, straight ahead and at full lock.
+The images show the front part of the chassis plate and of the top brace. The fifth row shows the steering
+without the top brace, straight ahead and at full lock; the last row the inboard side of a knuckle with the
+bores for the studs of the pivot balls, straight ahead and at full lock.
 
 **How it works**
 - **Diff housing** (MJF PA12): a rectangular frame, open at the top and at the bottom. The carbon chassis plate
@@ -103,7 +105,8 @@ the top brace, straight ahead and at full lock.
   ground) and at full droop (−15.4 mm, shock fully extended). Two features make room for it.
   The bore for the stud is slim at the ball and widens toward the wishbone like a fan: 34° to each side for the
   steering, 20° up and down for the suspension travel. The knuckle turns around the fixed stud inside this fan;
-  around the bore the socket stays closed and holds the ball. And the plate is a wedge in plan: 11 mm wide at
+  around the bore the socket stays closed and holds the ball. The bore is 9 × 8 mm at the ball and 18 × 13 mm
+  at the inboard face of the plate, 6.5 mm further in. And the plate is a wedge in plan: 11 mm wide at
   its inboard face, 24 mm at the ball plane, so its corners stay clear of the wishbone tips.
 - **Driveshafts:** 3 mm, with 7.5 mm end balls.
 - **Steering: direct, with Ackermann geometry.** One servo on the centre line turns a triangular **steering

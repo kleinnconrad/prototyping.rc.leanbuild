@@ -76,8 +76,8 @@ VIEWS = {
     "front":    (NO_WHEELS, (0, 600, 45), (0, 0, 45), 0),
     "wheels":   (None, (330, 560, 260), (0, 10, 40), 50),
     "knuckle":  (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_L"), (330, -200, 150), (88, 0, 42), 50),
-    "knucklein": (lambda g, n: n in ("knuckle_R", "retainer_caps_R", "pivot_ball_lo_R", "pivot_ball_up_R", "lower_wishbone_R",
-                                     "upper_wishbone_R"), (-40, -150, 120), (92, 0, 43), 50),
+    "knucklein": (lambda g, n: n in ("knuckle_R", "retainer_caps_R", "pivot_ball_lo_R", "pivot_ball_up_R"),
+                 (-45, -150, 105), (97, 0, 43), 50),          # the inboard side of the knuckle: bores for the studs
     "steer":    (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_L"), (330, -260, 210), (80, 0, 42), 50),
     "steertop": (lambda g, n: not n.endswith("_L"), (70, 0, 600), (70, 0, 0), 0),
     "steering": (lambda g, n: g not in ("tyre", "rim") and n != "top_brace", (190, -330, 260), (15, -40, 45), 50),
