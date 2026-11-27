@@ -7,7 +7,7 @@ import sys, os, json, itertools
 import cadquery as cq
 from cqkit import solid, R, T
 import params as P
-import bulkhead as B, wishbones as W, context as CX
+import bulkhead as B, wishbones as W, knuckle as K, context as CX
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
 for d in ("step", "stl", "dxf"):
@@ -15,13 +15,17 @@ for d in ("step", "stl", "dxf"):
 
 # designed parts: name -> (shape, material, quantity, process)
 cap, lo, up = solid(B.bearing_cap()), solid(W.lower_wishbone()), solid(W.upper_wishbone())
+kn_r = solid(K.knuckle())
+kn_l = solid(K.knuckle().mirror("YZ"))
 PARTS = {
-    "diff_housing":   (solid(B.housing()), "pa12", 1, "MJF PA12"),
-    "bearing_cap":    (cap, "pa12", 2, "MJF PA12"),
-    "lower_wishbone": (lo, "pa12", 2, "MJF PA12"),
-    "upper_wishbone": (up, "pa12", 2, "MJF PA12"),
-    "top_brace":      (solid(B.top_brace()), "carbon", 1, "3 mm carbon plate, 2D cut"),
-    "chassis_plate":  (solid(B.chassis_plate()), "carbon", 1, "4 mm carbon plate, 2D cut (front section only)"),
+    "diff_housing":     (solid(B.housing()), "pa12", 1, "MJF PA12"),
+    "bearing_cap":      (cap, "pa12", 2, "MJF PA12"),
+    "lower_wishbone":   (lo, "pa12", 2, "MJF PA12"),
+    "upper_wishbone":   (up, "pa12", 2, "MJF PA12"),
+    "steering_knuckle_R": (kn_r, "pa12", 1, "MJF PA12 (or metal print)"),
+    "steering_knuckle_L": (kn_l, "pa12", 1, "MJF PA12 (or metal print), mirrored"),
+    "top_brace":        (solid(B.top_brace()), "carbon", 1, "3 mm carbon plate, 2D cut"),
+    "chassis_plate":    (solid(B.chassis_plate()), "carbon", 1, "4 mm carbon plate, 2D cut (front section only)"),
 }
 # every instance in the assembly: (name, render group, shape, designed)
 MIR = lambda w: solid(w.mirror("YZ"))                                   # noqa: E731
@@ -35,19 +39,20 @@ INST = [
     ("lower_wishbone_L", "arm", lo.moved(T(-P.HINGE_X, 0, P.Z_LO) * R("y", 180)), True),      # same part, turned over
     ("upper_wishbone_R", "arm", up.moved(T(P.HINGE_X, 0, P.Z_UP)), True),
     ("upper_wishbone_L", "arm", up.moved(T(-P.HINGE_X, 0, P.Z_UP) * R("y", 180)), True),
+    ("knuckle_R", "knuckle", kn_r, True), ("knuckle_L", "knuckle", kn_l, True),
     ("top_brace", "carbon", PARTS["top_brace"][0], True),
     ("chassis_plate", "carbon", PARTS["chassis_plate"][0], True),
     ("diff", "steel", solid(CX.diff_unit()), False),
     ("bearings", "bearing", solid(CX.bearings()), False),
-    ("driveshafts", "steel", solid(CX.driveshafts()), False),
     ("pins", "pin", solid(CX.pins()), False),
     ("bolts", "hardware", solid(CX.bolts()), False),
-    ("shock_body_R", "shock", solid(body), False), ("shock_body_L", "shock", MIR(body), False),
-    ("shock_spring_R", "spring", solid(spring), False), ("shock_spring_L", "spring", MIR(spring), False),
-    ("shock_rod_R", "steel", solid(rod), False), ("shock_rod_L", "steel", MIR(rod), False),
-    ("tyre_R", "tyre", solid(tyre), False), ("tyre_L", "tyre", MIR(tyre), False),
-    ("rim_R", "rim", solid(rim), False), ("rim_L", "rim", MIR(rim), False),
 ]
+for nm, grp, w in (("driveshaft", "steel", CX.driveshafts()), ("axle", "steel", CX.axle()),
+                   ("hub_bearings", "bearing", CX.hub_bearings()), ("pivot_balls", "pin", CX.pivot_balls()),
+                   ("shock_body", "shock", body), ("shock_spring", "spring", spring), ("shock_rod", "steel", rod),
+                   ("tyre", "tyre", tyre), ("rim", "rim", rim)):
+    INST += [(nm + "_R", grp, solid(w), False), (nm + "_L", grp, MIR(w), False)]
+STEERED = ("knuckle_R", "axle_R", "hub_bearings_R", "tyre_R", "rim_R")      # turn about the right kingpin
 
 ok, rows = True, []
 for name, (s, mat, qty, proc) in PARTS.items():
@@ -71,17 +76,22 @@ json.dump(dict(parts=rows, upper_pin_z=P.Z_UP, top_z=P.Z_TOP, lower_arm=P.ARM_LO
 
 def expected(a, b):
     """overlaps that are intended in this envelope model"""
-    if a[1] == "steel" and b[1] == "steel":
+    na, nb = a[0], b[0]
+    if a[1] == "steel" and b[1] == "steel":                     # joints in cups, gear mesh
         return True
-    if "shock" in a[0] and "shock" in b[0]:
+    if "shock" in na and "shock" in nb:
         return True
-    return {a[1], b[1]} == {"tyre", "rim"}
+    if {a[1], b[1]} == {"tyre", "rim"}:
+        return True
+    return "axle" in na + nb and "rim" in na + nb               # the wheel sits on the axle
 
 
 def overlaps(inst):
     bad = []
     for a, b in itertools.combinations(inst, 2):
-        if expected(a, b) or not (a[3] or b[3] or "tyre" in a[0] + b[0]):
+        if expected(a, b):
+            continue
+        if a[2].BoundingBox().xmin > b[2].BoundingBox().xmax or b[2].BoundingBox().xmin > a[2].BoundingBox().xmax:
             continue
         v = a[2].intersect(b[2]).Volume()
         if abs(v) > 0.5:
@@ -95,16 +105,16 @@ for b in bad:
 ok &= not bad
 print(f"interference, straight ahead: {len(bad)} overlapping pairs")
 
-# steering lock: turn the right wheel about its kingpin, both ways, against everything on that side
+# steering lock: turn knuckle, axle and wheel of the right side about the kingpin, both ways
 kp, kd = CX.kingpin()
-fixed = [i for i in INST if "tyre" not in i[0] and "rim" not in i[0] and i[0] != "driveshafts"]
 for ang in (P.STEER_LOCK, -P.STEER_LOCK):
     loc = cq.Location(kp) * cq.Location(cq.Vector(0, 0, 0), kd, ang) * cq.Location(-kp)
-    t = solid(tyre).moved(loc)
-    hits = [(i[0], round(v, 1)) for i in fixed if (v := t.intersect(i[2]).Volume()) > 0.5]
-    gaps = {i[0]: round(t.distToShape(i[2])[0] if hasattr(t, "distToShape") else t.distance(i[2]), 1)
-            for i in fixed if i[0].endswith("_R") or i[0] == "pins"}
-    near = sorted(gaps.items(), key=lambda kv: kv[1])[:3]
-    print(f"steering {ang:+.0f} deg: tyre hits {hits or 'nothing'}; closest parts {near}")
-    ok &= not hits
+    inst = [(n, g, s.moved(loc) if n in STEERED else s, d) for n, g, s, d in INST if not n.endswith("_L")]
+    bad = overlaps(inst)
+    moved = [i for i in inst if i[0] in STEERED]
+    fixed = [i for i in inst if i[0] not in STEERED and i[0] not in ("diff", "bearings", "bolts", "chassis_plate", "top_brace")]
+    gaps = sorted(((round(m[2].distance(f[2]), 1), m[0], f[0]) for m in moved for f in fixed
+                   if not expected(m, f) and not (m[0] == "knuckle_R" and f[0] == "pivot_balls_R")))[:4]
+    print(f"steering {ang:+.0f} deg: {len(bad)} overlapping pairs {bad or ''}; smallest gaps {gaps}")
+    ok &= not bad
 print("ALL CHECKS PASSED" if ok else "CHECKS FAILED")

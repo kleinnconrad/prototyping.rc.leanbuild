@@ -1,98 +1,95 @@
 # prototyping.rc.leanbuild
 
 A 1:7 on-road RC speedrun car, designed from scratch in code-CAD on top of an ARRMA Limitless V2 roller
-(diffs, centre spool, driveshafts, cup joints, shocks, hex hubs). We start with one module: **the front bulkhead and its wishbones**.
+(diffs, centre spool, driveshafts, cup joints, shocks, hex hubs). We start with one module: **the front bulkhead with its wishbones and steering knuckles**.
 
 ![front bulkhead](renders/front_bulkhead/1_assembly.png)
 
-## Front bulkhead with wishbones – third sketch
+## Front bulkhead, wishbones and steering knuckle – fourth sketch
 
 | | |
 |---|---|
-| ![](renders/front_bulkhead/2_with_wheels.png) | ![](renders/front_bulkhead/3_exploded.png) |
-| ![](renders/front_bulkhead/4_top.png) | ![](renders/front_bulkhead/6_front.png) |
+| ![](renders/front_bulkhead/2_with_wheels.png) | ![](renders/front_bulkhead/7_knuckle.png) |
+| ![](renders/front_bulkhead/3_exploded.png) | ![](renders/front_bulkhead/4_top.png) |
 
-Shocks, pins, driveshafts, diff and wheels are context only.
+Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
 
 **How it works**
 - **Diff housing** (MJF PA12): a rectangular frame, open at the top and at the bottom. The carbon chassis plate
   closes it below, the carbon **top brace** closes it above. The brace has a rectangular opening over the diff.
-- **Diff bearings** sit in the side walls. The upper half of each seat is a rectangular **bearing cap** that drops
-  into a rectangular notch and is clamped by the top brace. Brace off → caps out → diff lifts out.
+- **Diff bearings** sit in the side walls, held by a lip on the outside as in the T410R bulkhead. The upper half of
+  each seat is a rectangular **bearing cap** in a rectangular notch, clamped by the top brace.
 - **Four M4 through-bolts**, one on each side of each diff bearing, clamp chassis plate, housing, caps and brace.
-  These are the only screws of the bulkhead; nothing is threaded into the printed parts.
-- **Ears:** the front and rear walls continue sideways as four rectangular ears. Each ear carries the lower and the
-  upper hinge pin. A stabilising rectangle (8 × 8 mm, full height) fills the corner at the foot of every ear.
-- **Shocks on the front face:** the upper hinge pin and the cross pin of the lower wishbone are prolonged forward.
-  The shock sits on these two pin ends, in front of the housing. No shock tower.
-- **Wishbones** (MJF PA12): flat 8 mm plates made of rectangles and triangles, with a square block around the
-  ball joint. The lower one is a rectangle with two triangular windows and a rectangular lug for the shock pin;
-  the upper one is a triangle. Each is the same part left and right (turned over).
-- **Pinion:** a rectangular block on the rear wall holds both pinion bearings.
+- **Ears:** the front and rear walls continue sideways as four rectangular ears with a stabilising rectangle at
+  the foot. Each ear carries the lower and the upper hinge pin.
+- **Shocks on the front face:** the upper hinge pin and the cross pin of the lower wishbone are prolonged forward
+  and carry the shock eyes. No shock tower.
+- **Wishbones** (MJF PA12): flat 8 mm plates made of rectangles and triangles, with a square pad for the pivot
+  ball. Each is the same part left and right (turned over).
+- **Steering knuckle** (MJF PA12 or metal print): three rectangular blocks and a steering arm. It sits on the
+  lower pivot ball and under the upper one; the kingpin axis runs through the two balls and through the centre of
+  the outer driveshaft joint. Because the balls are on vertical studs, the joints do not limit the steering angle.
+- **Driveshafts:** 3 mm, with 7.5 mm end balls.
 
 **Parts** (`models/front_bulkhead/`)
 
 | file | part | material | size | mass |
 |---|---|---|---|---|
-| step/diff_housing.step | diff housing with ears and pinion block | MJF PA12 | 97 × 101 × 75 | 170 g |
-| step/bearing_cap.step (×2) | bearing cap | MJF PA12 | 9 × 44 × 41 | 14 g |
-| step/lower_wishbone.step (×2) | lower wishbone with shock lug | MJF PA12 | 88 × 75 × 12 | 26 g |
-| step/upper_wishbone.step (×2) | upper wishbone | MJF PA12 | 74 × 62 × 12 | 17 g |
-| step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 97 × 74 | 18 g |
+| step/diff_housing.step | diff housing (body 47.5 × 56 × 67) with ears and pinion block | MJF PA12 | 92 × 63 × 67 | 121 g |
+| step/bearing_cap.step (×2) | bearing cap | MJF PA12 | 10 × 39 × 33 | 11 g |
+| step/lower_wishbone.step (×2) | lower wishbone with shock lug | MJF PA12 | 92 × 57 × 11 | 21 g |
+| step/upper_wishbone.step (×2) | upper wishbone | MJF PA12 | 86 × 44 × 11 | 14 g |
+| step/steering_knuckle_R.step, _L.step | steering knuckle, right and mirrored left | MJF PA12 | 30 × 43 × 35 | 9 g |
+| step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 92 × 56 | 15 g |
 | step/chassis_plate.step | chassis plate, front section only (outline is a placeholder) | 4 mm carbon | – | – |
 
-**Where the wishbone dimensions come from**
+**Where the dimensions come from**
 
-ARRMA publishes no lengths for these arms. What I could find:
-
-| ARRMA data | value | source |
+| | value | source |
 |---|---|---|
-| arms of the Limitless / Infraction / Felony / Typhon 6S | "M" arms: AR330503 front lower, AR330215 front upper | retailer listings |
-| pivot ball of these arms | AR330197, 6 × 14 × 35 mm | retailer listing |
-| 6S hinge pins | 4 mm; lower 4 × 63.5 (ARA330731), upper 4 × 44.5 (ARA330732) – fit to the Limitless not confirmed | retailer listings |
-| front shock | 16 mm bore, 87 mm long (ARA330628) | ARRMA |
-| diff | "29 mm" diff case; diff bearings 15 × 21 × 4 (four per car in the bearing kits) | retailer listings |
-| car | width 310 mm, wheelbase 406 mm, tyre 100 × 43 mm, rim 83 mm | ARRMA data sheet |
+| diff | T410R diff × 1.25: 37.5 mm over the bearings, ring gear Ø39.9, case Ø31, pinion Ø17.6 | Conrad's caliper measurements in [prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun) (`bulkhead_lower_parameters.json`), scaled by 1.25 |
+| diff bearings / pinion bearings | 12.5 × 18.75 × 5 / 6.25 × 12.5 × 5 – scaled envelopes, not catalogue sizes | same |
+| joint cups, driveshaft balls | Ø12.5, Ø7.5 | `running_gear_parameters.json`, scaled by 1.25 |
+| driveshaft | Ø3 | Conrad |
+| shock | 16 mm bore, 87 mm long (ARA330628); 78 mm assumed at ride height | ARRMA |
+| car | width 310 mm, wheelbase 406 mm, tyre 100 × 43 mm, rim 83 mm | ARRMA Limitless V2 data sheet |
+| wheel bearings, hex | 8 × 16 × 5, hex 17 × 13.6 | ARRMA part list |
 
 Derived from that (10 mm ride height assumed):
 
 | | value |
 |---|---|
-| wheel centre plane / inner face of the tyre | 133.5 / 112 mm from the car centre |
-| wheel axle | 40 mm above the underside of the chassis plate |
-| diff housing | 53 mm wide: diff estimated at 44 mm over its bearings, plus bearing lips |
-| hinge pins | 41 mm from the centre |
-| lower ball joint | 113 mm from the centre, inside the rim |
-| upper ball joint | 98 mm from the centre – it sits above the rim, so it has to stay inboard of the tyre |
-| lower / upper wishbone, hinge pin to ball joint | 72 / 57 mm |
-| kingpin inclination / scrub radius | 14.5° / 14 mm |
-| ball joint | 14 mm ball as ARRMA (the joint itself is a placeholder until the upright is designed) |
-| hinge pins | 4 mm as ARRMA: lower 80 mm, upper 97 mm, shock cross pin 91 mm |
+| diff housing | 47.5 mm wide, 56 mm long, 67 mm tall |
+| hinge pins | 38 mm from the centre; lower pin 11 mm, upper pin 64 mm above the plate underside |
+| lower / upper wishbone, hinge pin to pivot ball | 78 / 72 mm |
+| pivot balls | 10 mm on vertical M4 studs; lower one 116 mm, upper one 110 mm from the centre, both inside the rim |
+| kingpin inclination / scrub radius | 11° / 11 mm |
+| wheel axle | 40 mm above the plate underside; the diff axis is at 38 mm, so the driveshaft is almost level |
 
 **What you should know about this sketch**
-- **The housing was too wide.** The earlier sketches used a diff that was 70 mm over its bearings – a leftover
-  guess. ARRMA's 6S diff has a "29 mm" case and 15 × 21 × 4 bearings; I now estimate 44 mm over the bearings. The
-  housing went from 78 to 53 mm, the lower wishbone from 62.5 to 72 mm. My estimate for ARRMA's own lower arm is
-  about 80 mm; ours stays a little shorter because it hinges on the ears, outside the housing.
-- **The diff width is still an estimate.** Every millimetre of diff width changes the housing width and the
-  wishbone length one to one. This is the first dimension to measure on the roller.
-- **The shock length sets the height.** With an 87 mm shock (78 mm assumed at ride height) the upper hinge pin
-  sits 58 mm above the lower one and the housing is 75 mm tall. That is why the upper ball joint cannot go inside
-  the rim and the kingpin is inclined 14.5°.
-- **Steering lock:** at 15° the tyre clears the upper wishbone by 2.6 mm and the lower one by 3.6 mm.
-- **The prolonged pins are loaded in bending.** The shock eye sits 12 mm in front of the ear on a 4 mm pin; a
-  spacer sleeve is drawn, but this needs a calculation before it is built.
-- **The side walls are thin at the bolts:** 9 mm wall, 4.3 mm hole. M3 through-bolts are the fallback.
-- All ARRMA dimensions are placeholders until the roller is measured.
-- Not designed yet: uprights, steering, pin retention, how the plate continues.
+- **The diff is an estimate.** A 1:8-class diff is bigger than a 1:10 diff, but 1.25 is a round factor, not a
+  measurement. What I found on the ARRMA 6S diff points to more: its bearings are 15 × 21 × 4 against 10 × 15 × 4
+  on the T410R (1.4 × on the outside diameter). Every millimetre of diff width moves the hinge pins and changes
+  the wishbone length one to one.
+- **The pivot balls are 10 mm, not ARRMA's 14 mm.** With 14 mm balls the knuckle does not fit between the
+  wishbones and around the driveshaft joint inside the rim.
+- **Ball retention is not detailed.** The sockets wrap 2 mm past the ball's equator (snap fit). That holds the
+  knuckle in the model; whether it is enough in PA12 needs a test print or a screwed retainer.
+- **Tight spots at 15° steering:** tyre to lower wishbone 2.3 mm, tyre to shock eye 2.9 mm, rim to the upper
+  ball stud 0.9 mm. The upper wishbone pad sits inside the rim and clears it by about 2 mm at 6 mm bump.
+- **The lower hinge pin is low:** its barrel clears the chassis plate by 1.5 mm. That is what keeps the upper
+  wishbone low enough to fit inside the rim.
+- **The prolonged pins are loaded in bending** (shock eye 12 mm in front of the ear on a 4 mm pin).
+- **The 3 mm driveshaft is drawn, not calculated.**
+- Not designed yet: steering linkage, pin retention, how the plate continues.
 
-Checks run by the build: every part is one valid solid; no overlap between any designed part and the diff,
-pinion, driveshafts, pins, shocks or wheels; the tyre clears everything at ±15° steering.
+Checks run by the build: every part is one valid solid; no overlap between any two parts straight ahead; no overlap
+with knuckle, axle and wheel turned ±15° about the kingpin.
 
 ## Working on it
 ```bash
 pip install -r requirements.txt
 python3 cad/build.py out                                        # STEP, DXF, STL + checks
-python3 cad/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels exploded
+python3 cad/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle exploded
 ```
 All dimensions are in `cad/params.py`. See [CLAUDE.md](CLAUDE.md) and [docs/donor_parts.md](docs/donor_parts.md).

@@ -1,7 +1,7 @@
 """Cycles renders of the front bulkhead (uses Blender as a Python module: pip install bpy).
 
 usage: python3 cad/render.py <stl_dir> <out.png> <view> [WxH] [samples]
-views: hero, rear, top, front, wheels, exploded
+views: hero, rear, top, front, wheels, knuckle, exploded
 """
 import sys, math, os, glob
 import bpy
@@ -55,10 +55,11 @@ MATS = {
     "shock": mat("shock", (0.10, 0.10, 0.11), rough=0.3, metal=1.0),
     "spring": mat("spring", (0.9, 0.28, 0.04), rough=0.4, metal=0.6),
     "arm": mat("pa12arm", (0.33, 0.34, 0.36), rough=0.7),
+    "knuckle": mat("pa12kn", (0.50, 0.51, 0.53), rough=0.7),
     "tyre": mat("tyre", (0.015, 0.015, 0.016), rough=0.85),
     "rim": mat("rim", (0.08, 0.08, 0.09), rough=0.4, metal=0.8),
 }
-DESIGNED = ("carbon", "pa12", "cap", "arm")
+DESIGNED = ("carbon", "pa12", "cap", "arm", "knuckle")
 NO_WHEELS = lambda g, n: g not in ("tyre", "rim")                      # noqa: E731
 # view: (filter, camera, target, lens)
 VIEWS = {
@@ -67,20 +68,24 @@ VIEWS = {
     "top":      (NO_WHEELS, (0, 0, 600), (0, 0, 0), 0),
     "front":    (NO_WHEELS, (0, 600, 45), (0, 0, 45), 0),
     "wheels":   (None, (330, 560, 260), (0, 10, 40), 50),
-    "exploded": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "bolts", "pins"), (520, 690, 520), (0, 0, 130), 50),
+    "knuckle":  (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_L"), (300, -230, 150), (95, 0, 38), 50),
+    "exploded": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "bolts", "pins") or n.startswith("pivot_balls"),
+                 (520, 690, 520), (0, 0, 130), 50),
 }
 
 
 def lift(group, name):
     """z offset in the exploded view"""
     return {"chassis_plate": 0, "diff_housing": 35, "pins": 35, "lower_wishbone_R": 35, "lower_wishbone_L": 35,
-            "upper_wishbone_R": 35, "upper_wishbone_L": 35, "diff": 95, "bearings": 95,
+            "upper_wishbone_R": 35, "upper_wishbone_L": 35, "pivot_balls_R": 35, "pivot_balls_L": 35,
+            "knuckle_R": 35, "knuckle_L": 35, "diff": 95, "bearings": 95,
             "bearing_cap_R": 150, "bearing_cap_L": 150, "top_brace": 200, "bolts": 235}.get(name, 0)
 
 
 def shift(group, name):
-    """x offset in the exploded view: wishbones pulled off sideways"""
-    return {"lower_wishbone_R": 45, "upper_wishbone_R": 45, "lower_wishbone_L": -45, "upper_wishbone_L": -45}.get(name, 0)
+    """x offset in the exploded view: wishbones and knuckles pulled off sideways"""
+    d = {"lower_wishbone": 35, "upper_wishbone": 35, "pivot_balls": 35, "knuckle": 75}.get(name[:-2], 0)
+    return d if name.endswith("_R") else -d
 
 
 flt, cam_pos, target, lens = VIEWS[VIEW]
@@ -130,7 +135,8 @@ def light(name, loc, power, size, color=(1, 1, 1)):
 
 
 sgn = 1 if cam_pos[0] >= 0 else -1
-light("key", (sgn * 250, 200, 450), 260, 3.0, (1.0, 0.97, 0.93))
+ysgn = 1 if cam_pos[1] >= 0 else -1
+light("key", (sgn * 250, ysgn * 200, 450), 260, 3.0, (1.0, 0.97, 0.93))
 light("fill", (-sgn * 380, 120, 200), 90, 4.0, (0.92, 0.95, 1.0))
 light("rim", (-sgn * 60, -420, 280), 170, 3.0)
 

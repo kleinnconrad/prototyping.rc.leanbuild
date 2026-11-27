@@ -1,35 +1,41 @@
-"""All dimensions of the front bulkhead in one place (mm).
+"""All dimensions of the front bulkhead, wishbones and steering knuckle in one place (mm).
 
 Coordinates: X right, Y forward, Z up. Origin = diff centre in X/Y, z = 0 is the underside of the chassis plate.
-DONOR_* values describe the ARRMA Limitless V2 parts and are PLACEHOLDERS until the roller is measured.
 """
 import math
 
 # ---------------------------------------------------------------- plates (carbon)
 T_PLATE = 4.0                          # chassis plate
 T_BRACE = 3.0                          # top brace
-Z_AX = 38.0                            # diff / pinion axis height
+Z_AX = 38.0                            # diff / pinion axis height (close to the wheel axle: straight driveshafts)
 
-# ---------------------------------------------------------------- donor: diff + pinion
-# ARRMA 6S diff: "29 mm" case, diff bearings 15 x 21 x 4 (bearing kits list 4 of them: front + rear diff).
-# Widths are estimated from that: a 1/8-class diff is about 42-44 mm over the bearings.
-DONOR_DIFF_BRG = (15.0, 21.0, 4.0)     # id, od, width
-DONOR_DIFF_BRG_X = 18.0                # inner face of the diff bearings (|x|)  -> 44 mm over the bearings
-DONOR_DIFF_CASE_R = 18.5
-DONOR_DIFF_CASE_X = 17.0               # half length of the diff case
-DONOR_RING_R = 28.5                    # 43T ring gear
-DONOR_RING_X = (8.5, 16.5)
-DONOR_OUT_CUP_R = 9.5
-DONOR_OUT_CUP_X = (27.0, 41.0)
-DONOR_CVD_IN_X = 33.0                  # inner CVD joint centre
-DONOR_PIN_BRG = (8.0, 16.0, 5.0)
-DONOR_PIN_BRG_Y = (-38.0, -58.0)       # centres of the two pinion bearings
-DONOR_PINION_R = 9.0
-DONOR_PINION_Y = (-32.0, -20.0)
-DONOR_IN_CUP_R = 9.0
-DONOR_IN_CUP_Y = (-85.0, -67.0)
+# ---------------------------------------------------------------- diff + pinion
+# Measured values from github.com/kleinnconrad/prototyping.rc.speedrun, bulkhead_lower_parameters.json and
+# running_gear_parameters.json (caliper measurements of the Carten T410R 1:10 diff by Conrad; "no." = his
+# measurement sheet). Conrad: scale them by 1.25 for the 1:8-class diff of this car. Estimate until the real
+# diff is measured - bearings do not scale, so the bearing sizes below are envelopes, not catalogue sizes.
+DIFF_SCALE = 1.25
+_k = DIFF_SCALE
+DIFF_BRG = (10.0 * _k, 15.0 * _k, 4.0 * _k)      # diff bearings d x D x B (manual: 10 x 15 x 4)
+DIFF_OVER_BRG = 30.0 * _k              # diff with both bearings (no. 28: 30.0)
+DIFF_LIP_X = 15.35 * _k                # inner face of the lips that hold the bearings (no. 14: 30.7 apart)
+DIFF_LIP_D = 12.28 * _k                # opening of the lips (no. 12); the outdrives pass through
+DIFF_CASE_R = 12.5 * _k                # diff case (cavity r 13.5 after the test print)
+RING_OD = 31.93 * _k                   # 42T ring gear (no. 27: 31.93)
+RING_X = (5.0 * _k, 9.4 * _k)          # tooth tips / back face from the diff centre (photo)
+PINION_OD = 14.1 * _k                  # (no. 29: 14.1)
+PINION_POCKET_R = 8.25 * _k            # pocket for the pinion (test print)
+PINION_Y = (-18.65 * _k, -10.5 * _k)   # pinion gear, between the inner bearing seat and the ring gear
+PIN_BRG = (5.0 * _k, 10.0 * _k, 4.0 * _k)        # 2 pinion bearings d x D x B (manual: 5 x 10 x 4)
+PIN_SEAT_Y = -18.65 * _k               # inner end of the pinion bearing seat (derived)
+PIN_RIB = (0.9 * _k, 9.4 * _k)         # rib between the two pinion bearings: thickness, opening (test print)
+PIN_END_Y = -27.9 * _k                 # end of the pinion housing (photo)
+CUP_D, CUP_L = 10.0 * _k, 7.5 * _k     # joint cups: outer diameter, length
+CVD_BALL_D = 6.0 * _k                  # end balls of the CVD driveshafts
+CVD_D = 3.0                            # driveshaft diameter (Conrad: 3 mm, not scaled; the T410R bone is 4 mm)
+CVD_IN_X = DIFF_LIP_X + CUP_L * 0.75   # inner CVD joint centre, in the outdrive cup
 
-# ---------------------------------------------------------------- donor: shock (ARA330628: 16 mm bore, 87 mm long)
+# ---------------------------------------------------------------- donor: shock (ARRMA ARA330628: 16 mm bore, 87 mm long)
 DONOR_SHOCK_L = 87.0                   # eye to eye, fully extended
 SHOCK_L_RIDE = 78.0                    # assumed length at ride height
 DONOR_SHOCK_BODY_R, DONOR_SHOCK_SPRING_R = 9.5, 11.0
@@ -39,54 +45,68 @@ CAR_WIDTH = 310.0                      # over the front tyres
 WHEELBASE = 406.0
 DONOR_TYRE = (100.0, 43.0)             # diameter, width
 DONOR_RIM_OD = 83.0                    # "inner tyre / outer wheel diameter 3.27 in"
+RIM_ID = DONOR_RIM_OD - 7.0            # inside of the rim barrel (assumed 3.5 mm wall)
 RIDE_H = 10.0                          # ground clearance under the chassis plate (assumed)
-# ARRMA arms on this platform (Limitless / Infraction / Felony / Typhon 6S "M" arms: AR330503 lower, AR330215
-# upper): 4 mm hinge pins (lower 4 x 63.5, upper 4 x 44.5), 14 mm pivot balls (AR330197, 6 x 14 x 35).
-# ARRMA publishes no arm length for them, so the lengths below are derived from track width and wheel size.
-DONOR_PIVOT_BALL_D = 14.0
+DONOR_HUB_BRG = (8.0, 16.0, 5.0)       # wheel bearings (ARA610037)
+DONOR_HEX = (17.0, 13.6)               # hex hub: across flats, width (ARAC9413)
 
 # ---------------------------------------------------------------- diff housing (rectangular frame, open top + bottom)
-CAV_X, CAV_Y = 17.5, 31.0              # half size of the cavity (diff case half length 17, ring gear r 28.5)
-WALL_X, WALL_Y = 9.0, 6.0              # side walls carry the diff bearings; front / rear walls
+CAV_X = DIFF_OVER_BRG / 2 - DIFF_BRG[2]          # half width of the cavity = inner faces of the bearings
+CAV_Y = math.ceil(RING_OD / 2 + 2.0)   # half length of the cavity: ring gear + 2
+WALL_X, WALL_Y = 10.0, 6.0             # side walls carry the diff bearings; front / rear walls
 OUT_X, OUT_Y = CAV_X + WALL_X, CAV_Y + WALL_Y
-CAP_Y = 22.0                           # half width of the bearing caps (rectangular notches in the side walls)
 BOLT_D = 4.3
-BOLTS = [(22.0, 17.0)]                 # mirrored in x and y: M4 through-bolts beside each diff bearing
-NOSE_X, NOSE_Y, NOSE_Z = 14.0, (-64.0, -34.0), (24.0, 52.0)     # pinion block on the rear wall
+BOLTS = [(CAV_X + WALL_X / 2, math.ceil(DIFF_BRG[1] + BOLT_D + 5.0) / 2)]   # mirrored: M4 beside each diff bearing
+CAP_Y = BOLTS[0][1] + 5.0              # half width of the bearing caps (rectangular notches in the side walls)
+NOSE_X = PIN_BRG[1] / 2 + 5.0          # pinion block on the rear wall
+NOSE_Y, NOSE_Z = (PIN_END_Y, -CAV_Y - 2.0), (Z_AX - NOSE_X, Z_AX + NOSE_X)
 
 # ---------------------------------------------------------------- ears (wishbone mounts)
 STEP = 8.0                             # stabilising rectangle at the foot of each ear
 HINGE_X = OUT_X + STEP + 6.5           # hinge pins: clear of the stabilising rectangles
 EAR_X = HINGE_X + 7.5                  # outer edge of the ears
-PIN_D = 4.0                            # one pin diameter everywhere (as ARRMA)
-Z_LO = 14.0                            # lower hinge pin
+PIN_D = 4.0                            # one pin diameter everywhere
+Z_LO = 11.0                            # lower hinge pin (the barrel just clears the chassis plate)
 
-# ---------------------------------------------------------------- wishbones (MJF PA12)
+# ---------------------------------------------------------------- wheel position (from track width and tyre size)
 WHEEL_X = CAR_WIDTH / 2 - DONOR_TYRE[1] / 2      # wheel centre plane            133.5
 WHEEL_IN_X = CAR_WIDTH / 2 - DONOR_TYRE[1]       # inner face of the tyre        112
 AXLE_Z = DONOR_TYRE[0] / 2 - RIDE_H              # wheel axle above plate underside 40
-TIP = 11.0                             # half size of the square block around a ball joint
-KP_LO_X = WHEEL_IN_X + 1.0             # lower ball joint: inside the rim
-KP_UP_X = WHEEL_IN_X - TIP - 3.0       # upper ball joint: above the rim, so it stays inboard of the tyre
-ARM_LO_L, ARM_UP_L = KP_LO_X - HINGE_X, KP_UP_X - HINGE_X     # hinge pin -> ball joint
-ARM_T = 8.0                            # plate thickness of the wishbones
-TIP_T = 12.0                           # thickness of the ball joint blocks
-BOSS_R, BOSS_W = 5.5, 8.0
-ARM_Y = CAV_Y                          # half width of the wishbones at the hinge (they fill the gap between the ears)
-ARM_UP_RECT = 20.0                     # length of the rectangular part of the upper wishbone
 
 # ---------------------------------------------------------------- shocks: on the front face, on prolonged pins
-SHOCK_RUN = 52.0                       # hinge pin -> shock cross pin of the lower wishbone
-ARM_LO_RECT = SHOCK_RUN + 5.5          # the rectangular part of the lower wishbone ends behind the cross pin
+SHOCK_RUN = 57.0                       # hinge pin -> shock cross pin of the lower wishbone
 SHOCK_Y = OUT_Y + DONOR_SHOCK_SPRING_R + 1.0     # shock plane: the spring just clears the front face
 LUG_Y = OUT_Y + 7.0                    # front edge of the shock lug on the lower wishbone
 Z_UP = round(Z_LO + math.sqrt(SHOCK_L_RIDE ** 2 - SHOCK_RUN ** 2))   # upper hinge pin = upper shock mount
 Z_TOP = Z_UP + 7.0                     # top of housing and ears = underside of the top brace
-STEER_LOCK = 15.0                      # steering angle the wishbones and shocks must clear (deg)
+
+# ---------------------------------------------------------------- wishbones + pivot balls
+ARM_T = 8.0                            # plate thickness of the wishbones
+TIP = 9.0                              # half size of the square pad that carries a pivot ball
+BOSS_R = 5.5
+ARM_Y = CAV_Y                          # half width of the wishbones at the hinge (they fill the gap between the ears)
+BALL_D = 10.0                          # pivot balls: 10 mm ball on a vertical stud
+BALL_OFF = ARM_T / 2 + 2.0 + BALL_D / 2          # ball centre above (lower arm) / below (upper arm) the arm mid plane
+BALL_LO_Z, BALL_UP_Z = Z_LO + BALL_OFF, Z_UP - BALL_OFF
+KP_LO_X = WHEEL_IN_X + 4.0             # lower pivot ball: inside the rim
+KP_UP_X = WHEEL_IN_X - 2.0             # upper pivot ball: 6 mm further in -> kingpin inclination
+ARM_LO_L, ARM_UP_L = KP_LO_X - HINGE_X, KP_UP_X - HINGE_X     # hinge pin -> pivot ball
+ARM_LO_RECT = SHOCK_RUN + 5.5          # the rectangular part of the lower wishbone ends behind the cross pin
+ARM_UP_RECT = 22.0                     # length of the rectangular part of the upper wishbone
+
+# ---------------------------------------------------------------- steering knuckle
+KP_AXLE_X = KP_LO_X + (KP_UP_X - KP_LO_X) * (AXLE_Z - BALL_LO_Z) / (BALL_UP_Z - BALL_LO_Z)   # kingpin at axle height
+SOCKET = 7.5                           # half size of the socket blocks around the pivot balls
+SOCKET_OPEN = 2.0                      # the sockets wrap this far past the ball's equator (snap fit)
+KN_BRG_X = KP_AXLE_X + CUP_L / 2 + 1.5           # inner face of the inner wheel bearing (outboard of the CVD joint)
+KN_BARREL_L = 14.0                     # two bearings 5 mm + 4 mm between
+KN_BARREL = 11.0                       # half size of the square block around the wheel bearings
+STEER_ARM = (-27.0, 8.0)               # steering arm: y of the tie rod ball (behind the axle), section size
+STEER_LOCK = 15.0                      # steering angle the parts must clear (deg)
 
 # ---------------------------------------------------------------- top brace + chassis plate (section)
-BRACE_WIN = (16.0, 25.0)               # half size of the opening over the diff
+BRACE_WIN = (CAV_X - 2.0, CAV_Y - 4.0) # half size of the opening over the diff
 BRACE_X = OUT_X + 3.5                  # the brace overhangs the side walls: edge distance for the bolt holes
-PLATE_X, PLATE_Y = 60.0, (-82.0, 62.0)
+PLATE_X, PLATE_Y = 52.0, (-66.0, 52.0)
 
 RHO = {"carbon": 1.55, "pa12": 1.01}

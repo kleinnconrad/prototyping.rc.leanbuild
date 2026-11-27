@@ -1,5 +1,5 @@
-"""Context geometry (nothing here is manufactured): ARRMA donor parts, pins, bolts and PLACEHOLDER wishbones
-that only show how the shock sits between the hinge pins."""
+"""Context geometry (nothing here is manufactured): diff, driveshafts, axles, pivot balls, pins, bolts, shocks,
+wheels. All shapes are simple envelopes."""
 import math
 from cqkit import *
 import params as P
@@ -12,35 +12,67 @@ def ring(axis, c, od, idd, a, b):
 
 
 def diff_unit():
-    cx = P.DONOR_DIFF_CASE_X
-    rx0, rx1 = P.DONOR_RING_X
-    gear = wp(cq.Solid.makeCone(P.DONOR_RING_R, P.DONOR_RING_R - 5, rx1 - rx0, Vector(rx1, 0, P.Z_AX), Vector(-1, 0, 0)))
-    py0, py1 = P.DONOR_PINION_Y
-    pin = wp(cq.Solid.makeCone(P.DONOR_PINION_R, P.DONOR_PINION_R - 3.5, py1 - py0, Vector(0, py0, P.Z_AX), AX["y"]))
+    """diff case, 42T ring gear, outdrives with joint cups, pinion with input cup (T410R dimensions)"""
+    cx = P.CAV_X
+    rx0, rx1 = P.RING_X
+    gear = wp(cq.Solid.makeCone(P.RING_OD / 2, P.RING_OD / 2 - 2.5, rx1 - rx0, Vector(rx1, 0, P.Z_AX), Vector(-1, 0, 0)))
+    py0, py1 = P.PINION_Y
+    pin = wp(cq.Solid.makeCone(P.PINION_OD / 2, P.PINION_OD / 2 - 2.0, py1 - py0, Vector(0, py0, P.Z_AX), AX["y"]))
+    cup_x = P.CVD_IN_X + P.CUP_L / 2
     return union(
-        cyl("x", C, P.DONOR_DIFF_CASE_R, -cx, cx), gear,
-        mirror_x(cyl("x", C, P.DONOR_DIFF_BRG[0] / 2, cx, P.DONOR_OUT_CUP_X[0])),
-        mirror_x(cyl("x", C, P.DONOR_OUT_CUP_R, *P.DONOR_OUT_CUP_X)),
-        pin, cyl("y", C, P.DONOR_PIN_BRG[0] / 2, P.DONOR_IN_CUP_Y[1], py0),
-        cyl("y", C, P.DONOR_IN_CUP_R, *P.DONOR_IN_CUP_Y),
+        cyl("x", C, P.DIFF_CASE_R, -cx, cx), gear,
+        mirror_x(cyl("x", C, P.DIFF_BRG[0] / 2, cx, cup_x)),                   # outdrive + joint cup (10 mm)
+        pin, cyl("y", C, P.PIN_BRG[0] / 2, P.PIN_END_Y, py0),
+        cyl("y", C, P.CUP_D / 2, P.PIN_END_Y - P.CUP_L - 0.5, P.PIN_END_Y - 0.5),   # input cup
     )
 
 
 def bearings():
-    idd, od, w = P.DONOR_DIFF_BRG
-    x0 = P.DONOR_DIFF_BRG_X
-    s = mirror_x(ring("x", C, od, idd, x0, x0 + w))
-    idd, od, w = P.DONOR_PIN_BRG
-    for yc in P.DONOR_PIN_BRG_Y:
-        s = s.union(ring("y", C, od, idd, yc - w / 2, yc + w / 2))
-    return s
+    idd, od, w = P.DIFF_BRG
+    s = mirror_x(ring("x", C, od, idd, P.CAV_X, P.CAV_X + w))
+    idd, od, w = P.PIN_BRG
+    y1 = P.PIN_SEAT_Y - w
+    s = s.union(ring("y", C, od, idd, y1, P.PIN_SEAT_Y))
+    return s.union(ring("y", C, od, idd, y1 - P.PIN_RIB[0] - w, y1 - P.PIN_RIB[0]))
+
+
+def cvd_points():
+    return (P.CVD_IN_X, 0, P.Z_AX), (P.KP_AXLE_X, 0, P.AXLE_Z)
 
 
 def driveshafts():
-    """inner joint in the outdrive cup -> outer joint on the kingpin line at axle height"""
-    t = (P.AXLE_Z - P.Z_LO) / (P.Z_UP - P.Z_LO)
-    p0, p1 = (P.DONOR_CVD_IN_X, 0, P.Z_AX), (P.KP_LO_X + t * (P.KP_UP_X - P.KP_LO_X), 0, P.AXLE_Z)
-    return mirror_x(union(cyl2(p0, p1, 4.0), sphere(p0, 7.5), sphere(p1, 9.5)))
+    """3 mm driveshaft with 6 mm end balls: outdrive cup -> joint cup of the axle, on the kingpin axis (x > 0 side)"""
+    p0, p1 = cvd_points()
+    return union(cyl2(p0, p1, P.CVD_D / 2), sphere(p0, P.CVD_BALL_D / 2), sphere(p1, P.CVD_BALL_D / 2))
+
+
+def axle():
+    """stub axle with joint cup, hex hub and wheel nut (x > 0 side); steers with the knuckle"""
+    c = (0, P.AXLE_Z)
+    x0, x1 = P.KN_BRG_X, P.KN_BRG_X + P.KN_BARREL_L
+    af, hw = P.DONOR_HEX
+    hexhub = wp(cq.Workplane("YZ").polygon(6, af / math.cos(math.pi / 6)).extrude(hw).val()).translate((x1, 0, P.AXLE_Z))
+    return union(cyl("x", c, P.CUP_D / 2, P.KP_AXLE_X - P.CUP_L / 2, x0),
+                 cyl("x", c, P.DONOR_HUB_BRG[0] / 2, x0, x1 + hw + 14), hexhub)
+
+
+def hub_bearings():
+    idd, od, w = P.DONOR_HUB_BRG
+    c = (0, P.AXLE_Z)
+    x0, x1 = P.KN_BRG_X, P.KN_BRG_X + P.KN_BARREL_L
+    return ring("x", c, od, idd, x0, x0 + w).union(ring("x", c, od, idd, x1 - w, x1))
+
+
+def pivot_balls():
+    """10 mm balls on vertical M4 studs (x > 0 side): above the lower wishbone, below the upper wishbone"""
+    r, t2 = P.BALL_D / 2 - 0.03, P.ARM_T / 2
+    lo = union(sphere((P.KP_LO_X, 0, P.BALL_LO_Z), r),
+               cyl("z", (P.KP_LO_X, 0), 2.0, P.Z_LO - t2 - 4, P.BALL_LO_Z),
+               cyl("z", (P.KP_LO_X, 0), 3.5, P.Z_LO + t2, P.Z_LO + t2 + 1.5))          # collar on the arm
+    up = union(sphere((P.KP_UP_X, 0, P.BALL_UP_Z), r),
+               cyl("z", (P.KP_UP_X, 0), 2.0, P.BALL_UP_Z, P.Z_UP + t2 + 4),
+               cyl("z", (P.KP_UP_X, 0), 3.5, P.Z_UP - t2 - 1.5, P.Z_UP - t2))
+    return lo.union(up)
 
 
 Y_PIN_END = P.SHOCK_Y + 8.0                 # front end of the prolonged pins
@@ -88,17 +120,17 @@ def shocks():
 
 
 def kingpin():
-    """point on the kingpin axis and its direction (lower ball joint -> upper ball joint)"""
-    a, b = Vector(P.KP_LO_X, 0, P.Z_LO), Vector(P.KP_UP_X, 0, P.Z_UP)
+    """point on the kingpin axis and its direction (lower pivot ball -> upper pivot ball)"""
+    a, b = Vector(P.KP_LO_X, 0, P.BALL_LO_Z), Vector(P.KP_UP_X, 0, P.BALL_UP_Z)
     return a, (b - a).normalized()
 
 
 def wheel():
-    """tyre and rim (x > 0 side), straight ahead"""
+    """tyre and rim (x > 0 side), straight ahead; the wheel disc sits on the outer face of the hex"""
     d, w = P.DONOR_TYRE
     x0, c = P.WHEEL_IN_X, (0, P.AXLE_Z)
     r_rim = P.DONOR_RIM_OD / 2
+    xd = P.KN_BRG_X + P.KN_BARREL_L + P.DONOR_HEX[1]
     tyre = cyl("x", c, d / 2, x0, x0 + w).edges().fillet(5).cut(cyl("x", c, r_rim, x0 - 1, x0 + w + 1))
-    rim = ring("x", c, 2 * r_rim, 2 * r_rim - 7, x0, x0 + w).union(
-        ring("x", c, 2 * r_rim - 6, 12.0, P.WHEEL_X - 3, P.WHEEL_X + 1))
+    rim = ring("x", c, 2 * r_rim, P.RIM_ID, x0, x0 + w).union(ring("x", c, P.RIM_ID + 1, P.DONOR_HUB_BRG[0], xd, xd + 4))
     return tyre, rim

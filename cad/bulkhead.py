@@ -14,9 +14,8 @@ from cqkit import *
 import params as P
 
 Z0 = P.T_PLATE
-BX0, BX1 = P.DONOR_DIFF_BRG_X, P.DONOR_DIFF_BRG_X + P.DONOR_DIFF_BRG[2]
-BR = P.DONOR_DIFF_BRG[1] / 2
-PR, PW = P.DONOR_PIN_BRG[1] / 2, P.DONOR_PIN_BRG[2]
+BR = P.DIFF_BRG[1] / 2
+PR, PW = P.PIN_BRG[1] / 2, P.PIN_BRG[2]
 C = (0, P.Z_AX)
 
 
@@ -31,9 +30,10 @@ def bolt_holes(z0, z1):
 
 
 def bearing_bores():
-    """diff bearing seats; cut from the housing (lower half) and from the caps (upper half)"""
-    return mirror_x(union(cyl("x", C, BR, P.CAV_X - 1, BX1),                   # seat
-                          cyl("x", C, BR - 2.5, BX1 - 0.1, P.OUT_X + 1)))      # lip: axial stop, outdrive passes
+    """diff bearing seats; cut from the housing (lower half) and from the caps (upper half).
+    As on the T410R the bearings are held only by a lip on the outside; the seat opens into the cavity."""
+    return mirror_x(union(cyl("x", C, BR, P.CAV_X - 1, P.DIFF_LIP_X),                    # seat
+                          cyl("x", C, P.DIFF_LIP_D / 2, P.DIFF_LIP_X - 0.1, P.OUT_X + 1)))   # lip, outdrive passes
 
 
 def housing():
@@ -44,18 +44,18 @@ def housing():
     s = union(
         rbox(-ox, ox, -oy, oy, Z0, P.Z_TOP, 1.5),                              # rectangular housing
         mirror_xy(ear.union(foot)),
-        rbox(-nx, nx, ny0, ny1, P.NOSE_Z[0], P.NOSE_Z[1], 1.5, "|Y"),              # pinion block
+        rbox(-nx, nx, ny0, ny1, P.NOSE_Z[0], P.NOSE_Z[1], 1.5, "|Y"),          # pinion block
     )
-    y_in = P.DONOR_PIN_BRG_Y[0] - PW / 2          # shoulder for the inner pinion bearing
-    y_out = P.DONOR_PIN_BRG_Y[1] + PW / 2         # shoulder for the outer pinion bearing
+    y1 = P.PIN_SEAT_Y - PW                        # end of the inner pinion bearing
+    y2 = y1 - P.PIN_RIB[0]                        # start of the outer pinion bearing
     cuts = union(
         rbox(-cx, cx, -cy, cy, Z0 - 1, P.Z_TOP + 1, 3),                        # cavity
-        cyl("y", C, P.DONOR_PINION_R + 1.5, P.DONOR_PINION_Y[0] - 1.5, -cy + 1),   # pinion head
+        cyl("y", C, P.PINION_POCKET_R, P.PIN_SEAT_Y, -cy + 1),                 # pinion gear
         mirror_x(box(cx - 1, ox + 1, -P.CAP_Y, P.CAP_Y, P.Z_AX, P.Z_TOP + 1)),  # notches for the bearing caps
         bearing_bores(),
-        cyl("y", C, PR, y_in, -cy + 1),                                        # inner pinion bearing, from inside
-        cyl("y", C, PR - 2.5, y_out - 1, y_in + 1),                            # pinion shaft
-        cyl("y", C, PR, ny0 - 1, y_out),                                       # outer pinion bearing, from outside
+        cyl("y", C, PR, y1, -cy + 1),                                          # inner pinion bearing, from inside
+        cyl("y", C, P.PIN_RIB[1] / 2, y2 - 0.1, y1 + 0.1),                     # rib = the only axial stop
+        cyl("y", C, PR, ny0 - 1, y2),                                          # outer pinion bearing, from outside
         bolt_holes(0, P.Z_TOP + 1),
         mirror_x(cyl("y", (P.HINGE_X, P.Z_LO), P.PIN_D / 2, -oy - 1, oy + 1)),  # lower hinge pins
         mirror_x(cyl("y", (P.HINGE_X, P.Z_UP), P.PIN_D / 2, -oy - 1, oy + 1)),  # upper hinge pins

@@ -11,7 +11,7 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 - **Manufacturing:** plates in carbon; 3D parts in MJF PA12 or metal 3D print.
 
 ## Scope: one part at a time
-Conrad wants to go step by step. Current step: **the front bulkhead and its wishbones**. Do not design the rest
+Conrad wants to go step by step. Current step: **the front bulkhead, its wishbones and the steering knuckles**. Do not design the rest
 of the car until asked.
 
 ## Front bulkhead – Conrad's requirements
@@ -23,20 +23,24 @@ of the car until asked.
   lower wishbone, upper eye on the hinge pin of the upper wishbone. No shock tower.
 - Wishbones follow the same design idea: rectangular and triangular shapes. Their dimensions are estimated from
   the ARRMA Limitless arms, track width and wheel size (derivation in `cad/params.py` and the README).
+- Diff dimensions: the Carten T410R diff measured in Conrad's repo `kleinnconrad/prototyping.rc.speedrun`
+  (`cad/speedrun_parts/bulkhead/bulkhead_lower_parameters.json`), scaled by 1.25 (`DIFF_SCALE` in `cad/params.py`).
+- CVD driveshafts are 3 mm in diameter.
+- Steering knuckle mounted to the wishbones with pivot balls.
 - Top brace and chassis plate in carbon, everything else MJF PA12.
 
 ## Code
-- `cad/params.py` – every dimension. `DONOR_*` values are placeholders until the roller is measured.
+- `cad/params.py` – every dimension, with its source. ARRMA values are placeholders until the roller is measured.
 - `cad/bulkhead.py` – diff housing, bearing cap, top brace, chassis plate section (CadQuery, exact solids).
-- `cad/wishbones.py` – lower and upper wishbone.
-- `cad/context.py` – donor parts, pins, bolts, shocks, wheels. Context only, never manufactured.
+- `cad/wishbones.py` – lower and upper wishbone. `cad/knuckle.py` – steering knuckle.
+- `cad/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.
 - `cad/cqkit.py` – small CadQuery helpers. `cad/build.py` – export + checks. `cad/render.py` – Cycles renders (bpy).
 - Coordinates: X right, Y forward, Z up. Origin = diff centre in X/Y, z = 0 = underside of the chassis plate.
 
 ```bash
 pip install -r requirements.txt
 python3 cad/build.py out                                        # must end with ALL CHECKS PASSED (incl. steering lock)
-python3 cad/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels exploded
+python3 cad/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle exploded
 ```
 After a geometry change: rebuild, check the output, look at a render, then copy STEP/DXF to
 `models/front_bulkhead/` and renders to `renders/front_bulkhead/`.

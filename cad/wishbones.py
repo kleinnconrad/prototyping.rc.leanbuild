@@ -1,8 +1,9 @@
 """Wishbones (MJF PA12): flat plates made of rectangles and triangles.
 
-lower wishbone: rectangle (hinge barrel -> shock cross pin) + short taper + square ball joint block.
+lower wishbone: rectangle (hinge barrel -> shock cross pin) + short taper + square pad for the pivot ball.
                 A rectangular lug on the front edge carries the prolonged shock pin.
-upper wishbone: short rectangle + triangle + square ball joint block.
+upper wishbone: short rectangle + triangle + square pad for the pivot ball.
+The pivot balls sit on vertical M4 studs: above the lower wishbone, below the upper one.
 Both are symmetric about their mid plane, so the same part fits left and right (turned over).
 
 Part coordinates: hinge axis = y axis, ball joint at (length, 0, 0), +y = front of the car.
@@ -36,18 +37,17 @@ def _windows(outline, x0, x1, diagonal):
 
 def _wishbone(length, rect, lug):
     tip = P.TIP
-    outline = Polygon([(0, W), (rect, W), (length - tip, tip), (length - tip, -tip), (rect, -W), (0, -W)])
+    outline = Polygon([(0, W), (rect, W), (length - tip, tip), (length + tip, tip),
+                       (length + tip, -tip), (length - tip, -tip), (rect, -W), (0, -W)])
     s = union(
         _prism2d(outline, -T2, T2),
         cyl("y", (0, 0), P.BOSS_R, -W, W),                                     # hinge barrel
-        rbox(length - tip, length + tip, -tip, tip, -P.TIP_T / 2, P.TIP_T / 2, 2),   # ball joint block
     )
-    x1 = length if not lug else P.SHOCK_RUN - 5.5
+    x1 = length - tip - RIM / 2 if not lug else P.SHOCK_RUN - 5.5
     cuts = [
         _prism2d(_windows(outline, P.BOSS_R + 3.5, x1, diagonal=lug), -T2 - 1, T2 + 1),
         cyl("y", (0, 0), P.PIN_D / 2, -W - 1, W + 1),                          # hinge pin
-        sphere((length, 0, 0), P.DONOR_PIVOT_BALL_D / 2),                      # ball joint (placeholder, 14 mm ball)
-        cyl("z", (length, 0), 4.5, -P.TIP_T, P.TIP_T),
+        cyl("z", (length, 0), 2.1, -T2 - 1, T2 + 1),                           # M4 stud of the pivot ball
     ]
     if lug:
         r = P.SHOCK_RUN
