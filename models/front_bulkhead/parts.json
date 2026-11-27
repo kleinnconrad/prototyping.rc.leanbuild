@@ -1,0 +1,58 @@
+{
+ "parts": [
+  {
+   "part": "diff_housing",
+   "qty": 1,
+   "process": "MJF PA12",
+   "volume_cm3": 229.8,
+   "mass_g": 232,
+   "size_mm": [
+    122,
+    108,
+    81
+   ],
+   "valid_single_solid": true
+  },
+  {
+   "part": "bearing_cap",
+   "qty": 2,
+   "process": "MJF PA12",
+   "volume_cm3": 17.3,
+   "mass_g": 17,
+   "size_mm": [
+    10,
+    44,
+    47
+   ],
+   "valid_single_solid": true
+  },
+  {
+   "part": "top_brace",
+   "qty": 1,
+   "process": "3 mm carbon plate, 2D cut",
+   "volume_cm3": 15.1,
+   "mass_g": 23,
+   "size_mm": [
+    122,
+    88,
+    3
+   ],
+   "valid_single_solid": true
+  },
+  {
+   "part": "chassis_plate",
+   "qty": 1,
+   "process": "4 mm carbon plate, 2D cut (front section only)",
+   "volume_cm3": 82.5,
+   "mass_g": 128,
+   "size_mm": [
+    144,
+    144,
+    4
+   ],
+   "valid_single_solid": true
+  }
+ ],
+ "upper_pin_z": 78,
+ "top_z": 85.0
+}

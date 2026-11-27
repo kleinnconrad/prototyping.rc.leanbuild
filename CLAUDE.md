@@ -10,5 +10,34 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 - **Design goal:** simplicity, clarity, as few modules and screws as possible.
 - **Manufacturing:** plates in carbon; 3D parts in MJF PA12 or metal 3D print.
 
+## Scope: one part at a time
+Conrad wants to go step by step. Current step: **the front bulkhead only**. Do not design the rest of the car
+until asked.
+
+## Front bulkhead – Conrad's requirements
+- Rectangular shape throughout: rectangular diff housing, rectangular ears, rectangular openings.
+- The diff housing is closed by a carbon top brace with an opening that shows the diff from above.
+- Rectangular ears on the housing carry the upper and lower wishbone hinge pins. Each ear has a stabilising
+  rectangle at its foot (no sharp inside corner at the root).
+- Shocks: lower eye on an extra pin that crosses the lower wishbone, upper eye on the hinge pin of the upper
+  wishbone, so the shock sits between the wishbones. No shock tower.
+- Top brace and chassis plate in carbon, everything else MJF PA12.
+
+## Code
+- `cad/params.py` – every dimension. `DONOR_*` values are placeholders until the roller is measured.
+- `cad/bulkhead.py` – diff housing, bearing cap, top brace, chassis plate section (CadQuery, exact solids).
+- `cad/context.py` – donor parts, pins, bolts and placeholder wishbones. Context only, never manufactured.
+- `cad/cqkit.py` – small CadQuery helpers. `cad/build.py` – export + checks. `cad/render.py` – Cycles renders (bpy).
+- Coordinates: X right, Y forward, Z up. Origin = diff centre in X/Y, z = 0 = underside of the chassis plate.
+
+```bash
+pip install -r requirements.txt
+python3 cad/build.py out                                        # must end with ALL CHECKS PASSED
+python3 cad/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front bulkhead exploded
+```
+After a geometry change: rebuild, check the output, look at a render, then copy STEP/DXF to
+`models/front_bulkhead/` and renders to `renders/front_bulkhead/`.
+
 ## History
-The earlier front-section designs (v0.1–v0.3) were rejected and removed in a clean restart. Do not revive them.
+Two earlier attempts were rejected and removed: the front-section designs v0.1–v0.3, and a whole-car concept.
+Do not revive them.
