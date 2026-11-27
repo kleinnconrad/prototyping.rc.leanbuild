@@ -48,7 +48,7 @@ Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
   in plan: 11 mm wide at its inboard face, 24 mm at the ball plane, so its corners stay clear of the wishbone tips.
 - **Driveshafts:** 3 mm, with 7.5 mm end balls.
 
-**Parts** (`models/front_bulkhead/`)
+**Parts** (`cad/front_bulkhead/`)
 
 | file | part | material | size | mass |
 |---|---|---|---|---|
@@ -141,9 +141,12 @@ steering, with shock and driveshaft following the wheel. It also reports how far
 height before something touches.
 
 ## Working on it
+Layout: `cad/` holds the CAD files (STEP, DXF, part list), `scripts/` the Python code that generates them,
+`renders/` the images, `docs/` the donor part list.
+
 ```bash
 pip install -r requirements.txt
-python3 cad/build.py out                                        # STEP, DXF, STL + checks
-python3 cad/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
+python3 scripts/build.py out                                        # STEP, DXF, STL + checks
+python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
 ```
-All dimensions are in `cad/params.py`. See [CLAUDE.md](CLAUDE.md) and [docs/donor_parts.md](docs/donor_parts.md).
+All dimensions are in `scripts/params.py`. See [CLAUDE.md](CLAUDE.md) and [docs/donor_parts.md](docs/donor_parts.md).
