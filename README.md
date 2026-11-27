@@ -102,9 +102,9 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
 
 **What you should know about this sketch**
 - **What is still sharp:** bearing seats, the bottoms of blind holes and the mouths of the ball sockets, on purpose.
-  The build also counts short edges under 3 mm where chamfers meet (44 on the housing, 28 and 20 on the
-  wishbones, 8 on each bearing cap, 6 on each knuckle), and a few longer ones: 4 on the housing and 2 on each
-  bearing cap at the split line of the bearing seats, 4 on the lower wishbone at its tip.
+  The build also counts short edges under 3 mm where chamfers meet (44 on the housing, 42 on each knuckle, 28
+  and 20 on the wishbones, 8 on each bearing cap), and a few longer ones: 4 on the housing and 2 on each bearing
+  cap at the split line of the bearing seats, 4 on the lower wishbone at its tip.
 - **The wishbones lost their inboard corners.** A 45° cut on each end of the hinge barrel makes room for the
   triangles at the ears.
 - **The diff is an estimate.** A 1:8-class diff is bigger than a 1:10 diff, but 1.25 is a round factor, not a
