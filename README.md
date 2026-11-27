@@ -70,7 +70,7 @@ The shock is the open point. To come down from 82 to 71 mm, the shock is 70 mm l
 | step/chassis_plate.step, dxf/chassis_plate.dxf | chassis plate | 4 mm carbon | 486 × 310 | 666 g |
 
 `step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 1.5 kg
-(front 318 g, centre 115 g, rear 308 g, the two plates 787 g).
+(front 321 g, centre 115 g, rear 308 g, the two plates 787 g).
 
 **What you should know**
 - **The chassis plate is heavy.** At full width it weighs 666 g, 283 g more than the narrow one before. A 3 mm
@@ -136,6 +136,7 @@ the bores for the studs of the pivot balls.
   wheel, tilted back by the caster, with a socket for a pivot ball at the bottom and at the top, the wheel
   bearings in a square block in the middle and a steering arm behind the axle. Screwing a ball in or out sets
   the camber.
+- **Toe 0°, camber 0°.** The toe is set with the tie rods, the camber with the pivot balls.
 - **Mounting the knuckle:** on the wheel side each socket is as wide as the ball, so the ball goes in from
   there; a square **retainer cap** with two diagonal M3 screws closes it. On the inboard side only the stud of
   the pivot ball passes, through a slim bore.
@@ -170,8 +171,10 @@ adjusted to this build.
   stabilising triangle on each side.
 - **The servo lies across the car behind the bridge, right of the centre,** output shaft forward, horn pointing
   up, between two **servo mounts**: rectangular PA12 blocks behind the ears of the servo, each fixed with one M3
-  screw from below. The servo link (48 mm) runs across the car from the horn to the ball on the bridge, almost
-  level.
+  screw from below.
+- **The servo link is level.** The horn is shortened to 20 mm (28.4 mm in the other car) and the servo hangs
+  14 mm above the chassis plate on its mounts, so the ball on the horn is exactly as high as the ball on the
+  bridge. The link (48 mm) runs straight across the car, like the tie rods.
 - **A tie rod** (64.3 mm between the ball centres) runs from each bell crank to the ball stud on top of the
   steering arm of the knuckle. The steering arm sits 8 mm above the axle for that.
 - The top brace is not involved: the highest point of the steering is 17 mm below it.
@@ -183,10 +186,10 @@ adjusted to this build.
 
 | bell cranks | bridge travel | inner wheel | outer wheel | ideal outer wheel | Ackermann | servo, left / right turn |
 |---|---|---|---|---|---|---|
-| 10° | 4.2 mm | 9.1° | 8.5° | 8.4° | 88 % | 8.5° / 8.4° |
-| 20° | 8.2 mm | 18.8° | 16.2° | 16.2° | 100 % | 17.1° / 16.5° |
-| 30° | 12.0 mm | 29.8° | 22.9° | 24.1° | 119 % | 26.1° / 24.1° |
-| 32° (full lock) | 12.7 mm | 32.3° | 24.1° | 25.7° | 124 % | 27.9° / 25.5° |
+| 10° | 4.2 mm | 9.1° | 8.5° | 8.4° | 88 % | 12.0° / 12.0° |
+| 20° | 8.2 mm | 18.8° | 16.2° | 16.2° | 100 % | 24.4° / 24.1° |
+| 30° | 12.0 mm | 29.8° | 22.9° | 24.1° | 119 % | 37.9° / 35.9° |
+| 32° (full lock) | 12.7 mm | 32.3° | 24.1° | 25.7° | 124 % | 40.9° / 38.3° |
 
 100 % means both front wheels roll around the same point on the line of the rear axle.
 
@@ -200,7 +203,8 @@ adjusted to this build.
 | bridge joint | brass sleeve 4.8 × 3.2 × 4.0, washers M3, M3 × 16 from above, locknut below | the same parts |
 | position of the bridge | 1 mm above the centre driveshaft | 3.4 mm above it; the ball cup of the servo link 2 mm |
 | posts | turned aluminium, hexagon, threads at both ends | square columns, one screw through the whole post |
-| servo | Savöx SC-1252MG+ across the car, shaft forward, clamp horn up, no servo saver | the same |
+| servo | Savöx SC-1252MG+ across the car, shaft forward, clamp horn up, no servo saver | the same servo and layout |
+| servo horn and link | ball 28.4 mm from the shaft, link inclined by 22.9° | horn shortened to 20 mm, servo 14 mm above the plate, link level |
 | servo mount | floating: top plate on a fixed and a hanging post | two fixed blocks: one part twice, two screws from below |
 | ball on the steering arm | on top of the arm | the same |
 
@@ -217,7 +221,7 @@ adjusted to this build.
 | step/steering_post.step (×2) | steering post | MJF PA12 or metal print | 15 × 15 × 41 | 7 g |
 | step/bell_crank.step (×2) | bell crank | MJF PA12 | 22 × 58 × 8.5 | 6 g |
 | step/steering_bridge.step | steering bridge | MJF PA12 | 92 × 14 × 6.3 | 4 g |
-| step/servo_mount.step (×2) | servo mount | MJF PA12 | 8 × 16 × 21 | 2 g |
+| step/servo_mount.step (×2) | servo mount | MJF PA12 | 8 × 16 × 34 | 4 g |
 
 Top brace and chassis plate: see the whole car.
 
@@ -233,7 +237,9 @@ Top brace and chassis plate: see the whole car.
 | shock | 16 mm bore, 87 mm long (ARA330628); 70 mm at ride height | ARRMA; the ride length follows from the module height |
 | car | width 310 mm, wheelbase 406 mm, tyre 100 × 43 mm, rim 83 mm | ARRMA Limitless V2 data sheet (listings give 310–312 mm; other 1:7 cars are 324–343 mm wide) |
 | wheel bearings, hex | 8 × 16 × 5, hex 17 × 13.6 | ARRMA part list |
-| servo | Savöx SC-1252MG+, low profile: 40.8 × 20.2 × 25.4; horn ball 28.4 mm from the shaft | spec and caliper values in prototyping.rc.speedrun; ear positions assumed there |
+| servo | Savöx SC-1252MG+, low profile: 40.8 × 20.2 × 25.4 | spec in prototyping.rc.speedrun; ear positions assumed there |
+| servo horn | ball 20 mm from the shaft | Conrad: shortened so that the servo link is level |
+| toe / camber | 0° / 0° | Conrad |
 
 Derived from that (10 mm ride height assumed):
 
@@ -246,7 +252,7 @@ Derived from that (10 mm ride height assumed):
 | caster / kingpin inclination / scrub radius | 15° / 0° / 32.5 mm |
 | steering knuckle | plate 12 mm thick, 24 mm wide, 79 mm long, tilted back by 15° |
 | wheel axle | 40 mm above the plate underside; the diff axis is at 38 mm, so the driveshaft is almost level |
-| tie rods | 49 mm above the plate underside, level at ride height |
+| tie rods and servo link | 49 and 48 mm above the plate underside, level |
 
 **Bought parts this sketch assumes**
 
@@ -261,7 +267,7 @@ Derived from that (10 mm ride height assumed):
 | ball head with M3 internal thread | 2 | upper shock mounts |
 | ball head screw M3 | 2 | lower shock mounts |
 | pivot ball Ø14 (ARRMA AR330197) | 4 | screwed into the wishbone tips |
-| servo Savöx SC-1252MG+ with aluminium clamp horn 25T | 1 | as in the other car |
+| servo Savöx SC-1252MG+ with aluminium clamp horn 25T | 1 | as in the other car; the horn needs a ball 20 mm from the shaft |
 | bearing 10 × 15 × 4 (6700) | 4 | two in each bell crank |
 | M3 × 50 countersunk with washer and locknut | 2 | chassis plate + steering post |
 | brass spacer sleeve 4.8 × 3.2 × 4.0 | 2 | joints of the bridge, as in the other car |
@@ -301,8 +307,9 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
   full droop) and the bores for the studs allow 20°.
 - **What limits the steering now:** at ride height the wheel can turn 37.5° one way and 42.5° the other way
   before something touches. The driveshaft joint is not checked; it is a placeholder.
-- **The servo needs slightly different angles for left and right:** 27.9° for full lock to the left, 25.5° to the
-  right, because the servo link is inclined by 6°. Set the end points in the transmitter.
+- **Full lock needs 41° of servo travel to the left and 38° to the right.** The small difference comes from the
+  bridge, which moves on an arc. Set the end points in the transmitter.
+- **The servo hangs 14 mm above the chassis plate,** held only by its two mounts. The space under it is free.
 - **Ackermann rises toward full lock:** 88 % at small angles, 100 % at 19° of the inner wheel, 124 % at full lock.
 - **How the ball is held:** toward the wishbone the socket is closed all round the bore. The bore is 9 mm wide
   and 8 mm tall at the ball centre, the ball is 14 mm. Above and below the bore the socket overlaps the ball by
@@ -434,12 +441,15 @@ the end of its travel.
 - **Hub carrier** (MJF PA12 or metal print): a rectangular plate inboard of the wheel, as wide as the diff
   housing, with a square block for the two wheel bearings on the wheel side. On its inboard side it has four
   rectangular ears like the ears of the housing, two at the bottom and two at the top, each with a stabilising
-  triangle at its foot. The same part fits left and right.
+  triangle at its foot. Because of the toe-in, left and right are mirrored parts.
 - **Hinge pins instead of pivot balls:** the outer end of each wishbone is a second hinge barrel that sits between
   two ears of the carrier. The pin is the same one as the lower pin in the housing: 4 mm, head at one end, M3
   thread with shoulder and locknut at the other. One rear corner needs three of them plus the prolonged upper pin.
 - **No toe link:** all four hinge axes of one side are parallel. The wishbones are equally long and parallel, so
-  the carrier moves up and down without tilting or turning. Toe and camber are 0° and stay 0° over the travel.
+  the carrier moves up and down without tilting or turning.
+- **Toe-in 2.5°, camber 0°.** The toe-in is built into the hub carrier: the bearing block and its bores are
+  turned by 2.5° about the vertical through the centre of the driveshaft joint. Plate and ears stay square to
+  the car. Toe and camber do not change over the suspension travel.
 - **Rear wishbones** (MJF PA12): plain rectangles of 8 mm with a hinge barrel at each end and two triangular
   windows. The lower one has the shock lug of the front wishbone, at the same distance from the housing, so the
   shock works exactly as at the front. Each is the same part left and right.
@@ -453,9 +463,9 @@ the end of its travel.
 |---|---|---|---|---|
 | step/diff_housing.step | diff housing – same part as at the front | MJF PA12 | 92 × 65 × 67 | 155 g |
 | step/bearing_cap.step (×2) | bearing cap – same part as at the front | MJF PA12 | 7 × 38 × 33 | 7 g |
-| step/rear_lower_wishbone.step (×2) | rear lower wishbone with shock lug | MJF PA12 | 71 × 59 × 11 | 19 g |
-| step/rear_upper_wishbone.step (×2) | rear upper wishbone | MJF PA12 | 71 × 44 × 11 | 18 g |
-| step/hub_carrier.step (×2) | hub carrier | MJF PA12 or metal print | 30 × 60 × 66 | 33 g |
+| step/rear_lower_wishbone.step (×2) | rear lower wishbone with shock lug | MJF PA12 | 69 × 59 × 11 | 19 g |
+| step/rear_upper_wishbone.step (×2) | rear upper wishbone | MJF PA12 | 69 × 44 × 11 | 17 g |
+| step/hub_carrier_L.step, _R.step | hub carrier, left and mirrored right | MJF PA12 or metal print | 31 × 60 × 66 | 33 g |
 
 Top brace and chassis plate: see the whole car. `step/rear_section_assembly.step` holds the assembly as it sits
 in the car (pinion forward).
@@ -464,19 +474,22 @@ in the car (pinion forward).
 
 | | value | source |
 |---|---|---|
-| outer hinge pins | 98 mm from the centre, at the heights of the inner pins (11 and 64 mm) | the carrier plate ends 1.5 mm before the tyre |
-| rear wishbones | 59.75 mm from hinge pin to hinge pin | from the two pin positions |
+| toe-in / camber | 2.5° / 0° | Conrad |
+| outer hinge pins | 96.7 mm from the centre, at the heights of the inner pins (11 and 64 mm) | the carrier plate ends 1.5 mm before the toed-in tyre |
+| rear wishbones | 58.4 mm from hinge pin to hinge pin | from the two pin positions |
 | hub carrier plate | 6 mm thick, 60 mm wide, 66 mm tall | as wide as the housing: the same pin fits |
-| wheel travel | +10 mm compression, −14.3 mm droop | chassis plate on the ground / droop limited inside the shock |
+| wheel travel | +10 mm compression, −14.0 mm droop | chassis plate on the ground / droop limited inside the shock |
 | shock length | 87 mm extended, 70 mm at ride height, 64 mm at full compression | the shock is 23 mm shorter than extended when the plate touches the ground |
 | reserve | no contact up to +20 mm of wheel travel | more than the ground allows |
-| driveshaft | changes its length by +0.1 / −0.7 mm over the travel | to be taken up by the joint cups |
+| driveshaft | changes its length by +0.1 / −0.8 mm over the travel | to be taken up by the joint cups |
 
 **What you should know about this sketch**
-- **No toe-in.** Speedrun cars often run 2–3° of rear toe-in for stability. Here the toe is fixed at 0° by the
-  hinge pins. Toe-in is possible without a new mechanism: the axle bore in the carrier is set at an angle. The
-  left and the right carrier are then two different (mirrored) parts.
-- **Camber is fixed at 0°** as well, for the same reason. At the front it is set by the pivot balls.
+- **What the toe-in changes:** the front of each rear tyre comes 2.2 mm closer to the hub carrier, so the
+  carrier plate and the outer hinge pins moved 1.3 mm inboard and the rear wishbones are 1.3 mm shorter. The
+  wheel centres sit 1.4 mm further forward. The rear edges of the rear tyres stand 2.2 mm further out: the car
+  is 314 mm wide there, the chassis plate 310 mm.
+- **The toe-in is fixed.** Another angle needs other hub carriers (one number in `scripts/params.py`).
+- **Camber is fixed at 0°** as well: nothing on the rear axle is adjustable.
 - **The hub carrier is a solid plate** and weighs 33 g, more than the front knuckle (21 g). Windows above and below
   the bearing block would save some of that.
 - **Rear axle and driveshaft are assumed to be the same as at the front.** If the rear CVDs of the roller have

@@ -39,18 +39,18 @@
  ],
  "wheelbase": 406.0,
  "size_mm": [
-  310,
+  314,
   512,
   100
  ],
  "mass_designed_parts_g": {
-  "front": 318,
+  "front": 321,
   "centre": 115,
   "rear": 308,
   "car": 787
  },
  "gaps_mm": {
-  "servo - motor": 25.0,
+  "servo - motor": 23.4,
   "steering bridge - centre driveshaft": 3.4,
   "largest pinion - top brace": 2.0,
   "motor - top brace": 12.0,

@@ -184,12 +184,12 @@
    "part": "servo_mount",
    "qty": 2,
    "process": "MJF PA12",
-   "volume_cm3": 2.4,
-   "mass_g": 2,
+   "volume_cm3": 4.1,
+   "mass_g": 4,
    "size_mm": [
     8,
     16,
-    21
+    34
    ],
    "valid_single_solid": true,
    "sharp_edges": {
@@ -222,8 +222,8 @@
    "outer_deg": 8.5,
    "ideal_outer_deg": 8.4,
    "ackermann_pct": 88,
-   "servo_left_deg": 8.5,
-   "servo_right_deg": -8.4,
+   "servo_left_deg": 12.0,
+   "servo_right_deg": -12.0,
    "bridge_mm": 4.2
   },
   {
@@ -232,8 +232,8 @@
    "outer_deg": 16.2,
    "ideal_outer_deg": 16.2,
    "ackermann_pct": 100,
-   "servo_left_deg": 17.1,
-   "servo_right_deg": -16.5,
+   "servo_left_deg": 24.4,
+   "servo_right_deg": -24.1,
    "bridge_mm": 8.2
   },
   {
@@ -242,8 +242,8 @@
    "outer_deg": 22.9,
    "ideal_outer_deg": 24.1,
    "ackermann_pct": 119,
-   "servo_left_deg": 26.1,
-   "servo_right_deg": -24.1,
+   "servo_left_deg": 37.9,
+   "servo_right_deg": -35.9,
    "bridge_mm": 12.0
   },
   {
@@ -252,8 +252,8 @@
    "outer_deg": 24.1,
    "ideal_outer_deg": 25.7,
    "ackermann_pct": 124,
-   "servo_left_deg": 27.9,
-   "servo_right_deg": -25.5,
+   "servo_left_deg": 40.9,
+   "servo_right_deg": -38.3,
    "bridge_mm": 12.7
   }
  ],

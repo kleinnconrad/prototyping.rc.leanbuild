@@ -145,7 +145,10 @@ CAP_SCREW_L = 40.0                     # M3 screws through top brace and bearing
 # hangs on two more hinge pins instead of pivot balls, between ears like the ones of the housing.
 HC_T = 6.0                             # plate of the hub carrier
 HC_EAR = 6.5                           # the ears reach this far around the hinge pin (4.5 mm of material)
-HC_X1 = WHEEL_IN_X - 1.5               # wheel side of the plate: 1.5 mm to the tyre, as the caps of the knuckle
+REAR_TOE = 2.5                         # Conrad: toe-in of the rear wheels (deg). The axle bore of the hub carrier is
+                                       # set at this angle, about the vertical through the driveshaft joint; camber 0
+HC_X1 = WHEEL_IN_X - 1.5 - OUT_Y * math.sin(math.radians(REAR_TOE))    # wheel side of the plate: 1.5 mm to the tyre
+                                       # where the toed-in wheel comes closest (the front edge of the plate)
 HC_X0 = HC_X1 - HC_T                   # inboard face of the plate
 RP_X = HC_X0 - 1.0 - BOSS_R            # outer hinge pins: the barrel of the wishbone clears the plate by 1 mm
 REAR_ARM_L = RP_X - HINGE_X            # rear wishbones, hinge pin -> hinge pin                    59.75
@@ -175,9 +178,8 @@ SERVO_EAR = (7.0, 2.5)                 # ears: length beyond the case, thickness
 SERVO_HOLE = (4.35, 5.0)               # mounting holes: distance from the case end, +- from the middle of the height
 SERVO_SHAFT = 10.2                     # output shaft: distance from the outer end of the case
 SERVO_SPLINE = (5.9, 3.4)              # 25T spline: diameter, height
-SERVO_LIFT = 1.0                       # the servo hangs on its mounts, this far above the chassis plate
-SERVO_HORN = (28.4, 4.3, 1.7)          # aluminium clamp horn (measured on the other car): shaft -> ball, thickness,
-                                       # gap between the case and the horn
+SERVO_HORN = (20.0, 4.3, 1.7)          # aluminium clamp horn: shaft -> ball (Conrad: shortened from the 28.4 mm of the
+                                       # other car, so that the servo link is level), thickness, gap case -> horn
 TIE_BALL_D, TIE_ROD_D, TIE_END_R = 5.8, 4.0, 4.5      # ball studs, tie rods and links, their ball cups
 TIE_BALL_H = 4.5                       # ball centre above / in front of the face the ball stud is screwed to
 # heights, from the centre driveshaft upward
@@ -196,6 +198,8 @@ BRIDGE_TRI = 3.5                       # stabilising triangles beside the boss
 LINK_Z = Z_AX + CENTRE_SHAFT_R + TIE_END_R + 2.0      # ball of the servo link behind the middle of the bridge: its
                                        # ball cup passes 2 mm above the centre driveshaft
 BRIDGE_Z = LINK_Z - BRIDGE_BAR[1] / 2  # underside of the bridge: 3.4 mm above the centre driveshaft
+SERVO_LIFT = LINK_Z - SERVO_HORN[0] - SERVO_W / 2 - T_PLATE      # the servo hangs on its mounts this far above the
+                                       # chassis plate: its horn ball is as high as the ball on the bridge (level link)
 BELL_Z = BRIDGE_Z - BRIDGE_WASHER[1] - BELL_H         # underside of the bell cranks
 TIE_Z = BELL_Z + BELL_H + TIE_BALL_H   # plane of the tie rods: horizontal at ride height, as the wishbones
 # ball stud on the steering arm of the knuckle, on top of the arm: at the height of the tie rods. In the

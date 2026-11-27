@@ -198,13 +198,15 @@ def rear_parts():
         "bearing_cap":         (solid(B.bearing_cap()), "pa12", 2, "MJF PA12" + SAME),
         "rear_lower_wishbone": (solid(W.rear_lower_wishbone()), "pa12", 2, "MJF PA12"),
         "rear_upper_wishbone": (solid(W.rear_upper_wishbone()), "pa12", 2, "MJF PA12"),
-        "hub_carrier":         (solid(H.hub_carrier()), "pa12", 2, "MJF PA12 (or metal print)"),
+        "hub_carrier_L":       (solid(H.hub_carrier()), "pa12", 1, "MJF PA12 (or metal print)"),
+        "hub_carrier_R":       (solid(H.hub_carrier().mirror("YZ")), "pa12", 1, "MJF PA12 (or metal print), mirrored"),
     }
 
 
 def rear_instances(parts, plates=True):
     """sides are named as they end up in the car: x > 0 here is the LEFT side after turning"""
-    cap, lo, up, hc = (parts[n][0] for n in ("bearing_cap", "rear_lower_wishbone", "rear_upper_wishbone", "hub_carrier"))
+    cap, lo, up = (parts[n][0] for n in ("bearing_cap", "rear_lower_wishbone", "rear_upper_wishbone"))
+    toe = lambda w: w.rotate((P.KP_X, 0, 0), (P.KP_X, 0, 1), -P.REAR_TOE)     # noqa: E731  as the bearings of the carrier
     body, spring, rod = CX.shocks()
     tyre, rim = CX.wheel()
     inst = [
@@ -215,8 +217,8 @@ def rear_instances(parts, plates=True):
         ("lower_wishbone_R", "arm", lo.moved(T(-P.HINGE_X, 0, P.Z_LO) * R("y", 180)), True),      # same part, turned over
         ("upper_wishbone_L", "arm", up.moved(T(P.HINGE_X, 0, P.Z_UP)), True),
         ("upper_wishbone_R", "arm", up.moved(T(-P.HINGE_X, 0, P.Z_UP) * R("y", 180)), True),
-        ("hub_carrier_L", "knuckle", hc, True),
-        ("hub_carrier_R", "knuckle", hc.moved(R("z", 180)), True),                                # same part, turned around
+        ("hub_carrier_L", "knuckle", parts["hub_carrier_L"][0], True),
+        ("hub_carrier_R", "knuckle", parts["hub_carrier_R"][0], True),                            # mirrored part
         ("diff", "steel", solid(CX.diff_unit()), False),
         ("bearings", "bearing", solid(CX.bearings()), False),
         ("screws", "hardware", solid(CX.screws()), False),
@@ -227,10 +229,10 @@ def rear_instances(parts, plates=True):
                  ("dogbone", "steel", solid(CX.dogbone_end()), False)]
     for nm, grp, w in (("pins", "pin", CX.pins()), ("outer_pins", "pin", CX.outer_pins()),
                        ("shock_ball_screw", "pin", CX.shock_ball_screw()),
-                       ("driveshaft", "steel", CX.driveshafts()), ("axle", "steel", CX.axle()),
-                       ("hub_bearings", "bearing", CX.hub_bearings()),
+                       ("driveshaft", "steel", CX.driveshafts()), ("axle", "steel", toe(CX.axle())),
+                       ("hub_bearings", "bearing", toe(CX.hub_bearings())),
                        ("shock_body", "shock", body), ("shock_spring", "spring", spring), ("shock_rod", "steel", rod),
-                       ("tyre", "tyre", tyre), ("rim", "rim", rim)):
+                       ("tyre", "tyre", toe(tyre)), ("rim", "rim", toe(rim))):         # axle and wheel: toed in
         inst += [(nm + "_L", grp, solid(w), False), (nm + "_R", grp, MIR(w), False)]
     return inst
 

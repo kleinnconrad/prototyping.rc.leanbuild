@@ -42,6 +42,7 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
 - Every sharp edge gets a chamfer, every sharp (inside) corner gets a stabilising triangle. Build parts from
   chamfered blocks (`chbox`) and add `tri_prism` gussets (`scripts/cqkit.py`); the build prints the sharp edges left.
 - Top brace and chassis plate in carbon, everything else MJF PA12.
+- Conrad: front toe 0 deg, camber 0 deg (set with tie rods and pivot balls).
 - Caster (Conrad): 15 deg at the front (`CASTER`). The hinge pins stay level; the pivot balls are shifted along
   the wishbone tips (`BALL_Y_LO`, `BALL_Y_UP`) and the knuckle is built upright and tilted about the axle.
 - Steering (Conrad): NOT direct steering - he rejected a servo on the centre line with two tie rods. Servo on the
@@ -52,7 +53,8 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   servo-link ball in the middle of its rear face on a boss with triangles, sleeve-and-washer bridge joint, Savox
   SC-1252MG+ across the car with clamp horn up, no servo saver. Conrad: the steering posts are tall and the bridge
   passes ABOVE the centre driveshaft (heights are derived upward from the driveshaft: `LINK_Z`, `BRIDGE_Z`,
-  `BELL_Z`, `TIE_Z`); the ball sits on top of the knuckle's steering arm. Different here: square/triangle
+  `BELL_Z`, `TIE_Z`); the ball sits on top of the knuckle's steering arm. Conrad: the servo horn may be shortened
+  so that the servo link is level: horn 20 mm, servo lifted on its mounts (`SERVO_HORN`, `SERVO_LIFT`). Different here: square/triangle
   outlines, square post columns, two fixed servo mount blocks instead of the floating mount.
   `scripts/steering.py`: the ball on each bell crank sits where a wishbone would hinge (no bump steer). The build
   prints wheel angles, Ackermann, servo angles and toe change; checks run by bell crank angle (`STEER_BELL`).
@@ -75,10 +77,11 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   layout (`build_rear.py` builds in front coordinates and turns everything at the end). Pinion forward, shocks on
   the rear face. Do not fork these parts for the rear.
 - Hub carrier (`scripts/hub_carrier.py`): rectangular plate with four ears like the housing ears, so the outer
-  hinge pins are the same pin as the lower pin of the housing. Same part left and right.
+  hinge pins are the same pin as the lower pin of the housing.
 - Rear wishbones: rectangles with a hinge barrel at each end; the lower one keeps the shock lug at `SHOCK_RUN`.
-- All hinge axes parallel, equal wishbones: toe and camber are fixed at 0 deg (no toe link). Conrad has not asked
-  for toe-in or camber yet.
+- Conrad: rear toe-in 2.5 deg, camber 0 deg. All hinge axes parallel, equal wishbones, no toe link: the toe-in is
+  built into the hub carrier (`REAR_TOE`: bearing block and bores turned about the vertical through the driveshaft
+  joint). Left and right carriers are therefore mirrored parts.
 
 ## Whole car – what applies
 - Conrad: join all three sections; ONE top brace that is fixed on each module. There is also one chassis plate.
