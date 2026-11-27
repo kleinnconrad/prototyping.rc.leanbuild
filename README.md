@@ -5,11 +5,12 @@ A 1:7 on-road RC speedrun car, designed from scratch in code-CAD on top of an AR
 
 ![front bulkhead](renders/front_bulkhead/1_assembly.png)
 
-## Front bulkhead, wishbones and steering knuckle – seventh sketch
+## Front bulkhead, wishbones and steering knuckle – eighth sketch
 
 | | |
 |---|---|
 | ![](renders/front_bulkhead/2_with_wheels.png) | ![](renders/front_bulkhead/7_knuckle.png) |
+| ![](renders/front_bulkhead/9_full_lock.png) | ![](renders/front_bulkhead/10_full_lock_top.png) |
 | ![](renders/front_bulkhead/3_exploded.png) | ![](renders/front_bulkhead/8_detail.png) |
 
 Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
@@ -36,10 +37,14 @@ Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
   one is a ball head screw in a tapered lug of the lower wishbone. No shock tower, no cross pin.
 - **Wishbones** (MJF PA12): flat 8 mm plates made of rectangles and triangles. Each ends in a block with an M6
   thread; the pivot ball is screwed in horizontally, as on the ARRMA arms. Each is the same part left and right.
-- **Steering knuckle** (MJF PA12 or metal print), built like the ARRMA pivot ball upright: a vertical rectangular
-  plate inboard of the wheel, with a socket for a pivot ball at the bottom and at the top, the wheel bearings in a
-  square block in the middle and a steering arm behind the axle. The balls go into the sockets from the wheel side;
-  a square **retainer cap** with two diagonal M3 screws holds each one. Screwing a ball in or out sets the camber.
+- **Steering knuckle** (MJF PA12 or metal print), built like the ARRMA pivot ball upright: a vertical plate inboard
+  of the wheel, with a socket for a pivot ball at the bottom and at the top, the wheel bearings in a square block in
+  the middle and a steering arm behind the axle. The balls go into the sockets from the wheel side; a square
+  **retainer cap** with two diagonal M3 screws holds each one. Screwing a ball in or out sets the camber.
+- **Steering angle: 30° both ways,** checked together with ±6 mm suspension travel. Two features make room for it.
+  Each socket is open toward the wishbone through a horizontal groove across the whole inboard side, so the
+  socket itself never stops the steering; lips above and below the groove hold the ball. And the plate is a wedge
+  in plan: 11 mm wide at its inboard face, 24 mm at the ball plane, so its corners stay clear of the wishbone tips.
 - **Driveshafts:** 3 mm, with 7.5 mm end balls.
 
 **Parts** (`models/front_bulkhead/`)
@@ -50,7 +55,7 @@ Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
 | step/bearing_cap.step (×2) | bearing cap | MJF PA12 | 7 × 38 × 44 | 10 g |
 | step/lower_wishbone.step (×2) | lower wishbone with shock lug | MJF PA12 | 57 × 59 × 12 | 20 g |
 | step/upper_wishbone.step (×2) | upper wishbone | MJF PA12 | 57 × 44 × 12 | 12 g |
-| step/steering_knuckle_R.step, _L.step | steering knuckle, right and mirrored left | MJF PA12 | 27 × 44 × 88 | 26 g |
+| step/steering_knuckle_R.step, _L.step | steering knuckle, right and mirrored left | MJF PA12 | 27 × 44 × 88 | 23 g |
 | step/retainer_cap.step (×4) | retainer cap for a pivot ball | MJF PA12 | 4 × 24 × 24 | 2 g |
 | step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 92 × 60 | 17 g |
 | step/chassis_plate.step | chassis plate, front section only (outline is a placeholder) | 4 mm carbon | – | – |
@@ -74,7 +79,7 @@ Derived from that (10 mm ride height assumed):
 | diff housing | 47.5 mm wide, 60 mm long, 78 mm tall |
 | hinge pins | 38 mm from the centre; lower pin 11 mm, upper pin 75 mm above the plate underside |
 | both wishbones, hinge pin to pivot ball | 63 mm (51 mm to the tip face) |
-| pivot balls | 14 mm as ARRMA AR330197, M6 thread assumed; both 101 mm from the centre, inboard of the tyre |
+| pivot balls | 14 mm as ARRMA AR330197, 6 mm neck and M6 thread assumed; both 101 mm from the centre |
 | kingpin inclination / scrub radius | 0° / 32.5 mm |
 | steering knuckle | plate 12 mm thick, 24 mm wide, 88 mm tall |
 | wheel axle | 40 mm above the plate underside; the diff axis is at 38 mm, so the driveshaft is almost level |
@@ -113,18 +118,21 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
 - **The bulkhead grew 10 mm taller.** The lower shock mount has to stay on the shorter lower wishbone, 45 mm from
   the hinge pin. With the 87 mm shock that puts the upper hinge pin 64 mm above the lower one; the housing is now
   78 mm tall and the knuckle 88 mm.
-- **The pivot ball dimensions are assumed** from the ARRMA part name (14 mm ball; I took 8 mm neck and M6 thread).
-  The M6 thread is cut directly into the PA12 wishbone tip, as ARRMA does in its nylon arms.
-- **The sockets allow about 19° of stud angle;** the build checks 15° steering. The seat of the ball is PA12 on
-  both sides (lip in the knuckle, dish in the cap).
-- **Tight spots:** at 15° steering the knuckle clears the lower wishbone by 2.3 mm and the upper one by 2.7 mm.
-  The bottom of the knuckle is 1 mm below the underside of the chassis plate.
+- **The pivot ball dimensions are assumed** from the ARRMA part name (14 mm ball; I took a 6 mm neck and M6
+  thread). A thicker neck needs a taller groove, which leaves thinner lips to hold the ball. The M6 thread is cut
+  directly into the PA12 wishbone tip, as ARRMA does.
+- **What limits the steering now:** at ride height the wheel can turn 32.5° one way (then the tyre reaches the
+  shock spring, 2.5 mm away at 30°) and 47.5° the other way. The driveshaft joint is not checked; it is a placeholder.
+- **The ball is held by less material than before.** Toward the wishbone only the two lips above and below the
+  groove hold it (about 2 mm of the ball's height each). That needs a test print or a metal knuckle.
+- The bottom of the knuckle is 1 mm below the underside of the chassis plate.
 - **The lower hinge pin is low:** its barrel clears the chassis plate by 1.5 mm.
 - **The 3 mm driveshaft is drawn, not calculated.**
 - Not designed yet: steering linkage, how the plate continues.
 
-Checks run by the build: every part is one valid solid; the sharp edges left on each part are counted; no overlap between any two parts straight ahead; no overlap
-with knuckle, axle and wheel turned ±15° about the kingpin.
+Checks run by the build: every part is one valid solid; the sharp edges left on each part are counted; no overlap
+between any two parts straight ahead, at ±30° steering, and at ±30° steering with ±6 mm suspension travel. It also
+reports how far the wheel could turn before something touches.
 
 ## Working on it
 ```bash

@@ -3,7 +3,7 @@ part list and checks (valid single solids, no interference with the donor / cont
 
 usage: python3 cad/build.py [outdir]
 """
-import sys, os, json, itertools
+import sys, os, json, itertools, math
 import cadquery as cq
 from cqkit import solid, R, T, edge_kinds
 import params as P
@@ -52,7 +52,8 @@ INST = [
 ]
 for nm, grp, w in (("pins", "pin", CX.pins()), ("shock_ball_screw", "pin", CX.shock_ball_screw()),
                    ("driveshaft", "steel", CX.driveshafts()), ("axle", "steel", CX.axle()),
-                   ("hub_bearings", "bearing", CX.hub_bearings()), ("pivot_balls", "pin", CX.pivot_balls()),
+                   ("hub_bearings", "bearing", CX.hub_bearings()),
+                   ("pivot_ball_lo", "pin", CX.pivot_ball(P.Z_LO)), ("pivot_ball_up", "pin", CX.pivot_ball(P.Z_UP)),
                    ("shock_body", "shock", body), ("shock_spring", "spring", spring), ("shock_rod", "steel", rod),
                    ("tyre", "tyre", tyre), ("rim", "rim", rim)):
     INST += [(nm + "_R", grp, solid(w), False), (nm + "_L", grp, MIR(w), False)]
@@ -81,7 +82,7 @@ for name, group, s, designed in INST:
         assy.add(s, name=name, color=cq.Color(0.06, 0.06, 0.07) if group == "carbon" else cq.Color(0.6, 0.6, 0.62))
     s.exportStl(f"{OUT}/stl/{group}__{name}.stl", tolerance=0.02, angularTolerance=0.1)
 assy.export(f"{OUT}/step/front_bulkhead_assembly.step")
-json.dump(dict(parts=rows, upper_pin_z=P.Z_UP, top_z=P.Z_TOP, arm_hinge_to_tip=P.ARM_L, kingpin_x=P.KP_X), open(f"{OUT}/parts.json", "w"), indent=1)
+SUMMARY = dict(parts=rows, upper_pin_z=P.Z_UP, top_z=P.Z_TOP, arm_hinge_to_tip=P.ARM_L, kingpin_x=P.KP_X)
 
 
 def expected(a, b):
@@ -117,16 +118,58 @@ for b in bad:
 ok &= not bad
 print(f"interference, straight ahead: {len(bad)} overlapping pairs")
 
-# steering lock: turn knuckle, axle and wheel of the right side about the kingpin, both ways
+# steering + suspension travel, right side: the wishbones (with their pivot balls) swing about the hinge pins,
+# the knuckle follows them (equal parallel wishbones: it only translates) and turns about the kingpin
 kp, kd = CX.kingpin()
+ARM_R = P.KP_X - P.HINGE_X
+WITH_ARM = {"lower_wishbone_R": P.Z_LO, "pivot_ball_lo_R": P.Z_LO, "shock_ball_screw_R": P.Z_LO,
+            "upper_wishbone_R": P.Z_UP, "pivot_ball_up_R": P.Z_UP}
+STATIC_ONLY = ("shock_body_R", "shock_spring_R", "shock_rod_R", "driveshaft_R")     # not re-posed with travel
+
+
+def posed(steer, bump=0.0):
+    th = math.degrees(math.asin(bump / ARM_R))
+    dx = -ARM_R * (1 - math.cos(math.radians(th)))
+    k = kp + cq.Vector(dx, 0, bump)
+    kloc = cq.Location(k) * cq.Location(cq.Vector(0, 0, 0), kd, steer) * cq.Location(-k) * T(dx, 0, bump)
+    out = []
+    for n, g, s, d in INST:
+        if n.endswith("_L") or (bump and n in STATIC_ONLY):
+            continue
+        if n in STEERED:
+            s = s.moved(kloc)
+        elif n in WITH_ARM and bump:
+            s = s.moved(R("y", -th, about=(P.HINGE_X, 0, WITH_ARM[n])))
+        out.append((n, g, s, d))
+    return out
+
+
 for ang in (P.STEER_LOCK, -P.STEER_LOCK):
-    loc = cq.Location(kp) * cq.Location(cq.Vector(0, 0, 0), kd, ang) * cq.Location(-kp)
-    inst = [(n, g, s.moved(loc) if n in STEERED else s, d) for n, g, s, d in INST if not n.endswith("_L")]
+    inst = posed(ang)
     bad = overlaps(inst)
     moved = [i for i in inst if i[0] in STEERED]
     fixed = [i for i in inst if i[0] not in STEERED and i[0] not in ("diff", "bearings", "screws", "chassis_plate", "top_brace")]
     gaps = sorted(((round(m[2].distance(f[2]), 1), m[0], f[0]) for m in moved for f in fixed
-                   if not expected(m, f) and not (m[0] in ("knuckle_R", "retainer_caps_R") and f[0] == "pivot_balls_R")))[:4]
+                   if not expected(m, f) and not (m[0] in ("knuckle_R", "retainer_caps_R") and f[0].startswith("pivot_ball"))))[:4]
     print(f"steering {ang:+.0f} deg: {len(bad)} overlapping pairs {bad or ''}; smallest gaps {gaps}")
     ok &= not bad
+for ang in (P.STEER_LOCK, -P.STEER_LOCK):
+    for bump in (P.TRAVEL, -P.TRAVEL):
+        bad = overlaps(posed(ang, bump))
+        print(f"steering {ang:+.0f} deg, travel {bump:+.0f} mm: {len(bad)} overlapping pairs {bad or ''}")
+        ok &= not bad
+free = {}
+for sgn in (1, -1):                                         # how far could it turn before something touches?
+    a = P.STEER_LOCK
+    while a < 60 and not overlaps(posed(sgn * (a + 2.5))):
+        a += 2.5
+    free[sgn] = a
+print(f"free steering angle at ride height: +{free[1]:.1f} / -{free[-1]:.1f} deg (step 2.5)")
+os.makedirs(f"{OUT}/stl_steer", exist_ok=True)              # the same assembly with the right wheel at full lock
+right = {n: sh for n, _g, sh, _d in posed(-P.STEER_LOCK)}
+for name, group, sh, _d in INST:
+    right.get(name, sh).exportStl(f"{OUT}/stl_steer/{group}__{name}.stl", tolerance=0.02, angularTolerance=0.1)
+SUMMARY["steering_checked_deg"] = P.STEER_LOCK
+SUMMARY["steering_free_deg"] = [free[1], free[-1]]
+json.dump(SUMMARY, open(f"{OUT}/parts.json", "w"), indent=1)
 print("ALL CHECKS PASSED" if ok else "CHECKS FAILED")

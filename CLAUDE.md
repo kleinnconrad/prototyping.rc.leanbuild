@@ -31,6 +31,8 @@ of the car until asked.
 - Steering knuckle like the ARRMA pivot ball upright (Conrad's reference photo): a tall plate with the axle in the
   middle and a socket at each end; the pivot balls are screwed horizontally into the wishbone tips and held in the
   sockets by retainer caps. Built from rectangles and triangles.
+- The knuckle must allow sufficient steering angle: 30 deg both ways (`STEER_LOCK`), also with suspension travel.
+  Do not close the stud grooves of the sockets or widen the inboard face of the plate without re-checking.
 - Every sharp edge gets a chamfer, every sharp (inside) corner gets a stabilising triangle. Build parts from
   chamfered blocks (`chbox`) and add `tri_prism` gussets (`cad/cqkit.py`); the build prints the sharp edges left.
 - Top brace and chassis plate in carbon, everything else MJF PA12.
@@ -45,7 +47,7 @@ of the car until asked.
 
 ```bash
 pip install -r requirements.txt
-python3 cad/build.py out                                        # must end with ALL CHECKS PASSED (incl. steering lock)
+python3 cad/build.py out                                        # ~5 min; must end with ALL CHECKS PASSED (incl. steering lock)
 python3 cad/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
 ```
 After a geometry change: rebuild, check the output, look at a render, then copy STEP/DXF to

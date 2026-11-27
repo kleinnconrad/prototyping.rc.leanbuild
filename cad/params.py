@@ -83,7 +83,7 @@ AXLE_Z = DONOR_TYRE[0] / 2 - RIDE_H              # wheel axle above plate unders
 # A vertical plate inboard of the wheel. The two pivot balls are screwed horizontally into the wishbone tips and
 # sit in sockets of the plate; a retainer cap with two screws closes each socket from the wheel side.
 BALL_D = 14.0                          # pivot ball as ARRMA AR330197 (6 x 14 x 35)
-BALL_NECK_D, BALL_THREAD_D, BALL_THREAD_L = 8.0, 6.0, 16.0     # neck, M6 thread into the wishbone (assumed)
+BALL_NECK_D, BALL_THREAD_D, BALL_THREAD_L = 6.0, 6.0, 16.0     # neck, M6 thread into the wishbone (assumed)
 KN_IN, KN_OUT = 6.5, 5.5               # plate thickness inboard / outboard of the ball centres
 KN_CAP_T = 4.0                         # retainer caps
 KN_Y = 12.0                            # half width of the plate (and of the caps)
@@ -95,7 +95,14 @@ KN_BRG_X = KP_X + CUP_L / 2 + 1.5      # inner face of the inner wheel bearing (
 KN_BARREL_L = 14.0                     # two bearings 5 mm + 4 mm between
 KN_BARREL = 11.0                       # half size of the square block around the wheel bearings
 STEER_ARM = (-27.0, 8.0)               # steering arm: y of the tie rod ball (behind the axle), section size
-STEER_LOCK = 15.0                      # steering angle the parts must clear (deg)
+STEER_LOCK = 30.0                      # steering angle the parts must clear, both ways (deg)
+KN_NOSE = 5.5                          # half width of the plate's inboard face: the plate is wedge-shaped in plan
+KN_FLANK = 4.0                         # ... and reaches its full width this far outboard of the inboard face
+SLOT_TRAVEL = 12.0                     # the stud grooves of the sockets allow this much wishbone angle (deg)
+GROOVE_FLARE = 20.0                    # the grooves open toward the wishbone at this angle (deg)
+SLOT_PLAY = 0.7                        # clearance around the neck of the pivot ball
+TRAVEL = 6.0                           # suspension travel checked together with full steering lock (mm, both ways)
+SLOT_PLAY = 0.7                        # clearance around the neck of the pivot ball
 
 # ---------------------------------------------------------------- wishbones
 ARM_T = 8.0                            # plate thickness of the wishbones

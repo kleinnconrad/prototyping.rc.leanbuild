@@ -63,17 +63,13 @@ def hub_bearings():
     return ring("x", c, od, idd, x0, x0 + w).union(ring("x", c, od, idd, x1 - w, x1))
 
 
-def pivot_balls():
-    """14 mm pivot balls (x > 0 side), screwed horizontally into the tips of both wishbones"""
+def pivot_ball(z):
+    """14 mm pivot ball (x > 0 side), screwed horizontally into the tip of the wishbone at height z"""
     xt = P.HINGE_X + P.ARM_L                      # tip face of the wishbones
-    out = None
-    for z in (P.Z_LO, P.Z_UP):
-        b = union(sphere((P.KP_X, 0, z), P.BALL_D / 2 - 0.03),
-                  cyl("x", (0, z), P.BALL_NECK_D / 2, xt, P.KP_X),                     # neck
-                  cyl("x", (0, z), P.BALL_NECK_D / 2 + 1.5, xt, xt + 2.0),             # collar on the tip face
-                  cyl("x", (0, z), P.BALL_THREAD_D / 2 - 0.55, xt - P.BALL_THREAD_L, xt))   # M6 thread
-        out = b if out is None else out.union(b)
-    return out
+    return union(sphere((P.KP_X, 0, z), P.BALL_D / 2 - 0.03),
+                 cyl("x", (0, z), P.BALL_NECK_D / 2, xt, P.KP_X),                      # neck
+                 cyl("x", (0, z), P.BALL_NECK_D / 2 + 1.5, xt, xt + 2.0),              # collar on the tip face
+                 cyl("x", (0, z), P.BALL_THREAD_D / 2 - 0.55, xt - P.BALL_THREAD_L, xt))    # M6 thread
 
 
 def kingpin():
