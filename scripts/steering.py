@@ -2,8 +2,9 @@
 of the linkage. The layout follows the steering of Conrad's other car (prototyping.rc.speedrun, generic_parts/
 steering), adjusted to the principles of this build - see params.py, section steering.
 
-- two steering posts (MJF PA12 or metal) stand on the chassis plate behind the front diff housing; one M3
-  countersunk screw from below goes through plate and post to a washer and a locknut on top,
+- two steering posts (MJF PA12 or metal) stand on the chassis plate behind the front diff housing: square
+  columns that lift the bell cranks above the centre driveshaft. One M3 countersunk screw from below goes
+  through plate and post to a washer and a locknut on top,
 - a bell crank (MJF PA12) turns on each post in two bearings, pressed in from both faces against a lip. A
   straight lever with two equal arms and three holes in line: no front and rear, the same part on both sides.
   Front arm: ball for the tie rod on top. Rear arm: joint of the bridge,
@@ -14,8 +15,8 @@ steering), adjusted to the principles of this build - see params.py, section ste
   triangle on each side,
 - the servo lies across the car behind the bridge, right of the centre, its output shaft pointing forward and
   its horn pointing up, between two servo mounts (MJF PA12 blocks, one M3 screw from below each),
-- one tie rod runs from each bell crank to the ball stud under the steering arm of the knuckle.
-Everything sits between the chassis plate and the centre driveshaft; the top brace is not involved.
+- one tie rod runs from each bell crank to the ball stud on top of the steering arm of the knuckle.
+The bridge passes above the centre driveshaft; the top brace is not involved.
 
 Geometry:
 - no bump steer: the ball on a bell crank sits where a wishbone as long as the real ones would hinge, so the
@@ -141,14 +142,14 @@ def ackermann(theta):
 
 # ---------------------------------------------------------------- designed parts
 def steering_post():
-    """post of the right bell crank, in place: square foot on the chassis plate, a cone as the shoulder for the
-    inner ring of the lower bearing, a pin for the two bearings that ends flush with them; the M3 screw from
+    """post of the right bell crank, in place: a square column on the chassis plate, a cone as the shoulder for
+    the inner ring of the lower bearing, a pin for the two bearings that ends flush with them; the M3 screw from
     below goes through its whole length"""
-    hf, zf = P.POST_FOOT[0], P.T_PLATE + P.POST_FOOT[1]
-    r, zs = P.BELL_BRG[0] / 2, Z_BELL[0]
-    cone = wp(cq.Solid.makeCone(r + 1.0 + (zs - zf), r + 1.0, zs - zf, Vector(PX, PY, zf), AX["z"]))
-    pin = cyl("z", (PX, PY), r, zf - 2.0, Z_BELL[1]).faces(">Z").edges().chamfer(CH)
-    s = union(chbox(PX - hf, PX + hf, PY - hf, PY + hf, P.T_PLATE, zf), cone, pin)
+    hw, r, zs = P.POST_W, P.BELL_BRG[0] / 2, Z_BELL[0]
+    zc = zs - (hw - CH - r - 1.0)                                              # top of the column
+    cone = wp(cq.Solid.makeCone(hw - CH, r + 1.0, zs - zc, Vector(PX, PY, zc), AX["z"]))
+    pin = cyl("z", (PX, PY), r, zc - 2.0, Z_BELL[1]).faces(">Z").edges().chamfer(CH)
+    s = union(chbox(PX - hw, PX + hw, PY - hw, PY + hw, P.T_PLATE, zc), cone, pin)
     return s.cut(chole("z", (PX, PY), P.SCREW_D / 2, P.T_PLATE, Z_BELL[1]))
 
 
@@ -257,9 +258,9 @@ def tie_rod(side=1, theta=0.0, steer=None, bump=0.0):
     by theta to the steering arm of the knuckle. steer = wheel angle; None: follows from theta"""
     steer = steer_angle(side, theta, bump) if steer is None else steer
     i, o = bell_ball(side, theta), knuckle_ball(side, steer, bump)
-    # the stud on the knuckle hangs below the steering arm and is tilted with the knuckle (caster, steering)
+    # the stud on the knuckle stands on the steering arm and is tilted with the knuckle (caster, steering)
     up = _rot(_rot((0.0, 0.0, 1.0), (1, 0, 0), P.CASTER), KD, steer)
-    top = tuple(o[k] + up[k] * (P.TIE_BALL_H + P.STEER_ARM[1] + 2.4) for k in range(3))
+    top = tuple(o[k] - up[k] * (P.TIE_BALL_H + P.STEER_ARM[1] + 2.4) for k in range(3))
     z0, z1 = Z_BELL
     return union(cyl2(i, o, P.TIE_ROD_D / 2), sphere(o, P.TIE_END_R), cyl2(o, top, 1.45), sphere(i, P.TIE_END_R),
                  cyl("z", (i[0], i[1]), 1.45, z0 - 1.6, i[2]), cyl("z", (i[0], i[1]), 2.75, z0 - 1.6, z0))    # screw from below

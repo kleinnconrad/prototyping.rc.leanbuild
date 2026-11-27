@@ -51,7 +51,7 @@ def knuckle():
     z0, z1 = ZL - P.KN_END, ZU + P.KN_END
     bx0, bx1 = P.KN_BRG_X, P.KN_BRG_X + P.KN_BARREL_L
     ay, at = P.STEER_ARM
-    az0, az1 = P.AXLE_Z - at / 2, P.AXLE_Z + at / 2
+    az0, az1 = P.STEER_ARM_Z - at / 2, P.STEER_ARM_Z + at / 2               # the steering arm sits above the axle
     xa = X1 - at                                                                # steering arm: flush with the wheel side
     t_up = min(TRI, ZU - P.KN_Y - (P.AXLE_Z + b) - 0.35)                        # the upper retainer cap sits close above
     plan = Polygon([(X0, -P.KN_NOSE), (X0, P.KN_NOSE), (XS, wy), (X1, wy), (X1, -wy), (XS, -wy)])
@@ -63,7 +63,7 @@ def knuckle():
         chbox(xa, X1, ay - 5, -wy + e, az0, az1),                              # steering arm
         tri_prism("x", (-wy, az1), (-1, 1), t, xa, X1),                        # triangles: steering arm <-> plate
         tri_prism("x", (-wy, az0), (-1, -1), t, xa, X1),
-        tri_prism("z", (X1, -wy), (1, -1), t, az0, az1),                       # ... and <-> bearing block
+        tri_prism("z", (X1, -wy), (1, -1), t, az0, min(az1, P.AXLE_Z + b)),    # ... and <-> bearing block
     )
     cuts = [
         chole("x", (0, P.AXLE_Z), hb[1] / 2, bx0, bx0 + hb[2], ca=0, cb=0),    # inner wheel bearing

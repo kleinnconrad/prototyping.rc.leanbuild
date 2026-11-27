@@ -80,7 +80,7 @@
    "mass_g": 21,
    "size_mm": [
     27,
-    54,
+    56,
     82
    ],
    "valid_single_solid": true,
@@ -98,7 +98,7 @@
    "mass_g": 21,
    "size_mm": [
     27,
-    54,
+    56,
     82
    ],
    "valid_single_solid": true,
@@ -130,12 +130,12 @@
    "part": "steering_post",
    "qty": 2,
    "process": "MJF PA12 (or metal print)",
-   "volume_cm3": 2.6,
-   "mass_g": 3,
+   "volume_cm3": 7.4,
+   "mass_g": 7,
    "size_mm": [
-    17,
-    17,
-    16
+    15,
+    15,
+    41
    ],
    "valid_single_solid": true,
    "sharp_edges": {
@@ -213,7 +213,7 @@
   42.5
  ],
  "bell_crank_travel_deg": 32.0,
- "tie_rod_mm": 64.5,
+ "tie_rod_mm": 64.3,
  "caster_deg": 15.0,
  "ackermann": [
   {
@@ -221,39 +221,39 @@
    "inner_deg": 9.1,
    "outer_deg": 8.5,
    "ideal_outer_deg": 8.4,
-   "ackermann_pct": 95,
-   "servo_left_deg": 8.2,
-   "servo_right_deg": -8.7,
+   "ackermann_pct": 88,
+   "servo_left_deg": 8.5,
+   "servo_right_deg": -8.4,
    "bridge_mm": 4.2
   },
   {
    "bell_crank_deg": 20.0,
-   "inner_deg": 18.9,
-   "outer_deg": 16.1,
-   "ideal_outer_deg": 16.3,
-   "ackermann_pct": 107,
-   "servo_left_deg": 15.9,
-   "servo_right_deg": -18.0,
+   "inner_deg": 18.8,
+   "outer_deg": 16.2,
+   "ideal_outer_deg": 16.2,
+   "ackermann_pct": 100,
+   "servo_left_deg": 17.1,
+   "servo_right_deg": -16.5,
    "bridge_mm": 8.2
   },
   {
    "bell_crank_deg": 30.0,
-   "inner_deg": 30.2,
-   "outer_deg": 22.7,
-   "ideal_outer_deg": 24.3,
-   "ackermann_pct": 126,
-   "servo_left_deg": 23.2,
-   "servo_right_deg": -27.7,
+   "inner_deg": 29.8,
+   "outer_deg": 22.9,
+   "ideal_outer_deg": 24.1,
+   "ackermann_pct": 119,
+   "servo_left_deg": 26.1,
+   "servo_right_deg": -24.1,
    "bridge_mm": 12.0
   },
   {
    "bell_crank_deg": 32.0,
-   "inner_deg": 32.7,
-   "outer_deg": 23.9,
-   "ideal_outer_deg": 26.0,
-   "ackermann_pct": 131,
-   "servo_left_deg": 24.6,
-   "servo_right_deg": -29.6,
+   "inner_deg": 32.3,
+   "outer_deg": 24.1,
+   "ideal_outer_deg": 25.7,
+   "ackermann_pct": 124,
+   "servo_left_deg": 27.9,
+   "servo_right_deg": -25.5,
    "bridge_mm": 12.7
   }
  ],

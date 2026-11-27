@@ -50,8 +50,10 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   `running_gear_parameters.json`) is the model - adapt it to the principles of this build. Taken from there:
   symmetric straight bell cranks (three holes in line, bearings against a lip), bridge bar with towers and the
   servo-link ball in the middle of its rear face on a boss with triangles, sleeve-and-washer bridge joint, Savox
-  SC-1252MG+ across the car with clamp horn up, no servo saver. Different here: square/triangle outlines, bridge
-  under the centre driveshaft, two fixed servo mount blocks instead of the floating mount.
+  SC-1252MG+ across the car with clamp horn up, no servo saver. Conrad: the steering posts are tall and the bridge
+  passes ABOVE the centre driveshaft (heights are derived upward from the driveshaft: `LINK_Z`, `BRIDGE_Z`,
+  `BELL_Z`, `TIE_Z`); the ball sits on top of the knuckle's steering arm. Different here: square/triangle
+  outlines, square post columns, two fixed servo mount blocks instead of the floating mount.
   `scripts/steering.py`: the ball on each bell crank sits where a wishbone would hinge (no bump steer). The build
   prints wheel angles, Ackermann, servo angles and toe change; checks run by bell crank angle (`STEER_BELL`).
 

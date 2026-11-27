@@ -70,7 +70,7 @@ The shock is the open point. To come down from 82 to 71 mm, the shock is 70 mm l
 | step/chassis_plate.step, dxf/chassis_plate.dxf | chassis plate | 4 mm carbon | 486 × 310 | 666 g |
 
 `step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 1.5 kg
-(front 308 g, centre 115 g, rear 308 g, the two plates 787 g).
+(front 318 g, centre 115 g, rear 308 g, the two plates 787 g).
 
 **What you should know**
 - **The chassis plate is heavy.** At full width it weighs 666 g, 283 g more than the narrow one before. A 3 mm
@@ -155,24 +155,26 @@ The layout follows the steering of your other car
 adjusted to this build.
 
 - **Two steering posts** (MJF PA12 or metal print) stand on the chassis plate behind the diff housing, 79.5 mm
-  apart. Each has a square foot, a shoulder for the lower bearing and a 10 mm pin that ends flush with the
-  bearings. One M3 × 25 countersunk screw from below goes through the chassis plate and the whole post to a washer
-  and a locknut on top.
+  apart. They are square columns of 15 × 15 mm, 41 mm tall, and lift the bell cranks above the centre driveshaft.
+  On top each has a shoulder for the lower bearing and a 10 mm pin that ends flush with the bearings. One
+  M3 × 50 countersunk screw from below goes through the chassis plate and the whole post to a washer and a
+  locknut on top.
 - **A bell crank** (MJF PA12) turns on each post in two bearings, pressed in from both faces against a 0.5 mm
   lip. It is a straight lever with two arms of 24 mm and its three holes in line: no front and rear, the same
   part on both sides. The front arm carries the ball for the tie rod on top, the rear arm the joint of the bridge.
 - **The steering bridge** (MJF PA12) is a bar of 6 × 6.3 mm across the car with a square tower at each end. Each
   tower turns on a brass sleeve between two washers on the rear arm of a bell crank; the screw head and the upper
-  washer lie in a bore of the tower. Both bell cranks always turn by the same angle. The bridge passes 7 mm
-  under the centre driveshaft.
+  washer lie in a bore of the tower. Both bell cranks always turn by the same angle. **The bridge passes above
+  the centre driveshaft,** 3.4 mm over it.
 - **The ball for the servo link** sits in the middle of the rear face of the bridge, on a boss with a
   stabilising triangle on each side.
 - **The servo lies across the car behind the bridge, right of the centre,** output shaft forward, horn pointing
   up, between two **servo mounts**: rectangular PA12 blocks behind the ears of the servo, each fixed with one M3
-  screw from below. The servo link (48 mm) runs across the car from the horn down to the ball on the bridge.
-- **A tie rod** (64.5 mm between the ball centres) runs from each bell crank to the ball stud under the steering
-  arm of the knuckle.
-- Everything sits between the chassis plate and the centre driveshaft. The top brace is not involved.
+  screw from below. The servo link (48 mm) runs across the car from the horn to the ball on the bridge, almost
+  level.
+- **A tie rod** (64.3 mm between the ball centres) runs from each bell crank to the ball stud on top of the
+  steering arm of the knuckle. The steering arm sits 8 mm above the axle for that.
+- The top brace is not involved: the highest point of the steering is 17 mm below it.
 - **Ackermann:** the tie rods run outward and forward from the bell cranks to the steering arms, so the inner
   wheel turns more than the outer one.
 - **No bump steer:** the ball on each bell crank sits exactly where a wishbone as long as the real ones would
@@ -181,10 +183,10 @@ adjusted to this build.
 
 | bell cranks | bridge travel | inner wheel | outer wheel | ideal outer wheel | Ackermann | servo, left / right turn |
 |---|---|---|---|---|---|---|
-| 10° | 4.2 mm | 9.1° | 8.5° | 8.4° | 95 % | 8.2° / 8.7° |
-| 20° | 8.2 mm | 18.9° | 16.1° | 16.3° | 107 % | 15.9° / 18.0° |
-| 30° | 12.0 mm | 30.2° | 22.7° | 24.3° | 126 % | 23.2° / 27.7° |
-| 32° (full lock) | 12.7 mm | 32.7° | 23.9° | 26.0° | 131 % | 24.6° / 29.6° |
+| 10° | 4.2 mm | 9.1° | 8.5° | 8.4° | 88 % | 8.5° / 8.4° |
+| 20° | 8.2 mm | 18.8° | 16.2° | 16.2° | 100 % | 17.1° / 16.5° |
+| 30° | 12.0 mm | 29.8° | 22.9° | 24.1° | 119 % | 26.1° / 24.1° |
+| 32° (full lock) | 12.7 mm | 32.3° | 24.1° | 25.7° | 124 % | 27.9° / 25.5° |
 
 100 % means both front wheels roll around the same point on the line of the rear axle.
 
@@ -196,11 +198,11 @@ adjusted to this build.
 | outline of the bell cranks | hull of three circles | a square and two triangles |
 | bridge | bar with round towers, ball in the middle of the rear face on a boss with triangles | the same, with square towers |
 | bridge joint | brass sleeve 4.8 × 3.2 × 4.0, washers M3, M3 × 16 from above, locknut below | the same parts |
-| position of the bridge | 1 mm above the centre driveshaft | 7 mm under it, so the steering stays below the driveline |
-| posts | turned aluminium, hexagon, threads at both ends | square foot, one screw through the whole post |
+| position of the bridge | 1 mm above the centre driveshaft | 3.4 mm above it; the ball cup of the servo link 2 mm |
+| posts | turned aluminium, hexagon, threads at both ends | square columns, one screw through the whole post |
 | servo | Savöx SC-1252MG+ across the car, shaft forward, clamp horn up, no servo saver | the same |
 | servo mount | floating: top plate on a fixed and a hanging post | two fixed blocks: one part twice, two screws from below |
-| ball on the steering arm | on top of the arm | below the arm |
+| ball on the steering arm | on top of the arm | the same |
 
 **Parts** (`cad/front_bulkhead/`)
 
@@ -212,7 +214,7 @@ adjusted to this build.
 | step/upper_wishbone.step (×2) | upper wishbone | MJF PA12 | 57 × 44 × 12 | 12 g |
 | step/steering_knuckle_R.step, _L.step | steering knuckle, right and mirrored left | MJF PA12 | 27 × 54 × 82 | 21 g |
 | step/retainer_cap.step (×4) | retainer cap for a pivot ball | MJF PA12 | 4 × 24 × 24 | 2 g |
-| step/steering_post.step (×2) | steering post | MJF PA12 or metal print | 17 × 17 × 16 | 3 g |
+| step/steering_post.step (×2) | steering post | MJF PA12 or metal print | 15 × 15 × 41 | 7 g |
 | step/bell_crank.step (×2) | bell crank | MJF PA12 | 22 × 58 × 8.5 | 6 g |
 | step/steering_bridge.step | steering bridge | MJF PA12 | 92 × 14 × 6.3 | 4 g |
 | step/servo_mount.step (×2) | servo mount | MJF PA12 | 8 × 16 × 21 | 2 g |
@@ -244,7 +246,7 @@ Derived from that (10 mm ride height assumed):
 | caster / kingpin inclination / scrub radius | 15° / 0° / 32.5 mm |
 | steering knuckle | plate 12 mm thick, 24 mm wide, 79 mm long, tilted back by 15° |
 | wheel axle | 40 mm above the plate underside; the diff axis is at 38 mm, so the driveshaft is almost level |
-| tie rods | 25 mm above the plate underside, level at ride height |
+| tie rods | 49 mm above the plate underside, level at ride height |
 
 **Bought parts this sketch assumes**
 
@@ -261,13 +263,13 @@ Derived from that (10 mm ride height assumed):
 | pivot ball Ø14 (ARRMA AR330197) | 4 | screwed into the wishbone tips |
 | servo Savöx SC-1252MG+ with aluminium clamp horn 25T | 1 | as in the other car |
 | bearing 10 × 15 × 4 (6700) | 4 | two in each bell crank |
-| M3 × 25 countersunk with washer and locknut | 2 | chassis plate + steering post |
+| M3 × 50 countersunk with washer and locknut | 2 | chassis plate + steering post |
 | brass spacer sleeve 4.8 × 3.2 × 4.0 | 2 | joints of the bridge, as in the other car |
 | washer M3 DIN 125 (7 × 0.5) | 6 | three per joint of the bridge |
 | M3 × 16 button head with locknut | 2 | joints of the bridge |
 | M3 × 10 countersunk | 2 | chassis plate → servo mounts |
 | M3 × 8 | 4 | servo → servo mounts |
-| tie rod (turnbuckle) with two ball cups, 64.5 mm between the balls | 2 | |
+| tie rod (turnbuckle) with two ball cups, 64.3 mm between the balls | 2 | |
 | servo link with two ball cups, 48 mm between the balls | 1 | |
 | ball M3, 5.8 mm | 6 | 2 on the steering arms, 2 on the bell cranks, 1 on the bridge, 1 on the servo horn |
 
@@ -299,19 +301,19 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
   full droop) and the bores for the studs allow 20°.
 - **What limits the steering now:** at ride height the wheel can turn 37.5° one way and 42.5° the other way
   before something touches. The driveshaft joint is not checked; it is a placeholder.
-- **The servo needs different angles for left and right:** 24.6° for full lock to the left, 29.6° to the right,
-  because the servo link is inclined by 24° (22.9° in the other car). Set the end points in the transmitter.
-- **Ackermann rises toward full lock:** 95 % at small angles, 107 % at 19° of the inner wheel, 131 % at full lock.
+- **The servo needs slightly different angles for left and right:** 27.9° for full lock to the left, 25.5° to the
+  right, because the servo link is inclined by 6°. Set the end points in the transmitter.
+- **Ackermann rises toward full lock:** 88 % at small angles, 100 % at 19° of the inner wheel, 124 % at full lock.
 - **How the ball is held:** toward the wishbone the socket is closed all round the bore. The bore is 9 mm wide
   and 8 mm tall at the ball centre, the ball is 14 mm. Above and below the bore the socket overlaps the ball by
   about 1.5 mm, at the sides by 0.5 mm. That needs a test print or a metal knuckle.
-- **The steering posts carry the steering forces in bending.** A 10 mm PA12 pin with the M3 screw through it is
-  enough on paper; a metal post is the safe choice.
+- **The steering posts are tall,** 32 mm from the chassis plate to the bell crank. That is why they are square
+  columns of 15 mm and not round pins: in PA12 a 10 mm pin of that length would bend too much. A metal post could
+  be slimmer.
 - **The servo is the one of your 1:10 car.** It has 7 kg·cm. This car is bigger and has 100 mm tyres; a stronger
   servo of the same low-profile size fits the same mounts.
-- **Tight spots of the steering:** the servo link passes 2.9 mm under the centre driveshaft at full lock to the
-  left (the driveshaft is drawn 7.5 mm thick), the tie rods 2.6 mm above the lower wishbone at full droop and
-  full lock.
+- **Tight spots of the steering:** the ball cup of the servo link passes 2.0 mm above the centre driveshaft, the
+  bridge 3.4 mm (the driveshaft is drawn 7.5 mm thick). The tie rods come within 6.9 mm of the rim.
 - **The ear positions of the servo are assumed** (as in the other car). Check them before printing the mounts.
 - **No servo saver,** as in the other car. A hit on a front wheel goes into the servo gears.
 - The bottom of the knuckle is 3.5 mm below the underside of the chassis plate (6.5 mm above the ground).
