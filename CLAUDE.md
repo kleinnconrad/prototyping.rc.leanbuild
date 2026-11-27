@@ -12,7 +12,8 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 
 ## Scope: one part at a time
 Conrad wants to go step by step. Done so far: the front bulkhead with wishbones and steering knuckles; the centre
-section (spool housing + motor mount). Do not design the rest of the car until asked.
+section (spool housing + motor mount); the rear section (diff housing, wishbones, hub carriers, shocks).
+Do not design the rest of the car (connection of the modules, body, wing, electronics) until asked.
 
 ## Front bulkhead – Conrad's requirements
 - Rectangular shape throughout: rectangular diff housing, rectangular ears, rectangular openings.
@@ -49,19 +50,33 @@ section (spool housing + motor mount). Do not design the rest of the car until a
 - The motor must slide as far as possible, for as many gearing options as possible: the slot length is derived
   from the housing (`PINION_T`, currently 23T–60T), never set by hand. Motor screws are M3, heads sunk into the plate.
 
+## Rear section – what applies
+- Conrad's requirements: diff housing, shocks, upper and lower wishbone, hub carrier. The hub carrier hangs on
+  hinge pins, no pivot balls: the rear wheels do not steer.
+- It is the front bulkhead turned by 180 deg: the SAME diff housing, bearing caps, top brace, hinge pins and shock
+  layout (`build_rear.py` builds in front coordinates and turns everything at the end). Pinion forward, shocks on
+  the rear face. Do not fork these parts for the rear.
+- Hub carrier (`scripts/hub_carrier.py`): rectangular plate with four ears like the housing ears, so the outer
+  hinge pins are the same pin as the lower pin of the housing. Same part left and right.
+- Rear wishbones: rectangles with a hinge barrel at each end; the lower one keeps the shock lug at `SHOCK_RUN`.
+- All hinge axes parallel, equal wishbones: toe and camber are fixed at 0 deg (no toe link). Conrad has not asked
+  for toe-in or camber yet.
+
 ## Repository layout
-- `cad/` – CAD files only, one folder per module (`cad/front_bulkhead/`, `cad/centre_section/`): `step/` (STEP per
+- `cad/` – CAD files only, one folder per module (`cad/front_bulkhead/`, `cad/centre_section/`, `cad/rear_section/`): `step/` (STEP per
   part + assembly), `dxf/` (carbon cutting outlines), `parts.json` (part list, masses, check results).
 - `scripts/` – all Python code (below). `renders/` – images. `docs/` – donor part list.
 
 ## Code (`scripts/`)
 - `scripts/params.py` – every dimension, with its source. ARRMA values are placeholders until the roller is measured.
 - `scripts/bulkhead.py` – diff housing, bearing cap, top brace, chassis plate section (CadQuery, exact solids).
-- `scripts/wishbones.py` – lower and upper wishbone. `scripts/knuckle.py` – steering knuckle and retainer cap.
+- `scripts/wishbones.py` – lower and upper wishbone, front and rear. `scripts/knuckle.py` – steering knuckle and
+  retainer cap. `scripts/hub_carrier.py` – rear hub carrier.
 - `scripts/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.
 - `scripts/centre.py` – centre section: spool housing with motor plate, top brace, plate section, its context parts.
 - `scripts/cqkit.py` – small CadQuery helpers. `scripts/build.py` – front bulkhead: export + checks.
-  `scripts/build_centre.py` – the same for the centre section. `scripts/render.py` – Cycles renders (bpy).
+  `scripts/build_centre.py` – the same for the centre section, `scripts/build_rear.py` for the rear section.
+  `scripts/render.py` – Cycles renders (bpy).
 - Coordinates: X right, Y forward, Z up. Origin = diff centre in X/Y, z = 0 = underside of the chassis plate.
 
 ```bash
@@ -70,6 +85,8 @@ python3 scripts/build.py out                                        # ~5 min; mu
 python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
 python3 scripts/build_centre.py out_centre                          # centre section, ~1 min
 python3 scripts/render.py out_centre/stl out_centre/c.png centre    # views: centre centrerear centretop centrehousing centreexploded
+python3 scripts/build_rear.py out_rear                              # rear section, ~1 min (travel checks, no steering)
+python3 scripts/render.py out_rear/stl out_rear/r.png rearhero      # views: rearhero rearfront reartop rearback rearwheels rearcarrier rearcarrierin rearexploded
 ```
 After a geometry change: rebuild, check the output, look at a render, then copy STEP/DXF to
 `cad/<module>/` and renders to `renders/<module>/`.

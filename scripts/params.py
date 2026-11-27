@@ -101,7 +101,6 @@ KN_FLANK = 4.0                         # ... and reaches its full width this far
 SLOT_TRAVEL = 12.0                     # the stud grooves of the sockets allow this much wishbone angle (deg)
 GROOVE_FLARE = 20.0                    # the grooves open toward the wishbone at this angle (deg)
 SLOT_PLAY = 0.7                        # clearance around the neck of the pivot ball
-SLOT_PLAY = 0.7                        # clearance around the neck of the pivot ball
 
 # ---------------------------------------------------------------- wishbones
 ARM_T = 8.0                            # plate thickness of the wishbones
@@ -125,6 +124,20 @@ Z_TOP = Z_UP + 7.0                     # top of housing and ears = underside of 
 TRAVEL_BUMP = RIDE_H                   # compression: until the chassis plate touches the ground
 _v = Z_UP - Z_LO                       # droop: until the shock is fully extended
 TRAVEL_DROOP = (KP_X - HINGE_X) * (DONOR_SHOCK_L ** 2 - SHOCK_RUN ** 2 - _v ** 2) / (2 * _v * SHOCK_RUN)
+
+# ---------------------------------------------------------------- rear section
+# The rear section is the front one turned by 180 deg: the same diff housing, bearing caps, top brace and hinge
+# pins, pinion toward the centre of the car, shocks on the rear face. Same track width and wheels as at the front
+# (the Limitless runs the same 100 x 43 tyre on all four corners). The rear wheels do not steer: the hub carrier
+# hangs on two more hinge pins instead of pivot balls, between ears like the ones of the housing.
+HC_T = 6.0                             # plate of the hub carrier
+HC_EAR = 6.5                           # the ears reach this far around the hinge pin (4.5 mm of material)
+HC_X1 = WHEEL_IN_X - 1.5               # wheel side of the plate: 1.5 mm to the tyre, as the caps of the knuckle
+HC_X0 = HC_X1 - HC_T                   # inboard face of the plate
+RP_X = HC_X0 - 1.0 - BOSS_R            # outer hinge pins: the barrel of the wishbone clears the plate by 1 mm
+REAR_ARM_L = RP_X - HINGE_X            # rear wishbones, hinge pin -> hinge pin                    59.75
+HC_TRI = 8.0                           # stabilising triangle at the foot of each ear
+REAR_TRAVEL_DROOP = TRAVEL_DROOP * REAR_ARM_L / (KP_X - HINGE_X)     # same shock, slightly shorter arm
 
 # ---------------------------------------------------------------- top brace + chassis plate (section)
 BRACE_WIN = (CAV_X - 2.0, CAV_Y - 4.0) # half size of the opening over the diff

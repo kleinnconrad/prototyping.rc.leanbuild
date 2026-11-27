@@ -2,7 +2,9 @@
 
 usage: python3 scripts/render.py <stl_dir> <out.png> <view> [WxH] [samples]
 views: hero, rear, top, front, wheels, knuckle, detail, exploded; steer, steertop (use out/stl_steer);
-       centre, centrerear, centretop, centrehousing, centreexploded (use the STLs of build_centre.py)
+       centre, centrerear, centretop, centrehousing, centreexploded (use the STLs of build_centre.py);
+       rearhero, rearfront, reartop, rearback, rearwheels, rearcarrier, rearcarrierin, rearexploded
+       (use the STLs of build_rear.py; out_rear/stl_bump and stl_droop hold the left wheel at the travel limits)
 """
 import sys, math, os, glob
 import bpy
@@ -80,6 +82,17 @@ VIEWS = {
     "centrehousing":  (lambda g, n: n in ("centre_housing", "centre_plate", "bearing_cap_F", "bearing_cap_B", "spool",
                                           "spool_bearings"), (-230, -260, 260), (-20, 0, 42), 50),
     "centreexploded": (lambda g, n: n != "dogbones", (-500, 660, 560), (-25, 45, 125), 50),
+    # rear section (use the STLs of scripts/build_rear.py): pinion toward +y, shocks on the rear face
+    "rearhero":      (NO_WHEELS, (300, -400, 290), (0, -5, 40), 50),
+    "rearfront":     (NO_WHEELS, (-320, 400, 270), (0, 0, 40), 50),
+    "reartop":       (NO_WHEELS, (0, 0, 600), (0, 0, 0), 0),
+    "rearback":      (NO_WHEELS, (0, -600, 45), (0, 0, 45), 0),
+    "rearwheels":    (None, (330, -560, 260), (0, -10, 40), 50),
+    "rearcarrier":   (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_R"), (-330, -200, 150), (-88, 0, 42), 50),
+    "rearcarrierin": (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_R") and n not in ("diff_housing", "top_brace",
+                      "diff", "bearings", "screws", "bearing_cap_L", "bearing_cap_R"), (40, -210, 170), (-88, 0, 42), 50),
+    "rearexploded":  (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "screws") or n.startswith(("pins", "outer_pins", "shock_ball")),
+                      (520, -690, 520), (0, 0, 130), 50),
     "detail":   (lambda g, n: n in ("diff_housing", "chassis_plate", "bearing_cap_R", "bearing_cap_L", "diff", "bearings"),
                  (150, -85, 150), (20, 0, 52), 60),
     "exploded": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "screws") or n.startswith(("pivot_ball", "pins", "shock_ball")),
@@ -97,13 +110,14 @@ def lift(group, name):
             "centre_plate": 0, "centre_housing": 35, "spool": 95, "spool_bearings": 95, "bearing_cap_F": 150,
             "bearing_cap_B": 150, "centre_top_brace": 200, "centre_screws": 235, "motor": 35, "motor_pinion": 35,
             "motor_bolts": 35,
+            "hub_carrier_R": 35, "hub_carrier_L": 35, "outer_pins_R": 35, "outer_pins_L": 35,
             "pins_R": 35, "pins_L": 35, "shock_ball_screw_R": 35, "shock_ball_screw_L": 35}.get(name, 0)
 
 
 def shift(group, name):
     """x offset in the exploded view: wishbones and knuckles pulled off sideways"""
     d = {"lower_wishbone": 35, "upper_wishbone": 35, "pivot_ball_lo": 35, "pivot_ball_up": 35, "shock_ball_screw": 35, "knuckle": 75,
-         "retainer_caps": 105}.get(name[:-2], 0)
+         "retainer_caps": 105, "hub_carrier": 75, "outer_pins": 75}.get(name[:-2], 0)
     return d if name.endswith("_R") else -d
 
 
@@ -116,7 +130,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.stl"))):
     ob = bpy.context.selected_objects[0]
     ob.name = name
     ob.scale = (S, S, S)
-    if VIEW in ("exploded", "centreexploded"):
+    if VIEW in ("exploded", "centreexploded", "rearexploded"):
         ob.location.z = lift(group, name) * S
         ob.location.x = shift(group, name) * S
         ob.location.y = {"motor": 70, "motor_pinion": -45, "motor_bolts": -75}.get(name, 0) * S
@@ -127,7 +141,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.stl"))):
     except Exception:
         bpy.ops.object.shade_flat()
 
-ground_z = -10.0 if VIEW == "wheels" else 0.0      # with wheels: the car stands on its tyres
+ground_z = -10.0 if VIEW in ("wheels", "rearwheels") else 0.0      # with wheels: the car stands on its tyres
 bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, ground_z * S - 0.0005))
 bpy.context.object.data.materials.append(mat("ground", (0.80, 0.81, 0.82), rough=0.9))
 
@@ -169,11 +183,11 @@ if lens:
     cd.lens = lens
 else:
     cd.type = "ORTHO"
-    cd.ortho_scale = 3.2 if VIEW == "top" else (2.2 if VIEW == "steertop" else 3.0)
+    cd.ortho_scale = 3.2 if VIEW in ("top", "reartop") else (2.2 if VIEW == "steertop" else 3.0)
 c = cam.constraints.new("TRACK_TO")
 c.target = tgt
 c.track_axis, c.up_axis = "TRACK_NEGATIVE_Z", "UP_Y"
-if VIEW in ("top", "steertop", "centretop"):
+if VIEW in ("top", "steertop", "centretop", "reartop"):
     cam.constraints.remove(c)
     cam.rotation_euler = (0, 0, 0)                          # front of the car at the top of the image
 scn.camera = cam

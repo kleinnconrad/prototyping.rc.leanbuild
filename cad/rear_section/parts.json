@@ -1,0 +1,174 @@
+{
+ "parts": [
+  {
+   "part": "diff_housing",
+   "qty": 1,
+   "process": "MJF PA12 - same part as on the front bulkhead",
+   "volume_cm3": 175.9,
+   "mass_g": 178,
+   "size_mm": [
+    92,
+    65,
+    78
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 4,
+    "straight_short": 44,
+    "round": 25
+   }
+  },
+  {
+   "part": "bearing_cap",
+   "qty": 2,
+   "process": "MJF PA12 - same part as on the front bulkhead",
+   "volume_cm3": 9.8,
+   "mass_g": 10,
+   "size_mm": [
+    7,
+    38,
+    44
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 2,
+    "straight_short": 8,
+    "round": 8
+   }
+  },
+  {
+   "part": "rear_lower_wishbone",
+   "qty": 2,
+   "process": "MJF PA12",
+   "volume_cm3": 18.8,
+   "mass_g": 19,
+   "size_mm": [
+    71,
+    59,
+    11
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 8
+   }
+  },
+  {
+   "part": "rear_upper_wishbone",
+   "qty": 2,
+   "process": "MJF PA12",
+   "volume_cm3": 17.4,
+   "mass_g": 18,
+   "size_mm": [
+    71,
+    44,
+    11
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 4
+   }
+  },
+  {
+   "part": "hub_carrier",
+   "qty": 2,
+   "process": "MJF PA12 (or metal print)",
+   "volume_cm3": 36.5,
+   "mass_g": 37,
+   "size_mm": [
+    30,
+    60,
+    77
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 4,
+    "round": 4
+   }
+  },
+  {
+   "part": "top_brace",
+   "qty": 1,
+   "process": "3 mm carbon plate, 2D cut - same part as on the front bulkhead",
+   "volume_cm3": 10.7,
+   "mass_g": 17,
+   "size_mm": [
+    92,
+    60,
+    3
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 0
+   }
+  },
+  {
+   "part": "chassis_plate",
+   "qty": 1,
+   "process": "4 mm carbon plate, 2D cut (rear section only)",
+   "volume_cm3": 43.0,
+   "mass_g": 67,
+   "size_mm": [
+    92,
+    118,
+    4
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 0
+   }
+  }
+ ],
+ "upper_pin_z": 75,
+ "top_z": 82.0,
+ "outer_pin_x": 98.0,
+ "arm_hinge_to_hinge": 59.75,
+ "gaps_mm": {
+  "ride height": {
+   "hub_carrier - lower_wishbone": 0.2,
+   "hub_carrier - upper_wishbone": 0.2,
+   "hub_carrier - tyre": 1.5,
+   "hub_carrier - shock_spring": 11.9,
+   "hub_carrier - driveshaft": 5.1,
+   "outer_pins - shock_rod": 7.7,
+   "tyre - lower_wishbone": 10.2,
+   "tyre - upper_wishbone": 8.6
+  },
+  "full compression": {
+   "hub_carrier - lower_wishbone": 0.2,
+   "hub_carrier - upper_wishbone": 0.2,
+   "hub_carrier - tyre": 1.5,
+   "hub_carrier - shock_spring": 11.0,
+   "hub_carrier - driveshaft": 5.1,
+   "outer_pins - shock_rod": 7.8,
+   "tyre - lower_wishbone": 10.1,
+   "tyre - upper_wishbone": 8.6
+  },
+  "full droop": {
+   "hub_carrier - lower_wishbone": 0.2,
+   "hub_carrier - upper_wishbone": 0.2,
+   "hub_carrier - tyre": 1.5,
+   "hub_carrier - shock_spring": 13.3,
+   "hub_carrier - driveshaft": 5.1,
+   "outer_pins - shock_rod": 7.8,
+   "tyre - lower_wishbone": 10.4,
+   "tyre - upper_wishbone": 8.6
+  }
+ },
+ "travel_checked_mm": [
+  10.0,
+  -14.7
+ ],
+ "driveshaft_length_change_mm": {
+  "full compression": 0.1,
+  "full droop": -0.77
+ }
+}

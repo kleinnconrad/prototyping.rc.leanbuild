@@ -1,8 +1,9 @@
 # prototyping.rc.leanbuild
 
 A 1:7 on-road RC speedrun car, designed from scratch in code-CAD on top of an ARRMA Limitless V2 roller
-(diffs, centre spool, driveshafts, cup joints, shocks, hex hubs). Two modules so far: **the front bulkhead with its
-wishbones and steering knuckles**, and **the centre section with spool housing and motor mount**.
+(diffs, centre spool, driveshafts, cup joints, shocks, hex hubs). Three modules so far: **the front bulkhead with its
+wishbones and steering knuckles**, **the centre section with spool housing and motor mount**, and **the rear
+section with diff housing, wishbones and hub carriers**.
 
 ![front bulkhead](renders/front_bulkhead/1_assembly.png)
 
@@ -228,6 +229,84 @@ Checks run by `scripts/build_centre.py`: every part is one valid solid; the shar
 overlap between any two parts with the motor at the smallest, the 1 : 1 and the largest pinion.
 
 
+## Rear section: diff housing, wishbones, hub carrier, shocks – first sketch
+
+![rear section](renders/rear_section/1_assembly.png)
+
+| | |
+|---|---|
+| ![](renders/rear_section/2_with_wheels.png) | ![](renders/rear_section/3_exploded.png) |
+| ![](renders/rear_section/4_hub_carrier.png) | ![](renders/rear_section/5_hub_carrier_wheel_side.png) |
+| ![](renders/rear_section/6_top.png) | ![](renders/rear_section/7_from_behind.png) |
+| ![](renders/rear_section/8_full_compression.png) | ![](renders/rear_section/9_full_droop.png) |
+
+Diff, driveshafts, axles, pins, shocks and wheels are context only. In the last two images the left wheel is at
+the end of its travel.
+
+**How it works** – the front bulkhead turned by 180°, with a hub carrier instead of the steering knuckle
+- **Same parts as at the front:** diff housing, bearing caps, top brace, hinge pins and shocks. The housing
+  stands the other way round: the pinion points forward to the centre section, the shocks sit on the rear face.
+  That also puts the ring gear on the other side, which is what a rear diff on the same centre shaft needs.
+- **Hub carrier** (MJF PA12 or metal print): a rectangular plate inboard of the wheel, as wide as the diff
+  housing, with a square block for the two wheel bearings on the wheel side. On its inboard side it has four
+  rectangular ears like the ears of the housing, two at the bottom and two at the top, each with a stabilising
+  triangle at its foot. The same part fits left and right.
+- **Hinge pins instead of pivot balls:** the outer end of each wishbone is a second hinge barrel that sits between
+  two ears of the carrier. The pin is the same one as the lower pin in the housing: 4 mm, head at one end, M3
+  thread with shoulder and locknut at the other. One rear corner needs three of them plus the prolonged upper pin.
+- **No toe link:** all four hinge axes of one side are parallel. The wishbones are equally long and parallel, so
+  the carrier moves up and down without tilting or turning. Toe and camber are 0° and stay 0° over the travel.
+- **Rear wishbones** (MJF PA12): plain rectangles of 8 mm with a hinge barrel at each end and two triangular
+  windows. The lower one has the shock lug of the front wishbone, at the same distance from the housing, so the
+  shock works exactly as at the front. Each is the same part left and right.
+- **Shocks:** as at the front. Upper ball head on the prolonged upper hinge pin, lower ball head screw in the lug
+  of the lower wishbone.
+- **Track and wheels** as at the front: 310 mm over the tyres, same tyre, same axle and hex position.
+
+**Parts** (`cad/rear_section/`)
+
+| file | part | material | size | mass |
+|---|---|---|---|---|
+| step/diff_housing.step | diff housing – same part as at the front | MJF PA12 | 92 × 65 × 78 | 178 g |
+| step/bearing_cap.step (×2) | bearing cap – same part as at the front | MJF PA12 | 7 × 38 × 44 | 10 g |
+| step/rear_lower_wishbone.step (×2) | rear lower wishbone with shock lug | MJF PA12 | 71 × 59 × 11 | 19 g |
+| step/rear_upper_wishbone.step (×2) | rear upper wishbone | MJF PA12 | 71 × 44 × 11 | 18 g |
+| step/hub_carrier.step (×2) | hub carrier | MJF PA12 or metal print | 30 × 60 × 77 | 37 g |
+| step/top_brace.step, dxf/top_brace.dxf | top brace – same part as at the front | 3 mm carbon | 92 × 60 | 17 g |
+| step/chassis_plate.step | chassis plate, rear section only (outline is a placeholder) | 4 mm carbon | – | – |
+
+`step/rear_section_assembly.step` holds the assembly as it sits in the car (pinion forward).
+
+**Dimensions**
+
+| | value | source |
+|---|---|---|
+| outer hinge pins | 98 mm from the centre, at the heights of the inner pins (11 and 75 mm) | the carrier plate ends 1.5 mm before the tyre |
+| rear wishbones | 59.75 mm from hinge pin to hinge pin | from the two pin positions |
+| hub carrier plate | 6 mm thick, 60 mm wide, 77 mm tall | as wide as the housing: the same pin fits |
+| wheel travel | +10 mm compression, −14.7 mm droop | chassis plate on the ground / shock fully extended |
+| driveshaft | changes its length by +0.1 / −0.8 mm over the travel | to be taken up by the joint cups |
+
+**What you should know about this sketch**
+- **No toe-in.** Speedrun cars often run 2–3° of rear toe-in for stability. Here the toe is fixed at 0° by the
+  hinge pins. Toe-in is possible without a new mechanism: the axle bore in the carrier is set at an angle. The
+  left and the right carrier are then two different (mirrored) parts.
+- **Camber is fixed at 0°** as well, for the same reason. At the front it is set by the pivot balls.
+- **The hub carrier is a solid plate** and weighs 37 g, more than the front knuckle (23 g). Windows above and below
+  the bearing block would save some of that.
+- **Rear axle and driveshaft are assumed to be the same as at the front.** If the rear CVDs of the roller have
+  another length, the outer pins move and the wishbones change their length.
+- **Small play:** the wishbones have 0.2 mm of play between the ears, at both ends.
+- **Sharp edges left on the new parts:** the shoulders of the bearing seats, four 0.9 mm edges where the
+  triangles around the bearing block meet, and the mouths of the pin holes at the cut corners of the barrels.
+- Not designed yet: the connection to the centre section (chassis plate and top brace are separate sections so
+  far), a wing mount.
+
+Checks run by `scripts/build_rear.py`: every part is one valid solid; the sharp edges left are counted; no overlap
+between any two parts at ride height, at full compression and at full droop, with shock and driveshaft following
+the wheel. It also prints the smallest gaps around the hub carrier.
+
+
 ## Working on it
 Layout: `cad/` holds the CAD files (STEP, DXF, part list), `scripts/` the Python code that generates them,
 `renders/` the images, `docs/` the donor part list.
@@ -236,6 +315,7 @@ Layout: `cad/` holds the CAD files (STEP, DXF, part list), `scripts/` the Python
 pip install -r requirements.txt
 python3 scripts/build.py out                                        # front bulkhead: STEP, DXF, STL + checks
 python3 scripts/build_centre.py out_centre                          # centre section
+python3 scripts/build_rear.py out_rear                              # rear section
 python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
 ```
 All dimensions are in `scripts/params.py`. See [CLAUDE.md](CLAUDE.md) and [docs/donor_parts.md](docs/donor_parts.md).

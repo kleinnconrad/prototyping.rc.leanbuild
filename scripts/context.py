@@ -85,21 +85,32 @@ def _nut(y, x, z, af=5.5, h=2.4):
     return wp(cq.Workplane("XZ").polygon(6, af / math.cos(math.pi / 6)).extrude(-h).val()).translate((x, y, z))
 
 
+def hinge_pin(x, z):
+    """plain hinge pin: 4 mm, head at the rear ear, M3 thread with locknut on the front end"""
+    oy, r, rt = P.OUT_Y, P.PIN_D / 2 - 0.02, P.PIN_THREAD / 2
+    hd, hh = P.PIN_HEAD
+    return union(cyl("y", (x, z), hd / 2, -oy - hh, -oy),
+                 cyl("y", (x, z), r, -oy, oy + 0.3),
+                 cyl("y", (x, z), rt, oy + 0.3, oy + 5.3),
+                 _nut(oy + 0.3, x, z, h=4.0))
+
+
 def pins():
     """hinge pins (x > 0 side): 4 mm, head at the rear ear, M3 thread on the front end.
     lower pin: M3 locknut on the thread. upper pin: prolonged to the shock, the ball head is screwed on."""
     oy, r, rt = P.OUT_Y, P.PIN_D / 2 - 0.02, P.PIN_THREAD / 2
     hd, hh = P.PIN_HEAD
     yb = P.SHOCK_Y - P.SHOCK_BALL_D / 2 - 0.2                  # shoulder of the upper pin = seat of the ball head
-    lo = union(cyl("y", (P.HINGE_X, P.Z_LO), hd / 2, -oy - hh, -oy),
-               cyl("y", (P.HINGE_X, P.Z_LO), r, -oy, oy + 0.3),
-               cyl("y", (P.HINGE_X, P.Z_LO), rt, oy + 0.3, oy + 5.3),
-               _nut(oy + 0.3, P.HINGE_X, P.Z_LO, h=4.0))
     up = union(cyl("y", (P.HINGE_X, P.Z_UP), hd / 2, -oy - hh, -oy),
                cyl("y", (P.HINGE_X, P.Z_UP), r, -oy, yb),
                cyl("y", (P.HINGE_X, P.Z_UP), rt, yb, P.SHOCK_Y + 1),
                sphere((P.HINGE_X, P.SHOCK_Y, P.Z_UP), P.SHOCK_BALL_D / 2))
-    return lo.union(up)
+    return hinge_pin(P.HINGE_X, P.Z_LO).union(up)
+
+
+def outer_pins():
+    """rear section: the two hinge pins of the hub carrier (x > 0 side) - the same pin as the lower one in the housing"""
+    return hinge_pin(P.RP_X, P.Z_LO).union(hinge_pin(P.RP_X, P.Z_UP))
 
 
 def shock_ball_screw():

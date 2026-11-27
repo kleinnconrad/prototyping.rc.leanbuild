@@ -40,7 +40,7 @@
    "part": "lower_wishbone",
    "qty": 2,
    "process": "MJF PA12",
-   "volume_cm3": 19.4,
+   "volume_cm3": 19.3,
    "mass_g": 20,
    "size_mm": [
     57,
@@ -51,7 +51,7 @@
    "sharp_edges": {
     "straight_over_2mm": 4,
     "straight_short": 28,
-    "round": 11
+    "round": 13
    }
   },
   {
@@ -69,14 +69,14 @@
    "sharp_edges": {
     "straight_over_2mm": 0,
     "straight_short": 20,
-    "round": 1
+    "round": 3
    }
   },
   {
    "part": "steering_knuckle_R",
    "qty": 1,
    "process": "MJF PA12 (or metal print)",
-   "volume_cm3": 23.1,
+   "volume_cm3": 22.8,
    "mass_g": 23,
    "size_mm": [
     27,
@@ -94,7 +94,7 @@
    "part": "steering_knuckle_L",
    "qty": 1,
    "process": "MJF PA12 (or metal print), mirrored",
-   "volume_cm3": 23.1,
+   "volume_cm3": 22.8,
    "mass_g": 23,
    "size_mm": [
     27,
