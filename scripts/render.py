@@ -1,6 +1,6 @@
 """Cycles renders of the front bulkhead (uses Blender as a Python module: pip install bpy).
 
-usage: python3 cad/render.py <stl_dir> <out.png> <view> [WxH] [samples]
+usage: python3 scripts/render.py <stl_dir> <out.png> <view> [WxH] [samples]
 views: hero, rear, top, front, wheels, knuckle, detail, exploded; steer, steertop (use out/stl_steer)
 """
 import sys, math, os, glob

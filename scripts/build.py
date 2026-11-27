@@ -1,7 +1,7 @@
 """Build the front bulkhead: STEP for every designed part, DXF for the top brace, STLs for rendering,
 part list and checks (valid single solids, no interference with the donor / context parts).
 
-usage: python3 cad/build.py [outdir]
+usage: python3 scripts/build.py [outdir]
 """
 import sys, os, json, itertools, math
 import cadquery as cq

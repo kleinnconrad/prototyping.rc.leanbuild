@@ -24,9 +24,9 @@ of the car until asked.
 - Housing walls thick enough for M3 screws; the housing is fixed with M3 countersunk screws from below the chassis plate.
 - Hinge pins are 4 mm and must be secured (current solution: head at the rear, M3 thread with shoulder at the front).
 - Wishbones follow the same design idea: rectangular and triangular shapes. Their dimensions are estimated from
-  the ARRMA Limitless arms, track width and wheel size (derivation in `cad/params.py` and the README).
+  the ARRMA Limitless arms, track width and wheel size (derivation in `scripts/params.py` and the README).
 - Diff dimensions: the Carten T410R diff measured in Conrad's repo `kleinnconrad/prototyping.rc.speedrun`
-  (`cad/speedrun_parts/bulkhead/bulkhead_lower_parameters.json`), scaled by 1.25 (`DIFF_SCALE` in `cad/params.py`).
+  (`cad/speedrun_parts/bulkhead/bulkhead_lower_parameters.json`), scaled by 1.25 (`DIFF_SCALE` in `scripts/params.py`).
 - CVD driveshafts are 3 mm in diameter.
 - Steering knuckle like the ARRMA pivot ball upright (Conrad's reference photo): a tall plate with the axle in the
   middle and a socket at each end; the pivot balls are screwed horizontally into the wishbone tips and held in the
@@ -35,24 +35,29 @@ of the car until asked.
   compressed (`TRAVEL_BUMP`) and fully extended (`TRAVEL_DROOP`). The build checks all of these.
   Do not close the stud grooves of the sockets or widen the inboard face of the plate without re-checking.
 - Every sharp edge gets a chamfer, every sharp (inside) corner gets a stabilising triangle. Build parts from
-  chamfered blocks (`chbox`) and add `tri_prism` gussets (`cad/cqkit.py`); the build prints the sharp edges left.
+  chamfered blocks (`chbox`) and add `tri_prism` gussets (`scripts/cqkit.py`); the build prints the sharp edges left.
 - Top brace and chassis plate in carbon, everything else MJF PA12.
 
-## Code
-- `cad/params.py` – every dimension, with its source. ARRMA values are placeholders until the roller is measured.
-- `cad/bulkhead.py` – diff housing, bearing cap, top brace, chassis plate section (CadQuery, exact solids).
-- `cad/wishbones.py` – lower and upper wishbone. `cad/knuckle.py` – steering knuckle and retainer cap.
-- `cad/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.
-- `cad/cqkit.py` – small CadQuery helpers. `cad/build.py` – export + checks. `cad/render.py` – Cycles renders (bpy).
+## Repository layout
+- `cad/` – CAD files only: `cad/front_bulkhead/step/` (STEP per part + assembly), `cad/front_bulkhead/dxf/`
+  (carbon cutting outlines), `cad/front_bulkhead/parts.json` (part list, masses, check results).
+- `scripts/` – all Python code (below). `renders/` – images. `docs/` – donor part list.
+
+## Code (`scripts/`)
+- `scripts/params.py` – every dimension, with its source. ARRMA values are placeholders until the roller is measured.
+- `scripts/bulkhead.py` – diff housing, bearing cap, top brace, chassis plate section (CadQuery, exact solids).
+- `scripts/wishbones.py` – lower and upper wishbone. `scripts/knuckle.py` – steering knuckle and retainer cap.
+- `scripts/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.
+- `scripts/cqkit.py` – small CadQuery helpers. `scripts/build.py` – export + checks. `scripts/render.py` – Cycles renders (bpy).
 - Coordinates: X right, Y forward, Z up. Origin = diff centre in X/Y, z = 0 = underside of the chassis plate.
 
 ```bash
 pip install -r requirements.txt
-python3 cad/build.py out                                        # ~5 min; must end with ALL CHECKS PASSED (incl. steering lock)
-python3 cad/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
+python3 scripts/build.py out                                        # ~5 min; must end with ALL CHECKS PASSED (incl. steering lock)
+python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
 ```
 After a geometry change: rebuild, check the output, look at a render, then copy STEP/DXF to
-`models/front_bulkhead/` and renders to `renders/front_bulkhead/`.
+`cad/front_bulkhead/` and renders to `renders/front_bulkhead/`.
 
 ## History
 Two earlier attempts were rejected and removed: the front-section designs v0.1–v0.3, and a whole-car concept.
