@@ -127,33 +127,33 @@
    }
   },
   {
-   "part": "top_brace",
+   "part": "servo_mount",
    "qty": 1,
-   "process": "3 mm carbon plate, 2D cut",
-   "volume_cm3": 10.7,
-   "mass_g": 17,
+   "process": "MJF PA12",
+   "volume_cm3": 8.9,
+   "mass_g": 9,
    "size_mm": [
-    92,
-    60,
-    3
+    30,
+    59,
+    12
    ],
    "valid_single_solid": true,
    "sharp_edges": {
     "straight_over_2mm": 0,
-    "straight_short": 0,
+    "straight_short": 32,
     "round": 0
    }
   },
   {
-   "part": "chassis_plate",
+   "part": "steering_plate",
    "qty": 1,
-   "process": "4 mm carbon plate, 2D cut (front section only)",
-   "volume_cm3": 43.0,
-   "mass_g": 67,
+   "process": "3 mm carbon plate, 2D cut",
+   "volume_cm3": 1.6,
+   "mass_g": 3,
    "size_mm": [
-    92,
-    118,
-    4
+    27,
+    29,
+    3
    ],
    "valid_single_solid": true,
    "sharp_edges": {
@@ -175,5 +175,43 @@
  "steering_free_deg": [
   32.5,
   47.5
- ]
+ ],
+ "servo_travel_deg": 40.0,
+ "tie_rod_mm": 102.5,
+ "ackermann": [
+  {
+   "servo_deg": 10.0,
+   "inner_deg": 7.2,
+   "outer_deg": 6.8,
+   "ideal_outer_deg": 6.8,
+   "ackermann_pct": 101
+  },
+  {
+   "servo_deg": 20.0,
+   "inner_deg": 14.8,
+   "outer_deg": 13.1,
+   "ideal_outer_deg": 13.1,
+   "ackermann_pct": 105
+  },
+  {
+   "servo_deg": 30.0,
+   "inner_deg": 22.8,
+   "outer_deg": 18.7,
+   "ideal_outer_deg": 19.1,
+   "ackermann_pct": 111
+  },
+  {
+   "servo_deg": 40.0,
+   "inner_deg": 31.2,
+   "outer_deg": 23.7,
+   "ideal_outer_deg": 24.9,
+   "ackermann_pct": 120
+  }
+ ],
+ "toe_change_deg": {
+  "+3.0 mm": 0.05,
+  "-3.0 mm": 0.05,
+  "+10.0 mm": 0.56,
+  "-15.4 mm": 1.36
+ }
 }

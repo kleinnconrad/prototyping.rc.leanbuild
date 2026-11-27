@@ -139,10 +139,31 @@ REAR_ARM_L = RP_X - HINGE_X            # rear wishbones, hinge pin -> hinge pin 
 HC_TRI = 8.0                           # stabilising triangle at the foot of each ear
 REAR_TRAVEL_DROOP = TRAVEL_DROOP * REAR_ARM_L / (KP_X - HINGE_X)     # same shock, slightly shorter arm
 
-# ---------------------------------------------------------------- top brace + chassis plate (section)
-BRACE_WIN = (CAV_X - 2.0, CAV_Y - 4.0) # half size of the opening over the diff
-BRACE_X = OUT_X + 3.5                  # the brace overhangs the side walls: edge distance for the bolt holes
-PLATE_X, PLATE_Y = EAR_X + 0.25, (-66.0, 52.0)       # no wider than the ears: the lower wishbones droop past it
+# ---------------------------------------------------------------- steering (front section)
+# Direct steering: one servo on the centre line, hanging under the top brace with its shaft pointing down. A
+# triangular steering plate on the servo horn carries two ball studs; one tie rod runs from each of them to the
+# steering arm of a knuckle. No bellcranks, no servo saver.
+# Servo: low-profile size, ASSUMED (no model chosen yet): case 40.8 x 20.2 x 25.4, ears 6.85 beyond each end.
+SERVO_L, SERVO_W, SERVO_H = 40.8, 20.2, 25.4
+SERVO_EAR = (6.85, 2.5, 8.4)           # ear: length beyond the case, thickness, distance of its face from the case top
+SERVO_HOLE = (4.35, 5.0)               # mounting holes: distance from the case end, +- from the centre line
+SERVO_SHAFT = 10.2                     # output shaft: distance from the front end of the case
+SERVO_SPLINE = (5.9, 4.0)              # 25T spline: diameter, height
+SERVO_GAP = 1.0                        # clearance around the case in the mount and in the top brace
+SERVO_Z = Z_TOP + T_BRACE              # the bottom of the servo is flush with the top of the brace
+SERVO_Y0 = -OUT_Y - 10.5               # front end of the case (y in front bulkhead coordinates)
+SERVO_YP = SERVO_Y0 - SERVO_SHAFT      # output shaft = pivot of the steering plate
+SERVO_MOUNT_X = 15.0                   # half width of the servo mount
+SERVO_MOUNT_BAR = 8.0                  # its front and rear bar (over the ears of the servo)
+TIE_BALL_D, TIE_ROD_D, TIE_END_R = 5.8, 4.0, 4.5      # ball studs, tie rods, their ball cups
+TIE_BALL_H = 4.5                       # ball centre above / below the face the ball stud is screwed to
+TIE_Z = AXLE_Z + STEER_ARM[1] / 2 + TIE_BALL_H        # plane of the tie rods: horizontal, as the wishbones
+STEER_PLATE_T = 3.0                    # steering plate (carbon), under the arm of the servo horn
+STEER_PLATE_Z = TIE_Z + TIE_BALL_H     # its underside
+STEER_R, STEER_S = 16.0, 8.0           # ball studs on the steering plate: behind the shaft, +- from the centre line.
+                                       # Tuned for Ackermann geometry (see steering.ackermann)
+STEER_PHI = 40.0                       # servo travel used, both ways (deg)
+STEER_BALL = (KP_X + (KN_OUT - STEER_ARM[1] / 2), STEER_ARM[0])     # ball stud on the steering arm of the knuckle (x, y)
 
 RHO = {"carbon": 1.55, "pa12": 1.01}
 
@@ -191,4 +212,16 @@ MID_BASE_SCREWS = [(MID_CAV_X + MID_WALL_X / 2, CAV_X + WALL_X / 2), (MID_CAV_X 
                    (-MID_CAV_X + 6.0, -CAV_X - WALL_X / 2), (-30.0, CAV_X + WALL_X / 2),
                    (MOTOR_PLATE_X + 4.0, OUT_X + 9.0), (MID_OUT_X - 5.0, OUT_X + 9.0)]   # M3 countersunk from below
 MID_BRACE_SCREWS = [(-50.0, CAV_X + WALL_X / 2), (MOTOR_PLATE_X + 4.0, CAV_X + WALL_X / 2)]   # brace -> motor plate
-MID_PLATE = (MOTOR_PLATE_X - 4.0, MID_OUT_X + 4.0, -OUT_X - 8.0, OUT_X + 22.0)   # chassis plate section (placeholder)
+
+# ---------------------------------------------------------------- the whole car
+# Car coordinates: origin = centre of the spool, y forward. The three modules stand on one chassis plate and
+# under one top brace.
+FRONT_Y, REAR_Y = WHEELBASE / 2, -WHEELBASE / 2      # front / rear axle
+SPLIT_Y = 105.0                        # the modules meet here (+- y): used for the checks and renders of one module
+BRACE_WIN = (CAV_X - 2.0, CAV_Y - 4.0) # half size of the opening over each diff
+BRACE_X = OUT_X + 3.5                  # half width of the top brace between the modules = over the diff housings
+BRACE_RIM = 8.0                        # frame of the top brace around its windows
+PLATE_X = EAR_X + 0.25                 # chassis plate at the axles: no wider than the ears, the lower wishbones droop past it
+PLATE_MID_X = -(MOTOR_PLATE_X - 4.0)   # ... and between the axles: as wide as the motor plate needs, both sides
+PLATE_END = 40.0                       # the plate ends this far beyond the axles
+PLATE_MID_Y = 104.0                    # full width up to here; then it tapers at 45 deg to the width at the axles

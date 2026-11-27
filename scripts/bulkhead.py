@@ -1,5 +1,5 @@
-"""Front bulkhead: rectangular diff housing + two bearing caps (MJF PA12), closed by a carbon top brace,
-standing on the carbon chassis plate.
+"""Front bulkhead: rectangular diff housing + two bearing caps (MJF PA12), closed by the carbon top brace,
+standing on the carbon chassis plate (both plates: chassis.py). The rear section uses the same parts.
 
 - The housing is a rectangular frame, open at the top and at the bottom. Chassis plate and top brace close it.
 - Diff bearings sit in the side walls. The upper half of each seat is a rectangular cap that drops into a
@@ -133,48 +133,3 @@ def bearing_cap():
     x, ys = P.CAP_SCREWS[0]
     holes = union(*[chole("z", (x, sy * ys), P.SCREW_D / 2, P.Z_AX, zt) for sy in (1, -1)])
     return s.cut(bearing_bores()).cut(holes)
-
-
-def brace_2d():
-    """outline of the top brace: housing rectangle + four tabs over the ears. Outer corners are cut flat,
-    inside corners get a triangle; the same for the opening over the diff."""
-    from shapely.geometry import Polygon, box as sbox
-    ox, ex, oy, ny = P.BRACE_X, P.EAR_X, P.OUT_Y, P.CAV_Y - P.STEP
-    q = [(ex, oy), (ex, ny), (ox, ny), (ox, -ny), (ex, -ny), (ex, -oy)]
-    outline = bevel2d(Polygon(q + [(-x, y) for x, y in reversed(q)]), 2.0, TRI)
-    wx, wy = P.BRACE_WIN
-    return outline.difference(bevel2d(sbox(-wx, -wy, wx, wy), TRI, 0))
-
-
-def top_brace(z0=None):
-    z0 = P.Z_TOP if z0 is None else z0
-    z1 = z0 + P.T_BRACE
-    s = extrude2d(brace_2d(), z0, z1, 0.4)
-    x, y = P.CAP_SCREWS[0]
-    return s.cut(at_corners(P.CAP_SCREWS, lambda x, y: chole("z", (x, y), P.SCREW_D / 2, z0, z1)))
-
-
-def chassis_plate():
-    """front section of the chassis plate (placeholder outline)"""
-    from shapely.geometry import box as sbox
-    s = extrude2d(bevel2d(sbox(-P.PLATE_X, P.PLATE_Y[0], P.PLATE_X, P.PLATE_Y[1]), 5.0), 0, P.T_PLATE, 0.4)
-    d = P.SCREW_D * 1.9                                                        # 90 deg countersink, underside
-    holes = at_corners(P.BASE_SCREWS, lambda x, y: chole("z", (x, y), P.SCREW_D / 2, 0, P.T_PLATE, ca=0).union(
-        wp(cq.Solid.makeCone(d / 2, P.SCREW_D / 2, (d - P.SCREW_D) / 2, Vector(x, y, 0), AX["z"]))))
-    return s.cut(holes)
-
-
-def write_dxf(path):
-    """2D cutting outline of the top brace"""
-    import ezdxf
-    doc = ezdxf.new()
-    doc.units = ezdxf.units.MM
-    msp = doc.modelspace()
-    g = brace_2d()
-    msp.add_lwpolyline(list(g.exterior.coords)[:-1], close=True)
-    for r in g.interiors:
-        msp.add_lwpolyline(list(r.coords)[:-1], close=True)
-    for sx in (1, -1):
-        for sy in (1, -1):
-            msp.add_circle((sx * P.CAP_SCREWS[0][0], sy * P.CAP_SCREWS[0][1]), P.SCREW_D / 2)
-    doc.saveas(path)

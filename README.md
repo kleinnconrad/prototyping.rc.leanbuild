@@ -1,21 +1,75 @@
 # prototyping.rc.leanbuild
 
 A 1:7 on-road RC speedrun car, designed from scratch in code-CAD on top of an ARRMA Limitless V2 roller
-(diffs, centre spool, driveshafts, cup joints, shocks, hex hubs). Three modules so far: **the front bulkhead with its
-wishbones and steering knuckles**, **the centre section with spool housing and motor mount**, and **the rear
-section with diff housing, wishbones and hub carriers**.
+(diffs, centre spool, driveshafts, cup joints, shocks, hex hubs). Three modules: **the front section** (diff housing, wishbones, steering knuckles, steering), **the centre
+section** (spool housing and motor mount) and **the rear section** (diff housing, wishbones, hub carriers).
+They stand on one chassis plate and under one top brace.
 
-![front bulkhead](renders/front_bulkhead/1_assembly.png)
+![the car](renders/car/1_car.png)
 
-## Front bulkhead, wishbones and steering knuckle – eighth sketch
+## The whole car: one chassis plate, one top brace
+
+| | |
+|---|---|
+| ![](renders/car/3_chassis.png) | ![](renders/car/6_rear.png) |
+| ![](renders/car/2_top.png) | ![](renders/car/5_full_lock.png) |
+
+![side](renders/car/4_side.png)
+
+**How the modules are joined**
+- **Chassis plate** (4 mm carbon, 486 × 163 mm): one plate under all three modules. 92 mm wide at the axles, so
+  the lower wishbones can droop past it; 163 mm wide between the axles, with 45° tapers. Every module is screwed
+  to it with M3 countersunk screws from below: 4 + 6 + 4.
+- **Top brace** (3 mm carbon, 466 × 123 mm): one plate from the front diff housing to the rear one. It is fixed
+  on each module with the screws that also clamp the bearing caps: 4 on the front housing, 4 on the spool
+  housing, 4 on the rear housing. 2 more go into the motor plate, 4 through the servo mount. All three housings
+  have the same height, so the brace is flat.
+- **Openings in the top brace:** a rectangular one over each diff, one over spur gear and pinion, one for the
+  servo. Between the modules the brace is a frame with triangular windows.
+- Chassis plate, the three housings and the top brace form a closed box from axle to axle.
+- **Positions:** the spool sits in the middle of the wheelbase (406 mm, as the Limitless), so both centre
+  driveshafts have the same length. The motor lies in front of the spool on the left; the steering servo hangs
+  under the top brace behind the front diff housing.
+
+**Parts** (`cad/car/`)
+
+| file | part | material | size | mass |
+|---|---|---|---|---|
+| step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 466 × 123 | 95 g |
+| step/chassis_plate.step, dxf/chassis_plate.dxf | chassis plate | 4 mm carbon | 486 × 163 | 383 g |
+
+`step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 1.3 kg
+(front 325 g, centre 134 g, rear 344 g, the two plates 477 g).
+
+**What you should know**
+- **The centre driveshafts do not fit yet.** With the wheelbase of 406 mm this model needs 134 mm between the
+  joint centres; the donor dogbones are 116 mm. The reason is that the input of the diffs and the outdrives of
+  the spool are assumed, and probably shorter than the real ones. Measure both on the roller; then either the
+  pinion blocks get longer or the wheelbase gets shorter.
+- **Both plates fit a 500 mm carbon sheet,** the chassis plate with 14 mm to spare.
+- **The wide middle of the chassis plate** is as wide as the motor plate needs on the left. The right side is the
+  same; nothing stands there yet (battery, speed controller, receiver are not placed).
+- **The top brace is thin for its length.** It carries the steering servo and ties the housings together; with
+  the chassis plate it forms a box, alone it is a 3 mm strip.
+- **The spur gear opening is closed toward the motor now,** so the brace runs through in one piece. The largest
+  pinion (60T) still has 13 mm of room under it.
+- Not designed yet: battery and electronics, body mounts, bumper, wing.
+
+Checks run by `scripts/build_car.py`: both plates are valid solids; no overlap between any two of the 91 parts
+of the car, straight ahead and with the servo at both ends of its travel.
+
+## Front section: bulkhead, wishbones, steering knuckle, steering – ninth sketch
 
 | | |
 |---|---|
 | ![](renders/front_bulkhead/2_with_wheels.png) | ![](renders/front_bulkhead/7_knuckle.png) |
 | ![](renders/front_bulkhead/9_full_lock.png) | ![](renders/front_bulkhead/10_full_lock_top.png) |
 | ![](renders/front_bulkhead/3_exploded.png) | ![](renders/front_bulkhead/8_detail.png) |
+| ![](renders/front_bulkhead/11_steering.png) | ![](renders/front_bulkhead/12_steering_top.png) |
 
-Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
+Diff, driveshafts, axles, pivot balls, pins, shocks, wheels, servo, servo horn and tie rods are context only.
+The images show the front part of the chassis plate and of the top brace. The last two show the steering without
+the top brace, straight ahead and at full lock.
 
 **How it works**
 - **Diff housing** (MJF PA12): a rectangular frame, open at the top and at the bottom. The carbon chassis plate
@@ -49,6 +103,28 @@ Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
   socket itself never stops the steering; lips above and below the groove hold the ball. And the plate is a wedge
   in plan: 11 mm wide at its inboard face, 24 mm at the ball plane, so its corners stay clear of the wishbone tips.
 - **Driveshafts:** 3 mm, with 7.5 mm end balls.
+- **Steering: direct, with Ackermann geometry.** One servo on the centre line turns a triangular **steering
+  plate**; a tie rod runs from each of its two ball studs to the steering arm of a knuckle. No bellcranks, no
+  servo saver, four ball joints in total.
+- **Servo mount** (MJF PA12): the servo hangs under the top brace behind the diff housing, shaft down, above the
+  centre driveshaft. Its bottom sits in a rectangular opening of the brace, flush with the top. The mount is a
+  rectangular frame between the brace and the ears of the servo; four M3 screws go through brace, mount and ears.
+- **Steering plate** (3 mm carbon): screwed under the arm of the servo horn. The two ball studs sit 16 mm behind
+  the servo shaft and 16 mm apart. This position makes the Ackermann geometry: the inner wheel turns more than
+  the outer one.
+- **Tie rods:** 102.5 mm between the ball centres, horizontal at ride height like the wishbones.
+
+**Steering angles** (servo travel ±40°)
+
+| servo | inner wheel | outer wheel | ideal outer wheel | Ackermann |
+|---|---|---|---|---|
+| 10° | 7.2° | 6.8° | 6.8° | 101 % |
+| 20° | 14.8° | 13.1° | 13.1° | 105 % |
+| 30° | 22.8° | 18.7° | 19.1° | 111 % |
+| 40° | 31.2° | 23.7° | 24.9° | 120 % |
+
+100 % means both front wheels roll around the same point on the line of the rear axle. That gives a turning
+circle of about 1.6 m at full lock.
 
 **Parts** (`cad/front_bulkhead/`)
 
@@ -60,8 +136,10 @@ Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
 | step/upper_wishbone.step (×2) | upper wishbone | MJF PA12 | 57 × 44 × 12 | 12 g |
 | step/steering_knuckle_R.step, _L.step | steering knuckle, right and mirrored left | MJF PA12 | 27 × 44 × 88 | 23 g |
 | step/retainer_cap.step (×4) | retainer cap for a pivot ball | MJF PA12 | 4 × 24 × 24 | 2 g |
-| step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 92 × 60 | 17 g |
-| step/chassis_plate.step | chassis plate, front section only (outline is a placeholder) | 4 mm carbon | – | – |
+| step/servo_mount.step | servo mount | MJF PA12 | 30 × 59 × 12 | 9 g |
+| step/steering_plate.step, dxf/steering_plate.dxf | steering plate | 3 mm carbon | 27 × 29 | 2 g |
+
+Top brace and chassis plate: see the whole car.
 
 **Where the dimensions come from**
 
@@ -100,6 +178,11 @@ Derived from that (10 mm ride height assumed):
 | ball head with M3 internal thread | 2 | upper shock mounts |
 | ball head screw M3 | 2 | lower shock mounts |
 | pivot ball Ø14 (ARRMA AR330197) | 4 | screwed into the wishbone tips |
+| low-profile servo, about 40.8 × 20.2 × 25.4 | 1 | no model chosen yet; the mount is drawn for this size |
+| aluminium servo horn, 25T | 1 | the steering plate is screwed under its arm |
+| tie rod (turnbuckle) with two ball cups, 102.5 mm between the balls | 2 | |
+| ball stud M3, ball 5.8 mm | 4 | 2 on the steering plate, 2 on the steering arms |
+| M3 × 25 with locknut | 4 | top brace + servo mount + servo |
 
 The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are a simple turned part.
 
@@ -135,12 +218,25 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
 - The bottom of the knuckle is 1 mm below the underside of the chassis plate.
 - **The lower hinge pin is low:** its barrel clears the chassis plate by 1.5 mm.
 - **The 3 mm driveshaft is drawn, not calculated.**
-- Not designed yet: steering linkage, how the plate continues.
+- **Bump steer.** The tie rods are 102.5 mm long, the wishbones 63 mm, so the wheels toe in a little when the
+  suspension moves: 0.05° at ±3 mm, 0.6° at full compression, 1.4° at full droop. Zero would need the inner
+  ends of the tie rods 40 mm from the centre, which means bellcranks and a drag link: about eight more parts.
+- **The servo is assumed.** Case, ears and shaft position are typical values for a low-profile servo. A
+  standard-size servo is 12 mm taller and does not fit between the centre driveshaft and the top brace.
+- **Tight spots of the steering:** the nuts of the ball studs pass 1.2 mm under the servo case, the tie rods
+  3 mm above the centre driveshaft at full lock. The driveshaft is drawn 7.5 mm thick.
+- **No servo saver.** A hit on a front wheel goes straight into the servo gears.
+- **Ackermann rises to 120 % at full lock.** The inner wheel then turns 1.2° more than ideal.
+- **The linkage reaches 31° at the inner wheel and 24° at the outer one.** The knuckle is checked for 30° both
+  ways; the linkage itself is checked at both ends of the servo travel, at ride height, full compression and
+  full droop.
 
 Checks run by the build: every part is one valid solid; the sharp edges left on each part are counted; no overlap
 between any two parts at ride height, at full compression and at full droop – each straight ahead and at ±30°
 steering, with shock and driveshaft following the wheel. It also reports how far the wheel could turn at ride
-height before something touches.
+height before something touches. Then the steering linkage: the wheel angles and the Ackermann value for four
+servo angles, the toe change over the suspension travel, and no overlap with the servo at 0° and ±40° in all
+three suspension positions.
 
 ## Centre section: spool housing with motor mount – first sketch
 
@@ -159,7 +255,7 @@ with a 34T pinion (1 : 1).
   plate closes it below, a carbon **top brace** above.
 - **Spool bearings** sit in the front and the rear wall, each under a bearing cap in a pocket of the wall, with a
   U-slot for the outdrive. The caps are **the same part as on the front bulkhead**, and the housing has the same
-  height, so the top braces of both modules lie in one plane.
+  height, so one flat top brace fits all modules.
 - **Motor mount:** the front wall continues sideways as the motor plate. The motor sits in front of it, next to
   the front driveshaft; its shaft goes through the plate and the pinion meets the spur gear right behind it.
 - **Sliding range:** three slots (shaft and two M3 screws, one above and one below the shaft) let the motor slide
@@ -169,8 +265,8 @@ with a 34T pinion (1 : 1).
   pinion runs 0.5 mm behind it.
 - **Stabilising rectangles** stand at the foot of the motor plate, one on each side of the motor, each with a
   triangle on top and one in the corner beside it.
-- **The side toward the motor is open,** so the pinion can reach the spur gear. The top brace is C-shaped around
-  that opening: spur gear and pinion are visible from above.
+- **The side toward the motor is open,** so the pinion can reach the spur gear. The top brace has a rectangular
+  opening over the spur gear.
 - **Screws, all M3:** six countersunk from below into inserts, four from the top through brace and caps, two from
   the top into the motor plate.
 - Every outer edge is chamfered, every inside corner has a stabilising triangle, the slots have chamfered mouths.
@@ -192,8 +288,8 @@ The slots themselves reach down to 23T; a motor of 40 mm or less could use it. W
 |---|---|---|---|---|
 | step/centre_housing.step | spool housing with motor plate | MJF PA12 or metal print | 109 × 64 × 78 | 114 g in PA12 |
 | step/bearing_cap.step (×2) | bearing cap, same part as on the front bulkhead | MJF PA12 | 7 × 38 × 44 | 10 g |
-| step/centre_top_brace.step, dxf/centre_top_brace.dxf | top brace | 3 mm carbon | 109 × 55 | 13 g |
-| step/chassis_plate.step | chassis plate, centre section only (outline is a placeholder) | 4 mm carbon | – | – |
+
+Top brace and chassis plate: see the whole car.
 
 **Given and assumed**
 
@@ -222,8 +318,7 @@ The slots themselves reach down to 23T; a motor of 40 mm or less could use it. W
   spur gear sits are assumed.
 - **Sharp edges left:** the split lines of the bearing seats (4) and the seats of the motor screw heads (8), plus
   40 edges under 2 mm where chamfers meet.
-- Not designed yet: the connection to the front bulkhead (chassis plate and top brace are separate sections so
-  far), the rear end, the motor support.
+- Not designed yet: the motor support.
 
 Checks run by `scripts/build_centre.py`: every part is one valid solid; the sharp edges left are counted; no
 overlap between any two parts with the motor at the smallest, the 1 : 1 and the largest pinion.
@@ -244,7 +339,7 @@ Diff, driveshafts, axles, pins, shocks and wheels are context only. In the last 
 the end of its travel.
 
 **How it works** – the front bulkhead turned by 180°, with a hub carrier instead of the steering knuckle
-- **Same parts as at the front:** diff housing, bearing caps, top brace, hinge pins and shocks. The housing
+- **Same parts as at the front:** diff housing, bearing caps, hinge pins and shocks. The housing
   stands the other way round: the pinion points forward to the centre section, the shocks sit on the rear face.
   That also puts the ring gear on the other side, which is what a rear diff on the same centre shaft needs.
 - **Hub carrier** (MJF PA12 or metal print): a rectangular plate inboard of the wheel, as wide as the diff
@@ -272,10 +367,9 @@ the end of its travel.
 | step/rear_lower_wishbone.step (×2) | rear lower wishbone with shock lug | MJF PA12 | 71 × 59 × 11 | 19 g |
 | step/rear_upper_wishbone.step (×2) | rear upper wishbone | MJF PA12 | 71 × 44 × 11 | 18 g |
 | step/hub_carrier.step (×2) | hub carrier | MJF PA12 or metal print | 30 × 60 × 77 | 37 g |
-| step/top_brace.step, dxf/top_brace.dxf | top brace – same part as at the front | 3 mm carbon | 92 × 60 | 17 g |
-| step/chassis_plate.step | chassis plate, rear section only (outline is a placeholder) | 4 mm carbon | – | – |
 
-`step/rear_section_assembly.step` holds the assembly as it sits in the car (pinion forward).
+Top brace and chassis plate: see the whole car. `step/rear_section_assembly.step` holds the assembly as it sits
+in the car (pinion forward).
 
 **Dimensions**
 
@@ -301,8 +395,7 @@ the end of its travel.
 - **Small play:** the wishbones have 0.2 mm of play between the ears, at both ends.
 - **Sharp edges left on the new parts:** the shoulders of the bearing seats, four 0.9 mm edges where the
   triangles around the bearing block meet, and the mouths of the pin holes at the cut corners of the barrels.
-- Not designed yet: the connection to the centre section (chassis plate and top brace are separate sections so
-  far), a wing mount.
+- Not designed yet: a wing mount.
 
 Checks run by `scripts/build_rear.py`: every part is one valid solid; the sharp edges left are counted; no overlap
 between any two parts at ride height, at full compression, at full droop and with the wheel 20 mm up (more than
@@ -319,6 +412,7 @@ pip install -r requirements.txt
 python3 scripts/build.py out                                        # front bulkhead: STEP, DXF, STL + checks
 python3 scripts/build_centre.py out_centre                          # centre section
 python3 scripts/build_rear.py out_rear                              # rear section
+python3 scripts/build_car.py out_car                                # whole car: the two plates, assembly, checks
 python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
 ```
 All dimensions are in `scripts/params.py`. See [CLAUDE.md](CLAUDE.md) and [docs/donor_parts.md](docs/donor_parts.md).

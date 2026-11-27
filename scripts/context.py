@@ -121,6 +121,12 @@ def shock_ball_screw():
                  _nut(P.LUG_Y, x, P.Z_LO, h=1.5))                              # collar on the lug face
 
 
+def dogbone_end():
+    """the end of the centre driveshaft in the input cup of the diff (envelope, as in centre.dogbones)"""
+    y = P.PIN_END_Y - 0.5 - P.CUP_L * 0.75
+    return union(cyl("y", C, 3.75, P.SPLIT_Y - P.FRONT_Y, y), sphere((0, y, P.Z_AX), P.CVD_BALL_D / 2))
+
+
 def screws():
     """M3 countersunk screws from below, M3 screws from the top through brace and caps"""
     out = None

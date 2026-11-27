@@ -89,42 +89,6 @@
     "straight_short": 4,
     "round": 4
    }
-  },
-  {
-   "part": "top_brace",
-   "qty": 1,
-   "process": "3 mm carbon plate, 2D cut - same part as on the front bulkhead",
-   "volume_cm3": 10.7,
-   "mass_g": 17,
-   "size_mm": [
-    92,
-    60,
-    3
-   ],
-   "valid_single_solid": true,
-   "sharp_edges": {
-    "straight_over_2mm": 0,
-    "straight_short": 0,
-    "round": 0
-   }
-  },
-  {
-   "part": "chassis_plate",
-   "qty": 1,
-   "process": "4 mm carbon plate, 2D cut (rear section only)",
-   "volume_cm3": 43.0,
-   "mass_g": 67,
-   "size_mm": [
-    92,
-    118,
-    4
-   ],
-   "valid_single_solid": true,
-   "sharp_edges": {
-    "straight_over_2mm": 0,
-    "straight_short": 0,
-    "round": 0
-   }
   }
  ],
  "upper_pin_z": 75,

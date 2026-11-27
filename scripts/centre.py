@@ -1,5 +1,5 @@
-"""Centre section: spool housing with motor mount (MJF PA12 or metal print), closed by a carbon top brace,
-standing on the carbon chassis plate. Same principles as the front bulkhead:
+"""Centre section: spool housing with motor mount (MJF PA12 or metal print), closed by the carbon top brace,
+standing on the carbon chassis plate (both plates: chassis.py). Same principles as the front bulkhead:
 
 - rectangular walls, open at the top and at the bottom; chassis plate and top brace close the housing,
 - the spool bearings sit in the front and rear wall, each under a bearing cap in a pocket of the wall. The caps
@@ -12,7 +12,6 @@ standing on the carbon chassis plate. Same principles as the front bulkhead:
 
 Coordinates: spool axis = y axis at height Z_AX, origin = spool centre, +y = front of the car, motor at x < 0.
 """
-from shapely.geometry import Polygon
 from cqkit import *
 import params as P
 import bulkhead as B
@@ -77,48 +76,6 @@ def housing():
 def cap_screws():
     x, y = P.CAP_SCREWS[0]              # bulkhead: (along the axis, across) -> here (across, along the axis)
     return [(sx * y, sy * x) for sx in (1, -1) for sy in (1, -1)]
-
-
-def brace_2d():
-    """C-shaped top brace: front strip over front wall and motor plate, side, rear strip. The open middle shows
-    spur gear and pinion from above."""
-    yo, yi, xo = O0 + 3.5, C0 - 2.0, XC - 4.0
-    outline = Polygon([(XL, yo), (XR, yo), (XR, -yo), (-XC, -yo), (-XC, -yi), (xo, -yi), (xo, yi), (XL, yi)])
-    return bevel2d(outline, 2.0, TRI)
-
-
-def brace_holes():
-    return cap_screws() + list(P.MID_BRACE_SCREWS)
-
-
-def top_brace():
-    z0, z1 = P.Z_TOP, P.Z_TOP + P.T_BRACE
-    s = extrude2d(brace_2d(), z0, z1, 0.4)
-    return s.cut(union(*[chole("z", p, P.SCREW_D / 2, z0, z1) for p in brace_holes()]))
-
-
-def chassis_plate():
-    """section of the chassis plate under the centre module (placeholder outline)"""
-    from shapely.geometry import box as sbox
-    x0, x1, y0, y1 = P.MID_PLATE
-    s = extrude2d(bevel2d(sbox(x0, y0, x1, y1), 5.0), 0, P.T_PLATE, 0.4)
-    d = P.SCREW_D * 1.9                                                        # 90 deg countersink, underside
-    holes = [chole("z", p, P.SCREW_D / 2, 0, P.T_PLATE, ca=0).union(
-        wp(cq.Solid.makeCone(d / 2, P.SCREW_D / 2, (d - P.SCREW_D) / 2, Vector(p[0], p[1], 0), AX["z"])))
-        for p in P.MID_BASE_SCREWS]
-    return s.cut(union(*holes))
-
-
-def write_dxf(path):
-    """2D cutting outline of the centre top brace"""
-    import ezdxf
-    doc = ezdxf.new()
-    doc.units = ezdxf.units.MM
-    msp = doc.modelspace()
-    msp.add_lwpolyline(list(brace_2d().exterior.coords)[:-1], close=True)
-    for x, y in brace_holes():
-        msp.add_circle((x, y), P.SCREW_D / 2)
-    doc.saveas(path)
 
 
 # ---------------------------------------------------------------- context (not manufactured)

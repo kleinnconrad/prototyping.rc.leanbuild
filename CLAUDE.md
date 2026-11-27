@@ -12,8 +12,9 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 
 ## Scope: one part at a time
 Conrad wants to go step by step. Done so far: the front bulkhead with wishbones and steering knuckles; the centre
-section (spool housing + motor mount); the rear section (diff housing, wishbones, hub carriers, shocks).
-Do not design the rest of the car (connection of the modules, body, wing, electronics) until asked.
+section (spool housing + motor mount); the rear section (diff housing, wishbones, hub carriers, shocks); the
+three joined on one chassis plate and under one top brace; servo mount and steering in the front section.
+Do not design the rest of the car (battery and electronics, body mounts, bumper, wing) until asked.
 
 ## Front bulkhead – Conrad's requirements
 - Rectangular shape throughout: rectangular diff housing, rectangular ears, rectangular openings.
@@ -38,6 +39,11 @@ Do not design the rest of the car (connection of the modules, body, wing, electr
 - Every sharp edge gets a chamfer, every sharp (inside) corner gets a stabilising triangle. Build parts from
   chamfered blocks (`chbox`) and add `tri_prism` gussets (`scripts/cqkit.py`); the build prints the sharp edges left.
 - Top brace and chassis plate in carbon, everything else MJF PA12.
+- Servo mount + Ackermann steering (Conrad): direct steering. One servo on the centre line hangs under the top
+  brace behind the diff housing (shaft down, bottom flush in an opening of the brace); `servo_mount` is the frame
+  between brace and servo ears. A carbon `steering_plate` under the servo horn carries two ball studs; one tie rod
+  each to the steering arms of the knuckles. Ackermann comes from the position of the two ball studs
+  (`STEER_R`, `STEER_S`); `steering.ackermann()` and the build print it. Servo dimensions are assumed (low profile).
 
 ## Centre section – what applies
 - Follows the bulkhead's principles: rectangular walls, carbon chassis plate below and carbon top brace above,
@@ -53,7 +59,7 @@ Do not design the rest of the car (connection of the modules, body, wing, electr
 ## Rear section – what applies
 - Conrad's requirements: diff housing, shocks, upper and lower wishbone, hub carrier. The hub carrier hangs on
   hinge pins, no pivot balls: the rear wheels do not steer.
-- It is the front bulkhead turned by 180 deg: the SAME diff housing, bearing caps, top brace, hinge pins and shock
+- It is the front bulkhead turned by 180 deg: the SAME diff housing, bearing caps, hinge pins and shock
   layout (`build_rear.py` builds in front coordinates and turns everything at the end). Pinion forward, shocks on
   the rear face. Do not fork these parts for the rear.
 - Hub carrier (`scripts/hub_carrier.py`): rectangular plate with four ears like the housing ears, so the outer
@@ -62,34 +68,51 @@ Do not design the rest of the car (connection of the modules, body, wing, electr
 - All hinge axes parallel, equal wishbones: toe and camber are fixed at 0 deg (no toe link). Conrad has not asked
   for toe-in or camber yet.
 
+## Whole car – what applies
+- Conrad: join all three sections; ONE top brace that is fixed on each module. There is also one chassis plate.
+  Both live in `scripts/chassis.py`; the modules have no brace or plate of their own any more.
+- Car coordinates: origin = spool centre, front axle at `FRONT_Y`, rear axle at `REAR_Y` (wheelbase 406 mm).
+- The module builds check and render against the piece of the two plates that lies over them
+  (`chassis.section`, split at `SPLIT_Y`); `build_car.py` checks the whole car.
+- Known mismatch: the model needs 134 mm centre driveshafts, the donor ones are 116 mm (diff input and spool
+  outdrives are assumed). To be settled when the roller is measured.
+
 ## Repository layout
-- `cad/` – CAD files only, one folder per module (`cad/front_bulkhead/`, `cad/centre_section/`, `cad/rear_section/`): `step/` (STEP per
+- `cad/` – CAD files only, one folder per module (`cad/front_bulkhead/`, `cad/centre_section/`, `cad/rear_section/`) and `cad/car/` for the
+  two plates and the assembly of the whole car: `step/` (STEP per
   part + assembly), `dxf/` (carbon cutting outlines), `parts.json` (part list, masses, check results).
 - `scripts/` – all Python code (below). `renders/` – images. `docs/` – donor part list.
 
 ## Code (`scripts/`)
 - `scripts/params.py` – every dimension, with its source. ARRMA values are placeholders until the roller is measured.
-- `scripts/bulkhead.py` – diff housing, bearing cap, top brace, chassis plate section (CadQuery, exact solids).
+- `scripts/bulkhead.py` – diff housing, bearing cap (CadQuery, exact solids).
+- `scripts/chassis.py` – the one top brace and the one chassis plate, their DXF export.
+- `scripts/steering.py` – servo mount, steering plate, steering kinematics, servo / horn / tie rods (context).
 - `scripts/wishbones.py` – lower and upper wishbone, front and rear. `scripts/knuckle.py` – steering knuckle and
   retainer cap. `scripts/hub_carrier.py` – rear hub carrier.
 - `scripts/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.
-- `scripts/centre.py` – centre section: spool housing with motor plate, top brace, plate section, its context parts.
+- `scripts/centre.py` – centre section: spool housing with motor plate, its context parts.
+- `scripts/assembly.py` – shared by all builds: part lists and instances of the modules, poses of the front
+  suspension and steering, export and interference helpers.
 - `scripts/cqkit.py` – small CadQuery helpers. `scripts/build.py` – front bulkhead: export + checks.
-  `scripts/build_centre.py` – the same for the centre section, `scripts/build_rear.py` for the rear section.
-  `scripts/render.py` – Cycles renders (bpy).
-- Coordinates: X right, Y forward, Z up. Origin = diff centre in X/Y, z = 0 = underside of the chassis plate.
+  `scripts/build_centre.py` – the same for the centre section, `scripts/build_rear.py` for the rear section,
+  `scripts/build_car.py` for the whole car. `scripts/render.py` – Cycles renders (bpy).
+- Coordinates: X right, Y forward, Z up. Origin = diff centre in X/Y (modules) or spool centre (car), z = 0 =
+  underside of the chassis plate.
 
 ```bash
 pip install -r requirements.txt
-python3 scripts/build.py out                                        # ~5 min; must end with ALL CHECKS PASSED (incl. steering lock)
-python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
+python3 scripts/build.py out                                        # ~8 min; must end with ALL CHECKS PASSED (incl. steering lock + linkage)
+python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded steering
 python3 scripts/build_centre.py out_centre                          # centre section, ~1 min
 python3 scripts/render.py out_centre/stl out_centre/c.png centre    # views: centre centrerear centretop centrehousing centreexploded
 python3 scripts/build_rear.py out_rear                              # rear section, ~1 min (travel checks, no steering)
 python3 scripts/render.py out_rear/stl out_rear/r.png rearhero      # views: rearhero rearfront reartop rearback rearwheels rearcarrier rearcarrierin rearexploded
+python3 scripts/build_car.py out_car                                # whole car, ~1 min: plates, assembly, interference incl. full lock
+python3 scripts/render.py out_car/stl out_car/c.png car             # views: car carrear carchassis carside, cartop (portrait, e.g. 1070x1600)
 ```
-After a geometry change: rebuild, check the output, look at a render, then copy STEP/DXF to
-`cad/<module>/` and renders to `renders/<module>/`.
+After a geometry change: rebuild (a change to a shared part or to a plate concerns several builds), check the
+output, look at a render, then copy STEP/DXF to `cad/<module>/` and renders to `renders/<module>/`.
 
 ## History
 Two earlier attempts were rejected and removed: the front-section designs v0.1–v0.3, and a whole-car concept.
