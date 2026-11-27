@@ -36,7 +36,10 @@ def cyl2(p0, p1, r):
     return wp(cq.Solid.makeCylinder(r, d.Length, Vector(*p0), d.normalized()))
 
 
-def sphere(c, r):
+def sphere(c, r, axis=None):
+    """sphere; give the axis of the hole it is cut along (its poles then lie outside the cut)"""
+    if axis:
+        return wp(cq.Solid.makeSphere(r, Vector(*c), AX[axis], -90, 90, 360))
     return cq.Workplane("XY").sphere(r).translate(c)
 
 

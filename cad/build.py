@@ -17,6 +17,7 @@ for d in ("step", "stl", "dxf"):
 cap, lo, up = solid(B.bearing_cap()), solid(W.lower_wishbone()), solid(W.upper_wishbone())
 kn_r = solid(K.knuckle())
 kn_l = solid(K.knuckle().mirror("YZ"))
+rcap = solid(K.retainer_cap())
 PARTS = {
     "diff_housing":     (solid(B.housing()), "pa12", 1, "MJF PA12"),
     "bearing_cap":      (cap, "pa12", 2, "MJF PA12"),
@@ -24,6 +25,7 @@ PARTS = {
     "upper_wishbone":   (up, "pa12", 2, "MJF PA12"),
     "steering_knuckle_R": (kn_r, "pa12", 1, "MJF PA12 (or metal print)"),
     "steering_knuckle_L": (kn_l, "pa12", 1, "MJF PA12 (or metal print), mirrored"),
+    "retainer_cap":     (rcap, "pa12", 4, "MJF PA12 (or metal print)"),
     "top_brace":        (solid(B.top_brace()), "carbon", 1, "3 mm carbon plate, 2D cut"),
     "chassis_plate":    (solid(B.chassis_plate()), "carbon", 1, "4 mm carbon plate, 2D cut (front section only)"),
 }
@@ -40,6 +42,8 @@ INST = [
     ("upper_wishbone_R", "arm", up.moved(T(P.HINGE_X, 0, P.Z_UP)), True),
     ("upper_wishbone_L", "arm", up.moved(T(-P.HINGE_X, 0, P.Z_UP) * R("y", 180)), True),
     ("knuckle_R", "knuckle", kn_r, True), ("knuckle_L", "knuckle", kn_l, True),
+    ("retainer_caps_R", "cap", cq.Compound.makeCompound([rcap.moved(T(P.KP_X, 0, z)) for z in (P.Z_LO, P.Z_UP)]), True),
+    ("retainer_caps_L", "cap", cq.Compound.makeCompound([rcap.moved(T(-P.KP_X, 0, z) * R("z", 180)) for z in (P.Z_LO, P.Z_UP)]), True),
     ("top_brace", "carbon", PARTS["top_brace"][0], True),
     ("chassis_plate", "carbon", PARTS["chassis_plate"][0], True),
     ("diff", "steel", solid(CX.diff_unit()), False),
@@ -52,7 +56,7 @@ for nm, grp, w in (("pins", "pin", CX.pins()), ("shock_ball_screw", "pin", CX.sh
                    ("shock_body", "shock", body), ("shock_spring", "spring", spring), ("shock_rod", "steel", rod),
                    ("tyre", "tyre", tyre), ("rim", "rim", rim)):
     INST += [(nm + "_R", grp, solid(w), False), (nm + "_L", grp, MIR(w), False)]
-STEERED = ("knuckle_R", "axle_R", "hub_bearings_R", "tyre_R", "rim_R")      # turn about the right kingpin
+STEERED = ("knuckle_R", "retainer_caps_R", "axle_R", "hub_bearings_R", "tyre_R", "rim_R")      # turn about the right kingpin
 
 ok, rows = True, []
 for name, (s, mat, qty, proc) in PARTS.items():
@@ -77,7 +81,7 @@ for name, group, s, designed in INST:
         assy.add(s, name=name, color=cq.Color(0.06, 0.06, 0.07) if group == "carbon" else cq.Color(0.6, 0.6, 0.62))
     s.exportStl(f"{OUT}/stl/{group}__{name}.stl", tolerance=0.02, angularTolerance=0.1)
 assy.export(f"{OUT}/step/front_bulkhead_assembly.step")
-json.dump(dict(parts=rows, upper_pin_z=P.Z_UP, top_z=P.Z_TOP, lower_arm=P.ARM_LO_L, upper_arm=P.ARM_UP_L), open(f"{OUT}/parts.json", "w"), indent=1)
+json.dump(dict(parts=rows, upper_pin_z=P.Z_UP, top_z=P.Z_TOP, arm_hinge_to_tip=P.ARM_L, kingpin_x=P.KP_X), open(f"{OUT}/parts.json", "w"), indent=1)
 
 
 def expected(a, b):
@@ -122,7 +126,7 @@ for ang in (P.STEER_LOCK, -P.STEER_LOCK):
     moved = [i for i in inst if i[0] in STEERED]
     fixed = [i for i in inst if i[0] not in STEERED and i[0] not in ("diff", "bearings", "screws", "chassis_plate", "top_brace")]
     gaps = sorted(((round(m[2].distance(f[2]), 1), m[0], f[0]) for m in moved for f in fixed
-                   if not expected(m, f) and not (m[0] == "knuckle_R" and f[0] == "pivot_balls_R")))[:4]
+                   if not expected(m, f) and not (m[0] in ("knuckle_R", "retainer_caps_R") and f[0] == "pivot_balls_R")))[:4]
     print(f"steering {ang:+.0f} deg: {len(bad)} overlapping pairs {bad or ''}; smallest gaps {gaps}")
     ok &= not bad
 print("ALL CHECKS PASSED" if ok else "CHECKS FAILED")

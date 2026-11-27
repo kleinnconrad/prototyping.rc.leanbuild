@@ -37,11 +37,11 @@ def bearings():
 
 
 def cvd_points():
-    return (P.CVD_IN_X, 0, P.Z_AX), (P.KP_AXLE_X, 0, P.AXLE_Z)
+    return (P.CVD_IN_X, 0, P.Z_AX), (P.KP_X, 0, P.AXLE_Z)
 
 
 def driveshafts():
-    """3 mm driveshaft with 6 mm end balls: outdrive cup -> joint cup of the axle, on the kingpin axis (x > 0 side)"""
+    """3 mm driveshaft with end balls: outdrive cup -> joint cup of the axle, on the kingpin axis (x > 0 side)"""
     p0, p1 = cvd_points()
     return union(cyl2(p0, p1, P.CVD_D / 2), sphere(p0, P.CVD_BALL_D / 2), sphere(p1, P.CVD_BALL_D / 2))
 
@@ -52,7 +52,7 @@ def axle():
     x0, x1 = P.KN_BRG_X, P.KN_BRG_X + P.KN_BARREL_L
     af, hw = P.DONOR_HEX
     hexhub = wp(cq.Workplane("YZ").polygon(6, af / math.cos(math.pi / 6)).extrude(hw).val()).translate((x1, 0, P.AXLE_Z))
-    return union(cyl("x", c, P.CUP_D / 2, P.KP_AXLE_X - P.CUP_L / 2, x0),
+    return union(cyl("x", c, P.CUP_D / 2, P.KP_X - P.CUP_L / 2, x0),
                  cyl("x", c, P.DONOR_HUB_BRG[0] / 2, x0, x1 + hw + 14), hexhub)
 
 
@@ -64,15 +64,22 @@ def hub_bearings():
 
 
 def pivot_balls():
-    """10 mm balls on vertical M4 studs (x > 0 side): above the lower wishbone, below the upper wishbone"""
-    r, t2 = P.BALL_D / 2 - 0.03, P.ARM_T / 2
-    lo = union(sphere((P.KP_LO_X, 0, P.BALL_LO_Z), r),
-               cyl("z", (P.KP_LO_X, 0), 2.0, P.Z_LO - t2 - 4, P.BALL_LO_Z),
-               cyl("z", (P.KP_LO_X, 0), 3.5, P.Z_LO + t2, P.Z_LO + t2 + 1.5))          # collar on the arm
-    up = union(sphere((P.KP_UP_X, 0, P.BALL_UP_Z), r),
-               cyl("z", (P.KP_UP_X, 0), 2.0, P.BALL_UP_Z, P.Z_UP + t2 + 4),
-               cyl("z", (P.KP_UP_X, 0), 3.5, P.Z_UP - t2 - 1.5, P.Z_UP - t2))
-    return lo.union(up)
+    """14 mm pivot balls (x > 0 side), screwed horizontally into the tips of both wishbones"""
+    xt = P.HINGE_X + P.ARM_L                      # tip face of the wishbones
+    out = None
+    for z in (P.Z_LO, P.Z_UP):
+        b = union(sphere((P.KP_X, 0, z), P.BALL_D / 2 - 0.03),
+                  cyl("x", (0, z), P.BALL_NECK_D / 2, xt, P.KP_X),                     # neck
+                  cyl("x", (0, z), P.BALL_NECK_D / 2 + 1.5, xt, xt + 2.0),             # collar on the tip face
+                  cyl("x", (0, z), P.BALL_THREAD_D / 2 - 0.55, xt - P.BALL_THREAD_L, xt))   # M6 thread
+        out = b if out is None else out.union(b)
+    return out
+
+
+def kingpin():
+    """point on the kingpin axis and its direction (lower pivot ball -> upper pivot ball)"""
+    a, b = Vector(P.KP_X, 0, P.Z_LO), Vector(P.KP_X, 0, P.Z_UP)
+    return a, (b - a).normalized()
 
 
 def _nut(y, x, z, af=5.5, h=2.4):
@@ -141,12 +148,6 @@ def shocks():
         cups = c if cups is None else cups.union(c)
     rod = union(cyl2((a + d * (rb + 1)).toTuple(), (b - d * (rb + 1)).toTuple(), 2.0), cups)
     return body, spring, rod
-
-
-def kingpin():
-    """point on the kingpin axis and its direction (lower pivot ball -> upper pivot ball)"""
-    a, b = Vector(P.KP_LO_X, 0, P.BALL_LO_Z), Vector(P.KP_UP_X, 0, P.BALL_UP_Z)
-    return a, (b - a).normalized()
 
 
 def wheel():

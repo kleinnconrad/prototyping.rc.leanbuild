@@ -28,7 +28,9 @@ of the car until asked.
 - Diff dimensions: the Carten T410R diff measured in Conrad's repo `kleinnconrad/prototyping.rc.speedrun`
   (`cad/speedrun_parts/bulkhead/bulkhead_lower_parameters.json`), scaled by 1.25 (`DIFF_SCALE` in `cad/params.py`).
 - CVD driveshafts are 3 mm in diameter.
-- Steering knuckle mounted to the wishbones with pivot balls.
+- Steering knuckle like the ARRMA pivot ball upright (Conrad's reference photo): a tall plate with the axle in the
+  middle and a socket at each end; the pivot balls are screwed horizontally into the wishbone tips and held in the
+  sockets by retainer caps. Built from rectangles and triangles.
 - Every sharp edge gets a chamfer, every sharp (inside) corner gets a stabilising triangle. Build parts from
   chamfered blocks (`chbox`) and add `tri_prism` gussets (`cad/cqkit.py`); the build prints the sharp edges left.
 - Top brace and chassis plate in carbon, everything else MJF PA12.
@@ -36,7 +38,7 @@ of the car until asked.
 ## Code
 - `cad/params.py` – every dimension, with its source. ARRMA values are placeholders until the roller is measured.
 - `cad/bulkhead.py` – diff housing, bearing cap, top brace, chassis plate section (CadQuery, exact solids).
-- `cad/wishbones.py` – lower and upper wishbone. `cad/knuckle.py` – steering knuckle.
+- `cad/wishbones.py` – lower and upper wishbone. `cad/knuckle.py` – steering knuckle and retainer cap.
 - `cad/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.
 - `cad/cqkit.py` – small CadQuery helpers. `cad/build.py` – export + checks. `cad/render.py` – Cycles renders (bpy).
 - Coordinates: X right, Y forward, Z up. Origin = diff centre in X/Y, z = 0 = underside of the chassis plate.

@@ -79,38 +79,41 @@ WHEEL_X = CAR_WIDTH / 2 - DONOR_TYRE[1] / 2      # wheel centre plane           
 WHEEL_IN_X = CAR_WIDTH / 2 - DONOR_TYRE[1]       # inner face of the tyre        112
 AXLE_Z = DONOR_TYRE[0] / 2 - RIDE_H              # wheel axle above plate underside 40
 
-# ---------------------------------------------------------------- shocks: on the front face, on prolonged pins
-SHOCK_RUN = 56.0                       # hinge pin -> shock cross pin of the lower wishbone
-SHOCK_Y = OUT_Y + DONOR_SHOCK_SPRING_R + 1.0     # shock plane: the spring just clears the front face
-SHOCK_BALL_D = 6.8                     # ball heads for both shock ends (to be matched to the ARRMA shock eyes)
-LUG_Y = SHOCK_Y - 4.5                  # front face of the shock lug on the lower wishbone: seat of the ball head screw
-LUG_W = 8.0                            # half width of the shock lug
-Z_UP = round(Z_LO + math.sqrt(SHOCK_L_RIDE ** 2 - SHOCK_RUN ** 2))   # upper hinge pin = upper shock mount
-Z_TOP = Z_UP + 7.0                     # top of housing and ears = underside of the top brace
-
-# ---------------------------------------------------------------- wishbones + pivot balls
-ARM_T = 8.0                            # plate thickness of the wishbones
-TIP = 9.0                              # half size of the square pad that carries a pivot ball
-BOSS_R = 5.5
-ARM_Y = CAV_Y                          # half width of the wishbones at the hinge (they fill the gap between the ears)
-BALL_D = 10.0                          # pivot balls: 10 mm ball on a vertical stud
-BALL_OFF = ARM_T / 2 + 2.0 + BALL_D / 2          # ball centre above (lower arm) / below (upper arm) the arm mid plane
-BALL_LO_Z, BALL_UP_Z = Z_LO + BALL_OFF, Z_UP - BALL_OFF
-KP_LO_X = WHEEL_IN_X + 4.0             # lower pivot ball: inside the rim
-KP_UP_X = WHEEL_IN_X - 2.0             # upper pivot ball: 6 mm further in -> kingpin inclination
-ARM_LO_L, ARM_UP_L = KP_LO_X - HINGE_X, KP_UP_X - HINGE_X     # hinge pin -> pivot ball
-ARM_LO_RECT = SHOCK_RUN + 3.5          # the rectangular part of the lower wishbone ends behind the shock lug
-ARM_UP_RECT = 22.0                     # length of the rectangular part of the upper wishbone
-
-# ---------------------------------------------------------------- steering knuckle
-KP_AXLE_X = KP_LO_X + (KP_UP_X - KP_LO_X) * (AXLE_Z - BALL_LO_Z) / (BALL_UP_Z - BALL_LO_Z)   # kingpin at axle height
-SOCKET = 7.5                           # half size of the socket blocks around the pivot balls
-SOCKET_OPEN = 2.0                      # the sockets wrap this far past the ball's equator (snap fit)
-KN_BRG_X = KP_AXLE_X + CUP_L / 2 + 1.5           # inner face of the inner wheel bearing (outboard of the CVD joint)
+# ---------------------------------------------------------------- steering knuckle: ARRMA-style pivot ball upright
+# A vertical plate inboard of the wheel. The two pivot balls are screwed horizontally into the wishbone tips and
+# sit in sockets of the plate; a retainer cap with two screws closes each socket from the wheel side.
+BALL_D = 14.0                          # pivot ball as ARRMA AR330197 (6 x 14 x 35)
+BALL_NECK_D, BALL_THREAD_D, BALL_THREAD_L = 8.0, 6.0, 16.0     # neck, M6 thread into the wishbone (assumed)
+KN_IN, KN_OUT = 6.5, 5.5               # plate thickness inboard / outboard of the ball centres
+KN_CAP_T = 4.0                         # retainer caps
+KN_Y = 12.0                            # half width of the plate (and of the caps)
+KN_END = 12.0                          # plate beyond the ball centres, top and bottom
+KN_CAP_SCREW = 8.0                     # the two M3 cap screws sit diagonally at (+-8, +-8) from the ball centre
+KP_X = WHEEL_IN_X - KN_OUT - KN_CAP_T - 1.5      # kingpin axis (vertical): the caps just clear the tyre
+KP_AXLE_X = KP_X
+KN_BRG_X = KP_X + CUP_L / 2 + 1.5      # inner face of the inner wheel bearing (outboard of the CVD joint)
 KN_BARREL_L = 14.0                     # two bearings 5 mm + 4 mm between
 KN_BARREL = 11.0                       # half size of the square block around the wheel bearings
 STEER_ARM = (-27.0, 8.0)               # steering arm: y of the tie rod ball (behind the axle), section size
 STEER_LOCK = 15.0                      # steering angle the parts must clear (deg)
+
+# ---------------------------------------------------------------- wishbones
+ARM_T = 8.0                            # plate thickness of the wishbones
+BOSS_R = 5.5
+ARM_Y = CAV_Y                          # half width of the wishbones at the hinge (they fill the gap between the ears)
+TIP_GAP = 11.5                         # ball centre -> tip face of the wishbone (neck and collar of the pivot ball)
+ARM_L = KP_X - TIP_GAP - HINGE_X       # hinge pin -> tip face; the same for both wishbones
+TIP_Y, TIP_Z, TIP_L = 8.0, 6.0, BALL_THREAD_L + 2.0      # block for the M6 thread: half width, half height, length
+ARM_UP_RECT = 16.0                     # length of the rectangular part of the upper wishbone
+
+# ---------------------------------------------------------------- shocks: on the front face, on ball heads
+LUG_W = 6.0                            # half width of the seat of the shock lug
+SHOCK_RUN = ARM_L - LUG_W              # hinge pin -> lower shock mount: as far out as the lower wishbone allows
+SHOCK_Y = OUT_Y + DONOR_SHOCK_SPRING_R + 1.0     # shock plane: the spring just clears the front face
+SHOCK_BALL_D = 6.8                     # ball heads for both shock ends (to be matched to the ARRMA shock eyes)
+LUG_Y = SHOCK_Y - 4.5                  # front face of the shock lug on the lower wishbone: seat of the ball head screw
+Z_UP = round(Z_LO + math.sqrt(SHOCK_L_RIDE ** 2 - SHOCK_RUN ** 2))   # upper hinge pin = upper shock mount
+Z_TOP = Z_UP + 7.0                     # top of housing and ears = underside of the top brace
 
 # ---------------------------------------------------------------- top brace + chassis plate (section)
 BRACE_WIN = (CAV_X - 2.0, CAV_Y - 4.0) # half size of the opening over the diff

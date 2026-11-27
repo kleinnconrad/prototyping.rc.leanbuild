@@ -68,7 +68,7 @@ VIEWS = {
     "top":      (NO_WHEELS, (0, 0, 600), (0, 0, 0), 0),
     "front":    (NO_WHEELS, (0, 600, 45), (0, 0, 45), 0),
     "wheels":   (None, (330, 560, 260), (0, 10, 40), 50),
-    "knuckle":  (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_L"), (300, -230, 150), (95, 0, 38), 50),
+    "knuckle":  (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_L"), (330, -200, 150), (88, 0, 42), 50),
     "detail":   (lambda g, n: n in ("diff_housing", "chassis_plate", "bearing_cap_R", "bearing_cap_L", "diff", "bearings"),
                  (150, -85, 150), (20, 0, 52), 60),
     "exploded": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "screws") or n.startswith(("pivot_balls", "pins", "shock_ball")),
@@ -80,14 +80,15 @@ def lift(group, name):
     """z offset in the exploded view"""
     return {"chassis_plate": 0, "diff_housing": 35, "lower_wishbone_R": 35, "lower_wishbone_L": 35,
             "upper_wishbone_R": 35, "upper_wishbone_L": 35, "pivot_balls_R": 35, "pivot_balls_L": 35,
-            "knuckle_R": 35, "knuckle_L": 35, "diff": 95, "bearings": 95,
+            "knuckle_R": 35, "knuckle_L": 35, "retainer_caps_R": 35, "retainer_caps_L": 35, "diff": 95, "bearings": 95,
             "bearing_cap_R": 150, "bearing_cap_L": 150, "top_brace": 200, "screws": 235,
             "pins_R": 35, "pins_L": 35, "shock_ball_screw_R": 35, "shock_ball_screw_L": 35}.get(name, 0)
 
 
 def shift(group, name):
     """x offset in the exploded view: wishbones and knuckles pulled off sideways"""
-    d = {"lower_wishbone": 35, "upper_wishbone": 35, "pivot_balls": 35, "shock_ball_screw": 35, "knuckle": 75}.get(name[:-2], 0)
+    d = {"lower_wishbone": 35, "upper_wishbone": 35, "pivot_balls": 35, "shock_ball_screw": 35, "knuckle": 75,
+         "retainer_caps": 105}.get(name[:-2], 0)
     return d if name.endswith("_R") else -d
 
 
