@@ -53,11 +53,13 @@ DONOR_HEX = (17.0, 13.6)               # hex hub: across flats, width (ARAC9413)
 # ---------------------------------------------------------------- diff housing (rectangular frame, open top + bottom)
 CAV_X = DIFF_OVER_BRG / 2 - DIFF_BRG[2]          # half width of the cavity = inner faces of the bearings
 CAV_Y = math.ceil(RING_OD / 2 + 2.0)   # half length of the cavity: ring gear + 2
-WALL_X, WALL_Y = 10.0, 6.0             # side walls carry the diff bearings; front / rear walls
+WALL_X, WALL_Y = 10.0, 8.0             # walls: thick enough for M3 heat-set inserts (hole 4.0 + 2 mm each side)
 OUT_X, OUT_Y = CAV_X + WALL_X, CAV_Y + WALL_Y
-BOLT_D = 4.3
-BOLTS = [(CAV_X + WALL_X / 2, math.ceil(DIFF_BRG[1] + BOLT_D + 5.0) / 2)]   # mirrored: M4 beside each diff bearing
-CAP_Y = BOLTS[0][1] + 5.0              # half width of the bearing caps (rectangular notches in the side walls)
+SCREW_D = 3.3                          # clearance for M3
+INSERT_D, INSERT_L = 4.0, 7.0          # hole for an M3 heat-set insert in PA12
+BASE_SCREWS = [(CAV_X + WALL_X / 2, CAV_Y + WALL_Y / 2)]     # mirrored: M3 countersunk from below, one per corner
+CAP_SCREWS = [(CAV_X + WALL_X / 2, math.ceil(DIFF_BRG[1] + SCREW_D + 5.0) / 2)]   # mirrored: M3 beside each bearing,
+CAP_Y = CAP_SCREWS[0][1] + 5.0         # from the top through brace and cap. Half width of the bearing caps.
 NOSE_X = PIN_BRG[1] / 2 + 5.0          # pinion block on the rear wall
 NOSE_Y, NOSE_Z = (PIN_END_Y, -CAV_Y - 2.0), (Z_AX - NOSE_X, Z_AX + NOSE_X)
 
@@ -65,7 +67,9 @@ NOSE_Y, NOSE_Z = (PIN_END_Y, -CAV_Y - 2.0), (Z_AX - NOSE_X, Z_AX + NOSE_X)
 STEP = 8.0                             # stabilising rectangle at the foot of each ear
 HINGE_X = OUT_X + STEP + 6.5           # hinge pins: clear of the stabilising rectangles
 EAR_X = HINGE_X + 7.5                  # outer edge of the ears
-PIN_D = 4.0                            # one pin diameter everywhere
+PIN_D = 4.0                            # hinge pins: 4 mm, head at the rear, M3 thread on the front end
+PIN_HEAD = (7.0, 2.5)                  # head: diameter, height
+PIN_THREAD = 3.0
 Z_LO = 11.0                            # lower hinge pin (the barrel just clears the chassis plate)
 
 # ---------------------------------------------------------------- wheel position (from track width and tyre size)
@@ -74,9 +78,11 @@ WHEEL_IN_X = CAR_WIDTH / 2 - DONOR_TYRE[1]       # inner face of the tyre       
 AXLE_Z = DONOR_TYRE[0] / 2 - RIDE_H              # wheel axle above plate underside 40
 
 # ---------------------------------------------------------------- shocks: on the front face, on prolonged pins
-SHOCK_RUN = 57.0                       # hinge pin -> shock cross pin of the lower wishbone
+SHOCK_RUN = 56.0                       # hinge pin -> shock cross pin of the lower wishbone
 SHOCK_Y = OUT_Y + DONOR_SHOCK_SPRING_R + 1.0     # shock plane: the spring just clears the front face
-LUG_Y = OUT_Y + 7.0                    # front edge of the shock lug on the lower wishbone
+SHOCK_BALL_D = 6.8                     # ball heads for both shock ends (to be matched to the ARRMA shock eyes)
+LUG_Y = SHOCK_Y - 4.5                  # front face of the shock lug on the lower wishbone: seat of the ball head screw
+LUG_W = 8.0                            # half width of the shock lug
 Z_UP = round(Z_LO + math.sqrt(SHOCK_L_RIDE ** 2 - SHOCK_RUN ** 2))   # upper hinge pin = upper shock mount
 Z_TOP = Z_UP + 7.0                     # top of housing and ears = underside of the top brace
 
@@ -91,7 +97,7 @@ BALL_LO_Z, BALL_UP_Z = Z_LO + BALL_OFF, Z_UP - BALL_OFF
 KP_LO_X = WHEEL_IN_X + 4.0             # lower pivot ball: inside the rim
 KP_UP_X = WHEEL_IN_X - 2.0             # upper pivot ball: 6 mm further in -> kingpin inclination
 ARM_LO_L, ARM_UP_L = KP_LO_X - HINGE_X, KP_UP_X - HINGE_X     # hinge pin -> pivot ball
-ARM_LO_RECT = SHOCK_RUN + 5.5          # the rectangular part of the lower wishbone ends behind the cross pin
+ARM_LO_RECT = SHOCK_RUN + 3.5          # the rectangular part of the lower wishbone ends behind the shock lug
 ARM_UP_RECT = 22.0                     # length of the rectangular part of the upper wishbone
 
 # ---------------------------------------------------------------- steering knuckle

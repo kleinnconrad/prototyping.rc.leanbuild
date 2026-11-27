@@ -75,28 +75,49 @@ def pivot_balls():
     return lo.union(up)
 
 
-Y_PIN_END = P.SHOCK_Y + 8.0                 # front end of the prolonged pins
+def _nut(y, x, z, af=5.5, h=2.4):
+    """hexagon with its axis along y"""
+    return wp(cq.Workplane("XZ").polygon(6, af / math.cos(math.pi / 6)).extrude(-h).val()).translate((x, y, z))
 
 
 def pins():
-    """lower hinge pin, prolonged upper hinge pin, prolonged shock cross pin; spacer sleeves next to the shock eyes"""
-    oy, r = P.OUT_Y, P.PIN_D / 2 - 0.02
-    xc = P.HINGE_X + P.SHOCK_RUN
-    s = union(cyl("y", (P.HINGE_X, P.Z_LO), r, -oy - 3, oy + 3),
-              cyl("y", (P.HINGE_X, P.Z_UP), r, -oy - 3, Y_PIN_END),
-              cyl("y", (xc, P.Z_LO), r, -P.ARM_Y - 3, Y_PIN_END),
-              ring("y", (P.HINGE_X, P.Z_UP), 8.0, P.PIN_D, oy + 0.1, P.SHOCK_Y - 4.1),      # sleeve
-              ring("y", (xc, P.Z_LO), 8.0, P.PIN_D, P.LUG_Y + 0.1, P.SHOCK_Y - 3.6))
-    return mirror_x(s)
+    """hinge pins (x > 0 side): 4 mm, head at the rear ear, M3 thread on the front end.
+    lower pin: M3 locknut on the thread. upper pin: prolonged to the shock, the ball head is screwed on."""
+    oy, r, rt = P.OUT_Y, P.PIN_D / 2 - 0.02, P.PIN_THREAD / 2
+    hd, hh = P.PIN_HEAD
+    yb = P.SHOCK_Y - P.SHOCK_BALL_D / 2 - 0.2                  # shoulder of the upper pin = seat of the ball head
+    lo = union(cyl("y", (P.HINGE_X, P.Z_LO), hd / 2, -oy - hh, -oy),
+               cyl("y", (P.HINGE_X, P.Z_LO), r, -oy, oy + 0.3),
+               cyl("y", (P.HINGE_X, P.Z_LO), rt, oy + 0.3, oy + 5.3),
+               _nut(oy + 0.3, P.HINGE_X, P.Z_LO, h=4.0))
+    up = union(cyl("y", (P.HINGE_X, P.Z_UP), hd / 2, -oy - hh, -oy),
+               cyl("y", (P.HINGE_X, P.Z_UP), r, -oy, yb),
+               cyl("y", (P.HINGE_X, P.Z_UP), rt, yb, P.SHOCK_Y + 1),
+               sphere((P.HINGE_X, P.SHOCK_Y, P.Z_UP), P.SHOCK_BALL_D / 2))
+    return lo.union(up)
 
 
-def bolts():
-    x, y = P.BOLTS[0]
-    z1 = P.Z_TOP + P.T_BRACE + 5
-    s = cyl("z", (x, y), 2.0, 0.3, z1).union(
-        wp(cq.Workplane("XY").polygon(6, 8.0).extrude(3.2).val()).translate((x, y, z1 - 4.2)))
-    s = s.union(s.mirror("YZ"))
-    return s.union(s.mirror("XZ"))
+def shock_ball_screw():
+    """ball head screw M3 in the lug of the lower wishbone (x > 0 side)"""
+    x = P.HINGE_X + P.SHOCK_RUN
+    return union(sphere((x, P.SHOCK_Y, P.Z_LO), P.SHOCK_BALL_D / 2),
+                 cyl("y", (x, P.Z_LO), 1.5, P.LUG_Y - P.INSERT_L, P.SHOCK_Y),
+                 _nut(P.LUG_Y, x, P.Z_LO, h=1.5))                              # collar on the lug face
+
+
+def screws():
+    """M3 countersunk screws from below, M3 screws from the top through brace and caps"""
+    out = None
+    for sx in (1, -1):
+        for sy in (1, -1):
+            x, y = P.BASE_SCREWS[0]
+            b = cyl("z", (sx * x, sy * y), 1.5, 0.2, P.T_PLATE + P.INSERT_L - 0.5)
+            x, y = P.CAP_SCREWS[0]
+            zt = P.Z_TOP + P.T_BRACE
+            t = cyl("z", (sx * x, sy * y), 1.5, P.Z_AX - P.INSERT_L + 0.5, zt).union(
+                cyl("z", (sx * x, sy * y), 2.7, zt, zt + 3.0))
+            out = b.union(t) if out is None else out.union(b).union(t)
+    return out
 
 
 def shock_points():
@@ -105,17 +126,20 @@ def shock_points():
 
 
 def shocks():
-    """body, spring, rod + eyes (x > 0 side): upper eye on the prolonged upper hinge pin, lower eye on the
-    prolonged cross pin, both in front of the housing"""
+    """body, spring, rod + ball cups (x > 0 side): both ends snap onto ball heads in front of the housing"""
     y = P.SHOCK_Y
     a, b = shock_points()
     d = (b - a).normalized()
+    rb = P.SHOCK_BALL_D / 2
     body = cyl2((a + d * 8).toTuple(), (a + d * 48).toTuple(), P.DONOR_SHOCK_BODY_R)
     spring = cyl2((a + d * 18).toTuple(), (b - d * 11).toTuple(), P.DONOR_SHOCK_SPRING_R).cut(
         cyl2((a + d * 17).toTuple(), (b - d * 10).toTuple(), P.DONOR_SHOCK_SPRING_R - 2.2))
-    rod = union(cyl2((a + d * 4).toTuple(), (b - d * 4).toTuple(), 2.0),
-                cyl("y", (a.x, a.z), 5.0, y - 4, y + 4).cut(cyl("y", (a.x, a.z), P.PIN_D / 2, y - 5, y + 5)),
-                cyl("y", (b.x, b.z), 4.5, y - 3.5, y + 3.5).cut(cyl("y", (b.x, b.z), P.PIN_D / 2, y - 5, y + 5)))
+    cups = None
+    for p in (a, b):
+        c = cyl("y", (p.x, p.z), rb + 1.8, y - 3, y + 3).cut(sphere(p.toTuple(), rb)).cut(
+            cyl("y", (p.x, p.z), rb - 0.6, y - 4, y + 4))
+        cups = c if cups is None else cups.union(c)
+    rod = union(cyl2((a + d * (rb + 1)).toTuple(), (b - d * (rb + 1)).toTuple(), 2.0), cups)
     return body, spring, rod
 
 

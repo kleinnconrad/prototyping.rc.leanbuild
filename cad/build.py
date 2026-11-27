@@ -44,10 +44,10 @@ INST = [
     ("chassis_plate", "carbon", PARTS["chassis_plate"][0], True),
     ("diff", "steel", solid(CX.diff_unit()), False),
     ("bearings", "bearing", solid(CX.bearings()), False),
-    ("pins", "pin", solid(CX.pins()), False),
-    ("bolts", "hardware", solid(CX.bolts()), False),
+    ("screws", "hardware", solid(CX.screws()), False),
 ]
-for nm, grp, w in (("driveshaft", "steel", CX.driveshafts()), ("axle", "steel", CX.axle()),
+for nm, grp, w in (("pins", "pin", CX.pins()), ("shock_ball_screw", "pin", CX.shock_ball_screw()),
+                   ("driveshaft", "steel", CX.driveshafts()), ("axle", "steel", CX.axle()),
                    ("hub_bearings", "bearing", CX.hub_bearings()), ("pivot_balls", "pin", CX.pivot_balls()),
                    ("shock_body", "shock", body), ("shock_spring", "spring", spring), ("shock_rod", "steel", rod),
                    ("tyre", "tyre", tyre), ("rim", "rim", rim)):
@@ -79,7 +79,9 @@ def expected(a, b):
     na, nb = a[0], b[0]
     if a[1] == "steel" and b[1] == "steel":                     # joints in cups, gear mesh
         return True
-    if "shock" in na and "shock" in nb:
+    if "shock" in na and "shock" in nb:                         # parts of one shock, cup on its ball head
+        return True
+    if "shock_rod" in na + nb and "pins" in na + nb:            # upper cup on the ball head of the hinge pin
         return True
     if {a[1], b[1]} == {"tyre", "rim"}:
         return True
@@ -112,7 +114,7 @@ for ang in (P.STEER_LOCK, -P.STEER_LOCK):
     inst = [(n, g, s.moved(loc) if n in STEERED else s, d) for n, g, s, d in INST if not n.endswith("_L")]
     bad = overlaps(inst)
     moved = [i for i in inst if i[0] in STEERED]
-    fixed = [i for i in inst if i[0] not in STEERED and i[0] not in ("diff", "bearings", "bolts", "chassis_plate", "top_brace")]
+    fixed = [i for i in inst if i[0] not in STEERED and i[0] not in ("diff", "bearings", "screws", "chassis_plate", "top_brace")]
     gaps = sorted(((round(m[2].distance(f[2]), 1), m[0], f[0]) for m in moved for f in fixed
                    if not expected(m, f) and not (m[0] == "knuckle_R" and f[0] == "pivot_balls_R")))[:4]
     print(f"steering {ang:+.0f} deg: {len(bad)} overlapping pairs {bad or ''}; smallest gaps {gaps}")

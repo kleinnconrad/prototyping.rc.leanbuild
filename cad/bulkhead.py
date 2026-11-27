@@ -4,11 +4,12 @@ standing on the carbon chassis plate.
 - The housing is a rectangular frame, open at the top and at the bottom. Chassis plate and top brace close it.
 - Diff bearings sit in the side walls. The upper half of each seat is a rectangular cap that drops into a
   rectangular notch; the top brace clamps the caps. Brace off -> caps out -> diff lifts out.
-- Four M4 through-bolts (beside the diff bearings) clamp chassis plate, housing, caps and top brace.
+- Four M3 countersunk screws from below fix the housing to the chassis plate (heat-set inserts in the corners).
+- Four M3 screws from the top go through the top brace and the bearing caps into inserts in the side walls.
 - The front and rear walls continue sideways as four rectangular ears. Each ear carries the lower and the upper
   hinge pin; a stabilising rectangle fills the corner at the foot of every ear.
-- Shocks sit on the front face: the upper hinge pin and the cross pin of the lower wishbone are prolonged
-  forward and carry the two shock eyes. No shock tower.
+- Shocks sit on the front face, on ball heads: the upper one is screwed onto the threaded end of the prolonged
+  upper hinge pin, the lower one is a ball head screw in the lug of the lower wishbone. No shock tower.
 """
 from cqkit import *
 import params as P
@@ -24,9 +25,14 @@ def mirror_xy(s):
     return s.union(s.mirror("XZ"))
 
 
-def bolt_holes(z0, z1):
-    x, y = P.BOLTS[0]
-    return mirror_xy(cyl("z", (x, y), P.BOLT_D / 2, z0, z1))
+def at_corners(pts, f):
+    """f(x, y) at the points mirrored in x and y"""
+    x, y = pts[0]
+    return mirror_xy(f(x, y))
+
+
+def cap_screw_holes(z0, z1, d=P.SCREW_D):
+    return at_corners(P.CAP_SCREWS, lambda x, y: cyl("z", (x, y), d / 2, z0, z1))
 
 
 def bearing_bores():
@@ -56,7 +62,8 @@ def housing():
         cyl("y", C, PR, y1, -cy + 1),                                          # inner pinion bearing, from inside
         cyl("y", C, P.PIN_RIB[1] / 2, y2 - 0.1, y1 + 0.1),                     # rib = the only axial stop
         cyl("y", C, PR, ny0 - 1, y2),                                          # outer pinion bearing, from outside
-        bolt_holes(0, P.Z_TOP + 1),
+        at_corners(P.BASE_SCREWS, lambda x, y: cyl("z", (x, y), P.INSERT_D / 2, Z0 - 1, Z0 + P.INSERT_L)),   # inserts, bottom
+        cap_screw_holes(P.Z_AX - P.INSERT_L, P.Z_AX + 1, P.INSERT_D),          # inserts under the bearing caps
         mirror_x(cyl("y", (P.HINGE_X, P.Z_LO), P.PIN_D / 2, -oy - 1, oy + 1)),  # lower hinge pins
         mirror_x(cyl("y", (P.HINGE_X, P.Z_UP), P.PIN_D / 2, -oy - 1, oy + 1)),  # upper hinge pins
     )
@@ -66,7 +73,7 @@ def housing():
 def bearing_cap():
     """x > 0 side; the other side is the same part turned around"""
     s = box(P.CAV_X, P.OUT_X, -P.CAP_Y + 0.1, P.CAP_Y - 0.1, P.Z_AX, P.Z_TOP)
-    return s.cut(bearing_bores()).cut(bolt_holes(0, P.Z_TOP + 1))
+    return s.cut(bearing_bores()).cut(cap_screw_holes(0, P.Z_TOP + 1))
 
 
 def brace_outline():
@@ -82,16 +89,16 @@ def top_brace(z0=None):
     wx, wy = P.BRACE_WIN
     s = prism("xy", brace_outline(), z0, z1, 3)                                # R3 on every corner (carbon)
     s = s.cut(rbox(-wx, wx, -wy, wy, z0 - 1, z1 + 1, 3))                       # opening: the diff stays visible
-    return s.cut(bolt_holes(z0 - 1, z1 + 1))
+    return s.cut(cap_screw_holes(z0 - 1, z1 + 1))
 
 
 def chassis_plate():
     """front section of the chassis plate (placeholder outline)"""
     s = rbox(-P.PLATE_X, P.PLATE_X, P.PLATE_Y[0], P.PLATE_Y[1], 0, P.T_PLATE, 6)
-    x, y = P.BOLTS[0]
-    d = P.BOLT_D * 1.9
-    csk = mirror_xy(wp(cq.Solid.makeCone(d / 2, P.BOLT_D / 2, (d - P.BOLT_D) / 2, Vector(x, y, 0), AX["z"])))
-    return s.cut(bolt_holes(-1, P.T_PLATE + 1)).cut(csk)
+    d = P.SCREW_D * 1.9                                                        # 90 deg countersink, underside
+    holes = at_corners(P.BASE_SCREWS, lambda x, y: cyl("z", (x, y), P.SCREW_D / 2, -1, P.T_PLATE + 1).union(
+        wp(cq.Solid.makeCone(d / 2, P.SCREW_D / 2, (d - P.SCREW_D) / 2, Vector(x, y, 0), AX["z"]))))
+    return s.cut(holes)
 
 
 def write_dxf(path):

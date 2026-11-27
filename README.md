@@ -5,7 +5,7 @@ A 1:7 on-road RC speedrun car, designed from scratch in code-CAD on top of an AR
 
 ![front bulkhead](renders/front_bulkhead/1_assembly.png)
 
-## Front bulkhead, wishbones and steering knuckle – fourth sketch
+## Front bulkhead, wishbones and steering knuckle – fifth sketch
 
 | | |
 |---|---|
@@ -19,11 +19,16 @@ Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
   closes it below, the carbon **top brace** closes it above. The brace has a rectangular opening over the diff.
 - **Diff bearings** sit in the side walls, held by a lip on the outside as in the T410R bulkhead. The upper half of
   each seat is a rectangular **bearing cap** in a rectangular notch, clamped by the top brace.
-- **Four M4 through-bolts**, one on each side of each diff bearing, clamp chassis plate, housing, caps and brace.
+- **Screws, all M3:** four countersunk screws from below fix the housing to the chassis plate, one in each
+  corner, into heat-set inserts. Four screws from the top go through the top brace and the bearing caps into
+  inserts in the side walls. Side walls are 10 mm, front and rear walls 8 mm thick.
 - **Ears:** the front and rear walls continue sideways as four rectangular ears with a stabilising rectangle at
   the foot. Each ear carries the lower and the upper hinge pin.
-- **Shocks on the front face:** the upper hinge pin and the cross pin of the lower wishbone are prolonged forward
-  and carry the shock eyes. No shock tower.
+- **Hinge pins:** 4 mm, with a head at the rear ear and an M3 thread on the front end. The step from 4 to 3 mm is
+  a shoulder, so whatever is screwed on tightens against the pin and does not squeeze the ears. The lower pin
+  gets an M3 locknut. The upper pin is prolonged and gets the ball head for the shock.
+- **Shocks on the front face, on ball heads:** the upper ball head is screwed onto the upper hinge pin, the lower
+  one is a ball head screw in a tapered lug of the lower wishbone. No shock tower, no cross pin.
 - **Wishbones** (MJF PA12): flat 8 mm plates made of rectangles and triangles, with a square pad for the pivot
   ball. Each is the same part left and right (turned over).
 - **Steering knuckle** (MJF PA12 or metal print): three rectangular blocks and a steering arm. It sits on the
@@ -35,12 +40,12 @@ Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
 
 | file | part | material | size | mass |
 |---|---|---|---|---|
-| step/diff_housing.step | diff housing (body 47.5 × 56 × 67) with ears and pinion block | MJF PA12 | 92 × 63 × 67 | 121 g |
-| step/bearing_cap.step (×2) | bearing cap | MJF PA12 | 10 × 39 × 33 | 11 g |
-| step/lower_wishbone.step (×2) | lower wishbone with shock lug | MJF PA12 | 92 × 57 × 11 | 21 g |
+| step/diff_housing.step | diff housing (body 47.5 × 60 × 68) with ears and pinion block | MJF PA12 | 92 × 65 × 68 | 149 g |
+| step/bearing_cap.step (×2) | bearing cap | MJF PA12 | 10 × 38 × 34 | 11 g |
+| step/lower_wishbone.step (×2) | lower wishbone with shock lug | MJF PA12 | 92 × 59 × 11 | 22 g |
 | step/upper_wishbone.step (×2) | upper wishbone | MJF PA12 | 86 × 44 × 11 | 14 g |
-| step/steering_knuckle_R.step, _L.step | steering knuckle, right and mirrored left | MJF PA12 | 30 × 43 × 35 | 9 g |
-| step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 92 × 56 | 15 g |
+| step/steering_knuckle_R.step, _L.step | steering knuckle, right and mirrored left | MJF PA12 | 30 × 43 × 36 | 9 g |
+| step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 92 × 60 | 17 g |
 | step/chassis_plate.step | chassis plate, front section only (outline is a placeholder) | 4 mm carbon | – | – |
 
 **Where the dimensions come from**
@@ -59,29 +64,41 @@ Derived from that (10 mm ride height assumed):
 
 | | value |
 |---|---|
-| diff housing | 47.5 mm wide, 56 mm long, 67 mm tall |
-| hinge pins | 38 mm from the centre; lower pin 11 mm, upper pin 64 mm above the plate underside |
+| diff housing | 47.5 mm wide, 60 mm long, 68 mm tall |
+| hinge pins | 38 mm from the centre; lower pin 11 mm, upper pin 65 mm above the plate underside |
 | lower / upper wishbone, hinge pin to pivot ball | 78 / 72 mm |
 | pivot balls | 10 mm on vertical M4 studs; lower one 116 mm, upper one 110 mm from the centre, both inside the rim |
 | kingpin inclination / scrub radius | 11° / 11 mm |
 | wheel axle | 40 mm above the plate underside; the diff axis is at 38 mm, so the driveshaft is almost level |
 
+**Bought parts this sketch assumes**
+
+| part | qty | note |
+|---|---|---|
+| M3 × 10 countersunk | 4 | chassis plate → housing |
+| M3 × 45 | 4 | top brace + bearing cap → side wall |
+| M3 heat-set insert | 10 | 4 bottom, 4 under the caps, 2 in the shock lugs |
+| hinge pin Ø4 × 60 with head, M3 thread | 2 | lower pins, with M3 locknut |
+| hinge pin Ø4 × 68 with head, M3 thread | 2 | upper pins, the ball head is screwed on |
+| ball head with M3 internal thread | 2 | upper shock mounts |
+| ball head screw M3 | 2 | lower shock mounts |
+| pivot ball Ø10 on M4 stud | 4 | knuckle joints |
+
+The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are a simple turned part.
+
 **What you should know about this sketch**
 - **The diff is an estimate.** A 1:8-class diff is bigger than a 1:10 diff, but 1.25 is a round factor, not a
   measurement. What I found on the ARRMA 6S diff points to more: its bearings are 15 × 21 × 4 against 10 × 15 × 4
-  on the T410R (1.4 × on the outside diameter). Every millimetre of diff width moves the hinge pins and changes
-  the wishbone length one to one.
-- **The pivot balls are 10 mm, not ARRMA's 14 mm.** With 14 mm balls the knuckle does not fit between the
-  wishbones and around the driveshaft joint inside the rim.
-- **Ball retention is not detailed.** The sockets wrap 2 mm past the ball's equator (snap fit). That holds the
-  knuckle in the model; whether it is enough in PA12 needs a test print or a screwed retainer.
-- **Tight spots at 15° steering:** tyre to lower wishbone 2.3 mm, tyre to shock eye 2.9 mm, rim to the upper
-  ball stud 0.9 mm. The upper wishbone pad sits inside the rim and clears it by about 2 mm at 6 mm bump.
-- **The lower hinge pin is low:** its barrel clears the chassis plate by 1.5 mm. That is what keeps the upper
-  wishbone low enough to fit inside the rim.
-- **The prolonged pins are loaded in bending** (shock eye 12 mm in front of the ear on a 4 mm pin).
+  on the T410R. Every millimetre of diff width moves the hinge pins and changes the wishbone length one to one.
+- **The ball heads are 6.8 mm placeholders.** They have to match the eyes of the ARRMA shocks.
+- **The upper ball head sits 12 mm in front of the ear,** because the shock spring has to clear the front face.
+  The 4 mm pin carries the shock load over that distance in bending; this needs a calculation.
+- **The pivot balls are 10 mm, not ARRMA's 14 mm,** and their retention in the knuckle (snap fit) is not detailed.
+- **Tight spots:** at 15° steering the tyre clears the lower wishbone lug by 2.1 mm and the rim clears the upper
+  ball stud by 0.9 mm. At 6 mm bump the upper wishbone pad clears the rim by about 1 mm.
+- **The lower hinge pin is low:** its barrel clears the chassis plate by 1.5 mm.
 - **The 3 mm driveshaft is drawn, not calculated.**
-- Not designed yet: steering linkage, pin retention, how the plate continues.
+- Not designed yet: steering linkage, how the plate continues.
 
 Checks run by the build: every part is one valid solid; no overlap between any two parts straight ahead; no overlap
 with knuckle, axle and wheel turned ±15° about the kingpin.

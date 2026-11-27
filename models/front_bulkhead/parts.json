@@ -4,12 +4,12 @@
    "part": "diff_housing",
    "qty": 1,
    "process": "MJF PA12",
-   "volume_cm3": 120.1,
-   "mass_g": 121,
+   "volume_cm3": 147.2,
+   "mass_g": 149,
    "size_mm": [
     92,
-    63,
-    67
+    65,
+    68
    ],
    "valid_single_solid": true
   },
@@ -17,12 +17,12 @@
    "part": "bearing_cap",
    "qty": 2,
    "process": "MJF PA12",
-   "volume_cm3": 10.7,
+   "volume_cm3": 11.1,
    "mass_g": 11,
    "size_mm": [
     10,
-    39,
-    33
+    38,
+    34
    ],
    "valid_single_solid": true
   },
@@ -30,11 +30,11 @@
    "part": "lower_wishbone",
    "qty": 2,
    "process": "MJF PA12",
-   "volume_cm3": 21.1,
-   "mass_g": 21,
+   "volume_cm3": 22.2,
+   "mass_g": 22,
    "size_mm": [
     92,
-    57,
+    59,
     11
    ],
    "valid_single_solid": true
@@ -56,12 +56,12 @@
    "part": "steering_knuckle_R",
    "qty": 1,
    "process": "MJF PA12 (or metal print)",
-   "volume_cm3": 9.1,
+   "volume_cm3": 9.3,
    "mass_g": 9,
    "size_mm": [
     30,
     43,
-    35
+    36
    ],
    "valid_single_solid": true
   },
@@ -69,12 +69,12 @@
    "part": "steering_knuckle_L",
    "qty": 1,
    "process": "MJF PA12 (or metal print), mirrored",
-   "volume_cm3": 9.1,
+   "volume_cm3": 9.3,
    "mass_g": 9,
    "size_mm": [
     30,
     43,
-    35
+    36
    ],
    "valid_single_solid": true
   },
@@ -82,11 +82,11 @@
    "part": "top_brace",
    "qty": 1,
    "process": "3 mm carbon plate, 2D cut",
-   "volume_cm3": 9.6,
-   "mass_g": 15,
+   "volume_cm3": 10.7,
+   "mass_g": 17,
    "size_mm": [
     92,
-    56,
+    60,
     3
    ],
    "valid_single_solid": true
@@ -95,8 +95,8 @@
    "part": "chassis_plate",
    "qty": 1,
    "process": "4 mm carbon plate, 2D cut (front section only)",
-   "volume_cm3": 48.6,
-   "mass_g": 75,
+   "volume_cm3": 48.8,
+   "mass_g": 76,
    "size_mm": [
     104,
     118,
@@ -105,8 +105,8 @@
    "valid_single_solid": true
   }
  ],
- "upper_pin_z": 64,
- "top_z": 71.0,
+ "upper_pin_z": 65,
+ "top_z": 72.0,
  "lower_arm": 77.75,
  "upper_arm": 71.75
 }

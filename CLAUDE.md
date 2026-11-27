@@ -19,8 +19,10 @@ of the car until asked.
 - The diff housing is closed by a carbon top brace with an opening that shows the diff from above.
 - Rectangular ears on the housing carry the upper and lower wishbone hinge pins. Each ear has a stabilising
   rectangle at its foot (no sharp inside corner at the root).
-- Shocks sit on the FRONT FACE of the housing, on prolonged pins: lower eye on an extra pin that crosses the
-  lower wishbone, upper eye on the hinge pin of the upper wishbone. No shock tower.
+- Shocks sit on the FRONT FACE of the housing, on ball heads. Upper end: the upper hinge pin is prolonged and has a
+  thread, a ball head is screwed onto it. Lower end: a ball head screw in the lower wishbone (no pin). No shock tower.
+- Housing walls thick enough for M3 screws; the housing is fixed with M3 countersunk screws from below the chassis plate.
+- Hinge pins are 4 mm and must be secured (current solution: head at the rear, M3 thread with shoulder at the front).
 - Wishbones follow the same design idea: rectangular and triangular shapes. Their dimensions are estimated from
   the ARRMA Limitless arms, track width and wheel size (derivation in `cad/params.py` and the README).
 - Diff dimensions: the Carten T410R diff measured in Conrad's repo `kleinnconrad/prototyping.rc.speedrun`

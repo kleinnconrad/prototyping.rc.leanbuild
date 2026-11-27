@@ -1,7 +1,7 @@
 """Wishbones (MJF PA12): flat plates made of rectangles and triangles.
 
 lower wishbone: rectangle (hinge barrel -> shock cross pin) + short taper + square pad for the pivot ball.
-                A rectangular lug on the front edge carries the prolonged shock pin.
+                A tapered lug on the front edge carries the ball head screw of the shock.
 upper wishbone: short rectangle + triangle + square pad for the pivot ball.
 The pivot balls sit on vertical M4 studs: above the lower wishbone, below the upper one.
 Both are symmetric about their mid plane, so the same part fits left and right (turned over).
@@ -43,18 +43,17 @@ def _wishbone(length, rect, lug):
         _prism2d(outline, -T2, T2),
         cyl("y", (0, 0), P.BOSS_R, -W, W),                                     # hinge barrel
     )
-    x1 = length - tip - RIM / 2 if not lug else P.SHOCK_RUN - 5.5
+    x1 = length - tip - RIM / 2 if not lug else P.SHOCK_RUN - RIM / 2
     cuts = [
         _prism2d(_windows(outline, P.BOSS_R + 3.5, x1, diagonal=lug), -T2 - 1, T2 + 1),
         cyl("y", (0, 0), P.PIN_D / 2, -W - 1, W + 1),                          # hinge pin
         cyl("z", (length, 0), 2.1, -T2 - 1, T2 + 1),                           # M4 stud of the pivot ball
     ]
     if lug:
-        r = P.SHOCK_RUN
-        ly = P.LUG_Y
-        s = s.union(box(r - 5, r + 5, W - 1, ly, -T2, T2))                     # shock lug
-        s = s.union(box(r - 5 - P.STEP + 2, r - 4, W - 1, W + 6, -T2, T2))     # stabilising rectangle at its foot
-        cuts.append(cyl("y", (r, 0), P.PIN_D / 2, -W - 1, ly + 1))             # shock cross pin
+        r, lw, ly = P.SHOCK_RUN, P.LUG_W, P.LUG_Y
+        s = s.union(prism("xy", [(r - lw - 9, W - 1), (r + lw + 2, W - 1), (r + lw - 3, ly), (r - lw + 3, ly)],
+                          -T2, T2))                                            # shock lug: wide foot, narrow seat
+        cuts.append(cyl("y", (r, 0), P.INSERT_D / 2, ly - P.INSERT_L - 1, ly + 1))   # M3 insert for the ball head screw
     return s.cut(union(*cuts))
 
 
