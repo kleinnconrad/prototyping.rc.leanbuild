@@ -40,9 +40,11 @@ def cvd_points():
     return (P.CVD_IN_X, 0, P.Z_AX), (P.KP_X, 0, P.AXLE_Z)
 
 
-def driveshafts():
-    """3 mm driveshaft with end balls: outdrive cup -> joint cup of the axle, on the kingpin axis (x > 0 side)"""
+def driveshafts(outer=None):
+    """3 mm driveshaft with end balls: outdrive cup -> joint cup of the axle, on the kingpin axis (x > 0 side).
+    outer = position of the outer joint when the wheel is not at ride height"""
     p0, p1 = cvd_points()
+    p1 = tuple(outer) if outer is not None else p1
     return union(cyl2(p0, p1, P.CVD_D / 2), sphere(p0, P.CVD_BALL_D / 2), sphere(p1, P.CVD_BALL_D / 2))
 
 
@@ -128,15 +130,18 @@ def shock_points():
     return Vector(P.HINGE_X, y, P.Z_UP), Vector(P.HINGE_X + P.SHOCK_RUN, y, P.Z_LO)
 
 
-def shocks():
-    """body, spring, rod + ball cups (x > 0 side): both ends snap onto ball heads in front of the housing"""
+def shocks(lower=None):
+    """body, spring, rod + ball cups (x > 0 side): both ends snap onto ball heads in front of the housing.
+    lower = position of the lower ball head when the wishbone is not at ride height"""
     y = P.SHOCK_Y
     a, b = shock_points()
+    b = Vector(*lower) if lower is not None else b
     d = (b - a).normalized()
     rb = P.SHOCK_BALL_D / 2
     body = cyl2((a + d * 8).toTuple(), (a + d * 48).toTuple(), P.DONOR_SHOCK_BODY_R)
     spring = cyl2((a + d * 18).toTuple(), (b - d * 11).toTuple(), P.DONOR_SHOCK_SPRING_R).cut(
         cyl2((a + d * 17).toTuple(), (b - d * 10).toTuple(), P.DONOR_SHOCK_SPRING_R - 2.2))
+
     cups = None
     for p in (a, b):
         c = cyl("y", (p.x, p.z), rb + 1.8, y - 3, y + 3).cut(sphere(p.toTuple(), rb)).cut(
