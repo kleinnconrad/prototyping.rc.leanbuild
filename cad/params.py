@@ -101,7 +101,6 @@ KN_FLANK = 4.0                         # ... and reaches its full width this far
 SLOT_TRAVEL = 12.0                     # the stud grooves of the sockets allow this much wishbone angle (deg)
 GROOVE_FLARE = 20.0                    # the grooves open toward the wishbone at this angle (deg)
 SLOT_PLAY = 0.7                        # clearance around the neck of the pivot ball
-TRAVEL = 6.0                           # suspension travel checked together with full steering lock (mm, both ways)
 SLOT_PLAY = 0.7                        # clearance around the neck of the pivot ball
 
 # ---------------------------------------------------------------- wishbones
@@ -122,9 +121,14 @@ LUG_Y = SHOCK_Y - 4.5                  # front face of the shock lug on the lowe
 Z_UP = round(Z_LO + math.sqrt(SHOCK_L_RIDE ** 2 - SHOCK_RUN ** 2))   # upper hinge pin = upper shock mount
 Z_TOP = Z_UP + 7.0                     # top of housing and ears = underside of the top brace
 
+# suspension travel of the wheel, from ride height (checked by the build together with full steering lock)
+TRAVEL_BUMP = RIDE_H                   # compression: until the chassis plate touches the ground
+_v = Z_UP - Z_LO                       # droop: until the shock is fully extended
+TRAVEL_DROOP = (KP_X - HINGE_X) * (DONOR_SHOCK_L ** 2 - SHOCK_RUN ** 2 - _v ** 2) / (2 * _v * SHOCK_RUN)
+
 # ---------------------------------------------------------------- top brace + chassis plate (section)
 BRACE_WIN = (CAV_X - 2.0, CAV_Y - 4.0) # half size of the opening over the diff
 BRACE_X = OUT_X + 3.5                  # the brace overhangs the side walls: edge distance for the bolt holes
-PLATE_X, PLATE_Y = 52.0, (-66.0, 52.0)
+PLATE_X, PLATE_Y = EAR_X + 0.25, (-66.0, 52.0)       # no wider than the ears: the lower wishbones droop past it
 
 RHO = {"carbon": 1.55, "pa12": 1.01}

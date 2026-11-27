@@ -124,19 +124,28 @@ kp, kd = CX.kingpin()
 ARM_R = P.KP_X - P.HINGE_X
 WITH_ARM = {"lower_wishbone_R": P.Z_LO, "pivot_ball_lo_R": P.Z_LO, "shock_ball_screw_R": P.Z_LO,
             "upper_wishbone_R": P.Z_UP, "pivot_ball_up_R": P.Z_UP}
-STATIC_ONLY = ("shock_body_R", "shock_spring_R", "shock_rod_R", "driveshaft_R")     # not re-posed with travel
 
 
 def posed(steer, bump=0.0):
-    th = math.degrees(math.asin(bump / ARM_R))
-    dx = -ARM_R * (1 - math.cos(math.radians(th)))
+    """right side with the wheel steered and moved up (bump > 0) or down; shock and driveshaft follow"""
+    rad = math.asin(bump / ARM_R)
+    th = math.degrees(rad)
+    dx = -ARM_R * (1 - math.cos(rad))
     k = kp + cq.Vector(dx, 0, bump)
     kloc = cq.Location(k) * cq.Location(cq.Vector(0, 0, 0), kd, steer) * cq.Location(-k) * T(dx, 0, bump)
+    new = {}
+    if bump:
+        body_, spring_, rod_ = CX.shocks((P.HINGE_X + P.SHOCK_RUN * math.cos(rad), P.SHOCK_Y,
+                                          P.Z_LO + P.SHOCK_RUN * math.sin(rad)))
+        new = {"shock_body_R": solid(body_), "shock_spring_R": solid(spring_), "shock_rod_R": solid(rod_),
+               "driveshaft_R": solid(CX.driveshafts((P.KP_X + dx, 0, P.AXLE_Z + bump)))}
     out = []
     for n, g, s, d in INST:
-        if n.endswith("_L") or (bump and n in STATIC_ONLY):
+        if n.endswith("_L"):
             continue
-        if n in STEERED:
+        if n in new:
+            s = new[n]
+        elif n in STEERED:
             s = s.moved(kloc)
         elif n in WITH_ARM and bump:
             s = s.moved(R("y", -th, about=(P.HINGE_X, 0, WITH_ARM[n])))
@@ -153,10 +162,10 @@ for ang in (P.STEER_LOCK, -P.STEER_LOCK):
                    if not expected(m, f) and not (m[0] in ("knuckle_R", "retainer_caps_R") and f[0].startswith("pivot_ball"))))[:4]
     print(f"steering {ang:+.0f} deg: {len(bad)} overlapping pairs {bad or ''}; smallest gaps {gaps}")
     ok &= not bad
-for ang in (P.STEER_LOCK, -P.STEER_LOCK):
-    for bump in (P.TRAVEL, -P.TRAVEL):
+for bump, label in ((P.TRAVEL_BUMP, "full compression"), (-P.TRAVEL_DROOP, "full droop")):
+    for ang in (0.0, P.STEER_LOCK, -P.STEER_LOCK):
         bad = overlaps(posed(ang, bump))
-        print(f"steering {ang:+.0f} deg, travel {bump:+.0f} mm: {len(bad)} overlapping pairs {bad or ''}")
+        print(f"{label} ({bump:+.1f} mm), steering {ang:+.0f} deg: {len(bad)} overlapping pairs {bad or ''}")
         ok &= not bad
 free = {}
 for sgn in (1, -1):                                         # how far could it turn before something touches?
@@ -170,6 +179,7 @@ right = {n: sh for n, _g, sh, _d in posed(-P.STEER_LOCK)}
 for name, group, sh, _d in INST:
     right.get(name, sh).exportStl(f"{OUT}/stl_steer/{group}__{name}.stl", tolerance=0.02, angularTolerance=0.1)
 SUMMARY["steering_checked_deg"] = P.STEER_LOCK
+SUMMARY["travel_checked_mm"] = [P.TRAVEL_BUMP, -round(P.TRAVEL_DROOP, 1)]
 SUMMARY["steering_free_deg"] = [free[1], free[-1]]
 json.dump(SUMMARY, open(f"{OUT}/parts.json", "w"), indent=1)
 print("ALL CHECKS PASSED" if ok else "CHECKS FAILED")

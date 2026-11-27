@@ -41,7 +41,8 @@ Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
   of the wheel, with a socket for a pivot ball at the bottom and at the top, the wheel bearings in a square block in
   the middle and a steering arm behind the axle. The balls go into the sockets from the wheel side; a square
   **retainer cap** with two diagonal M3 screws holds each one. Screwing a ball in or out sets the camber.
-- **Steering angle: 30° both ways,** checked together with ±6 mm suspension travel. Two features make room for it.
+- **Steering angle: 30° both ways,** checked at ride height, at full compression (+10 mm, chassis plate on the
+  ground) and at full droop (−15.4 mm, shock fully extended). Two features make room for it.
   Each socket is open toward the wishbone through a horizontal groove across the whole inboard side, so the
   socket itself never stops the steering; lips above and below the groove hold the ball. And the plate is a wedge
   in plan: 11 mm wide at its inboard face, 24 mm at the ball plane, so its corners stay clear of the wishbone tips.
@@ -121,6 +122,10 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
 - **The pivot ball dimensions are assumed** from the ARRMA part name (14 mm ball; I took a 6 mm neck and M6
   thread). A thicker neck needs a taller groove, which leaves thinner lips to hold the ball. The M6 thread is cut
   directly into the PA12 wishbone tip, as ARRMA does.
+- **Tightest spots at full compression and 30° steering:** knuckle to wishbone tips 2.1 mm, driveshaft to knuckle
+  2.3 mm, tyre to shock spring 3.4 mm. The upper wishbone passes 1.5 mm under the top brace.
+- **The compression limit is the ground, not the shock.** At +10 mm the shock is 72 mm long; whether the ARRMA
+  shock can go that short has to be measured. The wishbones are then at 9° and the stud grooves allow 12°.
 - **What limits the steering now:** at ride height the wheel can turn 32.5° one way (then the tyre reaches the
   shock spring, 2.5 mm away at 30°) and 47.5° the other way. The driveshaft joint is not checked; it is a placeholder.
 - **The ball is held by less material than before.** Toward the wishbone only the two lips above and below the
@@ -131,8 +136,9 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
 - Not designed yet: steering linkage, how the plate continues.
 
 Checks run by the build: every part is one valid solid; the sharp edges left on each part are counted; no overlap
-between any two parts straight ahead, at ±30° steering, and at ±30° steering with ±6 mm suspension travel. It also
-reports how far the wheel could turn before something touches.
+between any two parts at ride height, at full compression and at full droop – each straight ahead and at ±30°
+steering, with shock and driveshaft following the wheel. It also reports how far the wheel could turn at ride
+height before something touches.
 
 ## Working on it
 ```bash

@@ -31,7 +31,8 @@ of the car until asked.
 - Steering knuckle like the ARRMA pivot ball upright (Conrad's reference photo): a tall plate with the axle in the
   middle and a socket at each end; the pivot balls are screwed horizontally into the wishbone tips and held in the
   sockets by retainer caps. Built from rectangles and triangles.
-- The knuckle must allow sufficient steering angle: 30 deg both ways (`STEER_LOCK`), also with suspension travel.
+- The knuckle must allow sufficient steering angle: 30 deg both ways (`STEER_LOCK`), also with the shocks fully
+  compressed (`TRAVEL_BUMP`) and fully extended (`TRAVEL_DROOP`). The build checks all of these.
   Do not close the stud grooves of the sockets or widen the inboard face of the plate without re-checking.
 - Every sharp edge gets a chamfer, every sharp (inside) corner gets a stabilising triangle. Build parts from
   chamfered blocks (`chbox`) and add `tri_prism` gussets (`cad/cqkit.py`); the build prints the sharp edges left.

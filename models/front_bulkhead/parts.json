@@ -148,10 +148,10 @@
    "part": "chassis_plate",
    "qty": 1,
    "process": "4 mm carbon plate, 2D cut (front section only)",
-   "volume_cm3": 48.6,
-   "mass_g": 75,
+   "volume_cm3": 43.0,
+   "mass_g": 67,
    "size_mm": [
-    104,
+    92,
     118,
     4
    ],
@@ -168,6 +168,10 @@
  "arm_hinge_to_tip": 51.25,
  "kingpin_x": 101.0,
  "steering_checked_deg": 30.0,
+ "travel_checked_mm": [
+  10.0,
+  -15.4
+ ],
  "steering_free_deg": [
   32.5,
   47.5
