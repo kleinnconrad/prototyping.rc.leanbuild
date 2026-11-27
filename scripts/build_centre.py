@@ -25,8 +25,8 @@ PARTS = {
 }
 
 
-def instances(teeth):
-    can, drive, bolts = M.motor(teeth)
+def instances(teeth, can_d=P.MOTOR_D, can_l=P.MOTOR_L):
+    can, drive, bolts = M.motor(teeth, can_d, can_l)
     return [
         ("centre_housing", "pa12", PARTS["centre_housing"][0], True),
         ("bearing_cap_F", "cap", cap.moved(R("z", 90)), True),
@@ -75,9 +75,12 @@ def expected(a, b):
     return {a[0], b[0]} in ({"motor", "motor_pinion"}, {"motor", "motor_bolts"})
 
 
+# the motor slides with the pinion size: check both ends of its range and the middle
+CASES = [(P.min_pinion(P.MOTOR_D), P.MOTOR_D, P.MOTOR_L), (P.PINION_NOM, P.MOTOR_D, P.MOTOR_L),
+         (P.PINION_T[1], P.MOTOR_D, P.MOTOR_L)]
 gaps = {}
-for teeth in sorted({P.PINION_T[0], P.PINION_NOM, P.PINION_T[1]}):          # the motor slides with the pinion size
-    inst = instances(teeth)
+for teeth, can_d, can_l in CASES:
+    inst = instances(teeth, can_d, can_l)
     bad = []
     for a, b in itertools.combinations(inst, 2):
         if expected(a, b):
@@ -86,13 +89,16 @@ for teeth in sorted({P.PINION_T[0], P.PINION_NOM, P.PINION_T[1]}):          # th
         if abs(v) > 0.5:
             bad.append((a[0], b[0], round(v, 1)))
     d = {n: s for n, _g, s, _d in inst}
-    gaps[teeth] = dict(motor_to_spool=round(d["motor"].distance(d["spool"]), 1),
-                       motor_to_housing=round(d["motor"].distance(d["centre_housing"]), 1),
-                       motor_to_plate=round(d["motor"].distance(d["centre_plate"]), 1),
-                       motor_to_brace=round(d["motor"].distance(d["centre_top_brace"]), 1),
-                       pinion_to_housing=round(d["motor_pinion"].distance(d["centre_housing"]), 1))
-    print(f"pinion {teeth}T (centre distance {P.SPUR_R + teeth * P.SPUR_MOD / 2:.1f}): {len(bad)} overlapping pairs {bad or ''}; "
-          f"gaps {gaps[teeth]}")
+    key = f"{teeth}T, {can_d:.0f} mm can"
+    gaps[key] = dict(centre_distance=P.SPUR_R + teeth * P.SPUR_MOD / 2,
+                     motor_to_spool=round(d["motor"].distance(d["spool"]), 1),
+                     motor_to_plate=round(d["motor"].distance(d["centre_plate"]), 1),
+                     pinion_to_plate=round(d["motor_pinion"].distance(d["centre_plate"]), 1),
+                     pinion_to_brace=round(d["motor_pinion"].distance(d["centre_top_brace"]), 1),
+                     pinion_to_housing=round(d["motor_pinion"].distance(d["centre_housing"]), 1))
+    print(f"pinion {key}: {len(bad)} overlapping pairs {bad or ''}; {gaps[key]}")
     ok &= not bad
-json.dump(dict(parts=rows, pinion_range=P.PINION_T, gaps_mm=gaps, top_z=P.Z_TOP), open(f"{OUT}/parts.json", "w"), indent=1)
+smallest = {f"{d} mm can": P.min_pinion(d) for d in (36, 40, 42, 46, 50, 56)}
+print("smallest pinion by can diameter:", smallest, "| slots:", P.PINION_T)
+json.dump(dict(parts=rows, pinion_range=P.PINION_T, smallest_pinion=smallest, gaps_mm=gaps, top_z=P.Z_TOP), open(f"{OUT}/parts.json", "w"), indent=1)
 print("ALL CHECKS PASSED" if ok else "CHECKS FAILED")

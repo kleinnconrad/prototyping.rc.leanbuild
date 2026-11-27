@@ -44,7 +44,10 @@ section (spool housing + motor mount). Do not design the rest of the car until a
 - The spool bearings use the SAME bearing cap as the front bulkhead (`bulkhead.bearing_cap`, pocket code shared via
   `bulkhead.cap_pocket`). The housing therefore has the same height `Z_TOP`.
 - The front wall continues sideways as the motor plate; the side toward the motor is open for the pinion.
-- Spool and motor dimensions are assumptions (see `scripts/params.py`, section "centre section").
+- Motor: 4274 (Ø42 × 74 mm). Spool spur: 34 teeth. Both given by Conrad; everything else about spool and motor is
+  an assumption (see `scripts/params.py`, section "centre section").
+- The motor must slide as far as possible, for as many gearing options as possible: the slot length is derived
+  from the housing (`PINION_T`, currently 23T–60T), never set by hand. Motor screws are M3, heads sunk into the plate.
 
 ## Repository layout
 - `cad/` – CAD files only, one folder per module (`cad/front_bulkhead/`, `cad/centre_section/`): `step/` (STEP per

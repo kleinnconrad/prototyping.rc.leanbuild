@@ -136,30 +136,46 @@ RHO = {"carbon": 1.55, "pa12": 1.01}
 # ================================================================ centre section: spool housing + motor mount
 # Own origin: spool centre in X/Y, z = 0 = underside of the chassis plate. The spool axis runs along Y at the
 # driveline height Z_AX, in line with the pinions of the front and rear diff.
-# donor: ARRMA centre spool ARA311070 (39T, Mod 1) with outdrives ARA311068/9 - no dimensions published.
-# Assumed: same bearings and same width over the bearings as the diff (DIFF_BRG, DIFF_OVER_BRG), the spur gear
-# sits at one end of the spool, next to the front bearing.
-SPUR_T, SPUR_MOD, SPUR_W = 39, 1.0, 8.0
-SPUR_R = SPUR_T * SPUR_MOD / 2                   # pitch radius 19.5
+# Spool: ARRMA centre spool with outdrives ARA311068/9 - no dimensions published. Conrad: the spur has 34 teeth.
+# Assumed: Mod 1, same bearings and same width over the bearings as the diff (DIFF_BRG, DIFF_OVER_BRG); the spur
+# gear sits at one end of the spool, next to the front bearing.
+SPUR_T, SPUR_MOD, SPUR_W = 34, 1.0, 8.0
+SPUR_R = SPUR_T * SPUR_MOD / 2                   # pitch radius 17
 SPUR_Y = (CAV_X - 0.5 - SPUR_W, CAV_X - 0.5)     # the spur gear runs 0.5 mm behind the front wall
 SPOOL_BODY_R = 9.0
-# motor: 56-series can as in the donor list ("56-series plate"); mounting pattern assumed
-MOTOR_D, MOTOR_L, MOTOR_SHAFT_D = 56.0, 113.0, 8.0
-MOTOR_BOLT_PITCH = 30.0                # 2 x M4, one above and one below the shaft
-MOTOR_BOLT_D = 4.4
-MOTOR_HEAD_D, MOTOR_HEAD_SINK = 7.6, 4.5   # the heads of the motor screws are sunk into the motor plate
-MOTOR_BOSS_D = 16.0                    # slot for the shaft and the bearing boss of the motor
-PINION_T = (34, 46)                    # pinion range of the motor slots. Lower limit: the 56 mm can has to clear the
-PINION_NOM = 40                        # outdrive cup of the spool (centre distance >= 36)
+# Motor (Conrad): 4274 = 42 mm diameter, 74 mm long. Assumed as usual for this size: 5 mm shaft, threads M3
+# and M4 on 25 mm, bearing boss up to 13 mm. The mount uses the M3 threads, one above and one below the shaft:
+# with M4 only 1.8 mm of plate would stay between the sunk screw heads and the shaft slot.
+MOTOR_D, MOTOR_L, MOTOR_SHAFT_D = 42.0, 74.0, 5.0
+MOTOR_BOLT_PITCH = 25.0
+MOTOR_BOLT_D = 3.4
+MOTOR_HEAD_D, MOTOR_HEAD_SINK = 6.0, 3.5   # the heads of the motor screws are sunk into the motor plate
+MOTOR_BOSS_D = 13.0                    # slot for the shaft and the bearing boss of the motor
+# The motor slides as far as the housing allows, for as many gearing options as possible:
+#   closest to the spool: 3 mm of wall stay between the shaft slot and the pocket of the bearing cap
+#   farthest out:         the tips of the pinion stay 3 mm above the chassis plate
+PINION_T = (math.ceil(2 * (CAP_Y + 3.0 + MOTOR_BOSS_D / 2 - SPUR_R) / SPUR_MOD),
+            math.floor(2 * (Z_AX - T_PLATE - 3.0) / SPUR_MOD - 2))
+PINION_NOM = 34                        # 1 : 1 with the spur gear
+CUP_CLEAR = 1.5                        # gap between the motor can and the outdrive cup of the spool
+
+
+def min_pinion(can_d):
+    """smallest pinion a motor of this diameter can run: its can has to clear the outdrive cup of the spool"""
+    cd = can_d / 2 + CUP_D / 2 + CUP_CLEAR
+    return max(PINION_T[0], math.ceil(2 * (cd - SPUR_R) / SPUR_MOD))
+
+
 MOTOR_X = (-(SPUR_R + PINION_T[1] * SPUR_MOD / 2), -(SPUR_R + PINION_T[0] * SPUR_MOD / 2))   # motor axis range
 
-MID_CAV_X = math.ceil(SPUR_R + SPUR_MOD + 2.0)   # half width of the cavity: spur gear + 2            23
+MID_CAV_X = max(math.ceil(SPUR_R + SPUR_MOD + 2.0), CAP_Y + 4.0)   # half width of the cavity: room for the spur
+                                       # gear, and 4 mm of wall beside the pockets of the bearing caps
 MID_WALL_X = 8.0                       # side wall (it carries no bearing)
 MID_OUT_X = MID_CAV_X + MID_WALL_X
 MOTOR_PLATE_X = MOTOR_X[0] - MOTOR_D / 2 - 9.5   # outer end of the motor plate = front wall continued sideways
 FOOT = (8.0, 16.0, 10.0)               # stabilising rectangles at the foot of the motor plate: width, depth, height
 MID_BASE_SCREWS = [(MID_CAV_X + MID_WALL_X / 2, CAV_X + WALL_X / 2), (MID_CAV_X + MID_WALL_X / 2, -CAV_X - WALL_X / 2),
-                   (-17.0, -CAV_X - WALL_X / 2), (-30.0, CAV_X + WALL_X / 2),
+                   (-MID_CAV_X + 6.0, -CAV_X - WALL_X / 2), (-30.0, CAV_X + WALL_X / 2),
                    (MOTOR_PLATE_X + 4.0, OUT_X + 9.0), (MID_OUT_X - 5.0, OUT_X + 9.0)]   # M3 countersunk from below
 MID_BRACE_SCREWS = [(-50.0, CAV_X + WALL_X / 2), (MOTOR_PLATE_X + 4.0, CAV_X + WALL_X / 2)]   # brace -> motor plate
 MID_PLATE = (MOTOR_PLATE_X - 4.0, MID_OUT_X + 4.0, -OUT_X - 8.0, OUT_X + 22.0)   # chassis plate section (placeholder)

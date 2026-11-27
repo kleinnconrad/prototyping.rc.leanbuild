@@ -5,7 +5,7 @@ standing on the carbon chassis plate. Same principles as the front bulkhead:
 - the spool bearings sit in the front and rear wall, each under a bearing cap in a pocket of the wall. The caps
   are the SAME part as on the front bulkhead and the top brace clamps them (same height Z_TOP),
 - the front wall continues sideways as the motor plate, with a stabilising rectangle at its foot on both sides
-  of the motor. The motor slides sideways in three slots to set the gear mesh,
+  of the motor. The motor slides sideways in three long slots to set the gear mesh (pinion range PINION_T),
 - the side toward the motor is open: the pinion reaches the spur gear there,
 - M3 countersunk screws from below, M3 screws from the top through brace and caps,
 - every outer edge chamfered, a stabilising triangle in every inside corner.
@@ -63,7 +63,7 @@ def housing():
         both_walls(chole("x", (0, za), P.DIFF_LIP_D / 2, P.DIFF_LIP_X, O0, ca=0)),     # lead-in at the outer faces
         rot(B.cap_insert_holes()),
         chslot_y(xa, xb, za, P.MOTOR_BOSS_D / 2, C0, O0),                              # motor shaft
-        chslot_y(xa, xb, za + hp, P.MOTOR_BOLT_D / 2, C0, O0),                         # 2 x M4
+        chslot_y(xa, xb, za + hp, P.MOTOR_BOLT_D / 2, C0, O0),                         # 2 x M3
         chslot_y(xa, xb, za - hp, P.MOTOR_BOLT_D / 2, C0, O0),
         # the screw heads are sunk into the plate: big pinions run right behind it
         chslot_y(xa, xb, za + hp, P.MOTOR_HEAD_D / 2, C0, C0 + P.MOTOR_HEAD_SINK, ends="a"),
@@ -145,16 +145,17 @@ def dogbones():
                  sphere((0, y0, P.Z_AX), P.CVD_BALL_D / 2), sphere((0, -y0, P.Z_AX), P.CVD_BALL_D / 2))
 
 
-def motor(teeth=P.PINION_NOM):
-    """motor can + shaft with pinion for a given pinion"""
+def motor(teeth=P.PINION_NOM, can_d=P.MOTOR_D, can_l=P.MOTOR_L):
+    """motor can + shaft with pinion for a given pinion (and can size)"""
     x = -(P.SPUR_R + teeth * P.SPUR_MOD / 2)
     c = (x, P.Z_AX)
-    can = cyl("y", c, P.MOTOR_D / 2, O0, O0 + P.MOTOR_L).edges().chamfer(2.0)
+    can = cyl("y", c, can_d / 2, O0, O0 + can_l).edges().chamfer(2.0)
     drive = cyl("y", c, P.MOTOR_SHAFT_D / 2, P.SPUR_Y[0], O0).union(
         cyl("y", c, teeth * P.SPUR_MOD / 2 + P.SPUR_MOD, *P.SPUR_Y))
     hp = P.MOTOR_BOLT_PITCH / 2
-    bolts = union(*[cyl("y", (x, P.Z_AX + s * hp), 2.0, C0 + 0.3, O0 + 6).union(
-        cyl("y", (x, P.Z_AX + s * hp), 3.5, C0 + 0.3, C0 + P.MOTOR_HEAD_SINK)) for s in (1, -1)])
+    rs = P.MOTOR_BOLT_D / 2 - 0.2
+    bolts = union(*[cyl("y", (x, P.Z_AX + s * hp), rs, C0 + 0.3, O0 + 6).union(
+        cyl("y", (x, P.Z_AX + s * hp), P.MOTOR_HEAD_D / 2 - 0.25, C0 + 0.3, C0 + P.MOTOR_HEAD_SINK)) for s in (1, -1)])
     return can, drive, bolts
 
 

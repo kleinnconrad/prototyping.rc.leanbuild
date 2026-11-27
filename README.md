@@ -150,7 +150,8 @@ height before something touches.
 | ![](renders/centre_section/2_housing.png) | ![](renders/centre_section/3_exploded.png) |
 | ![](renders/centre_section/4_top.png) | ![](renders/centre_section/5_rear.png) |
 
-Spool, bearings, motor, pinion, driveshaft ends and screws are context only.
+Spool, bearings, motor, pinion, driveshaft ends and screws are context only. The renders show the 4274 motor
+with a 34T pinion (1 : 1).
 
 **How it works** – the same principles as the front bulkhead
 - **Housing** (MJF PA12 or metal print): rectangular walls, open at the top and at the bottom. The carbon chassis
@@ -160,8 +161,11 @@ Spool, bearings, motor, pinion, driveshaft ends and screws are context only.
   height, so the top braces of both modules lie in one plane.
 - **Motor mount:** the front wall continues sideways as the motor plate. The motor sits in front of it, next to
   the front driveshaft; its shaft goes through the plate and the pinion meets the spur gear right behind it.
-  Three slots (shaft and two M4 screws) let the motor slide sideways to set the gear mesh, for pinions from 34T
-  to 46T. The screw heads are sunk into the plate, because big pinions run 0.5 mm behind it.
+- **Sliding range:** three slots (shaft and two M3 screws, one above and one below the shaft) let the motor slide
+  18.5 mm sideways. The slots are as long as the housing allows: toward the spool they stop 3 mm before the
+  pocket of the bearing cap, outward they stop where the pinion would come closer than 3 mm to the chassis plate.
+  That is every pinion from **23T to 60T** on the 34T spur. The screw heads are sunk into the plate, because the
+  pinion runs 0.5 mm behind it.
 - **Stabilising rectangles** stand at the foot of the motor plate, one on each side of the motor, each with a
   triangle on top and one in the corner beside it.
 - **The side toward the motor is open,** so the pinion can reach the spur gear. The top brace is C-shaped around
@@ -170,42 +174,58 @@ Spool, bearings, motor, pinion, driveshaft ends and screws are context only.
   the top into the motor plate.
 - Every outer edge is chamfered, every inside corner has a stabilising triangle, the slots have chamfered mouths.
 
+**Gearing options with the 4274 motor and the 34T spur**
+
+| pinion | ratio motor : spool | centre distance | what limits it |
+|---|---|---|---|
+| 24T (smallest) | 1.42 : 1 | 29 mm | the motor can is 1.8 mm from the outdrive cup of the spool |
+| 34T | 1 : 1 | 34 mm | – |
+| 60T (largest) | 0.57 : 1 | 47 mm | the pinion is 3 mm above the chassis plate |
+
+The slots themselves reach down to 23T; a motor of 40 mm or less could use it. Wider motors lose small pinions:
+46 mm starts at 28T, 50 mm at 32T, 56 mm at 38T.
+
 **Parts** (`cad/centre_section/`)
 
 | file | part | material | size | mass |
 |---|---|---|---|---|
-| step/centre_housing.step | spool housing with motor plate | MJF PA12 or metal print | 111 × 64 × 78 | 117 g in PA12 |
+| step/centre_housing.step | spool housing with motor plate | MJF PA12 or metal print | 109 × 64 × 78 | 114 g in PA12 |
 | step/bearing_cap.step (×2) | bearing cap, same part as on the front bulkhead | MJF PA12 | 7 × 38 × 44 | 10 g |
-| step/centre_top_brace.step, dxf/centre_top_brace.dxf | top brace | 3 mm carbon | 111 × 55 | 13 g |
+| step/centre_top_brace.step, dxf/centre_top_brace.dxf | top brace | 3 mm carbon | 109 × 55 | 13 g |
 | step/chassis_plate.step | chassis plate, centre section only (outline is a placeholder) | 4 mm carbon | – | – |
 
-**Assumptions**
+**Given and assumed**
 
 | | value | source |
 |---|---|---|
-| spur gear | 39T, Mod 1 (pitch Ø39), 8 mm wide | ARRMA spool ARA311070 from the donor list; width assumed |
+| spur gear | 34T | Conrad |
+| | Mod 1 (pitch Ø34), 8 mm wide | assumed |
 | spool bearings and width | as the diff: 12.5 × 18.75 × 5, 37.5 mm over the bearings | assumed, ARRMA publishes nothing |
 | position of the spur gear | at the front end of the spool, 0.5 mm behind the front wall | assumed |
-| motor | Ø56 × 113 mm, 8 mm shaft, 2 × M4 on 30 mm | "56-series" in the donor list; mounting pattern assumed |
+| motor | 4274: Ø42 × 74 mm | Conrad |
+| | 5 mm shaft, M3 threads on 25 mm, bearing boss up to 13 mm | assumed as usual for this size – check on the motor |
 | driveline height | 38 mm, the same as the pinions of the diffs | this design |
 
 **What you should know about this sketch**
+- **The motor screws are M3.** Motors of this size usually have M3 and M4 threads on the same 25 mm circle. With
+  M4 only 1.8 mm of plate would stay between the sunk screw heads and the shaft slot; with M3 it is 3.0 mm there
+  and 4.3 mm in the rest of the plate. If your motor has M4 threads only, the plate has to change.
+- **Long slots weaken the plate.** Three parallel slots of 18.5 mm leave two webs of 4.3 mm that carry the
+  motor. That is the price of the range, and one more reason to print this part in metal.
 - **Motor heat.** The motor is bolted straight to the housing. PA12 softens at about 95 °C under load, which a
   speedrun motor can reach. This is the part to print in metal, or to give a separate aluminium motor plate.
-- **The motor hangs on the plate alone.** A 113 mm long motor of about 1 kg needs a second support at its far
-  end. It is not designed yet.
-- **Smallest pinion is 34T.** Below that the 56 mm can touches the outdrive cup of the spool (2.2 mm left at 34T).
-  With the 39T spur that is a ratio of 1.15 : 1 at most; a smaller motor allows smaller pinions.
+- **The motor hangs on the plate alone.** A second support at its far end is not designed yet.
 - **The housing is as tall as the front bulkhead (78 mm)** so that both use the same caps and brace height. The
-  motor only needs 62 mm. If the bulkhead height changes, this one follows.
-- **The spool is the least known part here.** Its bearings, its width and where the spur gear sits are assumed.
+  spool, the motor and the largest pinion only need about 70 mm. If the bulkhead height changes, this one follows.
+- **The spool is the least known part here.** Its bearings, its width, the module of the spur gear and where the
+  spur gear sits are assumed.
 - **Sharp edges left:** the split lines of the bearing seats (4) and the seats of the motor screw heads (8), plus
   40 edges under 2 mm where chamfers meet.
 - Not designed yet: the connection to the front bulkhead (chassis plate and top brace are separate sections so
   far), the rear end, the motor support.
 
 Checks run by `scripts/build_centre.py`: every part is one valid solid; the sharp edges left are counted; no
-overlap between any two parts with the motor at the smallest, a middle and the largest pinion.
+overlap between any two parts with the motor at the smallest, the 1 : 1 and the largest pinion.
 
 
 ## Working on it
