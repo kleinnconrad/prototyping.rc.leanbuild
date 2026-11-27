@@ -1,0 +1,104 @@
+{
+ "parts": [
+  {
+   "part": "centre_housing",
+   "qty": 1,
+   "process": "MJF PA12 or metal print (motor heat)",
+   "volume_cm3": 116.2,
+   "mass_g": 117,
+   "size_mm": [
+    111,
+    64,
+    78
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 12,
+    "straight_short": 40,
+    "round": 30
+   }
+  },
+  {
+   "part": "bearing_cap",
+   "qty": 2,
+   "process": "MJF PA12 - same part as on the front bulkhead",
+   "volume_cm3": 9.8,
+   "mass_g": 10,
+   "size_mm": [
+    7,
+    38,
+    44
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 2,
+    "straight_short": 8,
+    "round": 8
+   }
+  },
+  {
+   "part": "centre_top_brace",
+   "qty": 1,
+   "process": "3 mm carbon plate, 2D cut",
+   "volume_cm3": 8.3,
+   "mass_g": 13,
+   "size_mm": [
+    111,
+    55,
+    3
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 0
+   }
+  },
+  {
+   "part": "chassis_plate",
+   "qty": 1,
+   "process": "4 mm carbon plate, 2D cut (centre section only)",
+   "volume_cm3": 36.3,
+   "mass_g": 56,
+   "size_mm": [
+    119,
+    78,
+    4
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 0
+   }
+  }
+ ],
+ "pinion_range": [
+  34,
+  46
+ ],
+ "gaps_mm": {
+  "34": {
+   "motor_to_spool": 2.2,
+   "motor_to_housing": 0.0,
+   "motor_to_plate": 6.0,
+   "motor_to_brace": 16.0,
+   "pinion_to_housing": 0.5
+  },
+  "40": {
+   "motor_to_spool": 5.2,
+   "motor_to_housing": 0.0,
+   "motor_to_plate": 6.0,
+   "motor_to_brace": 16.0,
+   "pinion_to_housing": 0.5
+  },
+  "46": {
+   "motor_to_spool": 8.2,
+   "motor_to_housing": 0.0,
+   "motor_to_plate": 6.0,
+   "motor_to_brace": 16.0,
+   "pinion_to_housing": 0.5
+  }
+ },
+ "top_z": 82.0
+}

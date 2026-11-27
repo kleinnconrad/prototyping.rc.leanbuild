@@ -42,6 +42,47 @@ def bearing_bores():
                           cyl("x", C, P.DIFF_LIP_D / 2, P.DIFF_LIP_X - 0.1, P.OUT_X + 1)))   # lip, outdrive passes
 
 
+CAP_TRI = 1.4       # triangles floor <-> sides of the cap pockets; the caps have a matching chamfer
+CAP_TRI2 = 0.5      # triangles against the outer strip; they fit under the normal edge break of the caps
+
+
+def cap_pocket():
+    """cutter for the pocket of one bearing cap in the wall on the +x side (open to the cavity and to the top)
+    and the U-slot for the outdrive through the outer strip of the wall; every rim broken.
+    Shared with the centre section (there turned by 90 deg: the spool axis runs along y)."""
+    cx, ox, zt = P.CAV_X, P.OUT_X, P.Z_TOP
+    cy1, c2, xp, ru, za = P.CAP_Y, 0.4, cx + P.CAP_X, P.DIFF_LIP_D / 2, P.Z_AX
+    return union(box(cx - 4, xp, -cy1, cy1, za, zt + 1),
+                 edge_cut("x", (cy1, zt), (1, -1), CH, cx - 4, xp),                  # lead-in at the top
+                 edge_cut("x", (-cy1, zt), (-1, -1), CH, cx - 4, xp),
+                 edge_cut("y", (xp, zt), (1, -1), CH, -cy1, cy1),
+                 edge_cut("z", (cx, cy1), (1, 1), c2, za, zt + 1),                   # rims on the cavity side
+                 edge_cut("z", (cx, -cy1), (1, -1), c2, za, zt + 1),
+                 edge_cut("y", (cx, za), (1, -1), c2, -cy1, cy1),
+                 box(xp - 0.01, ox + 1, -ru, ru, za, zt + 1),                        # U-slot
+                 edge_cut("z", (ox, ru), (-1, 1), c2, za, zt + 1), edge_cut("z", (ox, -ru), (-1, -1), c2, za, zt + 1),
+                 edge_cut("z", (xp, ru), (1, 1), c2, za, zt + 1), edge_cut("z", (xp, -ru), (1, -1), c2, za, zt + 1),
+                 edge_cut("x", (ru, zt), (1, -1), c2, xp, ox + 1), edge_cut("x", (-ru, zt), (-1, -1), c2, xp, ox + 1))
+
+
+def cap_pocket_triangles():
+    """small triangles in the inside corners of the pocket on the +x side (the caps have matching chamfers)"""
+    cx, ox, zt = P.CAV_X, P.OUT_X, P.Z_TOP
+    cy1, c2, xp, ru, za = P.CAP_Y, 0.4, cx + P.CAP_X, P.DIFF_LIP_D / 2, P.Z_AX
+    return union(
+        tri_prism("x", (cy1, za), (-1, 1), CAP_TRI, cx, xp + 1, c=c2, ends="a"),       # floor <-> sides
+        tri_prism("x", (-cy1, za), (1, 1), CAP_TRI, cx, xp + 1, c=c2, ends="a"),
+        tri_prism("z", (xp, cy1), (-1, -1), CAP_TRI2, za - 1, zt, c=0.3, ends="b"),    # sides <-> outer strip
+        tri_prism("z", (xp, -cy1), (-1, 1), CAP_TRI2, za - 1, zt, c=0.3, ends="b"),
+        tri_prism("y", (xp, za), (-1, 1), CAP_TRI2, -cy1 - 1, cy1 + 1, c=0, ends=""),  # floor <-> outer strip
+    ).cut(box(xp - 1, ox + 1, -ru, ru, za, zt + 1))
+
+
+def cap_insert_holes():
+    """M3 inserts under the bearing caps, +x and -x side"""
+    return at_corners(P.CAP_SCREWS, lambda x, y: chole("z", (x, y), P.INSERT_D / 2, P.Z_AX - P.INSERT_L - 2, P.Z_AX, ca=0))
+
+
 def housing():
     """built from chamfered blocks; every inside corner gets a stabilising triangle (see cqkit)"""
     ox, oy, cx, cy = P.OUT_X, P.OUT_Y, P.CAV_X, P.CAV_Y
@@ -62,28 +103,7 @@ def housing():
                     frustum("z", (0, 0), (cx, cy), (cx + CH + 1, cy + CH + 1), zt - CH, zt + 1),
                     frustum("z", (0, 0), (cx + CH + 1, cy + CH + 1), (cx, cy), Z0 - 1, Z0 + CH)))
     s = s.union(mirror_xy(tri_prism("z", (cx, cy), (-1, -1), TRI - 0.5, Z0, zt)))
-    # pockets for the bearing caps (open to the cavity and to the top) and U-slots for the outdrives:
-    # every rim broken, small triangles in the inside corners of the pocket (the caps have matching chamfers)
-    cy1, c2, xp, ru, za = P.CAP_Y, 0.4, cx + P.CAP_X, P.DIFF_LIP_D / 2, P.Z_AX
-    pocket = union(box(cx - 4, xp, -cy1, cy1, za, zt + 1),
-                   edge_cut("x", (cy1, zt), (1, -1), CH, cx - 4, xp),                  # lead-in at the top
-                   edge_cut("x", (-cy1, zt), (-1, -1), CH, cx - 4, xp),
-                   edge_cut("y", (xp, zt), (1, -1), CH, -cy1, cy1),
-                   edge_cut("z", (cx, cy1), (1, 1), c2, za, zt + 1),                   # rims on the cavity side
-                   edge_cut("z", (cx, -cy1), (1, -1), c2, za, zt + 1),
-                   edge_cut("y", (cx, za), (1, -1), c2, -cy1, cy1),
-                   box(xp - 0.01, ox + 1, -ru, ru, za, zt + 1),                        # U-slot
-                   edge_cut("z", (ox, ru), (-1, 1), c2, za, zt + 1), edge_cut("z", (ox, -ru), (-1, -1), c2, za, zt + 1),
-                   edge_cut("z", (xp, ru), (1, 1), c2, za, zt + 1), edge_cut("z", (xp, -ru), (1, -1), c2, za, zt + 1),
-                   edge_cut("x", (ru, zt), (1, -1), c2, xp, ox + 1), edge_cut("x", (-ru, zt), (-1, -1), c2, xp, ox + 1))
-    s = s.cut(mirror_x(pocket))
-    s = s.union(mirror_x(union(
-        tri_prism("x", (cy1, za), (-1, 1), CAP_TRI, cx, xp + 1, c=c2, ends="a"),       # floor <-> sides
-        tri_prism("x", (-cy1, za), (1, 1), CAP_TRI, cx, xp + 1, c=c2, ends="a"),
-        tri_prism("z", (xp, cy1), (-1, -1), CAP_TRI2, za - 1, zt, c=0.3, ends="b"),    # sides <-> outer strip
-        tri_prism("z", (xp, -cy1), (-1, 1), CAP_TRI2, za - 1, zt, c=0.3, ends="b"),
-        tri_prism("y", (xp, za), (-1, 1), CAP_TRI2, -cy1 - 1, cy1 + 1, c=0, ends=""),  # floor <-> outer strip
-    )).cut(mirror_x(box(xp - 1, ox + 1, -ru, ru, za, zt + 1))))
+    s = s.cut(mirror_x(cap_pocket())).union(mirror_x(cap_pocket_triangles()))
     y1 = P.PIN_SEAT_Y - PW                        # end of the inner pinion bearing
     y2 = y1 - P.PIN_RIB[0]                        # start of the outer pinion bearing
     hx = P.HINGE_X
@@ -95,16 +115,12 @@ def housing():
         cyl("y", C, P.PIN_RIB[1] / 2, y2 - 0.1, y1 + 0.1),                     # rib = the only axial stop
         chole("y", C, PR, ny0, y2, cb=0),                                      # outer pinion bearing, from outside
         at_corners(P.BASE_SCREWS, lambda x, y: chole("z", (x, y), P.INSERT_D / 2, Z0, Z0 + P.INSERT_L, cb=0)),
-        at_corners(P.CAP_SCREWS, lambda x, y: chole("z", (x, y), P.INSERT_D / 2, P.Z_AX - P.INSERT_L - 2, P.Z_AX, ca=0)),
+        cap_insert_holes(),
     ]
     for z in (P.Z_LO, P.Z_UP):                                                 # hinge pins: lead-in on every ear face
         for ya, yb in ((cy, oy), (-oy, -cy)):
             cuts.append(mirror_x(chole("y", (hx, z), P.PIN_D / 2, ya, yb)))
     return s.cut(union(*cuts))
-
-
-CAP_TRI = 1.4       # triangles floor <-> sides of the cap pockets; the caps have a matching chamfer
-CAP_TRI2 = 0.5      # triangles against the outer strip; they fit under the normal edge break of the caps
 
 
 def bearing_cap():

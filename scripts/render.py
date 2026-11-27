@@ -1,7 +1,8 @@
 """Cycles renders of the front bulkhead (uses Blender as a Python module: pip install bpy).
 
 usage: python3 scripts/render.py <stl_dir> <out.png> <view> [WxH] [samples]
-views: hero, rear, top, front, wheels, knuckle, detail, exploded; steer, steertop (use out/stl_steer)
+views: hero, rear, top, front, wheels, knuckle, detail, exploded; steer, steertop (use out/stl_steer);
+       centre, centrerear, centretop, centrehousing, centreexploded (use the STLs of build_centre.py)
 """
 import sys, math, os, glob
 import bpy
@@ -56,6 +57,7 @@ MATS = {
     "spring": mat("spring", (0.9, 0.28, 0.04), rough=0.4, metal=0.6),
     "arm": mat("pa12arm", (0.33, 0.34, 0.36), rough=0.7),
     "knuckle": mat("pa12kn", (0.50, 0.51, 0.53), rough=0.7),
+    "motor": mat("motor", (0.15, 0.16, 0.18), rough=0.35, metal=1.0),
     "tyre": mat("tyre", (0.015, 0.015, 0.016), rough=0.85),
     "rim": mat("rim", (0.08, 0.08, 0.09), rough=0.4, metal=0.8),
 }
@@ -71,6 +73,13 @@ VIEWS = {
     "knuckle":  (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_L"), (330, -200, 150), (88, 0, 42), 50),
     "steer":    (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_L"), (330, -260, 210), (80, 0, 42), 50),
     "steertop": (lambda g, n: not n.endswith("_L"), (70, 0, 600), (70, 0, 0), 0),
+    # centre section (use the STLs of scripts/build_centre.py)
+    "centre":         (None, (-250, 330, 250), (-25, 30, 40), 50),
+    "centrerear":     (None, (250, -300, 240), (-20, 10, 40), 50),
+    "centretop":      (None, (-25, 50, 600), (-25, 50, 0), 0),
+    "centrehousing":  (lambda g, n: n in ("centre_housing", "centre_plate", "bearing_cap_F", "bearing_cap_B", "spool",
+                                          "spool_bearings"), (-230, -260, 260), (-20, 0, 42), 50),
+    "centreexploded": (lambda g, n: n != "dogbones", (-500, 660, 560), (-25, 45, 125), 50),
     "detail":   (lambda g, n: n in ("diff_housing", "chassis_plate", "bearing_cap_R", "bearing_cap_L", "diff", "bearings"),
                  (150, -85, 150), (20, 0, 52), 60),
     "exploded": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "screws") or n.startswith(("pivot_ball", "pins", "shock_ball")),
@@ -85,6 +94,9 @@ def lift(group, name):
             "pivot_ball_up_R": 35, "pivot_ball_up_L": 35,
             "knuckle_R": 35, "knuckle_L": 35, "retainer_caps_R": 35, "retainer_caps_L": 35, "diff": 95, "bearings": 95,
             "bearing_cap_R": 150, "bearing_cap_L": 150, "top_brace": 200, "screws": 235,
+            "centre_plate": 0, "centre_housing": 35, "spool": 95, "spool_bearings": 95, "bearing_cap_F": 150,
+            "bearing_cap_B": 150, "centre_top_brace": 200, "centre_screws": 235, "motor": 35, "motor_pinion": 35,
+            "motor_bolts": 35,
             "pins_R": 35, "pins_L": 35, "shock_ball_screw_R": 35, "shock_ball_screw_L": 35}.get(name, 0)
 
 
@@ -104,9 +116,10 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.stl"))):
     ob = bpy.context.selected_objects[0]
     ob.name = name
     ob.scale = (S, S, S)
-    if VIEW == "exploded":
+    if VIEW in ("exploded", "centreexploded"):
         ob.location.z = lift(group, name) * S
         ob.location.x = shift(group, name) * S
+        ob.location.y = {"motor": 70, "motor_pinion": -45, "motor_bolts": -75}.get(name, 0) * S
     ob.data.materials.append(MATS[group])
     bpy.context.view_layer.objects.active = ob
     try:
@@ -160,7 +173,7 @@ else:
 c = cam.constraints.new("TRACK_TO")
 c.target = tgt
 c.track_axis, c.up_axis = "TRACK_NEGATIVE_Z", "UP_Y"
-if VIEW in ("top", "steertop"):
+if VIEW in ("top", "steertop", "centretop"):
     cam.constraints.remove(c)
     cam.rotation_euler = (0, 0, 0)                          # front of the car at the top of the image
 scn.camera = cam

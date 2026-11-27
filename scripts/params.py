@@ -132,3 +132,34 @@ BRACE_X = OUT_X + 3.5                  # the brace overhangs the side walls: edg
 PLATE_X, PLATE_Y = EAR_X + 0.25, (-66.0, 52.0)       # no wider than the ears: the lower wishbones droop past it
 
 RHO = {"carbon": 1.55, "pa12": 1.01}
+
+# ================================================================ centre section: spool housing + motor mount
+# Own origin: spool centre in X/Y, z = 0 = underside of the chassis plate. The spool axis runs along Y at the
+# driveline height Z_AX, in line with the pinions of the front and rear diff.
+# donor: ARRMA centre spool ARA311070 (39T, Mod 1) with outdrives ARA311068/9 - no dimensions published.
+# Assumed: same bearings and same width over the bearings as the diff (DIFF_BRG, DIFF_OVER_BRG), the spur gear
+# sits at one end of the spool, next to the front bearing.
+SPUR_T, SPUR_MOD, SPUR_W = 39, 1.0, 8.0
+SPUR_R = SPUR_T * SPUR_MOD / 2                   # pitch radius 19.5
+SPUR_Y = (CAV_X - 0.5 - SPUR_W, CAV_X - 0.5)     # the spur gear runs 0.5 mm behind the front wall
+SPOOL_BODY_R = 9.0
+# motor: 56-series can as in the donor list ("56-series plate"); mounting pattern assumed
+MOTOR_D, MOTOR_L, MOTOR_SHAFT_D = 56.0, 113.0, 8.0
+MOTOR_BOLT_PITCH = 30.0                # 2 x M4, one above and one below the shaft
+MOTOR_BOLT_D = 4.4
+MOTOR_HEAD_D, MOTOR_HEAD_SINK = 7.6, 4.5   # the heads of the motor screws are sunk into the motor plate
+MOTOR_BOSS_D = 16.0                    # slot for the shaft and the bearing boss of the motor
+PINION_T = (34, 46)                    # pinion range of the motor slots. Lower limit: the 56 mm can has to clear the
+PINION_NOM = 40                        # outdrive cup of the spool (centre distance >= 36)
+MOTOR_X = (-(SPUR_R + PINION_T[1] * SPUR_MOD / 2), -(SPUR_R + PINION_T[0] * SPUR_MOD / 2))   # motor axis range
+
+MID_CAV_X = math.ceil(SPUR_R + SPUR_MOD + 2.0)   # half width of the cavity: spur gear + 2            23
+MID_WALL_X = 8.0                       # side wall (it carries no bearing)
+MID_OUT_X = MID_CAV_X + MID_WALL_X
+MOTOR_PLATE_X = MOTOR_X[0] - MOTOR_D / 2 - 9.5   # outer end of the motor plate = front wall continued sideways
+FOOT = (8.0, 16.0, 10.0)               # stabilising rectangles at the foot of the motor plate: width, depth, height
+MID_BASE_SCREWS = [(MID_CAV_X + MID_WALL_X / 2, CAV_X + WALL_X / 2), (MID_CAV_X + MID_WALL_X / 2, -CAV_X - WALL_X / 2),
+                   (-17.0, -CAV_X - WALL_X / 2), (-30.0, CAV_X + WALL_X / 2),
+                   (MOTOR_PLATE_X + 4.0, OUT_X + 9.0), (MID_OUT_X - 5.0, OUT_X + 9.0)]   # M3 countersunk from below
+MID_BRACE_SCREWS = [(-50.0, CAV_X + WALL_X / 2), (MOTOR_PLATE_X + 4.0, CAV_X + WALL_X / 2)]   # brace -> motor plate
+MID_PLATE = (MOTOR_PLATE_X - 4.0, MID_OUT_X + 4.0, -OUT_X - 8.0, OUT_X + 22.0)   # chassis plate section (placeholder)

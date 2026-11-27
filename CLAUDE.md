@@ -11,8 +11,8 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 - **Manufacturing:** plates in carbon; 3D parts in MJF PA12 or metal 3D print.
 
 ## Scope: one part at a time
-Conrad wants to go step by step. Current step: **the front bulkhead, its wishbones and the steering knuckles**. Do not design the rest
-of the car until asked.
+Conrad wants to go step by step. Done so far: the front bulkhead with wishbones and steering knuckles; the centre
+section (spool housing + motor mount). Do not design the rest of the car until asked.
 
 ## Front bulkhead – Conrad's requirements
 - Rectangular shape throughout: rectangular diff housing, rectangular ears, rectangular openings.
@@ -38,9 +38,17 @@ of the car until asked.
   chamfered blocks (`chbox`) and add `tri_prism` gussets (`scripts/cqkit.py`); the build prints the sharp edges left.
 - Top brace and chassis plate in carbon, everything else MJF PA12.
 
+## Centre section – what applies
+- Follows the bulkhead's principles: rectangular walls, carbon chassis plate below and carbon top brace above,
+  M3 countersunk screws from below, chamfer on every edge, stabilising triangle in every inside corner.
+- The spool bearings use the SAME bearing cap as the front bulkhead (`bulkhead.bearing_cap`, pocket code shared via
+  `bulkhead.cap_pocket`). The housing therefore has the same height `Z_TOP`.
+- The front wall continues sideways as the motor plate; the side toward the motor is open for the pinion.
+- Spool and motor dimensions are assumptions (see `scripts/params.py`, section "centre section").
+
 ## Repository layout
-- `cad/` – CAD files only: `cad/front_bulkhead/step/` (STEP per part + assembly), `cad/front_bulkhead/dxf/`
-  (carbon cutting outlines), `cad/front_bulkhead/parts.json` (part list, masses, check results).
+- `cad/` – CAD files only, one folder per module (`cad/front_bulkhead/`, `cad/centre_section/`): `step/` (STEP per
+  part + assembly), `dxf/` (carbon cutting outlines), `parts.json` (part list, masses, check results).
 - `scripts/` – all Python code (below). `renders/` – images. `docs/` – donor part list.
 
 ## Code (`scripts/`)
@@ -48,16 +56,20 @@ of the car until asked.
 - `scripts/bulkhead.py` – diff housing, bearing cap, top brace, chassis plate section (CadQuery, exact solids).
 - `scripts/wishbones.py` – lower and upper wishbone. `scripts/knuckle.py` – steering knuckle and retainer cap.
 - `scripts/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.
-- `scripts/cqkit.py` – small CadQuery helpers. `scripts/build.py` – export + checks. `scripts/render.py` – Cycles renders (bpy).
+- `scripts/centre.py` – centre section: spool housing with motor plate, top brace, plate section, its context parts.
+- `scripts/cqkit.py` – small CadQuery helpers. `scripts/build.py` – front bulkhead: export + checks.
+  `scripts/build_centre.py` – the same for the centre section. `scripts/render.py` – Cycles renders (bpy).
 - Coordinates: X right, Y forward, Z up. Origin = diff centre in X/Y, z = 0 = underside of the chassis plate.
 
 ```bash
 pip install -r requirements.txt
 python3 scripts/build.py out                                        # ~5 min; must end with ALL CHECKS PASSED (incl. steering lock)
 python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
+python3 scripts/build_centre.py out_centre                          # centre section, ~1 min
+python3 scripts/render.py out_centre/stl out_centre/c.png centre    # views: centre centrerear centretop centrehousing centreexploded
 ```
 After a geometry change: rebuild, check the output, look at a render, then copy STEP/DXF to
-`cad/front_bulkhead/` and renders to `renders/front_bulkhead/`.
+`cad/<module>/` and renders to `renders/<module>/`.
 
 ## History
 Two earlier attempts were rejected and removed: the front-section designs v0.1–v0.3, and a whole-car concept.

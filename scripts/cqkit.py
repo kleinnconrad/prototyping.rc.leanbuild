@@ -187,6 +187,21 @@ def chole(axis, c, r, a, b, ca=0.4, cb=0.4):
     return s
 
 
+def chslot_y(xa, xb, z, r, a, b, ch=0.4, ends="ab"):
+    """cutter: slot through a wall along y (from face a to face b), long in x from xa to xb at height z,
+    with a lead-in chamfer around the mouths listed in `ends` (an end not listed is blind)"""
+    s = slot("y", (xa, z), (xb, z), r, a - 1 if "a" in ends else a, b + 1 if "b" in ends else b)
+    for face, d in [fd for fd, e in (((a, 1), "a"), ((b, -1), "b")) if e in ends]:
+        prof = [(face - d, z - r - ch), (face, z - r - ch), (face + d * ch, z - r), (face + d * ch, z + r),
+                (face, z + r + ch), (face - d, z + r + ch)]
+        s = s.union(prism("yz", prof, xa, xb))
+        for x in (xa, xb):
+            p = Vector(x, face if d > 0 else face - ch, z)
+            cone = cq.Solid.makeCone(r + ch, r, ch, p, AX["y"]) if d > 0 else cq.Solid.makeCone(r, r + ch, ch, p, AX["y"])
+            s = s.union(wp(cone)).union(cyl("y", (x, z), r + ch, *sorted((face, face - d))))
+    return s
+
+
 def frustum(axis, c, half0, half1, a, b):
     """rectangular frustum along a main axis: half sizes (hu, hv) at a and at b; c = centre across the axis"""
     w0 = cq.Workplane("XY").rect(2 * half0[0], 2 * half0[1]).workplane(offset=b - a).rect(2 * half1[0], 2 * half1[1]).loft()

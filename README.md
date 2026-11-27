@@ -1,7 +1,8 @@
 # prototyping.rc.leanbuild
 
 A 1:7 on-road RC speedrun car, designed from scratch in code-CAD on top of an ARRMA Limitless V2 roller
-(diffs, centre spool, driveshafts, cup joints, shocks, hex hubs). We start with one module: **the front bulkhead with its wishbones and steering knuckles**.
+(diffs, centre spool, driveshafts, cup joints, shocks, hex hubs). Two modules so far: **the front bulkhead with its
+wishbones and steering knuckles**, and **the centre section with spool housing and motor mount**.
 
 ![front bulkhead](renders/front_bulkhead/1_assembly.png)
 
@@ -140,13 +141,81 @@ between any two parts at ride height, at full compression and at full droop – 
 steering, with shock and driveshaft following the wheel. It also reports how far the wheel could turn at ride
 height before something touches.
 
+## Centre section: spool housing with motor mount – first sketch
+
+![centre section](renders/centre_section/1_assembly.png)
+
+| | |
+|---|---|
+| ![](renders/centre_section/2_housing.png) | ![](renders/centre_section/3_exploded.png) |
+| ![](renders/centre_section/4_top.png) | ![](renders/centre_section/5_rear.png) |
+
+Spool, bearings, motor, pinion, driveshaft ends and screws are context only.
+
+**How it works** – the same principles as the front bulkhead
+- **Housing** (MJF PA12 or metal print): rectangular walls, open at the top and at the bottom. The carbon chassis
+  plate closes it below, a carbon **top brace** above.
+- **Spool bearings** sit in the front and the rear wall, each under a bearing cap in a pocket of the wall, with a
+  U-slot for the outdrive. The caps are **the same part as on the front bulkhead**, and the housing has the same
+  height, so the top braces of both modules lie in one plane.
+- **Motor mount:** the front wall continues sideways as the motor plate. The motor sits in front of it, next to
+  the front driveshaft; its shaft goes through the plate and the pinion meets the spur gear right behind it.
+  Three slots (shaft and two M4 screws) let the motor slide sideways to set the gear mesh, for pinions from 34T
+  to 46T. The screw heads are sunk into the plate, because big pinions run 0.5 mm behind it.
+- **Stabilising rectangles** stand at the foot of the motor plate, one on each side of the motor, each with a
+  triangle on top and one in the corner beside it.
+- **The side toward the motor is open,** so the pinion can reach the spur gear. The top brace is C-shaped around
+  that opening: spur gear and pinion are visible from above.
+- **Screws, all M3:** six countersunk from below into inserts, four from the top through brace and caps, two from
+  the top into the motor plate.
+- Every outer edge is chamfered, every inside corner has a stabilising triangle, the slots have chamfered mouths.
+
+**Parts** (`cad/centre_section/`)
+
+| file | part | material | size | mass |
+|---|---|---|---|---|
+| step/centre_housing.step | spool housing with motor plate | MJF PA12 or metal print | 111 × 64 × 78 | 117 g in PA12 |
+| step/bearing_cap.step (×2) | bearing cap, same part as on the front bulkhead | MJF PA12 | 7 × 38 × 44 | 10 g |
+| step/centre_top_brace.step, dxf/centre_top_brace.dxf | top brace | 3 mm carbon | 111 × 55 | 13 g |
+| step/chassis_plate.step | chassis plate, centre section only (outline is a placeholder) | 4 mm carbon | – | – |
+
+**Assumptions**
+
+| | value | source |
+|---|---|---|
+| spur gear | 39T, Mod 1 (pitch Ø39), 8 mm wide | ARRMA spool ARA311070 from the donor list; width assumed |
+| spool bearings and width | as the diff: 12.5 × 18.75 × 5, 37.5 mm over the bearings | assumed, ARRMA publishes nothing |
+| position of the spur gear | at the front end of the spool, 0.5 mm behind the front wall | assumed |
+| motor | Ø56 × 113 mm, 8 mm shaft, 2 × M4 on 30 mm | "56-series" in the donor list; mounting pattern assumed |
+| driveline height | 38 mm, the same as the pinions of the diffs | this design |
+
+**What you should know about this sketch**
+- **Motor heat.** The motor is bolted straight to the housing. PA12 softens at about 95 °C under load, which a
+  speedrun motor can reach. This is the part to print in metal, or to give a separate aluminium motor plate.
+- **The motor hangs on the plate alone.** A 113 mm long motor of about 1 kg needs a second support at its far
+  end. It is not designed yet.
+- **Smallest pinion is 34T.** Below that the 56 mm can touches the outdrive cup of the spool (2.2 mm left at 34T).
+  With the 39T spur that is a ratio of 1.15 : 1 at most; a smaller motor allows smaller pinions.
+- **The housing is as tall as the front bulkhead (78 mm)** so that both use the same caps and brace height. The
+  motor only needs 62 mm. If the bulkhead height changes, this one follows.
+- **The spool is the least known part here.** Its bearings, its width and where the spur gear sits are assumed.
+- **Sharp edges left:** the split lines of the bearing seats (4) and the seats of the motor screw heads (8), plus
+  40 edges under 2 mm where chamfers meet.
+- Not designed yet: the connection to the front bulkhead (chassis plate and top brace are separate sections so
+  far), the rear end, the motor support.
+
+Checks run by `scripts/build_centre.py`: every part is one valid solid; the sharp edges left are counted; no
+overlap between any two parts with the motor at the smallest, a middle and the largest pinion.
+
+
 ## Working on it
 Layout: `cad/` holds the CAD files (STEP, DXF, part list), `scripts/` the Python code that generates them,
 `renders/` the images, `docs/` the donor part list.
 
 ```bash
 pip install -r requirements.txt
-python3 scripts/build.py out                                        # STEP, DXF, STL + checks
+python3 scripts/build.py out                                        # front bulkhead: STEP, DXF, STL + checks
+python3 scripts/build_centre.py out_centre                          # centre section
 python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
 ```
 All dimensions are in `scripts/params.py`. See [CLAUDE.md](CLAUDE.md) and [docs/donor_parts.md](docs/donor_parts.md).
