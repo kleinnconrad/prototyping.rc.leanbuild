@@ -7,8 +7,8 @@ standing on the carbon chassis plate.
 - Four M4 through-bolts (beside the diff bearings) clamp chassis plate, housing, caps and top brace.
 - The front and rear walls continue sideways as four rectangular ears. Each ear carries the lower and the upper
   hinge pin; a stabilising rectangle fills the corner at the foot of every ear.
-- Shock: upper eye on the upper hinge pin (between the wishbone bosses), lower eye on a cross pin of the
-  lower wishbone. No shock tower.
+- Shocks sit on the front face: the upper hinge pin and the cross pin of the lower wishbone are prolonged
+  forward and carry the two shock eyes. No shock tower.
 """
 from cqkit import *
 import params as P
@@ -49,10 +49,11 @@ def housing():
     y_in = P.DONOR_PIN_BRG_Y[0] - PW / 2          # shoulder for the inner pinion bearing
     y_out = P.DONOR_PIN_BRG_Y[1] + PW / 2         # shoulder for the outer pinion bearing
     cuts = union(
-        rbox(-cx, cx, -cy, cy, Z0 - 1, P.Z_TOP + 1, 3).cut(box(-nx, nx, -cy - 1, ny1, *P.NOSE_Z)),   # cavity
+        rbox(-cx, cx, -cy, cy, Z0 - 1, P.Z_TOP + 1, 3),                        # cavity
+        cyl("y", C, P.DONOR_PINION_R + 1.5, P.DONOR_PINION_Y[0] - 1.5, -cy + 1),   # pinion head
         mirror_x(box(cx - 1, ox + 1, -P.CAP_Y, P.CAP_Y, P.Z_AX, P.Z_TOP + 1)),  # notches for the bearing caps
         bearing_bores(),
-        cyl("y", C, PR, y_in, ny1 + 1),                                        # inner pinion bearing, from inside
+        cyl("y", C, PR, y_in, -cy + 1),                                        # inner pinion bearing, from inside
         cyl("y", C, PR - 2.5, y_out - 1, y_in + 1),                            # pinion shaft
         cyl("y", C, PR, ny0 - 1, y_out),                                       # outer pinion bearing, from outside
         bolt_holes(0, P.Z_TOP + 1),

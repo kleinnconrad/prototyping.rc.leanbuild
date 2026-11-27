@@ -18,6 +18,10 @@ Donor: **ARRMA Limitless V2 roller** (wheelbase 406 mm). Additional ARRMA parts 
 | small parts | hinge pins / nuts | ARAC8005 / ARAC9763 |
 | motor | sliding motor mount + 56-series plate | ARA320664 + ARA320722 |
 | bearings | 8×16×5 | ARA610037 |
+| shocks | shock set 16 mm bore, 87 mm length | ARA330628 |
+| arms (reference only, not used) | front lower / front upper "M" arms | AR330503 / AR330215 |
+| | pivot ball 6×14×35 | AR330197 |
+| | 6S hinge pins lower 4×63.5 / upper 4×44.5 (fit not confirmed) | ARA330731 / ARA330732 |
 
 Shops: tamico, berlinski, rcfox, monster hopups only.
 Shopping list (Nov 2026): cheapest mix ≈ €365 (Berlinski 237.76, RCFox 73.85, Tamico 53.16); everything at RCFox ≈ €395.

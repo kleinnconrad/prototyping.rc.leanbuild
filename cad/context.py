@@ -37,15 +37,24 @@ def bearings():
 
 
 def driveshafts():
-    p0, p1 = (P.DONOR_CVD_IN_X, 0, P.Z_AX), (P.HINGE_X + P.ARM_LO_L - 4, 0, P.Z_AX + 2)
+    """inner joint in the outdrive cup -> outer joint on the kingpin line at axle height"""
+    t = (P.AXLE_Z - P.Z_LO) / (P.Z_UP - P.Z_LO)
+    p0, p1 = (P.DONOR_CVD_IN_X, 0, P.Z_AX), (P.KP_LO_X + t * (P.KP_UP_X - P.KP_LO_X), 0, P.AXLE_Z)
     return mirror_x(union(cyl2(p0, p1, 4.0), sphere(p0, 7.5), sphere(p1, 9.5)))
 
 
+Y_PIN_END = P.SHOCK_Y + 8.0                 # front end of the prolonged pins
+
+
 def pins():
-    oy = P.OUT_Y
-    s = union(cyl("y", (P.HINGE_X, P.Z_LO), P.PIN_D / 2 - 0.02, -oy - 3, oy + 3),
-              cyl("y", (P.HINGE_X, P.Z_UP), P.PIN_D / 2 - 0.02, -oy - 3, oy + 3),
-              cyl("y", (P.HINGE_X + P.SHOCK_RUN, P.Z_LO), 1.5, -P.CAV_Y - 2, P.CAV_Y + 2))   # shock cross pin
+    """lower hinge pin, prolonged upper hinge pin, prolonged shock cross pin; spacer sleeves next to the shock eyes"""
+    oy, r = P.OUT_Y, P.PIN_D / 2 - 0.02
+    xc = P.HINGE_X + P.SHOCK_RUN
+    s = union(cyl("y", (P.HINGE_X, P.Z_LO), r, -oy - 3, oy + 3),
+              cyl("y", (P.HINGE_X, P.Z_UP), r, -oy - 3, Y_PIN_END),
+              cyl("y", (xc, P.Z_LO), r, -P.ARM_Y - 3, Y_PIN_END),
+              ring("y", (P.HINGE_X, P.Z_UP), 8.0, P.PIN_D, oy + 0.1, P.SHOCK_Y - 4.1),      # sleeve
+              ring("y", (xc, P.Z_LO), 8.0, P.PIN_D, P.LUG_Y + 0.1, P.SHOCK_Y - 3.6))
     return mirror_x(s)
 
 
@@ -58,32 +67,38 @@ def bolts():
     return s.union(s.mirror("XZ"))
 
 
-def wishbone(length, z, nose):
-    """placeholder: two straight legs between the ears, a tapered nose, one ball joint"""
-    hx, y0, y1 = P.HINGE_X, P.CAV_Y - P.BOSS_W, P.CAV_Y
-    xs = hx + length - nose                       # where the straight legs end
-    xb = hx + length
-    leg = box(hx, xs, y0, y1, z - 4, z + 4).union(cyl("y", (hx, z), P.BOSS_R, y0 + 0.2, y1 - 0.2))
-    s = union(leg, leg.mirror("XZ"),
-              prism("xy", [(xs, y1), (xs, -y1), (xb + 8, -8), (xb + 8, 8)], z - 4, z + 4),
-              cyl("z", (xb, 0), 8, z - 4, z + 4))
-    s = s.cut(prism("xy", [(xs - 8, y0), (xs - 8, -y0), (xb - 9, -7), (xb - 9, 7)], z - 5, z + 5))
-    return mirror_x(s.cut(cyl("y", (hx, z), P.PIN_D / 2, -y1 - 1, y1 + 1)))
-
-
-def wishbones():
-    return wishbone(P.ARM_LO_L, P.Z_LO, 12.0).union(wishbone(P.ARM_UP_L, P.Z_UP, 16.0))
+def shock_points():
+    y = P.SHOCK_Y
+    return Vector(P.HINGE_X, y, P.Z_UP), Vector(P.HINGE_X + P.SHOCK_RUN, y, P.Z_LO)
 
 
 def shocks():
-    """body, spring, rod + eyes: upper eye on the upper hinge pin, lower eye on the cross pin"""
+    """body, spring, rod + eyes (x > 0 side): upper eye on the prolonged upper hinge pin, lower eye on the
+    prolonged cross pin, both in front of the housing"""
     y = P.SHOCK_Y
-    a, b = Vector(P.HINGE_X, y, P.Z_UP), Vector(P.HINGE_X + P.SHOCK_RUN, y, P.Z_LO)
+    a, b = shock_points()
     d = (b - a).normalized()
     body = cyl2((a + d * 8).toTuple(), (a + d * 48).toTuple(), P.DONOR_SHOCK_BODY_R)
     spring = cyl2((a + d * 18).toTuple(), (b - d * 11).toTuple(), P.DONOR_SHOCK_SPRING_R).cut(
         cyl2((a + d * 17).toTuple(), (b - d * 10).toTuple(), P.DONOR_SHOCK_SPRING_R - 2.2))
     rod = union(cyl2((a + d * 4).toTuple(), (b - d * 4).toTuple(), 2.0),
                 cyl("y", (a.x, a.z), 5.0, y - 4, y + 4).cut(cyl("y", (a.x, a.z), P.PIN_D / 2, y - 5, y + 5)),
-                cyl("y", (b.x, b.z), 4.5, y - 3.5, y + 3.5).cut(cyl("y", (b.x, b.z), 1.5, y - 5, y + 5)))
-    return mirror_x(body), mirror_x(spring), mirror_x(rod)
+                cyl("y", (b.x, b.z), 4.5, y - 3.5, y + 3.5).cut(cyl("y", (b.x, b.z), P.PIN_D / 2, y - 5, y + 5)))
+    return body, spring, rod
+
+
+def kingpin():
+    """point on the kingpin axis and its direction (lower ball joint -> upper ball joint)"""
+    a, b = Vector(P.KP_LO_X, 0, P.Z_LO), Vector(P.KP_UP_X, 0, P.Z_UP)
+    return a, (b - a).normalized()
+
+
+def wheel():
+    """tyre and rim (x > 0 side), straight ahead"""
+    d, w = P.DONOR_TYRE
+    x0, c = P.WHEEL_IN_X, (0, P.AXLE_Z)
+    r_rim = P.DONOR_RIM_OD / 2
+    tyre = cyl("x", c, d / 2, x0, x0 + w).edges().fillet(5).cut(cyl("x", c, r_rim, x0 - 1, x0 + w + 1))
+    rim = ring("x", c, 2 * r_rim, 2 * r_rim - 7, x0, x0 + w).union(
+        ring("x", c, 2 * r_rim - 6, 12.0, P.WHEEL_X - 3, P.WHEEL_X + 1))
+    return tyre, rim

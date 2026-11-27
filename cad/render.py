@@ -1,7 +1,7 @@
 """Cycles renders of the front bulkhead (uses Blender as a Python module: pip install bpy).
 
 usage: python3 cad/render.py <stl_dir> <out.png> <view> [WxH] [samples]
-views: hero, rear, top, front, bulkhead, exploded
+views: hero, rear, top, front, wheels, exploded
 """
 import sys, math, os, glob
 import bpy
@@ -54,25 +54,33 @@ MATS = {
     "hardware": mat("hardware", (0.10, 0.10, 0.11), rough=0.35, metal=1.0),
     "shock": mat("shock", (0.10, 0.10, 0.11), rough=0.3, metal=1.0),
     "spring": mat("spring", (0.9, 0.28, 0.04), rough=0.4, metal=0.6),
-    "placeholder": mat("placeholder", (0.72, 0.60, 0.42), rough=0.8),
+    "arm": mat("pa12arm", (0.33, 0.34, 0.36), rough=0.7),
+    "tyre": mat("tyre", (0.015, 0.015, 0.016), rough=0.85),
+    "rim": mat("rim", (0.08, 0.08, 0.09), rough=0.4, metal=0.8),
 }
-DESIGNED = ("carbon", "pa12", "cap")
-INNER = ("steel", "bearing", "hardware")
+DESIGNED = ("carbon", "pa12", "cap", "arm")
+NO_WHEELS = lambda g, n: g not in ("tyre", "rim")                      # noqa: E731
 # view: (filter, camera, target, lens)
 VIEWS = {
-    "hero":     (None, (250, 330, 250), (0, -5, 40), 50),
-    "rear":     (None, (-270, -330, 230), (0, -5, 40), 50),
-    "top":      (None, (0, -5, 600), (0, -5, 0), 0),
-    "front":    (None, (0, 600, 45), (0, 0, 45), 0),
-    "bulkhead": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "bolts"), (230, 310, 260), (0, -5, 40), 50),
-    "exploded": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "bolts", "pins"), (430, 570, 470), (0, -5, 135), 50),
+    "hero":     (NO_WHEELS, (300, 400, 290), (0, 5, 40), 50),
+    "rear":     (NO_WHEELS, (-320, -400, 270), (0, 0, 40), 50),
+    "top":      (NO_WHEELS, (0, 0, 600), (0, 0, 0), 0),
+    "front":    (NO_WHEELS, (0, 600, 45), (0, 0, 45), 0),
+    "wheels":   (None, (330, 560, 260), (0, 10, 40), 50),
+    "exploded": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "bolts", "pins"), (520, 690, 520), (0, 0, 130), 50),
 }
 
 
 def lift(group, name):
     """z offset in the exploded view"""
-    return {"chassis_plate": 0, "diff_housing": 35, "pins": 35, "diff": 95, "bearings": 95,
+    return {"chassis_plate": 0, "diff_housing": 35, "pins": 35, "lower_wishbone_R": 35, "lower_wishbone_L": 35,
+            "upper_wishbone_R": 35, "upper_wishbone_L": 35, "diff": 95, "bearings": 95,
             "bearing_cap_R": 150, "bearing_cap_L": 150, "top_brace": 200, "bolts": 235}.get(name, 0)
+
+
+def shift(group, name):
+    """x offset in the exploded view: wishbones pulled off sideways"""
+    return {"lower_wishbone_R": 45, "upper_wishbone_R": 45, "lower_wishbone_L": -45, "upper_wishbone_L": -45}.get(name, 0)
 
 
 flt, cam_pos, target, lens = VIEWS[VIEW]
@@ -86,6 +94,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.stl"))):
     ob.scale = (S, S, S)
     if VIEW == "exploded":
         ob.location.z = lift(group, name) * S
+        ob.location.x = shift(group, name) * S
     ob.data.materials.append(MATS[group])
     bpy.context.view_layer.objects.active = ob
     try:
@@ -93,7 +102,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.stl"))):
     except Exception:
         bpy.ops.object.shade_flat()
 
-ground_z = 0.0
+ground_z = -10.0 if VIEW == "wheels" else 0.0      # with wheels: the car stands on its tyres
 bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, ground_z * S - 0.0005))
 bpy.context.object.data.materials.append(mat("ground", (0.80, 0.81, 0.82), rough=0.9))
 
@@ -134,7 +143,7 @@ if lens:
     cd.lens = lens
 else:
     cd.type = "ORTHO"
-    cd.ortho_scale = 2.9 if VIEW == "top" else 2.6
+    cd.ortho_scale = 3.2 if VIEW == "top" else 3.0
 c = cam.constraints.new("TRACK_TO")
 c.target = tgt
 c.track_axis, c.up_axis = "TRACK_NEGATIVE_Z", "UP_Y"

@@ -4,12 +4,12 @@
    "part": "diff_housing",
    "qty": 1,
    "process": "MJF PA12",
-   "volume_cm3": 229.8,
-   "mass_g": 232,
+   "volume_cm3": 212.1,
+   "mass_g": 214,
    "size_mm": [
     122,
-    108,
-    81
+    101,
+    83
    ],
    "valid_single_solid": true
   },
@@ -17,12 +17,38 @@
    "part": "bearing_cap",
    "qty": 2,
    "process": "MJF PA12",
-   "volume_cm3": 17.3,
-   "mass_g": 17,
+   "volume_cm3": 18.1,
+   "mass_g": 18,
    "size_mm": [
     10,
     44,
-    47
+    49
+   ],
+   "valid_single_solid": true
+  },
+  {
+   "part": "lower_wishbone",
+   "qty": 2,
+   "process": "MJF PA12",
+   "volume_cm3": 24.7,
+   "mass_g": 25,
+   "size_mm": [
+    79,
+    75,
+    12
+   ],
+   "valid_single_solid": true
+  },
+  {
+   "part": "upper_wishbone",
+   "qty": 2,
+   "process": "MJF PA12",
+   "volume_cm3": 15.7,
+   "mass_g": 16,
+   "size_mm": [
+    60,
+    62,
+    12
    ],
    "valid_single_solid": true
   },
@@ -30,11 +56,11 @@
    "part": "top_brace",
    "qty": 1,
    "process": "3 mm carbon plate, 2D cut",
-   "volume_cm3": 15.1,
-   "mass_g": 23,
+   "volume_cm3": 13.3,
+   "mass_g": 21,
    "size_mm": [
     122,
-    88,
+    74,
     3
    ],
    "valid_single_solid": true
@@ -53,6 +79,8 @@
    "valid_single_solid": true
   }
  ],
- "upper_pin_z": 78,
- "top_z": 85.0
+ "upper_pin_z": 80,
+ "top_z": 87.0,
+ "lower_arm": 62.5,
+ "upper_arm": 43.5
 }
