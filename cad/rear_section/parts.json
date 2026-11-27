@@ -170,5 +170,10 @@
  "driveshaft_length_change_mm": {
   "full compression": 0.1,
   "full droop": -0.77
+ },
+ "reserve_checked_mm": 20.0,
+ "shock_compression_mm": {
+  "at full compression": 15.1,
+  "at the reserve": 22.2
  }
 }

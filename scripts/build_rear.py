@@ -173,5 +173,18 @@ for bump, label, folder in ((P.TRAVEL_BUMP, "full compression", "stl_bump"), (-P
     left = {n: sh for n, _g, sh, _d in inst}                    # the same assembly with the left wheel moved
     for name, group, sh, _d in INST:
         left.get(name, sh).moved(TURN).exportStl(f"{OUT}/{folder}/{group}__{name}.stl", tolerance=0.02, angularTolerance=0.1)
+# beyond the ground: how far could the wheel go up if the chassis plate did not touch the ground first?
+RESERVE = 20.0
+inst, dx = posed(RESERVE)
+bad = overlaps(inst)
+rad = math.asin(RESERVE / P.REAR_ARM_L)
+shock = math.hypot(P.SHOCK_RUN * math.cos(rad), P.Z_UP - P.Z_LO - P.SHOCK_RUN * math.sin(rad))
+print(f"reserve: wheel +{RESERVE:.0f} mm (shock {P.DONOR_SHOCK_L - shock:.1f} mm shorter than extended): {len(bad)} overlapping pairs {bad or ''}")
+ok &= not bad
+SUMMARY["reserve_checked_mm"] = RESERVE
+SUMMARY["shock_compression_mm"] = {"at full compression": round(P.DONOR_SHOCK_L - math.hypot(
+    P.SHOCK_RUN * math.cos(math.asin(P.TRAVEL_BUMP / P.REAR_ARM_L)),
+    P.Z_UP - P.Z_LO - P.SHOCK_RUN * math.sin(math.asin(P.TRAVEL_BUMP / P.REAR_ARM_L))), 1),
+    "at the reserve": round(P.DONOR_SHOCK_L - shock, 1)}
 json.dump(SUMMARY, open(f"{OUT}/parts.json", "w"), indent=1)
 print("ALL CHECKS PASSED" if ok else "CHECKS FAILED")

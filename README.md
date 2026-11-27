@@ -72,7 +72,7 @@ Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
 | joint cups, driveshaft balls | Ø12.5, Ø7.5 | `running_gear_parameters.json`, scaled by 1.25 |
 | driveshaft | Ø3 | Conrad |
 | shock | 16 mm bore, 87 mm long (ARA330628); 78 mm assumed at ride height | ARRMA |
-| car | width 310 mm, wheelbase 406 mm, tyre 100 × 43 mm, rim 83 mm | ARRMA Limitless V2 data sheet |
+| car | width 310 mm, wheelbase 406 mm, tyre 100 × 43 mm, rim 83 mm | ARRMA Limitless V2 data sheet (listings give 310–312 mm; other 1:7 cars are 324–343 mm wide) |
 | wheel bearings, hex | 8 × 16 × 5, hex 17 × 13.6 | ARRMA part list |
 
 Derived from that (10 mm ride height assumed):
@@ -285,6 +285,8 @@ the end of its travel.
 | rear wishbones | 59.75 mm from hinge pin to hinge pin | from the two pin positions |
 | hub carrier plate | 6 mm thick, 60 mm wide, 77 mm tall | as wide as the housing: the same pin fits |
 | wheel travel | +10 mm compression, −14.7 mm droop | chassis plate on the ground / shock fully extended |
+| shock length | 87 mm extended, 78 mm at ride height, 72 mm at full compression | the shock is 15 mm shorter than extended when the plate touches the ground |
+| reserve | no contact up to +20 mm of wheel travel (shock 22 mm shorter than extended) | at +25 mm the upper wishbone touches the top brace |
 | driveshaft | changes its length by +0.1 / −0.8 mm over the travel | to be taken up by the joint cups |
 
 **What you should know about this sketch**
@@ -303,8 +305,9 @@ the end of its travel.
   far), a wing mount.
 
 Checks run by `scripts/build_rear.py`: every part is one valid solid; the sharp edges left are counted; no overlap
-between any two parts at ride height, at full compression and at full droop, with shock and driveshaft following
-the wheel. It also prints the smallest gaps around the hub carrier.
+between any two parts at ride height, at full compression, at full droop and with the wheel 20 mm up (more than
+the ground allows), with shock and driveshaft following the wheel. It also prints the smallest gaps around the
+hub carrier.
 
 
 ## Working on it
