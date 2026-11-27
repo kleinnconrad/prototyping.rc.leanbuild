@@ -5,7 +5,7 @@ A 1:7 on-road RC speedrun car, designed from scratch in code-CAD on top of an AR
 
 ![front bulkhead](renders/front_bulkhead/1_assembly.png)
 
-## Front bulkhead with wishbones – second sketch
+## Front bulkhead with wishbones – third sketch
 
 | | |
 |---|---|
@@ -34,11 +34,11 @@ Shocks, pins, driveshafts, diff and wheels are context only.
 
 | file | part | material | size | mass |
 |---|---|---|---|---|
-| step/diff_housing.step | diff housing with ears and pinion block | MJF PA12 | 122 × 101 × 83 | 214 g |
-| step/bearing_cap.step (×2) | bearing cap | MJF PA12 | 10 × 44 × 49 | 18 g |
-| step/lower_wishbone.step (×2) | lower wishbone with shock lug | MJF PA12 | 79 × 75 × 12 | 25 g |
-| step/upper_wishbone.step (×2) | upper wishbone | MJF PA12 | 60 × 62 × 12 | 16 g |
-| step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 122 × 74 | 21 g |
+| step/diff_housing.step | diff housing with ears and pinion block | MJF PA12 | 97 × 101 × 75 | 170 g |
+| step/bearing_cap.step (×2) | bearing cap | MJF PA12 | 9 × 44 × 41 | 14 g |
+| step/lower_wishbone.step (×2) | lower wishbone with shock lug | MJF PA12 | 88 × 75 × 12 | 26 g |
+| step/upper_wishbone.step (×2) | upper wishbone | MJF PA12 | 74 × 62 × 12 | 17 g |
+| step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 97 × 74 | 18 g |
 | step/chassis_plate.step | chassis plate, front section only (outline is a placeholder) | 4 mm carbon | – | – |
 
 **Where the wishbone dimensions come from**
@@ -51,6 +51,7 @@ ARRMA publishes no lengths for these arms. What I could find:
 | pivot ball of these arms | AR330197, 6 × 14 × 35 mm | retailer listing |
 | 6S hinge pins | 4 mm; lower 4 × 63.5 (ARA330731), upper 4 × 44.5 (ARA330732) – fit to the Limitless not confirmed | retailer listings |
 | front shock | 16 mm bore, 87 mm long (ARA330628) | ARRMA |
+| diff | "29 mm" diff case; diff bearings 15 × 21 × 4 (four per car in the bearing kits) | retailer listings |
 | car | width 310 mm, wheelbase 406 mm, tyre 100 × 43 mm, rim 83 mm | ARRMA data sheet |
 
 Derived from that (10 mm ride height assumed):
@@ -59,25 +60,29 @@ Derived from that (10 mm ride height assumed):
 |---|---|
 | wheel centre plane / inner face of the tyre | 133.5 / 112 mm from the car centre |
 | wheel axle | 40 mm above the underside of the chassis plate |
-| lower ball joint | 116 mm from the centre, inside the rim |
-| upper ball joint | 97 mm from the centre – it sits above the rim, so it has to stay inboard of the tyre |
-| lower / upper wishbone, hinge pin to ball joint | 62.5 / 43.5 mm |
-| kingpin inclination / scrub radius | 16° / 11 mm |
+| diff housing | 53 mm wide: diff estimated at 44 mm over its bearings, plus bearing lips |
+| hinge pins | 41 mm from the centre |
+| lower ball joint | 113 mm from the centre, inside the rim |
+| upper ball joint | 98 mm from the centre – it sits above the rim, so it has to stay inboard of the tyre |
+| lower / upper wishbone, hinge pin to ball joint | 72 / 57 mm |
+| kingpin inclination / scrub radius | 14.5° / 14 mm |
 | ball joint | 14 mm ball as ARRMA (the joint itself is a placeholder until the upright is designed) |
 | hinge pins | 4 mm as ARRMA: lower 80 mm, upper 97 mm, shock cross pin 91 mm |
 
 **What you should know about this sketch**
-- **Our wishbones are shorter than ARRMA's.** ARRMA hinges the lower arm under the diff; ours hinge on the ears,
-  53.5 mm from the centre. With the same track width that leaves 62.5 mm. My estimate for the ARRMA lower arm is
-  about 80 mm.
-- **The shock length still sets the height.** With an 87 mm shock (78 mm assumed at ride height) the upper hinge
-  pin sits 66 mm above the lower one and the housing is 83 mm tall. That is also why the upper ball joint cannot
-  go inside the rim and the kingpin inclination is as high as 16°.
-- **Steering lock is tight.** At 15° the tyre clears the lower wishbone by 1.2 mm and the shock spring by 2.4 mm.
-  The shock lug cannot move further out; more lock means a shorter lug distance and a taller bulkhead.
+- **The housing was too wide.** The earlier sketches used a diff that was 70 mm over its bearings – a leftover
+  guess. ARRMA's 6S diff has a "29 mm" case and 15 × 21 × 4 bearings; I now estimate 44 mm over the bearings. The
+  housing went from 78 to 53 mm, the lower wishbone from 62.5 to 72 mm. My estimate for ARRMA's own lower arm is
+  about 80 mm; ours stays a little shorter because it hinges on the ears, outside the housing.
+- **The diff width is still an estimate.** Every millimetre of diff width changes the housing width and the
+  wishbone length one to one. This is the first dimension to measure on the roller.
+- **The shock length sets the height.** With an 87 mm shock (78 mm assumed at ride height) the upper hinge pin
+  sits 58 mm above the lower one and the housing is 75 mm tall. That is why the upper ball joint cannot go inside
+  the rim and the kingpin is inclined 14.5°.
+- **Steering lock:** at 15° the tyre clears the upper wishbone by 2.6 mm and the lower one by 3.6 mm.
 - **The prolonged pins are loaded in bending.** The shock eye sits 12 mm in front of the ear on a 4 mm pin; a
   spacer sleeve is drawn, but this needs a calculation before it is built.
-- **The housing got smaller.** With the shocks out of the wishbones the ears are 62 mm apart instead of 76.
+- **The side walls are thin at the bolts:** 9 mm wall, 4.3 mm hole. M3 through-bolts are the fallback.
 - All ARRMA dimensions are placeholders until the roller is measured.
 - Not designed yet: uprights, steering, pin retention, how the plate continues.
 

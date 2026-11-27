@@ -71,7 +71,7 @@ def bearing_cap():
 
 def brace_outline():
     """housing rectangle + four tabs over the ears: the wishbone bosses and the upper shock eyes stay open"""
-    ox, ex, oy, ny = P.OUT_X, P.EAR_X, P.OUT_Y, P.CAV_Y - P.STEP
+    ox, ex, oy, ny = P.BRACE_X, P.EAR_X, P.OUT_Y, P.CAV_Y - P.STEP
     q = [(ex, oy), (ex, ny), (ox, ny), (ox, -ny), (ex, -ny), (ex, -oy)]
     return q + [(-x, y) for x, y in reversed(q)]
 

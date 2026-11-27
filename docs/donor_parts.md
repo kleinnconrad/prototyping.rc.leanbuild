@@ -18,6 +18,7 @@ Donor: **ARRMA Limitless V2 roller** (wheelbase 406 mm). Additional ARRMA parts 
 | small parts | hinge pins / nuts | ARAC8005 / ARAC9763 |
 | motor | sliding motor mount + 56-series plate | ARA320664 + ARA320722 |
 | bearings | 8×16×5 | ARA610037 |
+| | diff bearings 15×21×4 (from 6S bearing kits; diff case is the "29 mm" type) | – |
 | shocks | shock set 16 mm bore, 87 mm length | ARA330628 |
 | arms (reference only, not used) | front lower / front upper "M" arms | AR330503 / AR330215 |
 | | pivot ball 6×14×35 | AR330197 |
