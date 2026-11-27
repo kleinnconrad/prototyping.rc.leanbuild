@@ -4,10 +4,10 @@
    "part": "top_brace",
    "qty": 1,
    "process": "3 mm carbon plate, 2D cut",
-   "volume_cm3": 78.1,
-   "mass_g": 121,
+   "volume_cm3": 70.9,
+   "mass_g": 110,
    "size_mm": [
-    123,
+    109,
     466,
     3
    ],
@@ -47,7 +47,7 @@
   "front": 321,
   "centre": 115,
   "rear": 308,
-  "car": 787
+  "car": 776
  },
  "gaps_mm": {
   "servo - motor": 23.4,

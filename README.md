@@ -25,7 +25,8 @@ top brace.
   ones 51 mm in front of the axle.
 - **Bores in the chassis plate:** 18 countersunk M3 from below. 4 for each diff housing, 6 for the spool
   housing, 2 for the steering posts, 2 for the servo mounts.
-- **Top brace** (3 mm carbon, 466 × 123 mm): one plate from the front diff housing to the rear one. It is fixed
+- **Top brace** (3 mm carbon, 466 × 109 mm): one strip from the front diff housing to the rear one, 54.5 mm
+  wide. It covers the housings, not their ears; over the motor plate it has one arm to the side. It is fixed
   on each module with the screws that also clamp the bearing caps: 4 on the front housing, 4 on the spool
   housing, 4 on the rear housing, and 2 more into the motor plate. All three housings have the same height, so
   the brace is flat.
@@ -66,11 +67,11 @@ The shock is the open point. To come down from 82 to 71 mm, the shock is 70 mm l
 
 | file | part | material | size | mass |
 |---|---|---|---|---|
-| step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 466 × 123 | 121 g |
+| step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 466 × 109 | 110 g |
 | step/chassis_plate.step, dxf/chassis_plate.dxf | chassis plate | 4 mm carbon | 486 × 310 | 666 g |
 
 `step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 1.5 kg
-(front 321 g, centre 115 g, rear 308 g, the two plates 787 g).
+(front 321 g, centre 115 g, rear 308 g, the two plates 776 g).
 
 **What you should know**
 - **The chassis plate is heavy.** At full width it weighs 666 g, 283 g more than the narrow one before. A 3 mm

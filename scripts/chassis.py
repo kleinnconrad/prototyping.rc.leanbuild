@@ -2,9 +2,10 @@
 
 Car coordinates: origin = centre of the spool, y forward; front axle at FRONT_Y, rear axle at REAR_Y.
 
-top brace (3 mm): one plate from the front diff housing to the rear one, screwed to each module with the screws
-    that also clamp its bearing caps (4 per module) and 2 more into the motor plate. It has openings only over
-    the modules: over the two diffs and over the spur gear. Between the modules it is closed.
+top brace (3 mm): one strip from the front diff housing to the rear one, as wide as the housings (it does not
+    cover their ears), screwed to each module with the screws that also clamp its bearing caps (4 per module)
+    and 2 more into the motor plate. It has openings only over the modules: over the two diffs and over the
+    spur gear. Between the modules it is closed.
 chassis plate (4 mm): as wide as the car over the tyres between the wheels; narrow at the axles, where wheels
     and lower wishbones move through its plane. A stabilising triangle in the inside corner of each wheel arch.
     M3 countersunk screws from below into every module, the steering posts and the servo mounts.
@@ -22,12 +23,12 @@ YF, YR = P.FRONT_Y, P.REAR_Y
 # ---------------------------------------------------------------- top brace
 def brace_2d():
     """outline of the top brace with its openings"""
-    ox, ex, oy, ny = P.BRACE_X, P.EAR_X, P.OUT_Y, P.CAV_Y - P.STEP
-    q = [(ex, oy), (ex, ny), (ox, ny), (ox, -ny), (ex, -ny), (ex, -oy)]
-    diff = Polygon(q + [(-x, y) for x, y in reversed(q)])                      # diff housing with its four ears
+    ox, oy = P.BRACE_X, P.OUT_Y
     yo, yi = M.O0 + 3.5, M.C0 - 2.0
     centre = unary_union([sbox(M.XL, yi, M.XR, yo), sbox(M.XC - 4.0, -yo, M.XR, yo), sbox(-M.XC, -yo, M.XR, -yi)])
-    outline = unary_union([translate(diff, 0, YF), translate(diff, 0, YR), centre, sbox(-ox, YR, ox, YF)])
+    # one strip from the front face of the front diff housing to the rear face of the rear one. It covers the
+    # housings, not their ears (Conrad): every screw of the brace sits inside the strip.
+    outline = unary_union([centre, sbox(-ox, YR - oy, ox, YF + oy)])
     outline = bevel2d(outline, 2.0, TRI)
     wx, wy = P.BRACE_WIN
     win = bevel2d(sbox(-wx, -wy, wx, wy), TRI, 0)                              # opening over a diff

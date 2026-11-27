@@ -88,6 +88,8 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   Both live in `scripts/chassis.py`; the modules have no brace or plate of their own any more.
 - Conrad: the chassis plate is as wide as the car over the tyres (310 mm) - between the wheels; wheel arches at
   the axles. The top brace is CLOSED where it does not cover a module (openings only over diffs and spur gear).
+  The top brace does not cover the ears of the diff housings (Conrad: those tabs were obsolete): it is a plain
+  strip as wide as the housings, plus the arm over the motor plate.
 - Conrad: module height no more than absolutely necessary. `Z_TOP` follows from `SHOCK_L_RIDE` (upper hinge pin =
   upper shock mount); 70 mm gives 71 mm, the limit set by the largest pinion (69 mm + 2). Needs 23 mm shock
   stroke and a droop limit inside the shock (`DROOP_LIMIT`) - both to be confirmed on the donor shock.
