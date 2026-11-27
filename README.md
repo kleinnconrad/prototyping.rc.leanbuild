@@ -5,12 +5,12 @@ A 1:7 on-road RC speedrun car, designed from scratch in code-CAD on top of an AR
 
 ![front bulkhead](renders/front_bulkhead/1_assembly.png)
 
-## Front bulkhead, wishbones and steering knuckle – fifth sketch
+## Front bulkhead, wishbones and steering knuckle – sixth sketch
 
 | | |
 |---|---|
 | ![](renders/front_bulkhead/2_with_wheels.png) | ![](renders/front_bulkhead/7_knuckle.png) |
-| ![](renders/front_bulkhead/3_exploded.png) | ![](renders/front_bulkhead/4_top.png) |
+| ![](renders/front_bulkhead/3_exploded.png) | ![](renders/front_bulkhead/8_detail.png) |
 
 Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
 
@@ -18,7 +18,12 @@ Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
 - **Diff housing** (MJF PA12): a rectangular frame, open at the top and at the bottom. The carbon chassis plate
   closes it below, the carbon **top brace** closes it above. The brace has a rectangular opening over the diff.
 - **Diff bearings** sit in the side walls, held by a lip on the outside as in the T410R bulkhead. The upper half of
-  each seat is a rectangular **bearing cap** in a rectangular notch, clamped by the top brace.
+  each seat is a rectangular **bearing cap** in a pocket of the side wall, clamped by the top brace. The outer 3 mm
+  of the wall stay in one piece; a U-slot in them lets the outdrive pass when the diff is lifted out.
+- **Edges and corners:** every outer edge of the printed parts has a 0.6 mm chamfer. Every inside corner has a
+  stabilising triangle: 3 mm at the ears and their stabilising rectangles and around the pinion block, 2.5 mm in
+  the corners of the cavity and on the knuckle. The carbon plates have their outer corners cut flat, a 3 mm
+  triangle in every inside corner and a 0.4 mm edge break.
 - **Screws, all M3:** four countersunk screws from below fix the housing to the chassis plate, one in each
   corner, into heat-set inserts. Four screws from the top go through the top brace and the bearing caps into
   inserts in the side walls. Side walls are 10 mm, front and rear walls 8 mm thick.
@@ -31,7 +36,7 @@ Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
   one is a ball head screw in a tapered lug of the lower wishbone. No shock tower, no cross pin.
 - **Wishbones** (MJF PA12): flat 8 mm plates made of rectangles and triangles, with a square pad for the pivot
   ball. Each is the same part left and right (turned over).
-- **Steering knuckle** (MJF PA12 or metal print): three rectangular blocks and a steering arm. It sits on the
+- **Steering knuckle** (MJF PA12 or metal print): a rectangular block, two jaws and a steering arm. It sits on the
   lower pivot ball and under the upper one; the kingpin axis runs through the two balls and through the centre of
   the outer driveshaft joint. Because the balls are on vertical studs, the joints do not limit the steering angle.
 - **Driveshafts:** 3 mm, with 7.5 mm end balls.
@@ -40,11 +45,11 @@ Diff, driveshafts, axles, pivot balls, pins, shocks and wheels are context only.
 
 | file | part | material | size | mass |
 |---|---|---|---|---|
-| step/diff_housing.step | diff housing (body 47.5 × 60 × 68) with ears and pinion block | MJF PA12 | 92 × 65 × 68 | 149 g |
-| step/bearing_cap.step (×2) | bearing cap | MJF PA12 | 10 × 38 × 34 | 11 g |
+| step/diff_housing.step | diff housing (body 47.5 × 60 × 68) with ears and pinion block | MJF PA12 | 92 × 65 × 68 | 157 g |
+| step/bearing_cap.step (×2) | bearing cap | MJF PA12 | 7 × 38 × 34 | 7 g |
 | step/lower_wishbone.step (×2) | lower wishbone with shock lug | MJF PA12 | 92 × 59 × 11 | 22 g |
 | step/upper_wishbone.step (×2) | upper wishbone | MJF PA12 | 86 × 44 × 11 | 14 g |
-| step/steering_knuckle_R.step, _L.step | steering knuckle, right and mirrored left | MJF PA12 | 30 × 43 × 36 | 9 g |
+| step/steering_knuckle_R.step, _L.step | steering knuckle, right and mirrored left | MJF PA12 | 30 × 43 × 36 | 15 g |
 | step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 92 × 60 | 17 g |
 | step/chassis_plate.step | chassis plate, front section only (outline is a placeholder) | 4 mm carbon | – | – |
 
@@ -87,6 +92,11 @@ Derived from that (10 mm ride height assumed):
 The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are a simple turned part.
 
 **What you should know about this sketch**
+- **What is still sharp:** bearing seats, the bottoms of blind holes and the mouths of the ball sockets, on purpose.
+  The build also reports a few edges under 2 mm where chamfers meet, and 4 longer ones on the housing and 2 on
+  each cap at the split line of the bearing seats.
+- **The wishbones lost their inboard corners.** A 45° cut on each end of the hinge barrel makes room for the
+  triangles at the ears.
 - **The diff is an estimate.** A 1:8-class diff is bigger than a 1:10 diff, but 1.25 is a round factor, not a
   measurement. What I found on the ARRMA 6S diff points to more: its bearings are 15 × 21 × 4 against 10 × 15 × 4
   on the T410R. Every millimetre of diff width moves the hinge pins and changes the wishbone length one to one.
@@ -100,13 +110,13 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
 - **The 3 mm driveshaft is drawn, not calculated.**
 - Not designed yet: steering linkage, how the plate continues.
 
-Checks run by the build: every part is one valid solid; no overlap between any two parts straight ahead; no overlap
+Checks run by the build: every part is one valid solid; the sharp edges left on each part are counted; no overlap between any two parts straight ahead; no overlap
 with knuckle, axle and wheel turned ±15° about the kingpin.
 
 ## Working on it
 ```bash
 pip install -r requirements.txt
 python3 cad/build.py out                                        # STEP, DXF, STL + checks
-python3 cad/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle exploded
+python3 cad/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
 ```
 All dimensions are in `cad/params.py`. See [CLAUDE.md](CLAUDE.md) and [docs/donor_parts.md](docs/donor_parts.md).

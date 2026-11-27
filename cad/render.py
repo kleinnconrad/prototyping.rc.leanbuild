@@ -1,7 +1,7 @@
 """Cycles renders of the front bulkhead (uses Blender as a Python module: pip install bpy).
 
 usage: python3 cad/render.py <stl_dir> <out.png> <view> [WxH] [samples]
-views: hero, rear, top, front, wheels, knuckle, exploded
+views: hero, rear, top, front, wheels, knuckle, detail, exploded
 """
 import sys, math, os, glob
 import bpy
@@ -69,6 +69,8 @@ VIEWS = {
     "front":    (NO_WHEELS, (0, 600, 45), (0, 0, 45), 0),
     "wheels":   (None, (330, 560, 260), (0, 10, 40), 50),
     "knuckle":  (lambda g, n: g not in ("tyre", "rim") and not n.endswith("_L"), (300, -230, 150), (95, 0, 38), 50),
+    "detail":   (lambda g, n: n in ("diff_housing", "chassis_plate", "bearing_cap_R", "bearing_cap_L", "diff", "bearings"),
+                 (150, -85, 150), (20, 0, 52), 60),
     "exploded": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "screws") or n.startswith(("pivot_balls", "pins", "shock_ball")),
                  (520, 690, 520), (0, 0, 130), 50),
 }

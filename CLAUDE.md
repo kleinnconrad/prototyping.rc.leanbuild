@@ -29,6 +29,8 @@ of the car until asked.
   (`cad/speedrun_parts/bulkhead/bulkhead_lower_parameters.json`), scaled by 1.25 (`DIFF_SCALE` in `cad/params.py`).
 - CVD driveshafts are 3 mm in diameter.
 - Steering knuckle mounted to the wishbones with pivot balls.
+- Every sharp edge gets a chamfer, every sharp (inside) corner gets a stabilising triangle. Build parts from
+  chamfered blocks (`chbox`) and add `tri_prism` gussets (`cad/cqkit.py`); the build prints the sharp edges left.
 - Top brace and chassis plate in carbon, everything else MJF PA12.
 
 ## Code
@@ -42,7 +44,7 @@ of the car until asked.
 ```bash
 pip install -r requirements.txt
 python3 cad/build.py out                                        # must end with ALL CHECKS PASSED (incl. steering lock)
-python3 cad/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle exploded
+python3 cad/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
 ```
 After a geometry change: rebuild, check the output, look at a render, then copy STEP/DXF to
 `models/front_bulkhead/` and renders to `renders/front_bulkhead/`.

@@ -18,43 +18,40 @@ RIM = 7.0                       # width of the frame members
 W = P.ARM_Y - 0.2               # half width at the hinge (0.2 mm play to the ears)
 
 
-def _prism2d(g, z0, z1):
-    out = None
-    for poly in getattr(g, "geoms", [g]):
-        p = prism("xy", list(poly.exterior.coords)[:-1], z0, z1)
-        out = p if out is None else out.union(p)
-    return out
-
-
 def _windows(outline, x0, x1, diagonal):
-    """triangular windows: inset outline, optionally split by one diagonal brace"""
+    """triangular windows: inset outline, optionally split by one diagonal brace; every corner cut flat"""
     g = outline.buffer(-RIM, join_style="mitre").intersection(sbox(x0, -99, x1, 99))
     if diagonal:
         a, b, c, d = g.bounds
-        g = g.difference(LineString([(a, b), (c, d)]).buffer(RIM / 2, cap_style="flat"))
-    return g.buffer(-2, join_style="mitre").buffer(2, quad_segs=6)
+        ex, ey = (c - a) * 0.3, (d - b) * 0.3                   # the brace runs through the whole window
+        g = g.difference(LineString([(a - ex, b - ey), (c + ex, d + ey)]).buffer(RIM / 2, cap_style="flat"))
+    return g.buffer(-2, join_style="mitre").buffer(2, join_style="bevel")
 
 
 def _wishbone(length, rect, lug):
     tip = P.TIP
-    outline = Polygon([(0, W), (rect, W), (length - tip, tip), (length + tip, tip),
-                       (length + tip, -tip), (length - tip, -tip), (rect, -W), (0, -W)])
-    s = union(
-        _prism2d(outline, -T2, T2),
-        cyl("y", (0, 0), P.BOSS_R, -W, W),                                     # hinge barrel
-    )
+    raw = Polygon([(0, W), (rect, W), (length - tip, tip), (length + tip, tip),
+                   (length + tip, -tip), (length - tip, -tip), (rect, -W), (0, -W)])
+    outline = raw
+    if lug:                                                                    # shock lug: wide foot, narrow seat
+        r, lw, ly = P.SHOCK_RUN, P.LUG_W, P.LUG_Y
+        outline = raw.union(Polygon([(r - lw - 9, W - 1), (r + lw + 2, W - 1), (r + lw - 3, ly), (r - lw + 3, ly)]))
     x1 = length - tip - RIM / 2 if not lug else P.SHOCK_RUN - RIM / 2
+    plate = bevel2d(outline, 1.5, TRI).difference(_windows(raw, P.BOSS_R + 3.5, x1, diagonal=lug))
+    s = extrude2d(plate, -T2, T2, CH).union(chcyl("y", (0, 0), P.BOSS_R, -W, W))      # plate + hinge barrel
     cuts = [
-        _prism2d(_windows(outline, P.BOSS_R + 3.5, x1, diagonal=lug), -T2 - 1, T2 + 1),
-        cyl("y", (0, 0), P.PIN_D / 2, -W - 1, W + 1),                          # hinge pin
-        cyl("z", (length, 0), 2.1, -T2 - 1, T2 + 1),                           # M4 stud of the pivot ball
+        chole("y", (0, 0), P.PIN_D / 2, -W, W),                                # hinge pin
+        chole("z", (length, 0), 2.1, -T2, T2),                                 # M4 stud of the pivot ball
+        # the inboard corners make room for the stabilising triangles at the ears
+        edge_cut("z", (-P.BOSS_R, W), (1, -1), EAR_RELIEF, -P.BOSS_R - 1, P.BOSS_R + 1),
+        edge_cut("z", (-P.BOSS_R, -W), (1, 1), EAR_RELIEF, -P.BOSS_R - 1, P.BOSS_R + 1),
     ]
     if lug:
-        r, lw, ly = P.SHOCK_RUN, P.LUG_W, P.LUG_Y
-        s = s.union(prism("xy", [(r - lw - 9, W - 1), (r + lw + 2, W - 1), (r + lw - 3, ly), (r - lw + 3, ly)],
-                          -T2, T2))                                            # shock lug: wide foot, narrow seat
-        cuts.append(cyl("y", (r, 0), P.INSERT_D / 2, ly - P.INSERT_L - 1, ly + 1))   # M3 insert for the ball head screw
+        cuts.append(chole("y", (P.SHOCK_RUN, 0), P.INSERT_D / 2, P.LUG_Y - P.INSERT_L - 1, P.LUG_Y, ca=0))   # M3 insert
     return s.cut(union(*cuts))
+
+
+EAR_RELIEF = TRI - 0.4      # 45 deg cut on the inboard corners of the hinge barrel
 
 
 def lower_wishbone():

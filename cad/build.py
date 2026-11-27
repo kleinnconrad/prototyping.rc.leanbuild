@@ -5,7 +5,7 @@ usage: python3 cad/build.py [outdir]
 """
 import sys, os, json, itertools
 import cadquery as cq
-from cqkit import solid, R, T
+from cqkit import solid, R, T, edge_kinds
 import params as P
 import bulkhead as B, wishbones as W, knuckle as K, context as CX
 
@@ -62,8 +62,14 @@ for name, (s, mat, qty, proc) in PARTS.items():
     rows.append(dict(part=name, qty=qty, process=proc, volume_cm3=round(vol, 1), mass_g=round(vol * P.RHO[mat]),
                      size_mm=[round(bb.xlen), round(bb.ylen), round(bb.zlen)], valid_single_solid=good))
     cq.exporters.export(cq.Workplane("XY").newObject([s]), f"{OUT}/step/{name}.step")
-    print(f"  {name:14s} x{qty}  {vol:6.1f} cm3  {vol * P.RHO[mat]:5.0f} g  "
-          f"{bb.xlen:.0f} x {bb.ylen:.0f} x {bb.zlen:.0f}  {'ok' if good else 'INVALID'}")
+    # edges that are still sharp: long straight ones are a defect, round ones are bearing seats / hole bottoms
+    k = [(e, kind, st) for e, kind, st in edge_kinds(s) if kind != "smooth"]
+    long_straight = sum(1 for e, kind, st in k if st and e.Length() > 2.0)
+    rows[-1]["sharp_edges"] = dict(straight_over_2mm=long_straight, straight_short=sum(1 for e, _k, st in k if st) - long_straight,
+                                   round=sum(1 for _e, _k, st in k if not st))
+    print(f"  {name:18s} x{qty}  {vol:6.1f} cm3  {vol * P.RHO[mat]:5.0f} g  "
+          f"{bb.xlen:.0f} x {bb.ylen:.0f} x {bb.zlen:.0f}  {'ok' if good else 'INVALID'}  sharp edges left: "
+          f"{long_straight} straight > 2 mm, {rows[-1]['sharp_edges']['straight_short']} short, {rows[-1]['sharp_edges']['round']} round")
 B.write_dxf(f"{OUT}/dxf/top_brace.dxf")
 assy = cq.Assembly(name="front_bulkhead")
 for name, group, s, designed in INST:

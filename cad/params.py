@@ -58,7 +58,9 @@ OUT_X, OUT_Y = CAV_X + WALL_X, CAV_Y + WALL_Y
 SCREW_D = 3.3                          # clearance for M3
 INSERT_D, INSERT_L = 4.0, 7.0          # hole for an M3 heat-set insert in PA12
 BASE_SCREWS = [(CAV_X + WALL_X / 2, CAV_Y + WALL_Y / 2)]     # mirrored: M3 countersunk from below, one per corner
-CAP_SCREWS = [(CAV_X + WALL_X / 2, math.ceil(DIFF_BRG[1] + SCREW_D + 5.0) / 2)]   # mirrored: M3 beside each bearing,
+CAP_X = 7.0                            # the bearing caps sit in pockets of the side walls: 7 mm of the 10 mm wall.
+                                       # The outer 3 mm stay; a U-slot in them lets the outdrive pass.
+CAP_SCREWS = [(CAV_X + CAP_X / 2, math.ceil(DIFF_BRG[1] + SCREW_D + 5.0) / 2)]   # mirrored: M3 beside each bearing,
 CAP_Y = CAP_SCREWS[0][1] + 5.0         # from the top through brace and cap. Half width of the bearing caps.
 NOSE_X = PIN_BRG[1] / 2 + 5.0          # pinion block on the rear wall
 NOSE_Y, NOSE_Z = (PIN_END_Y, -CAV_Y - 2.0), (Z_AX - NOSE_X, Z_AX + NOSE_X)
