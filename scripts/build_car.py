@@ -2,7 +2,7 @@
 
 Exports the two plates (STEP + DXF) and the assembly of all designed parts, STLs for rendering (straight ahead
 and at full steering lock) and checks: valid single solids, no interference between any two parts of the whole
-car - straight ahead and with the servo at both ends of its travel.
+car - straight ahead and with the bell cranks at both ends of their travel.
 
 usage: python3 scripts/build_car.py [outdir]
 """
@@ -50,14 +50,14 @@ for b in bad:
     print("  OVERLAP", *b)
 ok &= not bad
 print(f"interference, straight ahead: {len(bad)} overlapping pairs ({len(INST)} parts)")
-for phi in (P.STEER_PHI, -P.STEER_PHI):
-    inst = car(A.front_both(front, phi))
+for theta in (P.STEER_BELL, -P.STEER_BELL):
+    inst = car(A.front_both(front, theta))
     bad = A.overlaps(inst)
     d = {n: s for n, _g, s, _d in inst}
     gaps = {f"tyre {side} - chassis plate": round(d[f"front_tyre_{side}"].distance(d["chassis_plate"]), 1) for side in "RL"}
-    print(f"servo {phi:+.0f} deg: {len(bad)} overlapping pairs {bad or ''}; {gaps}")
+    print(f"bell cranks {theta:+.0f} deg: {len(bad)} overlapping pairs {bad or ''}; {gaps}")
     ok &= not bad
-    if phi < 0:
+    if theta < 0:
         A.export_stl({n: s for n, _g, s, _d in inst}, INST, f"{OUT}/stl_steer")
 
 d = {n: s for n, _g, s, _d in INST}

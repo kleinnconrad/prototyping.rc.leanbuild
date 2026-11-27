@@ -154,47 +154,61 @@ REAR_TRAVEL_DROOP = TRAVEL_DROOP * REAR_ARM_L / (KP_X - HINGE_X)     # same shoc
 
 # ---------------------------------------------------------------- steering (front section)
 # Conrad: servo on the right side; steering with steering posts, bell cranks and a steering bridge; Ackermann.
-# Everything sits low, between the chassis plate and the centre driveshaft:
+# The layout follows the steering of his other car (github.com/kleinnconrad/prototyping.rc.speedrun,
+# cad/generic_parts/steering and running_gear_parameters.json), adjusted to the principles of this build:
 #   two steering posts stand on the chassis plate behind the front diff housing, one M3 screw from below each;
-#   a bell crank turns on each post (two bearings). Its front arm carries the tie rod, its rear arm the bridge;
-#   the steering bridge joins the two rear arms: both bell cranks turn by the same angle (a parallelogram);
-#   the servo lies on the chassis plate on the right, shaft pointing forward; a short link runs from its horn
-#   to the right end of the bridge.
+#   a bell crank turns on each post in two bearings, pressed in from both faces against a lip. It is a straight
+#     lever with two equal arms and its three holes in line: no front and rear, the same part on both sides;
+#   the steering bridge, a bar with a tower at each end, joins the rear arms (a parallelogram: both bell cranks
+#     turn by the same angle). Each tower turns on a brass sleeve between two washers, as in the other car;
+#   the ball for the servo link sits in the middle of the rear face of the bridge, on a boss with two triangles;
+#   the servo lies across the car behind the bridge, right of the centre, output shaft forward, horn pointing up;
+#   no servo saver.
+# Different from the other car: the bridge passes under the centre driveshaft, not over it; the ball studs of the
+# tie rods hang below the steering arms; rectangles and triangles instead of round outlines; two servo mount
+# blocks screwed to the chassis plate instead of the floating mount with a top plate.
 # The y values are in front bulkhead coordinates.
-# Servo: standard size, ASSUMED (no model chosen yet): case 40.5 x 20.2 x 38, ears 6.85 beyond each end.
-SERVO_L, SERVO_W, SERVO_H = 40.5, 20.2, 38.0
-SERVO_EAR = (6.85, 2.5, 10.5)          # ear: length beyond the case, thickness, distance of its face from the case top
-SERVO_HOLE = (4.35, 5.0)               # mounting holes: distance from the case end, +- from the middle of the width
-SERVO_SHAFT = 10.2                     # output shaft: distance from the inner end of the case
-SERVO_SPLINE = (5.9, 4.0)              # 25T spline: diameter, height
+# Servo as in the other car: Savox SC-1252MG+, low profile (spec 40.8 x 20.2 x 25.4 with the spline). Ear
+# positions as assumed there: flush with the output face of the case.
+SERVO_L, SERVO_W, SERVO_H = 40.8, 20.2, 22.0           # case: across the car, height, along the car (without spline)
+SERVO_EAR = (7.0, 2.5)                 # ears: length beyond the case, thickness
+SERVO_HOLE = (4.35, 5.0)               # mounting holes: distance from the case end, +- from the middle of the height
+SERVO_SHAFT = 10.2                     # output shaft: distance from the outer end of the case
+SERVO_SPLINE = (5.9, 3.4)              # 25T spline: diameter, height
+SERVO_LIFT = 1.0                       # the servo hangs on its mounts, this far above the chassis plate
+SERVO_HORN = (28.4, 4.3, 1.7)          # aluminium clamp horn (measured on the other car): shaft -> ball, thickness,
+                                       # gap between the case and the horn
 TIE_BALL_D, TIE_ROD_D, TIE_END_R = 5.8, 4.0, 4.5      # ball studs, tie rods and links, their ball cups
-TIE_BALL_H = 4.5                       # ball centre above / below the face the ball stud is screwed to
+TIE_BALL_H = 4.5                       # ball centre above / below / in front of the face the ball stud is screwed to
 # ball stud on the steering arm of the knuckle, hanging below the arm; in the coordinates of the upright knuckle
 STEER_BALL = (KP_X + (KN_OUT - STEER_ARM[1] / 2), STEER_ARM[0], AXLE_Z - STEER_ARM[1] / 2 - TIE_BALL_H)
 _c = math.radians(CASTER)              # ... and where it ends up with the caster (the knuckle is tilted about the axle)
 TIE_OUT = (STEER_BALL[0], STEER_BALL[1] * math.cos(_c) - (STEER_BALL[2] - AXLE_Z) * math.sin(_c),
            AXLE_Z + STEER_BALL[1] * math.sin(_c) + (STEER_BALL[2] - AXLE_Z) * math.cos(_c))
 TIE_Z = TIE_OUT[2]                     # plane of the tie rods: horizontal at ride height, as the wishbones
-# bell cranks. The ball stud for the tie rod sits where a wishbone of the same length as the real ones would have
-# its hinge: KP_X - HINGE_X inboard of the outer ball stud. The tie rod then moves exactly like the wishbones and
-# the wheel does not steer when the suspension moves (no bump steer).
-BELL_T = (-0.5, 24.0)                  # front arm: ball stud for the tie rod, from the post (x outward, y forward).
-                                       # The small x offset tunes the Ackermann geometry (see steering.ackermann)
-BELL_B = 18.0                          # rear arm: pivot of the steering bridge, behind the post
-BELL_H = 8.0                           # thickness of the bell cranks = two bearings
-BELL_BRG = (10.0, 15.0, 4.0)           # bearings of the bell cranks (6700)
-POST_X = TIE_OUT[0] - (KP_X - HINGE_X) - BELL_T[0]     # steering posts, x
-POST_Y = -OUT_Y - 9.0 - BELL_T[1]      # ... y: the ball cups of the tie rods stay 4.5 mm behind the ears
+# bell cranks. The ball for the tie rod sits where a wishbone of the same length as the real ones would have its
+# hinge: KP_X - HINGE_X inboard of the outer ball. The tie rod then moves exactly like the wishbones and the wheel
+# does not steer when the suspension moves (no bump steer).
+BELL_ARM = 24.0                        # both arms: post -> ball of the tie rod (forward), post -> bridge (rearward)
+BELL_BRG = (10.0, 15.0, 4.0)           # bearings of the bell cranks (6700); the other car has 5 x 8 x 2.5
+BELL_LIP = 0.5                         # lip between the two bearings (they touch it with their outer rings only)
+BELL_H = 2 * BELL_BRG[2] + BELL_LIP    # height of the bell cranks
+POST_X = TIE_OUT[0] - (KP_X - HINGE_X) # steering posts, x
+POST_Y = -OUT_Y - 9.0 - BELL_ARM       # ... y: the ball cups of the tie rods stay 4.5 mm behind the ears
 POST_FOOT = (8.5, 7.0)                 # foot of a post: half size of the square, height
 BELL_Z = TIE_Z - TIE_BALL_H - BELL_H   # underside of the bell cranks
-BRIDGE_T = 3.0                         # steering bridge (carbon), on top of the rear arms
-BRIDGE_Z = BELL_Z + BELL_H + 0.5       # its underside (a 0.5 mm washer under it)
-BRIDGE_W = 6.0                         # half width of the bridge
-BRIDGE_BALL = 13.0                     # ball stud for the servo link on the bridge: this far outside the right pivot
-SERVO_HORN_R = 15.0                    # servo horn: shaft -> ball stud
-SERVO_LINK = 26.0                      # servo link, ball centre to ball centre
-STEER_PHI = 40.0                       # servo travel used, both ways (deg)
-SERVO_MOUNT = (8.0, 16.0)              # servo mount blocks: width (along the servo), depth (behind the ear)
+# steering bridge and its joints on the bell cranks (sleeve and washers as in the other car)
+BRIDGE_SLEEVE = (4.8, 4.0)             # brass spacer sleeve for M3: outer diameter, length
+BRIDGE_WASHER = (7.0, 0.5)             # washer M3 DIN 125: outer diameter, thickness
+BRIDGE_PLAY = 0.1                      # axial play of a tower between its two washers
+BRIDGE_BAR = (6.0, 6.3)                # bar: width along the car, height
+BRIDGE_TOWER = 6.0                     # half size of the square towers
+BRIDGE_BOSS = (8.0, 5.0)               # boss for the ball of the servo link: width, depth behind the bar
+BRIDGE_TRI = 3.5                       # stabilising triangles beside the boss
+SERVO_LINK = 48.0                      # servo link, ball centre to ball centre
+STEER_BELL = 32.0                      # the bell cranks turn this far, both ways (deg). The servo needs a different
+                                       # angle for each side (inclined servo link): end points in the transmitter
+SERVO_MOUNT = (8.0, 16.0)              # servo mount blocks: width (across the car), depth (behind the ear)
 
 RHO = {"carbon": 1.55, "pa12": 1.01}
 
@@ -249,7 +263,7 @@ MID_BRACE_SCREWS = [(-50.0, CAV_X + WALL_X / 2), (MOTOR_PLATE_X + 4.0, CAV_X + W
 # under one top brace.
 FRONT_Y, REAR_Y = WHEELBASE / 2, -WHEELBASE / 2      # front / rear axle
 SPLIT_Y = 105.0                        # centre and rear section meet here (-y); the front section reaches back to
-FRONT_SPLIT_Y = 72.0                   # this y. Used only for the checks and renders of one module.
+FRONT_SPLIT_Y = 65.0                   # this y. Used only for the checks and renders of one module.
 BRACE_WIN = (CAV_X - 2.0, CAV_Y - 4.0) # half size of the opening over each diff
 BRACE_X = OUT_X + 3.5                  # half width of the top brace between the modules = over the diff housings
 BRACE_RIM = 8.0                        # frame of the top brace around the opening over the spur gear

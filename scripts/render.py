@@ -108,7 +108,7 @@ VIEWS = {
                       (520, -690, 520), (0, 0, 130), 50),
     "detail":   (lambda g, n: n in ("diff_housing", "chassis_plate", "bearing_cap_R", "bearing_cap_L", "diff", "bearings"),
                  (150, -85, 150), (20, 0, 52), 60),
-    "exploded": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "screws", "servo", "servo_screws", "servo_horn", "servo_link", "bridge_screws") or n.startswith(("pivot_ball", "pins", "shock_ball", "tie_rod", "post_hardware")),
+    "exploded": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "screws", "servo", "servo_screws", "servo_horn", "servo_link", "bridge_joints") or n.startswith(("pivot_ball", "pins", "shock_ball", "tie_rod", "post_hardware")),
                  (520, 690, 520), (0, 0, 130), 50),
 }
 
@@ -121,7 +121,7 @@ def lift(group, name):
             "knuckle_R": 35, "knuckle_L": 35, "retainer_caps_R": 35, "retainer_caps_L": 35, "diff": 95, "bearings": 95,
             "bearing_cap_R": 150, "bearing_cap_L": 150, "top_brace": 200, "screws": 235,
             "steering_post_R": 35, "steering_post_L": 35, "bell_crank_R": 70, "bell_crank_L": 70, "post_hardware_R": 70,
-            "post_hardware_L": 70, "steering_bridge": 100, "bridge_screws": 125, "servo_mount_in": 35, "servo_mount_out": 35,
+            "post_hardware_L": 70, "steering_bridge": 100, "bridge_joints": 125, "servo_mount_in": 35, "servo_mount_out": 35,
             "servo": 35, "servo_screws": 35, "servo_horn": 35, "servo_link": 100, "tie_rod_R": 70, "tie_rod_L": 70,
             "centre_plate": 0, "centre_housing": 35, "spool": 95, "spool_bearings": 95, "bearing_cap_F": 150,
             "bearing_cap_B": 150, "centre_top_brace": 200, "centre_screws": 235, "motor": 35, "motor_pinion": 35,

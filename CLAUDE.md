@@ -46,9 +46,14 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   the wishbone tips (`BALL_Y_LO`, `BALL_Y_UP`) and the knuckle is built upright and tilted about the axle.
 - Steering (Conrad): NOT direct steering - he rejected a servo on the centre line with two tie rods. Servo on the
   right side; steering posts (with bores in the chassis plate), bell cranks and a steering bridge; Ackermann
-  geometry. `scripts/steering.py`: posts, bell cranks (same part left/right), bridge (carbon), two servo mount
-  blocks, kinematics. The ball stud on each bell crank sits where a wishbone would hinge (no bump steer);
-  `BELL_T` tunes Ackermann. The build prints wheel angles, Ackermann and toe change. Servo dimensions are assumed.
+  geometry. Conrad: the steering of `kleinnconrad/prototyping.rc.speedrun` (`cad/generic_parts/steering`,
+  `running_gear_parameters.json`) is the model - adapt it to the principles of this build. Taken from there:
+  symmetric straight bell cranks (three holes in line, bearings against a lip), bridge bar with towers and the
+  servo-link ball in the middle of its rear face on a boss with triangles, sleeve-and-washer bridge joint, Savox
+  SC-1252MG+ across the car with clamp horn up, no servo saver. Different here: square/triangle outlines, bridge
+  under the centre driveshaft, two fixed servo mount blocks instead of the floating mount.
+  `scripts/steering.py`: the ball on each bell crank sits where a wishbone would hinge (no bump steer). The build
+  prints wheel angles, Ackermann, servo angles and toe change; checks run by bell crank angle (`STEER_BELL`).
 
 ## Centre section – what applies
 - Follows the bulkhead's principles: rectangular walls, carbon chassis plate below and carbon top brace above,
