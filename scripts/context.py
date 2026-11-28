@@ -94,7 +94,7 @@ def driveshafts(outer=None):
 
 
 def rear_points():
-    return (P.CVD_IN_X, 0, P.Z_AX), (P.RJ_X, 0, P.AXLE_Z)
+    return (P.CVD_IN_X, 0, P.Z_AX), (P.RJ_X, 0, P.AXLE_Z_R)
 
 
 def rear_dogbone(outer=None):
@@ -111,22 +111,23 @@ def axle(rear=False):
     """ARRMA axle with its joint cup (front: CVD axle ARAC3980, rear: wheel axle ARAC9420), the hex (pinned) with
     its outer thread and the wheel nut, x > 0 side. Built from the outer end of the stub inward (u)."""
     a, end, hx = (P.AXLE_R, P.AXLE_END_R, P.HEX_R) if rear else (P.AXLE_F, P.AXLE_END_F, P.HEX_F)
-    c = (0, P.AXLE_Z)
+    az = P.AXLE_Z_R if rear else P.AXLE_Z
+    c = (0, az)
     x = lambda u: end - u                                                       # noqa: E731
     seat_d = P.HUB_BRG_IN[0]
-    flare = wp(cq.Solid.makeCone(4.0, seat_d / 2, a["seat"][0] - a["stub"], Vector(x(a["stub"]), 0, P.AXLE_Z),
+    flare = wp(cq.Solid.makeCone(4.0, seat_d / 2, a["seat"][0] - a["stub"], Vector(x(a["stub"]), 0, az),
                                  Vector(-1, 0, 0)))
     ln, fl, col = hx
     hin, hout = a["pin"] + fl / 2, a["pin"] - fl / 2                            # the flats of the hex, u
     hexf = wp(cq.Workplane("YZ").polygon(6, P.HEX_AF / math.cos(math.pi / 6)).extrude(fl).val()).translate(
-        (x(hin), 0, P.AXLE_Z))
+        (x(hin), 0, az))
     nut = wp(cq.Workplane("YZ").polygon(6, P.HEX_AF / math.cos(math.pi / 6)).extrude(6.0).val()).translate(
-        (x(hout) + 0.2, 0, P.AXLE_Z))                                           # wheel nut on the thread, on the rim
+        (x(hout) + 0.2, 0, az))                                           # wheel nut on the thread, on the rim
     body = union(cyl("x", c, 4.0, x(a["stub"]), x(0)), flare,
                  cyl("x", c, seat_d / 2, x(a["seat"][1]), x(a["seat"][0])),    # bearing seat
                  cyl("x", c, a["flange"][1] / 2, x(a["flange"][0]), x(a["seat"][1])),
                  cyl("x", c, a["cup_d"] / 2, x(a["L"]), x(a["flange"][0])))    # cup
-    j = Vector(x(a["joint"]), 0, P.AXLE_Z)
+    j = Vector(x(a["joint"]), 0, az)
     if rear:                                                                    # slotted cup for the dogbone ball
         body = body.cut(cup_cut("x", c, j.x, x(a["L"]), P.BONE_R[2]))
         cvd = []
@@ -146,7 +147,7 @@ def axle(rear=False):
 
 def hub_bearings(rear=False):
     """the two wheel bearings: 6702 (15 x 21 x 4) on the cup of the axle, 688 (8 x 16 x 5) on the stub"""
-    c = (0, P.AXLE_Z)
+    c = (0, P.AXLE_Z_R if rear else P.AXLE_Z)
     (i0, i1), (o0, o1) = (P.HC_BRG_IN, P.HC_BRG_OUT) if rear else (P.KN_BRG_IN, P.KN_BRG_OUT)
     idd, od, _w = P.HUB_BRG_IN
     s = ring("x", c, od, idd, i0, i1)
@@ -284,7 +285,7 @@ def wheel(rear=False):
     """tyre and rim (x > 0 side), straight ahead. The hub of the rim sits on the flats of the hex: its disc ends at
     HUB_X, where the wheel nut clamps it"""
     d, w = P.DONOR_TYRE
-    x0, c = P.WHEEL_IN_X, (0, P.AXLE_Z)
+    x0, c = P.WHEEL_IN_X, (0, P.AXLE_Z_R if rear else P.AXLE_Z)
     r_rim = P.DONOR_RIM_OD / 2
     xd = P.HUB_X - 4.0
     tyre = cyl("x", c, d / 2, x0, x0 + w).edges().fillet(5).cut(cyl("x", c, r_rim, x0 - 1, x0 + w + 1))

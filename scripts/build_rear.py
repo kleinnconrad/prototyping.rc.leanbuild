@@ -44,7 +44,7 @@ def posed(bump):
     dx = -P.REAR_ARM_L * (1 - math.cos(rad))
     body_, spring_, rod_ = CX.shocks((P.HINGE_X + P.SHOCK_RUN * math.cos(rad), P.SHOCK_Y, P.Z_LO + P.SHOCK_RUN * math.sin(rad)))
     new = {"shock_body_L": solid(body_), "shock_spring_L": solid(spring_), "shock_rod_L": solid(rod_),
-           "driveshaft_L": solid(CX.rear_dogbone((P.RJ_X + dx, 0, P.AXLE_Z + bump)))}
+           "driveshaft_L": solid(CX.rear_dogbone((P.RJ_X + dx, 0, P.AXLE_Z_R + bump)))}
     out = []
     for n, g, s, d in INST:
         if n.endswith("_R"):
@@ -75,11 +75,11 @@ SUMMARY = dict(parts=rows, upper_pin_z=P.Z_UP, top_z=P.Z_TOP, outer_pin_x=P.RP_X
 print("gaps at ride height:", SUMMARY["gaps_mm"]["ride height"])
 p0, p1 = CX.rear_points()
 len0 = math.dist(p0, p1)
-for bump, label, folder in ((P.TRAVEL_BUMP, "full compression", "stl_bump"), (-P.REAR_TRAVEL_DROOP, "full droop", "stl_droop")):
+for bump, label, folder in ((P.REAR_TRAVEL_BUMP, "full compression", "stl_bump"), (-P.REAR_TRAVEL_DROOP, "full droop", "stl_droop")):
     inst, dx = posed(bump)
     bad = overlaps(inst)
     g = gaps(inst)
-    plunge = math.dist(p0, (P.RJ_X + dx, 0, P.AXLE_Z + bump)) - len0
+    plunge = math.dist(p0, (P.RJ_X + dx, 0, P.AXLE_Z_R + bump)) - len0
     print(f"{label} ({bump:+.1f} mm): {len(bad)} overlapping pairs {bad or ''}; driveshaft length {plunge:+.2f} mm; gaps {g}")
     ok &= not bad
     SUMMARY["gaps_mm"][label] = g
@@ -97,8 +97,8 @@ print(f"reserve: wheel +{RESERVE:.0f} mm, shocks left out (they would be {P.DONO
 ok &= not bad
 SUMMARY["reserve_checked_mm"] = RESERVE
 SUMMARY["shock_compression_mm"] = {"at full compression": round(P.DONOR_SHOCK_L - math.hypot(
-    P.SHOCK_RUN * math.cos(math.asin(P.TRAVEL_BUMP / P.REAR_ARM_L)),
-    P.Z_UP - P.Z_LO - P.SHOCK_RUN * math.sin(math.asin(P.TRAVEL_BUMP / P.REAR_ARM_L))), 1),
+    P.SHOCK_RUN * math.cos(math.asin(P.REAR_TRAVEL_BUMP / P.REAR_ARM_L)),
+    P.Z_UP - P.Z_LO - P.SHOCK_RUN * math.sin(math.asin(P.REAR_TRAVEL_BUMP / P.REAR_ARM_L))), 1),
     "at the reserve": round(P.DONOR_SHOCK_L - shock, 1)}
 json.dump(SUMMARY, open(f"{OUT}/parts.json", "w"), indent=1)
 print("ALL CHECKS PASSED" if ok else "CHECKS FAILED")

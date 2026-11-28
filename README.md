@@ -40,6 +40,10 @@ The modules are `front_bulkhead`, `centre_section`, `rear_section` and `car`.
 - **The top brace is closed between the modules.** It has openings only where it covers a module: one over each
   diff, one over the spur gear.
 - Chassis plate, the three housings and the top brace form a closed box from axle to axle.
+- **Ground clearance (Conrad): 10 mm at the front, 15 mm at the rear,** under the chassis plate at the axles.
+  The plate is flat, so the car stands nose down by 0.7°. The rear axle sits 35 mm above the plate instead of
+  40 mm: the hub carriers hold the rear bearings 5 mm lower. Housings, hinge pins and wishbones are the same
+  parts as before, and at ride height the wishbones are level at both ends.
 - **Positions:** the ARRMA spool is not symmetric (its rear outdrive is the long shaft), so it sits 10.3 mm in
   front of the middle of the wheelbase (406 mm, as the Limitless): then both centre dogbones have the same length.
   The front axle is 192.7 mm in front of the spool, the rear axle 213.3 mm behind it. The motor lies in front of
@@ -105,7 +109,7 @@ the mount an aluminium plate (a flat plate keeps it cheap). The same two parts a
 
 **How it works**
 - **Splitter** (4 mm carbon, 310 × 101 mm): a rectangle as wide as the car, lying in the plane of the chassis
-  plate - the floor goes on under it, 10 mm above the ground like the plate. Its outer front corners are cut off
+  plate - the floor goes on under it. Its outer front corners are cut off
   at an angle (60 × 50 mm), as on the Limitless splitter (ARA320718).
 - **Length (Conrad): the car is as long as the Limitless,** 730 mm over both splitters (Limitless V2 roller:
   730 mm on the same 406 mm wheelbase). So each splitter reaches 162 mm beyond its axle, 112 mm beyond the tyres.
@@ -141,9 +145,9 @@ overlap with any other part, in any of the poses the builds check.
 - **245 g per end** (splitter 175 g, mount 70 g), 490 g for the car - the 730 mm length costs 154 g against a
   splitter reaching 115 mm. A 3 mm splitter would save 44 g each, but then the flat mount would no longer lie on
   both plates. A 3 mm mount would save 18 g but leave only 3 mm of thread.
-- **Ground clearance:** the splitter is as low as the chassis plate (10 mm, the assumed ride height). At full
-  compression the floor touches the ground; when the car pitches forward, the leading edge of the splitter
-  touches first. The Limitless has 15 mm.
+- **Ground clearance:** the splitters lie in the plane of the chassis plate, which stands 10 mm above the ground
+  at the front axle and 15 mm at the rear one. Nose down by 0.7°, the front splitter's leading edge is 8 mm
+  above the ground, the rear one's 17 mm. The front edge touches the ground before the plate at the axle does.
 - **The splitter hangs free** in front of the mount: 75 mm ahead of the bar, and outside the bar (±90 mm) 65 mm
   to each side, as on the Limitless. The mount was not made deeper; a deeper bar would carry the long splitter
   further forward, at 7 g per 5 mm.
@@ -404,7 +408,7 @@ Top brace and chassis plate: see the whole car.
 | servo above the plate | at least 2 mm; 2.4 mm here | Conrad; follows from the level servo link and the hole of the horn |
 | toe / camber | 0° / 0° | Conrad |
 
-Derived from that (10 mm ride height assumed):
+Derived from that (Conrad: 10 mm ground clearance at the front):
 
 | | value |
 |---|---|
@@ -709,15 +713,16 @@ in the car (pinion forward).
 | | value | source |
 |---|---|---|
 | toe-in / camber | 2.5° / 0° | Conrad |
+| ride height | 15 mm under the chassis plate (front: 10 mm); rear axle 35 mm above the plate underside | Conrad |
 | outer hinge pins | 96.7 mm from the centre, at the heights of the inner pins (17.8 and 62.2 mm) | the carrier plate ends 1.5 mm before the toed-in tyre |
 | rear wishbones | 58.4 mm from hinge pin to hinge pin | from the two pin positions |
-| hub carrier plate | 6 mm thick, 60 mm wide, 57 mm tall; barrel 27 mm square, to 131 mm from the centre | as wide as the housing: the same pin fits |
+| hub carrier plate | 6 mm thick, 60 mm wide, 57 mm tall; barrel 27 mm square, to 131 mm from the centre, its axis 35 mm above the plate underside (5 mm below the middle between the pins) | as wide as the housing: the same pin fits |
 | wheel bearings | 6702 at 116.4–120.4 mm, 688 at 126.5–131.5 mm from the centre | the ARRMA rear axle (photo, ±1 mm) |
 | dogbone | 85.9 mm between the joints at ride height | from the outdrive cup of the diff to the cup of the ARRMA axle |
-| wheel travel | +10 mm compression, −10.7 mm droop | chassis plate on the ground / droop limited inside the shock |
-| shock length | 87 mm extended, 63.2 mm at ride height, 57.6 mm at full compression | the shock is 29.4 mm shorter than extended when the plate touches the ground |
+| wheel travel | +15 mm compression, −10.7 mm droop | chassis plate on the ground / droop limited inside the shock |
+| shock length | 87 mm extended, 63.2 mm at ride height, 54.5 mm at full compression | the shock is 32.5 mm shorter than extended when the plate touches the ground |
 | reserve | no contact up to +20 mm of wheel travel (shocks left out: they would have bottomed out) | more than the ground allows |
-| dogbone | changes its length by −0.04 / −0.6 mm over the travel | taken up by the cups |
+| dogbone | changes its length by −1.2 / +0.1 mm over the travel | taken up by the cups |
 
 **What you should know about this sketch**
 - **What the toe-in changes:** the front of each rear tyre comes 2.2 mm closer to the hub carrier, so the
@@ -731,9 +736,13 @@ in the car (pinion forward).
 - **The rear axle has the same hex seat as the front one:** both rims sit on the same plane. With the ARRMA axle
   and hex that needs 85.9 mm between the joints of the rear dogbone; the ARRMA 91 mm dogbone has about 82.5 mm if
   91 is its overall length - its balls then sit 1.7 mm further out of the cups. Check on the roller.
-- **The rear shock is shorter at ride height than before** (63.2 mm): at full compression it has to go down to
-  57.6 mm, 29.4 mm shorter than extended, because the rear wishbone is shorter than the front one. Measure the
-  stroke of the donor shock.
+- **The rear shock has the most to do:** with 15 mm of ground clearance the rear wheel can go 15 mm up before
+  the plate touches the ground, and on the shorter rear wishbone that takes the shock from 63.2 down to 54.5 mm,
+  32.5 mm shorter than extended (front: 27.7 mm). If the donor shock has less stroke, it stops the wheel before
+  the plate touches the ground - the shock is then the bump stop. Measure the stroke on the roller.
+- **The rear axle is 5 mm lower against the plate than the front one** (ground clearance 15 mm instead of 10).
+  Only the hub carrier changes for it: its bearing barrel sits 5 mm below the middle between its hinge pins.
+  The dogbone runs 3 mm down from the diff to the wheel at ride height (it ran 2 mm up).
 - **Small play:** the wishbones have 0.2 mm of play between the ears, at both ends.
 - **Sharp edges left on the new parts:** the shoulders of the bearing seats, four 0.9 mm edges where the
   triangles around the bearing block meet, and the mouths of the pin holes at the cut corners of the barrels.

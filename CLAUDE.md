@@ -152,6 +152,11 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
 - Conrad: module height no more than absolutely necessary. `Z_TOP` = 71 mm, the limit set by the largest pinion
   (69 mm + 2); the upper ears (62.2 + 7) stay below it. Droop limited inside the shock (`DROOP_LIMIT`).
 - Car coordinates: origin = spool centre, front axle at `FRONT_Y`, rear axle at `REAR_Y` (wheelbase 406 mm).
+- Conrad: ground clearance 10 mm at the front, 15 mm at the rear (`RIDE_H`, `RIDE_H_R`), under the chassis plate
+  at the axles. The plate is flat: the car rakes nose down (`RAKE` 0.71 deg; heights stay measured square to the
+  plate). The rear axle is 5 mm lower against the plate (`AXLE_Z_R` 35): only the hub carrier changes (its
+  bearing barrel); housing, pins, wishbones and shock layout are the front's. Rear bump travel `REAR_TRAVEL_BUMP`
+  15. `build_car.py` exports the render STLs raked (both axles on the ground); STEP stays in plate coordinates.
 - The module builds check and render against the piece of the two plates that lies over them
   (`chassis.section`, split at `SPLIT_Y`); `build_car.py` checks the whole car.
 - Driveshaft lengths (between joint centres): centre 104.1 mm needed vs about 107 for the 116 mm dogbone, rear

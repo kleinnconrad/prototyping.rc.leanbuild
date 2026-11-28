@@ -47,7 +47,8 @@ CAR_WIDTH = 310.0                      # over the front tyres
 WHEELBASE = 406.0
 DONOR_TYRE = (100.0, 43.0)             # diameter, width
 DONOR_RIM_OD = 83.0                    # "inner tyre / outer wheel diameter 3.27 in"
-RIDE_H = 10.0                          # ground clearance under the chassis plate (assumed)
+RIDE_H = 10.0                          # Conrad: ground clearance under the chassis plate at the front axle
+RIDE_H_R = 15.0                        # Conrad: ... at the rear axle. The plate is flat, so the car rakes nose down
 DONOR_HUB_BRG = (8.0, 16.0, 5.0)       # wheel bearings: 688 (8 x 16 x 5), a standard size; ARRMA ARA610037. Their
                                        # bore is the diameter of the stub axle (ARRMA lists the CVD axle ARAC3980 as
                                        # 8 x 33.5 mm): the axle turns with the inner rings
@@ -128,6 +129,9 @@ PIN_PLATE = (7.5, 2.0, 6.0)            # half width around the pins (= the ear b
 WHEEL_X = CAR_WIDTH / 2 - DONOR_TYRE[1] / 2      # wheel centre plane            133.5
 WHEEL_IN_X = CAR_WIDTH / 2 - DONOR_TYRE[1]       # inner face of the tyre        112
 AXLE_Z = DONOR_TYRE[0] / 2 - RIDE_H              # wheel axle above plate underside 40
+AXLE_Z_R = DONOR_TYRE[0] / 2 - RIDE_H_R          # rear axle: 5 mm lower against the plate (same tyres) 35
+RAKE = math.degrees(math.atan2(RIDE_H_R - RIDE_H, WHEELBASE))      # nose down, deg            0.71
+                                       # (the 0.71 deg are ignored where heights are measured square to the plate)
 
 # Limitless layout (Conrad): the tyres stay where they are (CAR_WIDTH); the ARRMA CVD sets the kingpin: its outer
 # joint lies on the kingpin axis, CVD_L from the joint in the outdrive cup of the diff. The ARRMA axle and hex then
@@ -249,6 +253,9 @@ RP_X = HC_X0 - 1.0 - BOSS_R            # outer hinge pins: the barrel of the wis
 REAR_ARM_L = RP_X - HINGE_X            # rear wishbones, hinge pin -> hinge pin                    59.75
 HC_TRI = 8.0                           # stabilising triangle at the foot of each ear
 REAR_TRAVEL_DROOP = TRAVEL_DROOP * REAR_ARM_L / (KP_X - HINGE_X)     # same shock, slightly shorter arm
+REAR_TRAVEL_BUMP = RIDE_H_R            # compression: until the chassis plate touches the ground at the rear axle
+# The rear axle sits AXLE_Z_R above the plate: the hub carrier holds its bearings 5 mm lower than the knuckle,
+# housing, hinge pins and wishbones stay the parts of the front; at ride height the wishbones are level.
 
 # ---------------------------------------------------------------- steering (front section)
 # Conrad: servo on the right side; steering with steering posts, bell cranks and a steering bridge; Ackermann.

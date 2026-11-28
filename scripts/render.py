@@ -110,7 +110,7 @@ VIEWS = {
                       (520, -690, 520), (0, 0, 130), 50),
     "jointout": (lambda g, n: n in ("driveshaft_R", "axle_R"), (78, -40, 82), (117, 0, 40), 50),   # outer CVD joint
     "jointin":  (lambda g, n: n in ("diff", "driveshaft_R"), (62, -48, 78), (27, 0, 38), 50),       # CVD in the outdrive
-    "rearjoints": (lambda g, n: n in ("driveshaft_L", "axle_L"), (-70, 50, 85), (-110, 0, 40), 50),  # dogbone in the axle
+    "rearjoints": (lambda g, n: n in ("driveshaft_L", "axle_L"), (-70, 50, 80), (-110, 0, 35), 50),  # dogbone in the axle
     "splitter":   (None, (300, 520, 150), (0, 75, 8), 50),                  # front splitter and its mount
     "rearsplitter": (None, (-300, -520, 150), (0, -75, 8), 50),
     "detail":   (lambda g, n: n in ("diff_housing", "chassis_plate", "bearing_cap_R", "bearing_cap_L", "diff", "bearings"),
@@ -167,7 +167,10 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.stl"))):
     except Exception:
         bpy.ops.object.shade_flat()
 
-ground_z = -10.0 if VIEW in ("wheels", "rearwheels", "car", "carrear", "cartop", "carside") else 0.0      # with wheels: the car stands on its tyres
+# with wheels the car stands on its tyres: 10 mm under the plate at the front, 15 mm at the rear (the car STLs of
+# build_car.py are raked: their front and rear tyres both stand on z = -10)
+ground_z = {"wheels": -10.0, "splitter": -10.0, "rearwheels": -15.0, "rearsplitter": -15.0, "car": -10.0, "carrear": -10.0,
+            "cartop": -10.0, "carside": -10.0}.get(VIEW, 0.0)
 bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, ground_z * S - 0.0005))
 bpy.context.object.data.materials.append(mat("ground", (0.80, 0.81, 0.82), rough=0.9))
 
