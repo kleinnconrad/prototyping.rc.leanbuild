@@ -362,7 +362,7 @@ SERVO_MOUNT = (2 * (SERVO_HOLE[0] - 0.25), 16.0)      # servo mount blocks: widt
                                        # mounting holes, 0.25 mm beside the end of the servo case, so that both
                                        # mounts are the same part), depth (behind the ear)
 
-RHO = {"carbon": 1.55, "pa12": 1.01}
+RHO = {"carbon": 1.55, "pa12": 1.01, "alu": 2.81}     # alu: 7075
 
 # ================================================================ centre section: spool housing + motor mount
 # Own origin: spool centre in X/Y, z = 0 = underside of the chassis plate. The spool axis runs along Y at the
@@ -445,7 +445,29 @@ BRACE_RIM = 8.0                        # frame of the top brace around the openi
 # narrow, because wheels and lower wishbones move through the plane of the plate.
 PLATE_X = EAR_X + 0.25                 # half width at the axles: no wider than the ears
 PLATE_MID_X = CAR_WIDTH / 2            # half width between the wheels
-PLATE_END = 40.0                       # the plate ends this far beyond the axles
+# Splitters (Conrad: like the ARRMA Limitless - a flat splitter plate in front of the car, on a mount - but built
+# by the principles of this car: rectangles and triangles; the splitter a carbon plate, the mount an aluminium
+# plate, both 2D cut). The same two parts at the rear, turned with the rear section. Limitless: 730 mm long on the
+# same 406 mm wheelbase (data sheet), splitter ARA320718 about 5 to 6 times as wide as it is deep (exploded view).
+TYRE_REACH = 55.9                      # a front tyre reaches this far ahead of the axle at the height of splitter and
+                                       # mount (z 0-8), at full lock (31 deg) and full droop; the rear tyres less
+SPLIT_Y = math.ceil(TYRE_REACH + 5.0)  # rear edge of the splitter, from the axle: 5 mm in front of the tyre, as the
+                                       # wheel arches of the chassis plate (tyre at full lock and full droop + 5)  61
+LIMITLESS_L = 730.0                    # overall length of the Limitless V2 roller (retailer data sheet)
+SPLIT_FRONT = (LIMITLESS_L - WHEELBASE) / 2     # front edge, from the axle. Conrad: the car as long as the Limitless,
+                                       # 730 mm over both splitters                                         162
+SPLIT_X = CAR_WIDTH / 2                # as wide as the car over the tyres, like the chassis plate between the wheels
+SPLIT_T = T_PLATE                      # 4 mm carbon, the sheet of the chassis plate: in its plane, the floor goes on
+SPLIT_CUT = (60.0, 50.0)               # the outer front corners cut off at an angle, as on the Limitless splitter
+MOUNT_T = 4.0                          # mount: aluminium plate (7075), on top of chassis plate and splitter
+MOUNT_STEM = (OUT_X, OUT_Y + 1.0)      # its stem on the end of the chassis plate: as wide as the diff housing, from
+                                       # 1 mm in front of the housing
+MOUNT_BAR = (90.0, 26.0)               # its bar across the splitter: half width, depth
+MOUNT_TRI = 15.0                       # stabilising triangles in the two inside corners of the T
+TAP_D = 2.5                            # M3 thread in the mount: tap drill
+MOUNT_SCREWS = [(OUT_X / 2, (OUT_Y + 1.0 + SPLIT_Y) / 2),             # through the chassis plate (x2, mirrored)
+                (MOUNT_BAR[0] - 15.0, SPLIT_Y + MOUNT_BAR[1] / 2)]    # through the splitter (x2, mirrored)
+PLATE_END = SPLIT_Y                    # the chassis plate ends where the splitter begins (it was 40 mm beyond the axles)
 PLATE_ARCH_F = 72.0                    # front wheel arches: from the axle back to here (tyre at full lock and full droop + 5)
 PLATE_ARCH_CLEAR = PLATE_ARCH_F - DONOR_TYRE[0] / 2    # what that leaves between a front tyre and the plate, seen from
                                        # above with the wheels straight: 22 mm

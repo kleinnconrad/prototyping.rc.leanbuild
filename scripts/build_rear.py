@@ -11,7 +11,7 @@ usage: python3 scripts/build_rear.py [outdir]
 import sys, json, math
 from cqkit import solid, R, T
 import params as P
-import assembly as A, context as CX, chassis as C, bulkhead as B, hub_carrier as H
+import assembly as A, context as CX, chassis as C, bulkhead as B, hub_carrier as H, splitter as SP
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out_rear"
 A.prepare(OUT, ("step", "stl_parts", "dxf", "stl", "stl_bump", "stl_droop"))
@@ -23,6 +23,8 @@ WITH_ARM = {"lower_wishbone_L": P.Z_LO, "shock_ball_screw_L": P.Z_LO, "upper_wis
 ok, rows = A.export_parts(PARTS, OUT)
 C.write_dxf(f"{OUT}/dxf/pin_plate.dxf", B.pin_plate_2d(), B.pin_plate_holes())               # the flat carbon parts
 C.write_dxf(f"{OUT}/dxf/carrier_pin_plate.dxf", H.pin_plate_2d(), H.pin_plate_holes())
+C.write_dxf(f"{OUT}/dxf/splitter.dxf", SP.splitter_2d(), [(x, y, P.SCREW_D) for x, y in SP.splitter_holes()])
+C.write_dxf(f"{OUT}/dxf/splitter_mount.dxf", SP.mount_2d(), [(x, y, P.TAP_D) for x, y in SP.mount_holes()])   # aluminium
 A.export_assembly(INST, f"{OUT}/step/rear_section_assembly.step", "rear_section", TURN)
 A.export_stl(None, INST, f"{OUT}/stl", TURN)
 
@@ -63,7 +65,9 @@ def gaps(inst):
     pairs = (("hub_carrier_L", "lower_wishbone_L"), ("hub_carrier_L", "upper_wishbone_L"), ("hub_carrier_L", "tyre_L"),
              ("hub_carrier_L", "shock_spring_L"), ("hub_carrier_L", "driveshaft_L"), ("outer_pins_L", "shock_rod_L"),
              ("tyre_L", "lower_wishbone_L"), ("tyre_L", "upper_wishbone_L"))
-    return {f"{a[:-2]} - {b[:-2]}": round(d[a].distance(d[b]), 1) for a, b in pairs}
+    g = {f"{a[:-2]} - {b[:-2]}": round(d[a].distance(d[b]), 1) for a, b in pairs}
+    g["tyre - splitter"] = round(d["tyre_L"].distance(d["splitter"]), 1)
+    return g
 
 
 SUMMARY = dict(parts=rows, upper_pin_z=P.Z_UP, top_z=P.Z_TOP, outer_pin_x=P.RP_X, arm_hinge_to_hinge=P.REAR_ARM_L,

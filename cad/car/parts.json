@@ -22,11 +22,11 @@
    "part": "chassis_plate",
    "qty": 1,
    "process": "4 mm carbon plate, 2D cut",
-   "volume_cm3": 409.6,
-   "mass_g": 635,
+   "volume_cm3": 424.8,
+   "mass_g": 658,
    "size_mm": [
     310,
-    486,
+    528,
     4
    ],
    "valid_single_solid": true,
@@ -40,14 +40,14 @@
  "wheelbase": 406.0,
  "size_mm": [
   314,
-  517,
+  730,
   100
  ],
  "mass_designed_parts_g": {
-  "front": 326,
+  "front": 572,
   "centre": 114,
-  "rear": 336,
-  "car": 744
+  "rear": 581,
+  "car": 767
  },
  "gaps_mm": {
   "servo - motor": 25.3,
@@ -60,5 +60,5 @@
  "rear_driveshaft_joint_to_joint_mm": 85.9,
  "top_z": 71.0,
  "screws_top_brace": 14,
- "screws_chassis_plate": 18
+ "screws_chassis_plate": 22
 }
