@@ -6,7 +6,8 @@ front, dogbones at the rear and in the centre, the ARRMA spool, the ARRMA axles 
 from them, as on the Limitless. Three modules: **the front section** (diff
 housing, wishbones, steering knuckles, steering), **the centre section** (spool housing and motor mount) and
 **the rear section** (diff housing, wishbones, hub carriers). They stand on one chassis plate and under one
-top brace. A carbon splitter on an aluminium plate closes each end of the floor.
+top brace. A carbon splitter on an aluminium plate closes each end of the floor; body posts stand where the
+ARRMA Infraction 6S has them, so its bodies fit.
 
 ![the car](renders/car/1_car.png)
 
@@ -76,8 +77,9 @@ lower wishbone: 63.2 mm long at ride height, 59.3 mm at full compression, 68.8 m
 The DXF files hold the outline, the openings and every bore as a 3.3 mm circle. The countersinks on the underside
 of the chassis plate are not in the DXF; they are in the STEP and STL files.
 
-`step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 2.0 kg
-(front 572 g and rear 581 g, each with 245 g of splitter and mount; centre 114 g; the two plates 767 g). Over
+`step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 2.1 kg
+(front 593 g and rear 603 g, each with 245 g of splitter and mount and 22 g of body post plate; centre 114 g; the
+two plates 767 g). Over
 both splitters the car is 730 mm long, as long as the Limitless.
 
 **What you should know**
@@ -92,9 +94,9 @@ both splitters the car is 730 mm long, as long as the Limitless.
 - **Nothing stands on the wide chassis plate yet** except motor and servo: battery, speed controller and receiver
   are not placed.
 - **The top brace is thin for its length.** With the chassis plate it forms a box; alone it is a 3 mm strip.
-- Not designed yet: battery and electronics, body mounts, bumper, wing.
+- Not designed yet: battery and electronics, bumper, wing. Body posts: at the Infraction's positions (below).
 
-Checks run by `scripts/build_car.py`: both plates are valid solids; no overlap between any two of the 114 parts
+Checks run by `scripts/build_car.py`: both plates are valid solids; no overlap between any two of the 118 parts
 of the car, straight ahead and with the bell cranks at both ends of their travel. At full lock the front tyres
 stay 22 mm away from the chassis plate. It also prints the driveshaft lengths the car needs.
 
@@ -154,6 +156,66 @@ overlap with any other part, in any of the poses the builds check.
 - **The Limitless reaches its 730 mm with body and wing;** here the two splitters alone make the length. Its
   splitter may not reach as far forward. The length is one parameter (`LIMITLESS_L` → `SPLIT_FRONT`).
 - Not done: a diffuser shape at the rear (ramp, fins), dive planes at the front.
+
+## Body posts: where the Infraction 6S has them – first sketch
+
+| | |
+|---|---|
+| ![](renders/car/4_side.png) | ![](renders/front_bulkhead/17_splitter.png) |
+
+Conrad: body posts at the positions of the ARRMA Infraction 6S, because there is a wide range of bodies for it.
+The Infraction 6S V2 has the same 406 mm wheelbase, is 310 mm wide and runs the same 100 mm tyres.
+
+**Where the Infraction has its posts.** ARRMA publishes no dimensions, so they are measured in ARRMA's own photos
+of the bare Infraction chassis:
+- From above (ARA7615V2_A08): the four post platforms against the four wheels. The wheelbase (406 mm) gives the
+  scale at axle height; the 309 mm centre brace (ARA320502), which lies higher, shows how much bigger higher parts
+  appear (the camera was about 1.9 m above the car). The platforms appear 3-4 % too big; that is corrected.
+- From the side (ARA7615V2_A10): the height of the platforms, against the wheels (100 mm).
+
+| | front pair | rear pair |
+|---|---|---|
+| distance from its axle | 49 mm in front of the front axle | 54 mm behind the rear axle |
+| spacing (centre to centre) | 150 mm | 120 mm |
+| top of the oval platform (the body rests on it) above the ground | 123 mm | 111.5 mm |
+
+About ±3 mm. On the Infraction the front posts sit on the front bumper frame, the rear ones at the ends of the
+"20 mm" body post mount (ARA320517) behind the rear shock tower.
+
+**How it is built here**
+- **The posts are ARRMA's own:** Body Post Set ARAC3476 (posts with clip holes along their length and the oval
+  platforms that clip onto them). The body sits on the same platforms as on the Infraction, with the same clips.
+- **Body post plate** (3 mm carbon, DXF): next to the shocks there is no room for a post standing on the chassis
+  plate, so the posts stand on a plate on the top brace at each end. A bar across the car in front of the diff
+  housing carries the posts, two strips reach back over the two outer bearing-cap screws, which hold it (M3 × 45
+  instead of × 40 for these two; no screw is added). The opening of the top brace over the diff stays open.
+  Stabilising triangles in the inside corners.
+- **The same plate at both ends:** it has the holes of both pairs (150 mm and 120 mm apart); at each end two are
+  used. The rear section turns it with everything else.
+- **Each post** is pushed down through its hole until its cross lug rests on the plate; a body clip under the
+  plate holds it. The platform is clipped at the Infraction's height.
+- **Heights here:** 113 mm above the chassis plate at the front (10 mm ground clearance), 96.5 mm at the rear
+  (15 mm) - the same height above the ground and the wheels as on the Infraction.
+
+**Parts** (in `cad/front_bulkhead/` and, the same part, in `cad/rear_section/`)
+
+| file | part | material | size | mass |
+|---|---|---|---|---|
+| step/body_post_plate.step, dxf/body_post_plate.dxf | body post plate | 3 mm carbon | 164 × 57 | 22 g |
+
+Bought per end: 2 ARRMA body posts with platforms (ARAC3476), 2 body clips (or the clip retainers ARAC3447),
+2 × M3 × 45 instead of 2 × M3 × 40.
+
+**What you should know**
+- **±3 mm:** body holes are usually drilled to the posts anyway; for a body with marked holes, check the posts
+  against it before drilling the plate (the plate is cheap to recut).
+- **Post shape from the photos:** stem 7 mm, lug, oval platform 32 × 17 mm. Check the hole of the plate (7.5 mm)
+  on the real post.
+- **The front plate passes 6 mm above the upper end of the front shocks;** the posts stay clear of everything over
+  the whole steering and suspension travel.
+- **The splitters reach further than the Infraction:** this car is 730 mm long over them, the Infraction 695 mm
+  overall (data sheet), so the splitters stick out under an Infraction body.
+- Not done: the centre body support post of the Infraction (ARA320500).
 
 ## Front section: bulkhead, wishbones, steering knuckle, steering – eleventh sketch
 
@@ -381,6 +443,7 @@ adjusted to this build.
 | step/servo_mount.step (×2) | servo mount | MJF PA12 | 7 × 16 × 23 | 2 g |
 | step/splitter.step, dxf/splitter.dxf | splitter (see Splitters) | 4 mm carbon | 310 × 101 | 175 g |
 | step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount (see Splitters) | 4 mm aluminium 7075 | 180 × 56 | 70 g |
+| step/body_post_plate.step, dxf/body_post_plate.dxf | body post plate (see Body posts) | 3 mm carbon | 164 × 57 | 22 g |
 
 Every part is also in `stl/` under the same name.
 
@@ -427,7 +490,7 @@ Derived from that (Conrad: 10 mm ground clearance at the front):
 | part | qty | note |
 |---|---|---|
 | M3 × 10 countersunk | 4 | chassis plate → housing |
-| M3 × 40 | 4 | top brace + bearing cap → side wall |
+| M3 × 40 / M3 × 45 | 2 / 2 | top brace + bearing cap → side wall; the two outer ones also through the body post plate |
 | M3 heat-set insert | 28 | 4 bottom, 4 under the bearing caps, 4 in the ears for the pin plates, 2 in the shock lugs, 8 in the knuckles, 6 in the servo mounts |
 | ARRMA CVD ARAC3983 (94 mm), CVD axle ARAC3980, CVD rebuild set ARAC3990, hex ARA311035, wheel nut ARAC9763 | 2 each | from the roller |
 | M3 × 10 countersunk | 8 | retainer caps → knuckles |
@@ -435,6 +498,7 @@ Derived from that (Conrad: 10 mm ground clearance at the front):
 | hinge pin Ø4 × 60 with an M3 × 22 end | 2 | upper pins: turned part; the ball of the shock sits on the M3 end |
 | M3 × 8 countersunk | 4 | pin plates → ears |
 | M3 × 8 countersunk | 4 | chassis plate (2) and splitter (2) → threads in the splitter mount |
+| ARRMA body posts with platforms (ARAC3476), body clips | 2 | front body posts, on the body post plate |
 | sleeve Ø6 × 9.5 for M3 (steel spacer) + washer + M3 locknut | 2 each | upper shock mounts |
 | M3 × 14 button head + washer + sleeve Ø6 × 2 | 2 each | lower shock mounts, into the insert of the lug |
 | pivot ball Ø14 (ARRMA AR330197) | 4 | screwed into the wishbone tips |
@@ -704,6 +768,7 @@ rear axle.
 | step/carrier_pin_plate.step, dxf/carrier_pin_plate.dxf (×4) | pin plate of the hub carrier | 2 mm carbon | 19 × 57 | 3 g |
 | step/splitter.step, dxf/splitter.dxf | splitter – same part as at the front | 4 mm carbon | 310 × 101 | 175 g |
 | step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount – same part as at the front | 4 mm aluminium 7075 | 180 × 56 | 70 g |
+| step/body_post_plate.step, dxf/body_post_plate.dxf | body post plate – same part as at the front | 3 mm carbon | 164 × 57 | 22 g |
 
 Top brace and chassis plate: see the whole car. `step/rear_section_assembly.step` holds the assembly as it sits
 in the car (pinion forward).

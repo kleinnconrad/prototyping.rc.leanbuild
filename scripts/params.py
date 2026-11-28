@@ -482,3 +482,29 @@ _t = math.radians(REAR_TOE)            # rear wheel arches (Conrad: as much clea
 PLATE_ARCH_R = (WHEEL_X + DONOR_TYRE[1] / 2 - RJ_X) * math.sin(_t) + DONOR_TYRE[0] / 2 * math.cos(_t) + PLATE_ARCH_CLEAR
                                        # in front of the front edge of the toed-in rear tyre
 PLATE_TRI = 26.0                       # stabilising triangle in the inside corner of each wheel arch
+
+# ---------------------------------------------------------------- body posts
+# Conrad: body posts where the ARRMA Infraction 6S has them, so its wide range of bodies fits (Infraction 6S V2:
+# the same 406 mm wheelbase, 310 mm wide, 15 mm ground clearance). ARRMA publishes no dimensions; measured in its
+# photos of the bare Infraction chassis (ARA7615V2_A08 from above: scaled by the wheelbase, perspective corrected
+# with the 309 mm centre brace ARA320502 - camera about 1.9 m above the car; ARA7615V2_A10 from the side for the
+# heights). About +-3 mm. Posts: ARRMA Body Post Set ARAC3476 (the Infraction's own posts and oval platforms; the
+# platform clips into a hole of the post and the body rests on it).
+POST_F = (75.0, 49.0, 123.0)           # front pair: half spacing, ahead of the front axle, top of the platform above
+                                       # the ground (150 mm apart)
+POST_R = (60.0, 54.0, 111.5)           # rear pair: half spacing, behind the rear axle, platform above the ground
+                                       # (120 mm apart)
+POST_D = 7.0                           # stem of the ARRMA post (photo)
+POST_PAD = (32.0, 17.0, 2.5)           # oval platform: length (along the car), width, thickness (photo)
+POST_TOP = 10.0                        # the post reaches this far above its platform (clip holes)
+POST_LUG = (4.0, 14.0)                 # cross lug of the post (diameter, length): it rests on the plate (photo)
+POST_BELOW = 12.0                      # the stem reaches this far below the plate: a body clip under the plate holds it
+# The posts stand on a 3 mm carbon plate on the top brace at each end (the same part front and rear, holes for both
+# pairs): next to the shocks there is no room for a post from the chassis plate. It is held by the two outer
+# bearing-cap screws of the housing (3 mm longer), so no screw is added.
+BODY_PLATE_T = 3.0
+BODY_PLATE_BAR = (82.0, 40.0, 63.0)    # bar in front of the housing: half width, from y, to y (module coordinates)
+BODY_PLATE_STRIP = (BRACE_WIN[0], BRACE_X, 6.0)  # two strips back over the cap screws: from x, to x, from y (the
+                                       # opening of the brace over the diff stays open)
+BODY_PLATE_TRI = 8.0                   # stabilising triangles in the inside corners
+CAP_SCREW_L_POST = CAP_SCREW_L + 5.0   # the two cap screws through the body post plate: M3 x 45 (6 mm in the insert)

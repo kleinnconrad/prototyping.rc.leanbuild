@@ -14,7 +14,7 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 Conrad wants to go step by step. Done so far: the front bulkhead with wishbones and steering knuckles; the centre
 section (spool housing + motor mount); the rear section (diff housing, wishbones, hub carriers, shocks); the
 three joined on one chassis plate and under one top brace; servo mount and steering in the front section;
-splitters front and rear.
+splitters front and rear; body posts at the Infraction's positions.
 Do not design the rest of the car (battery and electronics, body mounts, bumper, wing) until asked.
 
 ## Front bulkhead – Conrad's requirements
@@ -175,6 +175,15 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   `MOUNT_BAR`, `MOUNT_TRI`), threads M3 (`TAP_D`); 4 countersunk M3 from below per end (`MOUNT_SCREWS`: 2 through
   the chassis plate, 2 through the splitter). Render group `alu`. `build.py` checks splitter-tyre >= 5 mm.
 
+## Body posts – what applies
+- Conrad: body posts at the positions of the ARRMA Infraction 6S (wide range of bodies; same 406 mm wheelbase).
+  Measured in ARRMA's photos of the bare Infraction (top view A08, side view A10; exploded view ARA7615V2 for the
+  parts), +-3 mm: `POST_F` (front pair: +-75, 49 mm ahead of the front axle, platform 123 mm above ground),
+  `POST_R` (rear: +-60, 54 mm behind the rear axle, 111.5 mm). Posts: ARRMA Body Post Set ARAC3476 (context).
+- `scripts/bodypost.py`: body post plate (3 mm carbon, DXF) on the top brace at each end, the SAME part front and
+  rear (holes for both pairs), held by the two outer cap screws (`CAP_SCREW_L_POST` M3 x 45); post through the
+  plate, lug on it, clip below (`POST_D`, `POST_LUG`, `POST_BELOW`, `POST_PAD`, `POST_TOP`).
+
 ## Repository layout
 - `cad/` – CAD files only, one folder per module (`cad/front_bulkhead/`, `cad/centre_section/`, `cad/rear_section/`) and `cad/car/` for the
   two plates and the assembly of the whole car: `step/` (STEP per
@@ -189,6 +198,7 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
 - `scripts/steering.py` – steering posts, bell cranks, steering bridge, servo mounts, steering kinematics,
   servo / horn / links / tie rods (context).
 - `scripts/splitter.py` – splitter (carbon) and splitter mount (aluminium plate), the same at both ends.
+- `scripts/bodypost.py` – body post plate (carbon) and the ARRMA body posts (context), the same at both ends.
 - `scripts/wishbones.py` – lower and upper wishbone, front and rear. `scripts/knuckle.py` – steering knuckle and
   retainer cap. `scripts/hub_carrier.py` – rear hub carrier.
 - `scripts/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.
