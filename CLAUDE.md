@@ -8,12 +8,13 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 - Screws and other generic parts are bought (Conrad's shops: tamico, berlinski, rcfox, monster hopups).
   Everything else is designed here.
 - **Design goal:** simplicity, clarity, as few modules and screws as possible.
-- **Manufacturing:** plates in carbon; 3D parts in MJF PA12 or metal 3D print.
+- **Manufacturing:** plates in carbon; 3D parts in MJF PA12 or metal 3D print; the splitter mounts are aluminium plates.
 
 ## Scope: one part at a time
 Conrad wants to go step by step. Done so far: the front bulkhead with wishbones and steering knuckles; the centre
 section (spool housing + motor mount); the rear section (diff housing, wishbones, hub carriers, shocks); the
-three joined on one chassis plate and under one top brace; servo mount and steering in the front section.
+three joined on one chassis plate and under one top brace; servo mount and steering in the front section;
+splitters front and rear.
 Do not design the rest of the car (battery and electronics, body mounts, bumper, wing) until asked.
 
 ## Front bulkhead – Conrad's requirements
@@ -151,11 +152,28 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
 - Conrad: module height no more than absolutely necessary. `Z_TOP` = 71 mm, the limit set by the largest pinion
   (69 mm + 2); the upper ears (62.2 + 7) stay below it. Droop limited inside the shock (`DROOP_LIMIT`).
 - Car coordinates: origin = spool centre, front axle at `FRONT_Y`, rear axle at `REAR_Y` (wheelbase 406 mm).
+- Conrad: ground clearance 10 mm at the front, 15 mm at the rear (`RIDE_H`, `RIDE_H_R`), under the chassis plate
+  at the axles. The plate is flat: the car rakes nose down (`RAKE` 0.71 deg; heights stay measured square to the
+  plate). The rear axle is 5 mm lower against the plate (`AXLE_Z_R` 35): only the hub carrier changes (its
+  bearing barrel); housing, pins, wishbones and shock layout are the front's. Rear bump travel `REAR_TRAVEL_BUMP`
+  15. `build_car.py` exports the render STLs raked (both axles on the ground); STEP stays in plate coordinates.
 - The module builds check and render against the piece of the two plates that lies over them
   (`chassis.section`, split at `SPLIT_Y`); `build_car.py` checks the whole car.
 - Driveshaft lengths (between joint centres): centre 104.1 mm needed vs about 107 for the 116 mm dogbone, rear
   85.9 vs about 82.5 for the 91 mm dogbone - inside the plunge of a dogbone in its cups if the lengths are
   overall; to be checked on the roller together with the diff outdrive and input cup (diff still a placeholder).
+
+## Splitters – what applies
+- Conrad: a front splitter like the ARRMA Limitless (ARA320718 on the splitter mount of ARA320515), and the same
+  for the rear, by the principles of this car. Splitter: carbon plate. Mount: aluminium, a flat plate (cheap).
+- `scripts/splitter.py`: the SAME two parts at both ends (the rear section turns them with everything else).
+  Splitter = 4 mm carbon (the sheet of the chassis plate) in the plane of the chassis plate, flush underside;
+  rectangle as wide as the car (`SPLIT_X`), outer front corners cut at an angle (`SPLIT_CUT`). Conrad: the car
+  as long as the Limitless, 730 mm over both splitters (`LIMITLESS_L` -> front edge `SPLIT_FRONT` 162). Its rear edge `SPLIT_Y` = 5 mm in front of the tyre at full lock (31 deg) and full droop
+  (`TYRE_REACH`, the rule of the wheel arches); the chassis plate ends there (`PLATE_END = SPLIT_Y`).
+  Mount = 4 mm aluminium 7075 T on top of both plates across the joint (`MOUNT_STEM` as wide as the housing,
+  `MOUNT_BAR`, `MOUNT_TRI`), threads M3 (`TAP_D`); 4 countersunk M3 from below per end (`MOUNT_SCREWS`: 2 through
+  the chassis plate, 2 through the splitter). Render group `alu`. `build.py` checks splitter-tyre >= 5 mm.
 
 ## Repository layout
 - `cad/` – CAD files only, one folder per module (`cad/front_bulkhead/`, `cad/centre_section/`, `cad/rear_section/`) and `cad/car/` for the
@@ -170,6 +188,7 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
 - `scripts/chassis.py` – the one top brace and the one chassis plate, their DXF export.
 - `scripts/steering.py` – steering posts, bell cranks, steering bridge, servo mounts, steering kinematics,
   servo / horn / links / tie rods (context).
+- `scripts/splitter.py` – splitter (carbon) and splitter mount (aluminium plate), the same at both ends.
 - `scripts/wishbones.py` – lower and upper wishbone, front and rear. `scripts/knuckle.py` – steering knuckle and
   retainer cap. `scripts/hub_carrier.py` – rear hub carrier.
 - `scripts/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.
@@ -185,11 +204,11 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
 ```bash
 pip install -r requirements.txt
 python3 scripts/build.py out                                        # ~3 min; must end with ALL CHECKS PASSED (incl. steering lock + linkage)
-python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle knucklein detail exploded steering jointout jointin
+python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle knucklein detail exploded steering jointout jointin splitter
 python3 scripts/build_centre.py out_centre                          # centre section, ~1 min
 python3 scripts/render.py out_centre/stl out_centre/c.png centre    # views: centre centrerear centretop centrehousing centreexploded
 python3 scripts/build_rear.py out_rear                              # rear section, ~1 min (travel checks, no steering)
-python3 scripts/render.py out_rear/stl out_rear/r.png rearhero      # views: rearhero rearfront reartop rearback rearwheels rearcarrier rearcarrierin rearexploded rearjoints
+python3 scripts/render.py out_rear/stl out_rear/r.png rearhero      # views: rearhero rearfront reartop rearback rearwheels rearcarrier rearcarrierin rearexploded rearjoints rearsplitter
 python3 scripts/build_car.py out_car                                # whole car, ~1 min: plates, assembly, interference incl. full lock
 python3 scripts/render.py out_car/stl out_car/c.png car             # views: car carrear carchassis carside, cartop (portrait, e.g. 1070x1600)
 ```

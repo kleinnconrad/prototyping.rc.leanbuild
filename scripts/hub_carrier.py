@@ -26,7 +26,7 @@ PLATE_SCREW_X = (X0 + X1) / 2                         # screw of a pin plate: in
 def hub_carrier():
     bi, bo = P.HUB_BRG_IN, P.HUB_BRG_OUT
     oy, cy, h, e, t = P.OUT_Y, P.CAV_Y, P.HC_EAR, 2.0, P.HC_TRI
-    b, za = bi[1] / 2 + 3.0, P.AXLE_Z                                          # barrel: 3 mm around the 6702
+    b, za = bi[1] / 2 + 3.0, P.AXLE_Z_R                                        # barrel: 3 mm around the 6702
     z0, z1 = P.Z_LO - h, P.Z_UP + h
     (i0, i1), (o0, o1) = P.HC_BRG_IN, P.HC_BRG_OUT
     bx1 = o1 - P.BRG_PROUD                                                     # end of the barrel: the hex clears it

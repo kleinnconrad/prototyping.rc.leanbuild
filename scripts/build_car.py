@@ -8,7 +8,7 @@ usage: python3 scripts/build_car.py [outdir]
 """
 import sys, json, math
 import cadquery as cq
-from cqkit import solid, T, cyl, sphere, union
+from cqkit import solid, T, R, cyl, sphere, union
 import params as P
 import assembly as A, chassis as C, steering as S, context as CX
 
@@ -44,7 +44,8 @@ def car(front_shapes=None):
 
 INST = car()
 A.export_assembly(INST, f"{OUT}/step/car_assembly.step", "car", sections=True)
-A.export_stl(None, INST, f"{OUT}/stl")
+RAKE = R("x", -P.RAKE, about=(0, P.FRONT_Y, -P.RIDE_H))       # the renders: the car on its four tyres (nose down)
+A.export_stl(None, INST, f"{OUT}/stl", RAKE)
 bad = A.overlaps(INST)
 for b in bad:
     print("  OVERLAP", *b)
@@ -58,7 +59,7 @@ for theta in (P.STEER_BELL, -P.STEER_BELL):
     print(f"bell cranks {theta:+.0f} deg: {len(bad)} overlapping pairs {bad or ''}; {gaps}")
     ok &= not bad
     if theta < 0:
-        A.export_stl({n: s for n, _g, s, _d in inst}, INST, f"{OUT}/stl_steer")
+        A.export_stl({n: s for n, _g, s, _d in inst}, INST, f"{OUT}/stl_steer", RAKE)
 
 d = {n: s for n, _g, s, _d in INST}
 gaps = {"servo - motor": round(d["front_servo"].distance(d["motor"]), 1),

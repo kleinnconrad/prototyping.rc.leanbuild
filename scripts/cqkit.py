@@ -170,6 +170,13 @@ def edge_cut(axis, corner, dirs, c, a, b):
     return prism(_PLANE[axis], pts, a, b)
 
 
+def sunk_hole(p, t, d=3.3):
+    """hole through a plate (z 0..t) for a countersunk screw from below (90 deg countersink in the underside)"""
+    k = d * 1.9
+    return chole("z", p, d / 2, 0, t, ca=0).union(
+        wp(cq.Solid.makeCone(k / 2, d / 2, (k - d) / 2, Vector(p[0], p[1], 0), AX["z"])))
+
+
 def chole(axis, c, r, a, b, ca=0.4, cb=0.4):
     """hole cutter from face a to face b with a lead-in chamfer at each open end (ca / cb = 0: blind end)"""
     i = "xyz".index(axis)

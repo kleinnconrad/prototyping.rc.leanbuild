@@ -143,6 +143,42 @@
     "straight_short": 0,
     "round": 2
    }
+  },
+  {
+   "part": "splitter",
+   "qty": 1,
+   "process": "4 mm carbon plate, 2D cut - same part as on the front bulkhead",
+   "volume_cm3": 113.0,
+   "mass_g": 175,
+   "size_mm": [
+    310,
+    101,
+    4
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 0
+   }
+  },
+  {
+   "part": "splitter_mount",
+   "qty": 1,
+   "process": "4 mm aluminium plate (7075), 2D cut - same part as on the front bulkhead",
+   "volume_cm3": 25.1,
+   "mass_g": 70,
+   "size_mm": [
+    180,
+    56,
+    4
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 0
+   }
   }
  ],
  "upper_pin_z": 62.216294004648574,
@@ -153,45 +189,48 @@
   "ride height": {
    "hub_carrier - lower_wishbone": 0.2,
    "hub_carrier - upper_wishbone": 0.2,
-   "hub_carrier - tyre": 1.7,
+   "hub_carrier - tyre": 1.5,
    "hub_carrier - shock_spring": 13.3,
    "hub_carrier - driveshaft": 4.4,
    "outer_pins - shock_rod": 13.1,
-   "tyre - lower_wishbone": 13.4,
-   "tyre - upper_wishbone": 13.4
+   "tyre - lower_wishbone": 15.7,
+   "tyre - upper_wishbone": 11.2,
+   "tyre - splitter": 18.8
   },
   "full compression": {
    "hub_carrier - lower_wishbone": 0.2,
    "hub_carrier - upper_wishbone": 0.2,
-   "hub_carrier - tyre": 1.7,
-   "hub_carrier - shock_spring": 13.0,
+   "hub_carrier - tyre": 1.5,
+   "hub_carrier - shock_spring": 12.9,
    "hub_carrier - driveshaft": 4.4,
    "outer_pins - shock_rod": 13.1,
-   "tyre - lower_wishbone": 13.1,
-   "tyre - upper_wishbone": 13.7
+   "tyre - lower_wishbone": 15.4,
+   "tyre - upper_wishbone": 11.4,
+   "tyre - splitter": 26.8
   },
   "full droop": {
    "hub_carrier - lower_wishbone": 0.2,
    "hub_carrier - upper_wishbone": 0.2,
-   "hub_carrier - tyre": 1.7,
+   "hub_carrier - tyre": 1.5,
    "hub_carrier - shock_spring": 13.8,
    "hub_carrier - driveshaft": 4.4,
    "outer_pins - shock_rod": 13.1,
-   "tyre - lower_wishbone": 13.7,
-   "tyre - upper_wishbone": 13.1
+   "tyre - lower_wishbone": 16.2,
+   "tyre - upper_wishbone": 11.0,
+   "tyre - splitter": 14.7
   }
  },
  "travel_checked_mm": [
-  10.0,
+  15.0,
   -10.7
  ],
  "driveshaft_length_change_mm": {
-  "full compression": -0.04,
-  "full droop": -0.57
+  "full compression": -1.16,
+  "full droop": 0.06
  },
  "reserve_checked_mm": 20.0,
  "shock_compression_mm": {
-  "at full compression": 29.4,
+  "at full compression": 32.5,
   "at the reserve": 35.7
  }
 }

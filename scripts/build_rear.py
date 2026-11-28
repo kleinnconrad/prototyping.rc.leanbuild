@@ -11,7 +11,7 @@ usage: python3 scripts/build_rear.py [outdir]
 import sys, json, math
 from cqkit import solid, R, T
 import params as P
-import assembly as A, context as CX, chassis as C, bulkhead as B, hub_carrier as H
+import assembly as A, context as CX, chassis as C, bulkhead as B, hub_carrier as H, splitter as SP
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out_rear"
 A.prepare(OUT, ("step", "stl_parts", "dxf", "stl", "stl_bump", "stl_droop"))
@@ -23,6 +23,8 @@ WITH_ARM = {"lower_wishbone_L": P.Z_LO, "shock_ball_screw_L": P.Z_LO, "upper_wis
 ok, rows = A.export_parts(PARTS, OUT)
 C.write_dxf(f"{OUT}/dxf/pin_plate.dxf", B.pin_plate_2d(), B.pin_plate_holes())               # the flat carbon parts
 C.write_dxf(f"{OUT}/dxf/carrier_pin_plate.dxf", H.pin_plate_2d(), H.pin_plate_holes())
+C.write_dxf(f"{OUT}/dxf/splitter.dxf", SP.splitter_2d(), [(x, y, P.SCREW_D) for x, y in SP.splitter_holes()])
+C.write_dxf(f"{OUT}/dxf/splitter_mount.dxf", SP.mount_2d(), [(x, y, P.TAP_D) for x, y in SP.mount_holes()])   # aluminium
 A.export_assembly(INST, f"{OUT}/step/rear_section_assembly.step", "rear_section", TURN)
 A.export_stl(None, INST, f"{OUT}/stl", TURN)
 
@@ -42,7 +44,7 @@ def posed(bump):
     dx = -P.REAR_ARM_L * (1 - math.cos(rad))
     body_, spring_, rod_ = CX.shocks((P.HINGE_X + P.SHOCK_RUN * math.cos(rad), P.SHOCK_Y, P.Z_LO + P.SHOCK_RUN * math.sin(rad)))
     new = {"shock_body_L": solid(body_), "shock_spring_L": solid(spring_), "shock_rod_L": solid(rod_),
-           "driveshaft_L": solid(CX.rear_dogbone((P.RJ_X + dx, 0, P.AXLE_Z + bump)))}
+           "driveshaft_L": solid(CX.rear_dogbone((P.RJ_X + dx, 0, P.AXLE_Z_R + bump)))}
     out = []
     for n, g, s, d in INST:
         if n.endswith("_R"):
@@ -63,7 +65,9 @@ def gaps(inst):
     pairs = (("hub_carrier_L", "lower_wishbone_L"), ("hub_carrier_L", "upper_wishbone_L"), ("hub_carrier_L", "tyre_L"),
              ("hub_carrier_L", "shock_spring_L"), ("hub_carrier_L", "driveshaft_L"), ("outer_pins_L", "shock_rod_L"),
              ("tyre_L", "lower_wishbone_L"), ("tyre_L", "upper_wishbone_L"))
-    return {f"{a[:-2]} - {b[:-2]}": round(d[a].distance(d[b]), 1) for a, b in pairs}
+    g = {f"{a[:-2]} - {b[:-2]}": round(d[a].distance(d[b]), 1) for a, b in pairs}
+    g["tyre - splitter"] = round(d["tyre_L"].distance(d["splitter"]), 1)
+    return g
 
 
 SUMMARY = dict(parts=rows, upper_pin_z=P.Z_UP, top_z=P.Z_TOP, outer_pin_x=P.RP_X, arm_hinge_to_hinge=P.REAR_ARM_L,
@@ -71,11 +75,11 @@ SUMMARY = dict(parts=rows, upper_pin_z=P.Z_UP, top_z=P.Z_TOP, outer_pin_x=P.RP_X
 print("gaps at ride height:", SUMMARY["gaps_mm"]["ride height"])
 p0, p1 = CX.rear_points()
 len0 = math.dist(p0, p1)
-for bump, label, folder in ((P.TRAVEL_BUMP, "full compression", "stl_bump"), (-P.REAR_TRAVEL_DROOP, "full droop", "stl_droop")):
+for bump, label, folder in ((P.REAR_TRAVEL_BUMP, "full compression", "stl_bump"), (-P.REAR_TRAVEL_DROOP, "full droop", "stl_droop")):
     inst, dx = posed(bump)
     bad = overlaps(inst)
     g = gaps(inst)
-    plunge = math.dist(p0, (P.RJ_X + dx, 0, P.AXLE_Z + bump)) - len0
+    plunge = math.dist(p0, (P.RJ_X + dx, 0, P.AXLE_Z_R + bump)) - len0
     print(f"{label} ({bump:+.1f} mm): {len(bad)} overlapping pairs {bad or ''}; driveshaft length {plunge:+.2f} mm; gaps {g}")
     ok &= not bad
     SUMMARY["gaps_mm"][label] = g
@@ -93,8 +97,8 @@ print(f"reserve: wheel +{RESERVE:.0f} mm, shocks left out (they would be {P.DONO
 ok &= not bad
 SUMMARY["reserve_checked_mm"] = RESERVE
 SUMMARY["shock_compression_mm"] = {"at full compression": round(P.DONOR_SHOCK_L - math.hypot(
-    P.SHOCK_RUN * math.cos(math.asin(P.TRAVEL_BUMP / P.REAR_ARM_L)),
-    P.Z_UP - P.Z_LO - P.SHOCK_RUN * math.sin(math.asin(P.TRAVEL_BUMP / P.REAR_ARM_L))), 1),
+    P.SHOCK_RUN * math.cos(math.asin(P.REAR_TRAVEL_BUMP / P.REAR_ARM_L)),
+    P.Z_UP - P.Z_LO - P.SHOCK_RUN * math.sin(math.asin(P.REAR_TRAVEL_BUMP / P.REAR_ARM_L))), 1),
     "at the reserve": round(P.DONOR_SHOCK_L - shock, 1)}
 json.dump(SUMMARY, open(f"{OUT}/parts.json", "w"), indent=1)
 print("ALL CHECKS PASSED" if ok else "CHECKS FAILED")

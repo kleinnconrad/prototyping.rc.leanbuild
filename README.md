@@ -6,7 +6,7 @@ front, dogbones at the rear and in the centre, the ARRMA spool, the ARRMA axles 
 from them, as on the Limitless. Three modules: **the front section** (diff
 housing, wishbones, steering knuckles, steering), **the centre section** (spool housing and motor mount) and
 **the rear section** (diff housing, wishbones, hub carriers). They stand on one chassis plate and under one
-top brace.
+top brace. A carbon splitter on an aluminium plate closes each end of the floor.
 
 ![the car](renders/car/1_car.png)
 
@@ -24,14 +24,14 @@ The modules are `front_bulkhead`, `centre_section`, `rear_section` and `car`.
 ![side](renders/car/4_side.png)
 
 **How the modules are joined**
-- **Chassis plate** (4 mm carbon, 486 × 310 mm): one plate under all three modules. Between the wheels it is as
+- **Chassis plate** (4 mm carbon, 528 × 310 mm): one plate under all three modules. Between the wheels it is as
   wide as the car over the tyres, 310 mm. At the axles it is 92 mm wide, because wheels and lower wishbones move
   through the plane of the plate. Each of the four wheel arches has a stabilising triangle of 26 mm in its inside
   corner. The front arches reach 72 mm behind the axle, the rear ones 74 mm in front of the axle. Both leave the
-  same clearance: 22 mm between tyre and plate seen from above with the wheels straight. The plate ends 40 mm
-  beyond each axle.
-- **Bores in the chassis plate:** 18 countersunk M3 from below. 4 for each diff housing, 6 for the spool
-  housing, 2 for the steering posts, 2 for the servo mounts.
+  same clearance: 22 mm between tyre and plate seen from above with the wheels straight. The plate ends 61 mm
+  beyond each axle, where the splitters begin (it ended at 40 mm before the splitters).
+- **Bores in the chassis plate:** 22 countersunk M3 from below. 4 for each diff housing, 6 for the spool
+  housing, 2 for the steering posts, 2 for the servo mounts, 2 at each end for the splitter mount.
 - **Top brace** (3 mm carbon, 466 × 109 mm): one strip from the front diff housing to the rear one, 54.5 mm
   wide. It covers the housings, not their ears; over the motor plate it has one arm to the side. It is fixed
   on each module with the screws that also clamp the bearing caps: 4 on the front housing, 4 on the spool
@@ -40,6 +40,10 @@ The modules are `front_bulkhead`, `centre_section`, `rear_section` and `car`.
 - **The top brace is closed between the modules.** It has openings only where it covers a module: one over each
   diff, one over the spur gear.
 - Chassis plate, the three housings and the top brace form a closed box from axle to axle.
+- **Ground clearance (Conrad): 10 mm at the front, 15 mm at the rear,** under the chassis plate at the axles.
+  The plate is flat, so the car stands nose down by 0.7°. The rear axle sits 35 mm above the plate instead of
+  40 mm: the hub carriers hold the rear bearings 5 mm lower. Housings, hinge pins and wishbones are the same
+  parts as before, and at ride height the wishbones are level at both ends.
 - **Positions:** the ARRMA spool is not symmetric (its rear outdrive is the long shaft), so it sits 10.3 mm in
   front of the middle of the wheelbase (406 mm, as the Limitless): then both centre dogbones have the same length.
   The front axle is 192.7 mm in front of the spool, the rear axle 213.3 mm behind it. The motor lies in front of
@@ -67,30 +71,89 @@ lower wishbone: 63.2 mm long at ride height, 59.3 mm at full compression, 68.8 m
 | file | part | material | size | mass |
 |---|---|---|---|---|
 | step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 466 × 107 | 109 g |
-| step/chassis_plate.step, dxf/chassis_plate.dxf | chassis plate | 4 mm carbon | 486 × 310 | 635 g |
+| step/chassis_plate.step, dxf/chassis_plate.dxf | chassis plate | 4 mm carbon | 528 × 310 | 658 g |
 
 The DXF files hold the outline, the openings and every bore as a 3.3 mm circle. The countersinks on the underside
 of the chassis plate are not in the DXF; they are in the STEP and STL files.
 
-`step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 1.5 kg
-(front 326 g, centre 114 g, rear 336 g, the two plates 744 g).
+`step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 2.0 kg
+(front 572 g and rear 581 g, each with 245 g of splitter and mount; centre 114 g; the two plates 767 g). Over
+both splitters the car is 730 mm long, as long as the Limitless.
 
 **What you should know**
-- **The chassis plate is heavy.** At full width it weighs 635 g, 252 g more than the narrow one before. A 3 mm
-  plate would weigh 476 g.
+- **The chassis plate is heavy.** At full width, with its ends grown to meet the splitters, it weighs 658 g. A
+  3 mm plate would weigh about 494 g.
 - **Driveshaft lengths** (between the joint centres): the centre dogbones need 104.1 mm; the ARRMA 116 mm dogbone
   has about 107 mm if 116 is its overall length - it sits 1.5 mm deeper in each cup. The rear dogbones need
   85.9 mm; the ARRMA 91 mm dogbone has about 82.5 mm - it sits 1.7 mm further out of each cup. Both are inside
   the plunge of a dogbone, but the diff (input cup, outdrives) is still a placeholder: check on the roller.
-- **Both plates fit a 500 mm carbon sheet,** the chassis plate with 14 mm to spare in length.
+- **The chassis plate no longer fits a 500 mm carbon sheet:** it is 528 mm long since its ends meet the
+  splitters (486 mm before). The top brace (466 mm) still does.
 - **Nothing stands on the wide chassis plate yet** except motor and servo: battery, speed controller and receiver
   are not placed.
 - **The top brace is thin for its length.** With the chassis plate it forms a box; alone it is a 3 mm strip.
 - Not designed yet: battery and electronics, body mounts, bumper, wing.
 
-Checks run by `scripts/build_car.py`: both plates are valid solids; no overlap between any two of the 108 parts
+Checks run by `scripts/build_car.py`: both plates are valid solids; no overlap between any two of the 114 parts
 of the car, straight ahead and with the bell cranks at both ends of their travel. At full lock the front tyres
 stay 22 mm away from the chassis plate. It also prints the driveshaft lengths the car needs.
+
+## Splitters: front and rear – first sketch
+
+| front | rear |
+|---|---|
+| ![](renders/front_bulkhead/17_splitter.png) | ![](renders/rear_section/11_splitter.png) |
+
+Conrad: a splitter like the one of the ARRMA Limitless, by the principles of this car; the splitter a carbon plate,
+the mount an aluminium plate (a flat plate keeps it cheap). The same two parts at the front and at the rear.
+
+**How it works**
+- **Splitter** (4 mm carbon, 310 × 101 mm): a rectangle as wide as the car, lying in the plane of the chassis
+  plate - the floor goes on under it. Its outer front corners are cut off
+  at an angle (60 × 50 mm), as on the Limitless splitter (ARA320718).
+- **Length (Conrad): the car is as long as the Limitless,** 730 mm over both splitters (Limitless V2 roller:
+  730 mm on the same 406 mm wheelbase). So each splitter reaches 162 mm beyond its axle, 112 mm beyond the tyres.
+- **Where it begins:** 61 mm ahead of the axle, 5 mm in front of the tyre at full lock (31°) and full droop -
+  the same rule as for the wheel arches of the chassis plate. The chassis plate now ends there as well (40 mm
+  beyond the axle before); the splitter butts against it.
+- **Mount** (4 mm aluminium 7075, 180 × 56 mm): a flat T lying on top of both plates, across the joint. The stem
+  lies on the end of the chassis plate, as wide as the diff housing and 1 mm in front of it; the bar lies across
+  the splitter (180 × 26 mm). A stabilising triangle of 15 mm in each inside corner. Chassis plate and splitter
+  are both 4 mm thick, so the flat mount lies on both.
+- **Four M3 × 8 countersunk screws from below** at each end, as everywhere on this car: two through the chassis
+  plate, two through the splitter, each into a thread in the mount (4 mm of thread). The underside stays flat.
+- As on the Limitless, where the splitter is screwed from below to a splitter mount at the front of the chassis
+  (ARA320515), but here the mount is one flat plate and the splitter one flat rectangle.
+- **The rear has the same two parts,** turned with the rear section. There it is a flat floor behind the wheels,
+  not a diffuser with tunnels like the moulded one of the Limitless (ARA320518).
+
+**Parts** (in `cad/front_bulkhead/` and, the same parts, in `cad/rear_section/`)
+
+| file | part | material | size | mass |
+|---|---|---|---|---|
+| step/splitter.step, dxf/splitter.dxf | splitter | 4 mm carbon | 310 × 101 | 175 g |
+| step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount | 4 mm aluminium 7075 | 180 × 56 | 70 g |
+
+In `dxf/splitter.dxf` the two bores are 3.3 mm (countersunk on the underside: in the STEP file); in
+`dxf/splitter_mount.dxf` the four bores are 2.5 mm, the tap drill for M3. Bought per end: 4 × M3 × 8 countersunk.
+
+**Checks:** the front build checks that the splitter stays at least 5 mm from the tyre with the wheel steered by
+±31° over the whole travel: 6.3 mm at the tightest. At the rear the tyre stays 16.4 mm away (full droop). No
+overlap with any other part, in any of the poses the builds check.
+
+**What you should know**
+- **245 g per end** (splitter 175 g, mount 70 g), 490 g for the car - the 730 mm length costs 154 g against a
+  splitter reaching 115 mm. A 3 mm splitter would save 44 g each, but then the flat mount would no longer lie on
+  both plates. A 3 mm mount would save 18 g but leave only 3 mm of thread.
+- **Ground clearance:** the splitters lie in the plane of the chassis plate, which stands 10 mm above the ground
+  at the front axle and 15 mm at the rear one. Nose down by 0.7°, the front splitter's leading edge is 8 mm
+  above the ground, the rear one's 17 mm. The front edge touches the ground before the plate at the axle does.
+- **The splitter hangs free** in front of the mount: 75 mm ahead of the bar, and outside the bar (±90 mm) 65 mm
+  to each side, as on the Limitless. The mount was not made deeper; a deeper bar would carry the long splitter
+  further forward, at 7 g per 5 mm.
+- **The Limitless reaches its 730 mm with body and wing;** here the two splitters alone make the length. Its
+  splitter may not reach as far forward. The length is one parameter (`LIMITLESS_L` → `SPLIT_FRONT`).
+- Not done: a diffuser shape at the rear (ramp, fins), dive planes at the front.
 
 ## Front section: bulkhead, wishbones, steering knuckle, steering – eleventh sketch
 
@@ -316,6 +379,8 @@ adjusted to this build.
 | step/post_bridge.step, dxf/post_bridge.dxf | post bridge | 3 mm carbon | 88 × 12 | 5 g |
 | step/pin_plate.step, dxf/pin_plate.dxf (×4) | pin plate: holds both hinge pins of one ear | 2 mm carbon | 15 × 56 | 2.5 g |
 | step/servo_mount.step (×2) | servo mount | MJF PA12 | 7 × 16 × 23 | 2 g |
+| step/splitter.step, dxf/splitter.dxf | splitter (see Splitters) | 4 mm carbon | 310 × 101 | 175 g |
+| step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount (see Splitters) | 4 mm aluminium 7075 | 180 × 56 | 70 g |
 
 Every part is also in `stl/` under the same name.
 
@@ -343,7 +408,7 @@ Top brace and chassis plate: see the whole car.
 | servo above the plate | at least 2 mm; 2.4 mm here | Conrad; follows from the level servo link and the hole of the horn |
 | toe / camber | 0° / 0° | Conrad |
 
-Derived from that (10 mm ride height assumed):
+Derived from that (Conrad: 10 mm ground clearance at the front):
 
 | | value |
 |---|---|
@@ -369,6 +434,7 @@ Derived from that (10 mm ride height assumed):
 | hinge pin Ø4 × 60, plain | 2 | lower pins (4 mm silver steel or hardened pin stock, cut to length) |
 | hinge pin Ø4 × 60 with an M3 × 22 end | 2 | upper pins: turned part; the ball of the shock sits on the M3 end |
 | M3 × 8 countersunk | 4 | pin plates → ears |
+| M3 × 8 countersunk | 4 | chassis plate (2) and splitter (2) → threads in the splitter mount |
 | sleeve Ø6 × 9.5 for M3 (steel spacer) + washer + M3 locknut | 2 each | upper shock mounts |
 | M3 × 14 button head + washer + sleeve Ø6 × 2 | 2 each | lower shock mounts, into the insert of the lug |
 | pivot ball Ø14 (ARRMA AR330197) | 4 | screwed into the wishbone tips |
@@ -477,7 +543,8 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
 Checks run by the build: every part is one valid solid; the sharp edges left on each part are counted; no overlap
 between any two parts at ride height, at full compression and at full droop – each straight ahead and at ±30°
 steering, with shock and driveshaft following the wheel. It also reports how far the wheel could turn at ride
-height before something touches. Then the steering linkage: the wheel angles, the Ackermann value and the servo
+height before something touches, and that the splitter stays at least 5 mm from the tyre (±31°, whole travel).
+Then the steering linkage: the wheel angles, the Ackermann value and the servo
 angles for three bell crank angles, the toe change over the suspension travel, and no overlap with the bell
 cranks at 0° and ±24° in all three suspension positions. Then the shock lengths over the travel and the height
 of the servo.
@@ -635,6 +702,8 @@ rear axle.
 | step/hub_carrier_L.step, _R.step | hub carrier, left and mirrored right | MJF PA12 or metal print | 41 × 60 × 57 | 35 g |
 | step/pin_plate.step, dxf/pin_plate.dxf (×4) | pin plate of the housing – same part as at the front | 2 mm carbon | 15 × 56 | 2.5 g |
 | step/carrier_pin_plate.step, dxf/carrier_pin_plate.dxf (×4) | pin plate of the hub carrier | 2 mm carbon | 19 × 57 | 3 g |
+| step/splitter.step, dxf/splitter.dxf | splitter – same part as at the front | 4 mm carbon | 310 × 101 | 175 g |
+| step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount – same part as at the front | 4 mm aluminium 7075 | 180 × 56 | 70 g |
 
 Top brace and chassis plate: see the whole car. `step/rear_section_assembly.step` holds the assembly as it sits
 in the car (pinion forward).
@@ -644,15 +713,16 @@ in the car (pinion forward).
 | | value | source |
 |---|---|---|
 | toe-in / camber | 2.5° / 0° | Conrad |
+| ride height | 15 mm under the chassis plate (front: 10 mm); rear axle 35 mm above the plate underside | Conrad |
 | outer hinge pins | 96.7 mm from the centre, at the heights of the inner pins (17.8 and 62.2 mm) | the carrier plate ends 1.5 mm before the toed-in tyre |
 | rear wishbones | 58.4 mm from hinge pin to hinge pin | from the two pin positions |
-| hub carrier plate | 6 mm thick, 60 mm wide, 57 mm tall; barrel 27 mm square, to 131 mm from the centre | as wide as the housing: the same pin fits |
+| hub carrier plate | 6 mm thick, 60 mm wide, 57 mm tall; barrel 27 mm square, to 131 mm from the centre, its axis 35 mm above the plate underside (5 mm below the middle between the pins) | as wide as the housing: the same pin fits |
 | wheel bearings | 6702 at 116.4–120.4 mm, 688 at 126.5–131.5 mm from the centre | the ARRMA rear axle (photo, ±1 mm) |
 | dogbone | 85.9 mm between the joints at ride height | from the outdrive cup of the diff to the cup of the ARRMA axle |
-| wheel travel | +10 mm compression, −10.7 mm droop | chassis plate on the ground / droop limited inside the shock |
-| shock length | 87 mm extended, 63.2 mm at ride height, 57.6 mm at full compression | the shock is 29.4 mm shorter than extended when the plate touches the ground |
+| wheel travel | +15 mm compression, −10.7 mm droop | chassis plate on the ground / droop limited inside the shock |
+| shock length | 87 mm extended, 63.2 mm at ride height, 54.5 mm at full compression | the shock is 32.5 mm shorter than extended when the plate touches the ground |
 | reserve | no contact up to +20 mm of wheel travel (shocks left out: they would have bottomed out) | more than the ground allows |
-| dogbone | changes its length by −0.04 / −0.6 mm over the travel | taken up by the cups |
+| dogbone | changes its length by −1.2 / +0.1 mm over the travel | taken up by the cups |
 
 **What you should know about this sketch**
 - **What the toe-in changes:** the front of each rear tyre comes 2.2 mm closer to the hub carrier, so the
@@ -666,9 +736,13 @@ in the car (pinion forward).
 - **The rear axle has the same hex seat as the front one:** both rims sit on the same plane. With the ARRMA axle
   and hex that needs 85.9 mm between the joints of the rear dogbone; the ARRMA 91 mm dogbone has about 82.5 mm if
   91 is its overall length - its balls then sit 1.7 mm further out of the cups. Check on the roller.
-- **The rear shock is shorter at ride height than before** (63.2 mm): at full compression it has to go down to
-  57.6 mm, 29.4 mm shorter than extended, because the rear wishbone is shorter than the front one. Measure the
-  stroke of the donor shock.
+- **The rear shock has the most to do:** with 15 mm of ground clearance the rear wheel can go 15 mm up before
+  the plate touches the ground, and on the shorter rear wishbone that takes the shock from 63.2 down to 54.5 mm,
+  32.5 mm shorter than extended (front: 27.7 mm). If the donor shock has less stroke, it stops the wheel before
+  the plate touches the ground - the shock is then the bump stop. Measure the stroke on the roller.
+- **The rear axle is 5 mm lower against the plate than the front one** (ground clearance 15 mm instead of 10).
+  Only the hub carrier changes for it: its bearing barrel sits 5 mm below the middle between its hinge pins.
+  The dogbone runs 3 mm down from the diff to the wheel at ride height (it ran 2 mm up).
 - **Small play:** the wishbones have 0.2 mm of play between the ears, at both ends.
 - **Sharp edges left on the new parts:** the shoulders of the bearing seats, four 0.9 mm edges where the
   triangles around the bearing block meet, and the mouths of the pin holes at the cut corners of the barrels.

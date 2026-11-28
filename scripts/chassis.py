@@ -8,7 +8,8 @@ top brace (3 mm): one strip from the front diff housing to the rear one, as wide
     spur gear. Between the modules it is closed.
 chassis plate (4 mm): as wide as the car over the tyres between the wheels; narrow at the axles, where wheels
     and lower wishbones move through its plane. A stabilising triangle in the inside corner of each wheel arch.
-    M3 countersunk screws from below into every module, the steering posts and the servo mounts.
+    M3 countersunk screws from below into every module, the steering posts and the servo mounts. Each end meets
+    a splitter (splitter.py), held by the aluminium mount on top of both.
 """
 from shapely.geometry import Polygon, box as sbox
 from shapely.affinity import translate, rotate
@@ -54,7 +55,7 @@ def top_brace():
 def plate_2d():
     """narrow at the axles, full width between the wheels; a triangle in the inside corner of each wheel arch"""
     a, b, t = P.PLATE_X, P.PLATE_MID_X, P.PLATE_TRI
-    ef, er = YF + P.PLATE_END, YR - P.PLATE_END                                # the ends: 40 mm beyond each axle
+    ef, er = YF + P.PLATE_END, YR - P.PLATE_END                                # the ends: where the splitters begin
     yf, yr = YF - P.PLATE_ARCH_F, YR + P.PLATE_ARCH_R
     q = [(a, ef), (a, yf + t), (a + t, yf), (b, yf), (b, yr), (a + t, yr), (a, yr - t), (a, er)]
     return bevel2d(Polygon(q + [(-x, y) for x, y in reversed(q)]), 5.0)
@@ -65,15 +66,14 @@ def plate_holes():
     x, y = P.BASE_SCREWS[0]
     h = [(sx * x, yc + sy * y) for yc in (YF, YR) for sx in (1, -1) for sy in (1, -1)]      # diff housings
     h += list(P.MID_BASE_SCREWS)                                                             # spool housing
+    x, y = P.MOUNT_SCREWS[0]
+    h += [(sx * x, yc) for yc in (YF + y, YR - y) for sx in (1, -1)]                         # splitter mounts
     return h + [(x, YF + y) for x, y in S.chassis_holes()]                                   # steering posts, servo mounts
 
 
 def chassis_plate():
     s = extrude2d(plate_2d(), 0, P.T_PLATE, 0.4)
-    d = P.SCREW_D * 1.9                                                        # 90 deg countersink, underside
-    holes = [chole("z", p, P.SCREW_D / 2, 0, P.T_PLATE, ca=0).union(
-        wp(cq.Solid.makeCone(d / 2, P.SCREW_D / 2, (d - P.SCREW_D) / 2, Vector(p[0], p[1], 0), AX["z"]))) for p in plate_holes()]
-    return s.cut(union(*holes))
+    return s.cut(union(*[sunk_hole(p, P.T_PLATE, P.SCREW_D) for p in plate_holes()]))
 
 
 def section(shape, module):

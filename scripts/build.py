@@ -6,7 +6,7 @@ usage: python3 scripts/build.py [outdir]
 """
 import sys, json, math
 import params as P
-import assembly as A, steering as S, chassis as C, bulkhead as B
+import assembly as A, steering as S, chassis as C, bulkhead as B, splitter as SP
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
 A.prepare(OUT, ("step", "stl_parts", "dxf", "stl", "stl_steer"))
@@ -15,6 +15,8 @@ INST = A.front_instances(PARTS)
 ok, rows = A.export_parts(PARTS, OUT)
 C.write_dxf(f"{OUT}/dxf/post_bridge.dxf", S.post_bridge_2d(), S.post_bridge_holes())      # the flat carbon parts
 C.write_dxf(f"{OUT}/dxf/pin_plate.dxf", B.pin_plate_2d(), B.pin_plate_holes())
+C.write_dxf(f"{OUT}/dxf/splitter.dxf", SP.splitter_2d(), [(x, y, P.SCREW_D) for x, y in SP.splitter_holes()])
+C.write_dxf(f"{OUT}/dxf/splitter_mount.dxf", SP.mount_2d(), [(x, y, P.TAP_D) for x, y in SP.mount_holes()])   # aluminium
 A.export_assembly(INST, f"{OUT}/step/front_bulkhead_assembly.step", "front_section")
 A.export_stl(None, INST, f"{OUT}/stl")
 SUMMARY = dict(parts=rows, upper_pin_z=P.Z_UP, top_z=P.Z_TOP, arm_hinge_to_tip=P.ARM_L, kingpin_x=P.KP_X)
@@ -40,6 +42,12 @@ for bump, label in ((P.TRAVEL_BUMP, "full compression"), (-P.TRAVEL_DROOP, "full
         bad = A.overlaps(A.front_posed(INST, ang, bump))
         print(f"{label} ({bump:+.1f} mm), steering {ang:+.0f} deg: {len(bad)} overlapping pairs {bad or ''}")
         ok &= not bad
+# the splitter in front of the tyre (as the wheel arches of the chassis plate: 5 mm at full lock and full droop)
+split_gap = min(round({n: s for n, _g, s, _d in A.front_posed(INST, a, b)}["tyre_R"].distance(PARTS["splitter"][0]), 1)
+                for b in (0.0, P.TRAVEL_BUMP, -P.TRAVEL_DROOP) for a in (0.0, P.STEER_LOCK + 1, -P.STEER_LOCK - 1))
+print(f"splitter: at least {split_gap} mm from the tyre (steering +-{P.STEER_LOCK + 1:.0f} deg, over the whole travel)")
+ok &= split_gap >= 5.0
+SUMMARY.update(splitter_to_tyre_mm=split_gap)
 free = {}
 for sgn in (1, -1):                                         # how far could it turn before something touches?
     a = P.STEER_LOCK

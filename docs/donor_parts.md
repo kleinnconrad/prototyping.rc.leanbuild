@@ -39,6 +39,7 @@ Donor: **ARRMA Limitless V2 roller** (wheelbase 406 mm). Additional ARRMA parts 
 | arms (reference only, not used) | front lower / front upper "M" arms | AR330503 / AR330215 |
 | | pivot ball 6 × 14 × 35 | AR330197 |
 | | 6S hinge pins lower 4 × 63.5 / upper 4 × 44.5 (fit not confirmed) | ARA330731 / ARA330732 |
+| splitters (reference only, not used) | front splitter (flat plate, 5 screws from below) / front bumper lower + splitter mount / rear diffuser set (moulded, with inserts). This car has its own: carbon splitter on an aluminium plate mount, the same front and rear | ARA320718 / ARA320515 / ARA320518 |
 
 Sources (Nov 2026): exploded view of the Limitless roller, ARA7116V2_Exploded_View_MULTI.pdf (horizonhobby.com),
 for which part sits where; the current part numbers, names and published sizes from the Horizon Hobby product

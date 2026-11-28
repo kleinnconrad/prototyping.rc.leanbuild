@@ -233,12 +233,49 @@
     "straight_short": 0,
     "round": 0
    }
+  },
+  {
+   "part": "splitter",
+   "qty": 1,
+   "process": "4 mm carbon plate (the sheet of the chassis plate), 2D cut",
+   "volume_cm3": 113.0,
+   "mass_g": 175,
+   "size_mm": [
+    310,
+    101,
+    4
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 0
+   }
+  },
+  {
+   "part": "splitter_mount",
+   "qty": 1,
+   "process": "4 mm aluminium plate (7075), 2D cut, 4 threads M3",
+   "volume_cm3": 25.1,
+   "mass_g": 70,
+   "size_mm": [
+    180,
+    56,
+    4
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 0
+   }
   }
  ],
  "upper_pin_z": 62.216294004648574,
  "top_z": 71.0,
  "arm_hinge_to_tip": 70.44747099576584,
  "kingpin_x": 120.19747099576584,
+ "splitter_to_tyre_mm": 6.3,
  "shock_mm": {
   "full_compression": 59.3,
   "ride": 63.2,
