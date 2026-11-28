@@ -54,6 +54,7 @@ the roller). u = distance from the outer end of the axle stub:
 | CVD 94 mm | 94 mm between the joint centres (the 124 mm set = 4 + 94 + 26), shaft Ø5, inner ball with cross pin Ø9 |
 | dogbones | rear 91 mm: shaft Ø5.8, balls Ø8.5; centre 116 mm: shaft Ø5.6, balls Ø9. Taken as overall lengths |
 | hexes | flats 6.5 mm long, outer thread Ø12; the rear hex has a 1.9 mm collar on the inboard side |
+| cup joints | cross pins of the balls 2.5 × 12; slots in the cups 3 mm wide, open at the cup end; CVD barrel Ø6 × 8.5 in the slotted head Ø10.6 of the CVD shaft, pin 2.5 × 14.8 (published) through cup and barrel, under the inner wheel bearing. Diff outdrives ARAC4011: square head with turned corners, drawn at the size of the placeholder diff (12.5 mm across the flats) |
 | spool ARA311070 | rear cup Ø13 × 21, shaft Ø7 × 28, collar Ø9.7 × 4, 8 mm journal, bearing to bearing 31.6 mm inside (spacer 9 + gear hub 20.6 + spacer 2), front outdrive: collar Ø10.3 × 4.4, head Ø14.3 × 9, cup Ø13 × 19; 127 mm overall |
 
 Shops: tamico, berlinski, rcfox, monster hopups only.

@@ -10,7 +10,7 @@ import sys, json, math
 import cadquery as cq
 from cqkit import solid, T, cyl, sphere, union
 import params as P
-import assembly as A, chassis as C, steering as S
+import assembly as A, chassis as C, steering as S, context as CX
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out_car"
 A.prepare(OUT, ("step", "stl_parts", "stl", "dxf", "stl_steer"))
@@ -29,7 +29,7 @@ yr, yf = P.SPOOL_JOINT                                           # joint centres
 df, dr = P.FRONT_Y + P.DIFF_IN_Y, P.REAR_Y - P.DIFF_IN_Y         # ... in the input cups of the diffs
 c, (_l, bd, bb) = (0, P.Z_AX), P.BONE_C
 dogbones = union(cyl("y", c, bd / 2, yf, df), cyl("y", c, bd / 2, dr, yr),
-                 *[sphere((0, y, P.Z_AX), bb / 2) for y in (yf, df, yr, dr)])
+                 *[CX.ball((0, y, P.Z_AX), (0, 1, 0), bb) for y in (yf, df, yr, dr)])     # balls with cross pins
 
 
 def car(front_shapes=None):

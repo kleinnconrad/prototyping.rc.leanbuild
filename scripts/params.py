@@ -80,6 +80,21 @@ BONE_R = (91.0, 5.8, 8.5)              # rear dogbone ARAC4031 (AR310456): lengt
 BONE_C = (116.0, 5.6, 9.0)             # centre dogbones ARAC4032 (AR310472), two
                                        # The dogbone lengths are taken as overall lengths (ball end to ball end): the
                                        # joint centres are one ball diameter less apart. To be checked on the roller.
+# Cup joints (ARRMA, photos): every ball (CVD inner end, dogbones) carries a cross pin square to its shaft; the
+# cups have a bore with a round bottom for the ball and two opposite slots, open at the end, for the pin. The
+# pin and the slots are drawn upright (the pose of the model: the slots turn with the cup in the car).
+BONE_PIN = (2.5, 12.0)                 # cross pin of the balls: diameter, length (photo; it stays inside the cup)
+CUP_SLOT = 3.0                         # width of the slots in the cups
+CUP_PLAY = 0.4                         # bore of a cup = ball + this
+CUP_PLUNGE = 2.0                       # the slots run this much deeper than the pin: the ball can slide in its cup
+OUTDRIVE_TURN = CUP_D + 1.5            # diff outdrives ARAC4011: square head (CUP_D across the flats, placeholder size
+                                       # of the diff) with turned corners; it turns inside the lip opening DIFF_LIP_D
+# Outer CVD joint (ARAC3990): the pin crosses the cup of the axle and a barrel; the barrel turns in the bore of the
+# slotted head of the CVD shaft. The barrel lies along the kingpin: the axle steers about it.
+CVD_PIN = (2.5, 14.8)                  # pin 2.5 x 14.8 (published); under the inner wheel bearing, which keeps it in
+CVD_BARREL = (6.0, 8.5)                # barrel: diameter, length (photo)
+CVD_HEAD_D = 10.6                      # head of the CVD shaft: a ball, flat at the ends of the barrel (photo)
+CVD_CUP_BORE = 11.0                    # bore of the cup of the CVD axle, round bottom around the joint (u = 20.5)
 
 # ---------------------------------------------------------------- diff housing (rectangular frame, open top + bottom)
 CAV_X = DIFF_OVER_BRG / 2 - DIFF_BRG[2]          # half width of the cavity = inner faces of the bearings
@@ -284,9 +299,10 @@ BELL_BALL_H = 6.5                      # ... on the bell cranks: 2 mm more (a sp
                                        # rod end clears the edge of the rectangular bell crank at full droop
 TIE_ROD_D = 3.0                        # turnbuckle M3
 TIE_END_R = 4.75                       # rod end: radius of its head around the ball
-ROD_END = (6.0, 6.0, 20.0, 13.0)       # rod end: thickness of the head, diameter of its shank, ball centre -> open end,
-                                       # depth of its thread. Conrad: long rod ends, for more room to adjust (with at
-                                       # least 5 mm of thread engaged a link can be set +-8 mm; it was +-3 mm)
+ROD_END = (6.0, 6.0, 19.0, 12.0)       # rod end: thickness of the head, diameter of its shank, ball centre -> open end,
+                                       # depth of its thread. Conrad: the links keep their length, the rod ends take a
+                                       # bigger share of it (19 instead of 14 mm), for more room to adjust: with at
+                                       # least 5 mm of thread engaged a steering link can be set +-7 mm (it was +-3 mm)
 # heights, from the centre driveshaft upward
 CENTRE_SHAFT_R = 3.75                  # centre driveshaft (envelope, as drawn in centre.dogbones)
 BELL_ARM = 19.5                        # both arms: post -> ball of the tie rod (forward), post -> bridge (rearward).
@@ -337,8 +353,8 @@ POST_PROUD = 0.2                       # the pin of a post ends this far above t
                                        # of the posts rests on the pins, the bearings keep this much axial play
 POST_BRIDGE = (6.0, 3.0, 6.0)          # post bridge (Conrad): a carbon strip across the tops of the two posts. Half
                                        # width, thickness, how far it reaches beyond the posts
-SERVO_LINK = 58.0                      # servo link, ball centre to ball centre: 18 mm of turnbuckle between the long rod
-                                       # ends (hex and thread for adjusting)
+SERVO_LINK = 48.0                      # servo link, ball centre to ball centre (Conrad: not longer): 10 mm of turnbuckle
+                                       # stay between the rod ends, its hex and 2 mm of thread on each side
 STEER_BELL = 22.5                      # the bell cranks turn this far, both ways (deg): 30.3 deg at the inner wheel
                                        # (the short steering arm turns the wheel more). The servo needs a different
                                        # angle for each side (inclined servo link): end points in the transmitter

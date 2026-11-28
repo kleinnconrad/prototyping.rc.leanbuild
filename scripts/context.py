@@ -11,6 +11,37 @@ def ring(axis, c, od, idd, a, b):
     return cyl(axis, c, od / 2, a, b).cut(cyl(axis, c, idd / 2, a - 1, b + 1))
 
 
+def _v(p):
+    return p if isinstance(p, Vector) else Vector(*p)
+
+
+def pin_dir(d):
+    """direction of the cross pin of a ball on a shaft along d: square to the shaft, upright (in the vertical
+    plane through the shaft), so that it lies in the slots of the cups"""
+    d = _v(d).normalized()
+    return (Vector(0, 0, 1) - d * d.z).normalized()
+
+
+def ball(p, d, b):
+    """ball (diameter b) at p on a shaft along d, with its cross pin (BONE_PIN)"""
+    p, w = _v(p), pin_dir(d) * (P.BONE_PIN[1] / 2)
+    return sphere(p.toTuple(), b / 2).union(cyl2((p - w).toTuple(), (p + w).toTuple(), P.BONE_PIN[0] / 2))
+
+
+def cup_cut(axis, c, joint, end, b):
+    """inside of a joint cup along a main axis: the bore for a ball (diameter b) from the open end (at end) to a
+    round bottom around the joint, and the two slots for the cross pin (upright, through both walls), CUP_PLUNGE
+    deeper than the pin"""
+    r, s = b / 2 + P.CUP_PLAY / 2, 1 if end > joint else -1
+    jp = {"x": (joint, c[0], c[1]), "y": (c[0], joint, c[1])}[axis]
+    bore = cyl(axis, c, r, min(joint, end + s), max(joint, end + s)).union(sphere(jp, r))
+    deep = joint - s * (P.BONE_PIN[0] / 2 + P.CUP_PLUNGE)
+    a, e, h = min(deep, end + s), max(deep, end + s), P.CUP_SLOT / 2
+    slot = (box(a, e, c[0] - h, c[0] + h, c[1] - 10, c[1] + 10) if axis == "x" else
+            box(c[0] - h, c[0] + h, a, e, c[1] - 10, c[1] + 10))
+    return bore.union(slot)
+
+
 def diff_unit():
     """diff case, 42T ring gear, outdrives with joint cups, pinion with input cup (T410R dimensions)"""
     cx = P.CAV_X
@@ -18,12 +49,15 @@ def diff_unit():
     gear = bevel_gear("x", C, P.DIFF_RING_T, P.RING_OD / 2, P.RING_OD / 2 - 2.5, rx1, rx0)          # ring gear
     py0, py1 = P.PINION_Y
     pin = bevel_gear("y", C, P.DIFF_PINION_T, P.PINION_OD / 2, P.PINION_OD / 2 - 2.0, py0, py1)    # input gear
-    cup_x = P.CVD_IN_X + P.CUP_L / 2
+    x0, x1, h = P.DIFF_LIP_X - 0.2, P.CVD_IN_X + P.CUP_L / 2, P.CUP_D / 2
+    head = box(x0, x1, -h, h, P.Z_AX - h, P.Z_AX + h).intersect(cyl("x", C, P.OUTDRIVE_TURN / 2, x0, x1))
+    outdrive = cyl("x", C, P.DIFF_BRG[0] / 2, cx, x0).union(head).cut(cup_cut("x", C, P.CVD_IN_X, x1, P.CVD_BALL_D))
+    y0, y1 = P.PIN_END_Y - P.CUP_L - 0.5, P.PIN_END_Y - 0.5                     # input cup, open end at y0
+    inp = cyl("y", C, P.CUP_D / 2, y0, y1).cut(cup_cut("y", C, P.DIFF_IN_Y, y0, P.BONE_C[2]))
     return union(
         cyl("x", C, P.DIFF_CASE_R, -cx, cx), gear,
-        mirror_x(cyl("x", C, P.DIFF_BRG[0] / 2, cx, cup_x)),                   # outdrive + joint cup (10 mm)
-        pin, cyl("y", C, P.PIN_BRG[0] / 2, P.PIN_END_Y, py0),
-        cyl("y", C, P.CUP_D / 2, P.PIN_END_Y - P.CUP_L - 0.5, P.PIN_END_Y - 0.5),   # input cup
+        mirror_x(outdrive),                                                     # outdrives ARAC4011, slotted
+        pin, cyl("y", C, P.PIN_BRG[0] / 2, P.PIN_END_Y, py0), inp,
     )
 
 
@@ -45,8 +79,18 @@ def driveshafts(outer=None):
     shaft, the head in the cup of the axle at the outer joint, on the kingpin axis.
     outer = position of the outer joint when the wheel is not at ride height (the inner ball slides in its cup)"""
     p0, p1 = cvd_points()
-    p1 = tuple(outer) if outer is not None else p1
-    return union(cyl2(p0, p1, P.CVD_SHAFT_D / 2), sphere(p0, P.CVD_BALL_D / 2), sphere(p1, P.AXLE_F["cup_d"] / 2 - 2.0))
+    p0, p1 = Vector(*p0), _v(outer) if outer is not None else Vector(*p1)
+    d = (p1 - p0).normalized()
+    _kp, kd = kingpin()
+    r, bl = P.CVD_HEAD_D / 2, P.CVD_BARREL[1] / 2
+    xd = (d - kd * d.dot(kd)).normalized()                                      # head frame: z = barrel, x = shaft
+
+    def w(x=0.0):
+        return cq.Workplane(cq.Plane(origin=(p1 + xd * x).toTuple(), xDir=xd.toTuple(), normal=kd.toTuple()))
+    head = (w().sphere(r).intersect(w().box(2 * r + 1, 2 * r + 1, 2 * bl))     # ball, flat at the barrel ends
+            .cut(w().cylinder(2 * bl + 2, P.CVD_BARREL[0] / 2 + 0.1))           # bore for the barrel
+            .cut(w((r + 1 - 3.2) / 2).box(r + 4.2, 2 * r + 2, P.CUP_SLOT)))     # slot for the pin (steering)
+    return union(cyl2(p0.toTuple(), (p1 - d * 3.6).toTuple(), P.CVD_SHAFT_D / 2), ball(p0, d, P.CVD_BALL_D), head)
 
 
 def rear_points():
@@ -59,7 +103,8 @@ def rear_dogbone(outer=None):
     p0, p1 = rear_points()
     p1 = tuple(outer) if outer is not None else p1
     _l, d, b = P.BONE_R
-    return union(cyl2(p0, p1, d / 2), sphere(p0, b / 2), sphere(p1, b / 2))
+    v = Vector(*p1) - Vector(*p0)
+    return union(cyl2(p0, p1, d / 2), ball(p0, v, b), ball(p1, v, b))
 
 
 def axle(rear=False):
@@ -77,11 +122,23 @@ def axle(rear=False):
         (x(hin), 0, P.AXLE_Z))
     nut = wp(cq.Workplane("YZ").polygon(6, P.HEX_AF / math.cos(math.pi / 6)).extrude(6.0).val()).translate(
         (x(hout) + 0.2, 0, P.AXLE_Z))                                           # wheel nut on the thread, on the rim
-    parts = [cyl("x", c, 4.0, x(a["stub"]), x(0)), flare,
-             cyl("x", c, seat_d / 2, x(a["seat"][1]), x(a["seat"][0])),        # bearing seat
-             cyl("x", c, a["flange"][1] / 2, x(a["flange"][0]), x(a["seat"][1])),
-             cyl("x", c, a["cup_d"] / 2, x(a["L"]), x(a["flange"][0])),        # cup
-             hexf, cyl("x", c, P.HEX_THREAD_D / 2, x(hout), x(hin - ln + col)), nut]
+    body = union(cyl("x", c, 4.0, x(a["stub"]), x(0)), flare,
+                 cyl("x", c, seat_d / 2, x(a["seat"][1]), x(a["seat"][0])),    # bearing seat
+                 cyl("x", c, a["flange"][1] / 2, x(a["flange"][0]), x(a["seat"][1])),
+                 cyl("x", c, a["cup_d"] / 2, x(a["L"]), x(a["flange"][0])))    # cup
+    j = Vector(x(a["joint"]), 0, P.AXLE_Z)
+    if rear:                                                                    # slotted cup for the dogbone ball
+        body = body.cut(cup_cut("x", c, j.x, x(a["L"]), P.BONE_R[2]))
+        cvd = []
+    else:                                                                       # outer CVD joint (ARAC3990)
+        _kp, kd = kingpin()
+        pd = Vector(1, 0, 0).cross(kd).normalized() * (P.CVD_PIN[1] / 2)       # the pin: square to axle and barrel
+        r, bd, bl = P.CVD_CUP_BORE / 2, P.CVD_BARREL[0] / 2, P.CVD_BARREL[1] / 2
+        body = body.cut(cyl("x", c, r, x(a["L"]) - 1, j.x).union(sphere(j.toTuple(), r))).cut(
+            cyl2((j - pd * 1.2).toTuple(), (j + pd * 1.2).toTuple(), P.CVD_PIN[0] / 2 + 0.15))   # holes for the pin
+        cvd = [cyl2((j - pd).toTuple(), (j + pd).toTuple(), P.CVD_PIN[0] / 2),
+               cyl2((j - kd * bl).toTuple(), (j + kd * bl).toTuple(), bd)]
+    parts = [body, hexf, cyl("x", c, P.HEX_THREAD_D / 2, x(hout), x(hin - ln + col)), nut] + cvd
     if col:
         parts.append(cyl("x", c, P.HEX_AF / 2 - 0.5, x(hin + col), x(hin)))     # collar of the rear hex
     return union(*parts)
@@ -179,7 +236,7 @@ def dogbone_end():
     """the end of the centre dogbone (ARAC4032) in the input cup of the diff"""
     y = P.DIFF_IN_Y
     _l, d, b = P.BONE_C
-    return union(cyl("y", C, d / 2, P.FRONT_SPLIT_Y - P.FRONT_Y, y), sphere((0, y, P.Z_AX), b / 2))
+    return union(cyl("y", C, d / 2, P.FRONT_SPLIT_Y - P.FRONT_Y, y), ball((0, y, P.Z_AX), (0, 1, 0), b))
 
 
 def screws():

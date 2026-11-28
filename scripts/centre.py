@@ -16,6 +16,7 @@ import math
 from cqkit import *
 import params as P
 import bulkhead as B
+import context as CX
 
 Z0 = P.T_PLATE
 C0 = P.SPOOL_BRG                        # inner face of the bearing walls (|y|): the bearings of the ARRMA spool
@@ -89,7 +90,9 @@ def spool():
     front outdrive (sections from P.SPOOL)"""
     c = (0, P.Z_AX)
     spur = spur_gear("y", c, P.SPUR_T, P.SPUR_MOD, *P.SPUR_Y, phase=math.pi - math.pi / P.SPUR_T)   # a gap faces the pinion
-    return union(*[cyl("y", c, d / 2, s0, s1) for s0, s1, d in P.SPOOL], spur)
+    (yr, yf), b = P.SPOOL_JOINT, P.BONE_C[2]
+    cups = CX.cup_cut("y", c, yr, P.SPOOL[0][0], b).union(CX.cup_cut("y", c, yf, P.SPOOL[-1][1], b))   # slotted cups
+    return union(*[cyl("y", c, d / 2, s0, s1) for s0, s1, d in P.SPOOL], spur).cut(cups)
 
 
 def spool_bearings():
@@ -104,7 +107,7 @@ def dogbones():
     c, (yr, yf) = (0, P.Z_AX), P.SPOOL_JOINT
     _l, d, b = P.BONE_C
     return union(cyl("y", c, d / 2, yf, yf + 45), cyl("y", c, d / 2, yr - 45, yr),
-                 sphere((0, yf, P.Z_AX), b / 2), sphere((0, yr, P.Z_AX), b / 2))
+                 CX.ball((0, yf, P.Z_AX), (0, 1, 0), b), CX.ball((0, yr, P.Z_AX), (0, 1, 0), b))
 
 
 def motor(teeth=P.PINION_NOM, can_d=P.MOTOR_D, can_l=P.MOTOR_L):

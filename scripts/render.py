@@ -107,6 +107,9 @@ VIEWS = {
                       "diff", "bearings", "screws", "bearing_cap_L", "bearing_cap_R"), (40, -210, 170), (-88, 0, 42), 50),
     "rearexploded":  (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "screws") or n.startswith(("pins", "outer_pins", "shock_ball")),
                       (520, -690, 520), (0, 0, 130), 50),
+    "jointout": (lambda g, n: n in ("driveshaft_R", "axle_R"), (78, -40, 82), (117, 0, 40), 50),   # outer CVD joint
+    "jointin":  (lambda g, n: n in ("diff", "driveshaft_R"), (62, -48, 78), (27, 0, 38), 50),       # CVD in the outdrive
+    "rearjoints": (lambda g, n: n in ("driveshaft_L", "axle_L"), (-70, 50, 85), (-110, 0, 40), 50),  # dogbone in the axle
     "detail":   (lambda g, n: n in ("diff_housing", "chassis_plate", "bearing_cap_R", "bearing_cap_L", "diff", "bearings"),
                  (150, -85, 150), (20, 0, 52), 60),
     "exploded": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "screws", "servo", "servo_screws", "servo_horn", "servo_link", "servo_link_ends", "bridge_joints") or n.startswith(("pivot_ball", "pins", "shock_ball", "tie_rod", "post_hardware")),

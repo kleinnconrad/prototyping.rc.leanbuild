@@ -155,7 +155,7 @@
    "hub_carrier - upper_wishbone": 0.2,
    "hub_carrier - tyre": 1.7,
    "hub_carrier - shock_spring": 13.3,
-   "hub_carrier - driveshaft": 6.2,
+   "hub_carrier - driveshaft": 4.4,
    "outer_pins - shock_rod": 13.1,
    "tyre - lower_wishbone": 13.4,
    "tyre - upper_wishbone": 13.4
@@ -165,7 +165,7 @@
    "hub_carrier - upper_wishbone": 0.2,
    "hub_carrier - tyre": 1.7,
    "hub_carrier - shock_spring": 13.0,
-   "hub_carrier - driveshaft": 6.2,
+   "hub_carrier - driveshaft": 4.4,
    "outer_pins - shock_rod": 13.1,
    "tyre - lower_wishbone": 13.1,
    "tyre - upper_wishbone": 13.7
@@ -175,7 +175,7 @@
    "hub_carrier - upper_wishbone": 0.2,
    "hub_carrier - tyre": 1.7,
    "hub_carrier - shock_spring": 13.8,
-   "hub_carrier - driveshaft": 6.2,
+   "hub_carrier - driveshaft": 4.4,
    "outer_pins - shock_rod": 13.1,
    "tyre - lower_wishbone": 13.7,
    "tyre - upper_wishbone": 13.1

@@ -103,12 +103,15 @@ stay 22 mm away from the chassis plate. It also prints the driveshaft lengths th
 | ![](renders/front_bulkhead/3_exploded.png) | ![](renders/front_bulkhead/8_detail.png) |
 | ![](renders/front_bulkhead/11_steering.png) | ![](renders/front_bulkhead/12_steering_top.png) |
 | ![](renders/front_bulkhead/13_knuckle_bore.png) | ![](renders/front_bulkhead/14_knuckle_bore_full_lock.png) |
+| ![](renders/front_bulkhead/15_cvd_outer_joint.png) | ![](renders/front_bulkhead/16_cvd_inner_joint.png) |
 
 Diff, driveshafts, axles, pivot balls, pins, shocks, wheels, servo, servo horn, links, ball screws, bearings and the
 sleeves and washers of the bridge are context only. The images show the front part of the chassis plate and of the top brace. The fifth row shows the
-steering without the top brace, straight ahead and at full lock; the last row the inboard side of a knuckle with
-the bores for the studs of the pivot balls. Ring gear and
-input gear of the diff are drawn with their teeth (42T and 15T bevel gears); the rod ends are drawn black.
+steering without the top brace, straight ahead and at full lock; the sixth row the inboard side of a knuckle with
+the bores for the studs of the pivot balls; the last row the two joints of a CVD: the head in the cup of the
+CVD axle (the pin ends show on the cup) and the inner ball with its cross pin in the slotted outdrive of the diff. Ring gear and
+input gear of the diff are drawn with their teeth (42T and 15T bevel gears); the rod ends are drawn black. The
+cup joints are drawn as ARRMA builds them (below).
 
 **How it works**
 - **Diff housing** (MJF PA12): a rectangular frame, open at the top and at the bottom. The carbon chassis plate
@@ -179,6 +182,16 @@ input gear of the diff are drawn with their teeth (42T and 15T bevel gears); the
 - **Driveshafts: ARRMA CVD ARAC3983** (94 mm between the joints), with the CVD axle ARAC3980 (8 × 33.5 mm) and
   the 17 mm hex ARA311035 (14.6 mm, with an outer thread for the wheel nut). The inner end is a ball with a cross
   pin in the outdrive cup of the diff.
+- **Cup joints, as ARRMA builds them.** Every ball (inner end of the CVD, both ends of the dogbones) carries a
+  cross pin 2.5 × 12 mm square to its shaft. Every cup (outdrives of the diffs, input cups, the two cups of the
+  spool, the cup of the rear axle) has a bore with a round bottom for the ball and two opposite slots, 3 mm wide
+  and open at the end, in which the pin drives and slides (2 mm of plunge past the joint). The diff outdrives
+  (ARAC4011) have a square head with turned corners; they turn inside the 15 mm opening of the bearing lips.
+  **Outer CVD joint** (ARAC3990): the pin 2.5 × 14.8 crosses the cup of the CVD axle and a barrel Ø6 × 8.5. The
+  barrel turns in the bore of the head of the CVD shaft, a ball flat at the barrel ends and slotted for the pin.
+  The barrel lies along the kingpin, so the axle steers about it, and the pin swings in the slot of the head;
+  the inner wheel bearing sits over the pin and keeps it in. Sizes from the product photos (±1 mm); the diff is
+  still the placeholder, its cups have its size.
 
 **Steering: posts, bell cranks, bridge – with Ackermann geometry**
 
@@ -218,13 +231,14 @@ adjusted to this build.
 - **Steering links and servo link: a turnbuckle with a rod end at each end.** The rod ends snap onto ball screws
   with a 5.8 mm ball. Turning the turnbuckle changes the length without taking anything apart: toe on the
   steering links, the centre position on the servo link.
-- **Long rod ends,** for more room to adjust: 20 mm from the ball to the open end with 13 mm of thread (14 mm
-  and 8 mm before). With at least 5 mm of thread in each rod end a link can be set ±8 mm (±3 mm before).
+- **Long rod ends,** for more room to adjust: the links keep their length, the rod ends take a bigger share of
+  it - 19 mm from the ball to the open end with 12 mm of thread (14 mm and 8 mm before). With at least 5 mm of
+  thread in each rod end a steering link can be set ±7 mm (±3 mm before).
 - **The servo link is level.** The ball on the horn is exactly as high as the ball on the bridge (48.5 mm). The
   hole of the horn therefore sets the height of the servo: 34.4 mm minus the hole distance. The 32 mm hole gives
   2.4 mm above the plate; the 35 mm hole would touch the plate, each hole further in lifts the servo by 3 mm.
-  The link (58 mm between the balls, 10 mm longer for the long rod ends: 18 mm of turnbuckle stay between them)
-  runs straight across the car.
+  The link (48 mm between the balls, as before: 10 mm of turnbuckle stay between the rod ends, its hex and 2 mm
+  of thread on each side) runs straight across the car.
 - **The steering links** (84.8 mm between the balls) run from the bell cranks to the ball screws on top of the
   steering arms of the knuckles, 11 mm above the axle. **The steering arm is short:** its ball sits 21 mm behind
   the axle and 0.5 mm inboard of the kingpin. At full lock the rim swings in behind the knuckle; with a longer
@@ -245,8 +259,8 @@ adjusted to this build.
 | steering knuckles, outer | ball bearing 688 (8 × 16 × 5), e.g. 688-2RS = ARRMA ARA610037 | 2 | bore 8 mm = the stub of the axle; the hex presses on its inner ring |
 | bell cranks | ball bearing 688 (8 × 16 × 5) | 4 | the same bearing: one size for the whole front section |
 | joints of the steering bridge | sintered bronze flanged bush 3 × 6 × 9 × 4 (flange 1.5 mm) | 4 | catalogue part at bearing dealers (e.g. Mädler 62350100, Oilite FFM0306-04); oil-impregnated, runs against PA12 |
-| steering links | turnbuckle M3 × 65, 2 long rod ends for a 5.8 mm ball (20 mm ball to end) | 2 sets | standard RC parts |
-| servo link | turnbuckle M3 × 35, 2 long rod ends for a 5.8 mm ball | 1 set | standard RC parts |
+| steering links | turnbuckle M3 × 65, 2 long rod ends for a 5.8 mm ball (19 mm ball to end) | 2 sets | standard RC parts |
+| servo link | turnbuckle M3 × 25–30, 2 long rod ends for a 5.8 mm ball | 1 set | standard RC parts |
 | links | ball screw M3 with a 5.8 mm ball | 6 | 2 on the steering arms, 2 on the bell cranks, 1 on the bridge, 1 on the servo horn |
 | diff | ball bearing 688 (8 × 16 × 5) | 2 | ARA610037, as in the ARRMA exploded view of the diff. The rest of the diff (pinion bearings 8 × 19 × 6 and 5 × 11 × 4 at ARRMA) is still the T410R placeholder |
 
@@ -367,8 +381,8 @@ Derived from that (10 mm ride height assumed):
 | M3 × 25 with washer and locknut | 2 | joints of the steering bridge |
 | M3 × 10 countersunk | 2 | chassis plate → servo mounts |
 | M3 × 8 with washer | 4 | servo → servo mounts (the ears have open slots 4.6 mm wide) |
-| turnbuckle M3 × 65 with 2 long rod ends (5.8 mm ball, 20 mm ball to end) | 2 | steering links, 84.8 mm between the balls |
-| turnbuckle M3 × 35 with 2 long rod ends (5.8 mm ball) | 1 | servo link, 58 mm between the balls |
+| turnbuckle M3 × 65 with 2 long rod ends (5.8 mm ball, 19 mm ball to end) | 2 | steering links, 84.8 mm between the balls |
+| turnbuckle M3 × 25–30 with 2 long rod ends (5.8 mm ball) | 1 | servo link, 48 mm between the balls |
 | ball screw M3, 5.8 mm ball | 6 | 2 on the steering arms, 2 on the bell cranks (with a 2 mm spacer), 1 on the bridge, 1 on the servo horn (with an M3 locknut behind the horn) |
 
 The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are a simple turned part.
@@ -435,14 +449,14 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
   each post still stands alone.
 - **The pin of a post is 8 mm** (the bore of the bearing) with the M3 screw through it. In PA12 that is the
   weakest spot of the steering; a metal post is the safe choice.
-- **The rod end and turnbuckle dimensions are typical values** (head 9.5 mm, shank 6 mm, 20 mm from the ball to
-  the open end, 13 mm of thread). Match the turnbuckle lengths to the rod ends you buy.
+- **The rod end and turnbuckle dimensions are typical values** (head 9.5 mm, shank 6 mm, 19 mm from the ball to
+  the open end, 12 mm of thread). Match the turnbuckle lengths to the rod ends you buy.
 - **The ball screw of the servo link is screwed into a thread in the PA12 bridge,** as in the other car. The bar
   is too slim for an insert.
 - **Force of the servo:** 31 kg·cm at 7.4 V (45 kg·cm at 8.4 V) on a 32 mm horn gives about 10 kg (14 kg) at
   the steering bridge.
 - **Tight spots of the steering:** the rod end of the servo link passes 3.0 mm above the centre dogbone, the
-  steering bridge 5.5 mm. At full lock a corner of a bell crank comes within 3.5 mm of the servo link. The
+  steering bridge 5.5 mm. At full lock a corner of a bell crank comes within 2.5 mm of the rod end of the servo link. The
   steering link passes 1.8 mm from the rim at full lock and full droop, and **0.7 mm from the upper wishbone at
   full lock and full compression** - the tightest spot now, from the long rod end at the knuckle. Its rod end
   stays 4.3 mm from the retainer cap.
@@ -576,9 +590,11 @@ overlap between any two parts with the motor at the smallest, the 1 : 1 and the 
 | ![](renders/rear_section/4_hub_carrier.png) | ![](renders/rear_section/5_hub_carrier_wheel_side.png) |
 | ![](renders/rear_section/6_top.png) | ![](renders/rear_section/7_from_behind.png) |
 | ![](renders/rear_section/8_full_compression.png) | ![](renders/rear_section/9_full_droop.png) |
+| ![](renders/rear_section/10_dogbone_joint.png) | |
 
-Diff, driveshafts, axles, pins, shocks and wheels are context only. In the last two images the left wheel is at
-the end of its travel.
+Diff, driveshafts, axles, pins, shocks and wheels are context only. In images 8 and 9 the left wheel is at the
+end of its travel; the last image shows the ball of the dogbone with its cross pin in the slotted cup of the
+rear axle.
 
 **How it works** – the front bulkhead turned by 180°, with a hub carrier instead of the steering knuckle
 - **Same parts as at the front:** diff housing, bearing caps, hinge pins and shocks. The housing

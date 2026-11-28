@@ -99,7 +99,13 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   (`BELL_ARM`, clear of the motor can), `STEER_BELL` 22.5 -> 30.3 deg at the inner wheel, Ackermann 94-110 %,
   steering link 1.8 mm from the rim. More Ackermann costs that room, less moves the bell cranks onto the pin plates.
   Conrad: the rod ends of the links are drawn black (render group `rodend`), so they stand out from the turnbuckles.
-  Conrad: long rod ends for more adjustment (`ROD_END`: 20 mm ball -> end, 13 mm thread; servo link 58 mm).
+  Conrad: long rod ends for more adjustment, but the links keep their length - only the share of the rod ends
+  grows (`ROD_END`: 19 mm ball -> end, 12 mm thread; servo link 48 mm, `SERVO_LINK`).
+- Conrad: the cup joints are modelled as ARRMA builds them (`scripts/context.py`: `ball`, `cup_cut`): cross pin
+  on every ball (`BONE_PIN`), slotted cups with a round-bottomed bore (`CUP_SLOT`, `CUP_PLAY`, `CUP_PLUNGE`):
+  diff outdrives ARAC4011 (square head, `OUTDRIVE_TURN`), input cups, spool cups, rear axle cup. Outer CVD joint:
+  pin through cup and barrel, barrel along the kingpin in the slotted head of the CVD shaft (`CVD_PIN`,
+  `CVD_BARREL`, `CVD_HEAD_D`, `CVD_CUP_BORE`).
 - Conrad: the gears have teeth (context): involute spur gear and motor pinion (`cqkit.spur_gear`, meshing
   phase set), bevel ring gear 42T and input gear 15T in the diffs (`cqkit.bevel_gear`).
 
@@ -179,11 +185,11 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
 ```bash
 pip install -r requirements.txt
 python3 scripts/build.py out                                        # ~3 min; must end with ALL CHECKS PASSED (incl. steering lock + linkage)
-python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle knucklein detail exploded steering
+python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle knucklein detail exploded steering jointout jointin
 python3 scripts/build_centre.py out_centre                          # centre section, ~1 min
 python3 scripts/render.py out_centre/stl out_centre/c.png centre    # views: centre centrerear centretop centrehousing centreexploded
 python3 scripts/build_rear.py out_rear                              # rear section, ~1 min (travel checks, no steering)
-python3 scripts/render.py out_rear/stl out_rear/r.png rearhero      # views: rearhero rearfront reartop rearback rearwheels rearcarrier rearcarrierin rearexploded
+python3 scripts/render.py out_rear/stl out_rear/r.png rearhero      # views: rearhero rearfront reartop rearback rearwheels rearcarrier rearcarrierin rearexploded rearjoints
 python3 scripts/build_car.py out_car                                # whole car, ~1 min: plates, assembly, interference incl. full lock
 python3 scripts/render.py out_car/stl out_car/c.png car             # views: car carrear carchassis carside, cartop (portrait, e.g. 1070x1600)
 ```
