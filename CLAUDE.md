@@ -199,6 +199,8 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   part + assembly), `stl/` (STL per part, Conrad), `dxf/` (cutting outlines of the flat carbon parts, Conrad: every
   2D part gets a DXF), `parts.json` (part list, masses, check results).
 - `scripts/` – all Python code (below). `renders/` – images. `docs/` – donor part list.
+- `pyproject.toml` + `uv.lock` – Python dependencies (Conrad: uv; after changing a dependency run `uv lock`).
+  `.github/dependabot.yml` – weekly Dependabot updates for them (ecosystem `uv`).
 
 ## Code (`scripts/`)
 - `scripts/params.py` – every dimension, with its source. ARRMA values are placeholders until the roller is measured.
@@ -221,7 +223,7 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   underside of the chassis plate.
 
 ```bash
-pip install -r requirements.txt
+uv sync && source .venv/bin/activate                                # dependencies: pyproject.toml + uv.lock (Python 3.13, bpy)
 python3 scripts/build.py out                                        # ~3 min; must end with ALL CHECKS PASSED (incl. steering lock + linkage)
 python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle knucklein detail exploded steering jointout jointin splitter
 python3 scripts/build_centre.py out_centre                          # centre section, ~1 min

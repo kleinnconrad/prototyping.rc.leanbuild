@@ -860,11 +860,15 @@ Layout: `cad/` holds the CAD files (STEP, DXF, part list), `scripts/` the Python
 `renders/` the images, `docs/` the donor part list.
 
 ```bash
-pip install -r requirements.txt
+uv sync                                                             # Python 3.13 and the packages from uv.lock
+source .venv/bin/activate                                           # or put "uv run" in front of each command
 python3 scripts/build.py out                                        # front bulkhead: STEP, DXF, STL + checks
 python3 scripts/build_centre.py out_centre                          # centre section
 python3 scripts/build_rear.py out_rear                              # rear section
 python3 scripts/build_car.py out_car                                # whole car: the two plates, assembly, checks
 python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
 ```
+The Python dependencies are declared in `pyproject.toml` and pinned in `uv.lock` (cadquery, shapely, ezdxf, bpy);
+Dependabot (`.github/dependabot.yml`) proposes updates once a week.
+
 All dimensions are in `scripts/params.py`. See [CLAUDE.md](CLAUDE.md) and [docs/donor_parts.md](docs/donor_parts.md).
