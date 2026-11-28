@@ -14,7 +14,7 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 Conrad wants to go step by step. Done so far: the front bulkhead with wishbones and steering knuckles; the centre
 section (spool housing + motor mount); the rear section (diff housing, wishbones, hub carriers, shocks); the
 three joined on one chassis plate and under one top brace; servo mount and steering in the front section;
-splitters front and rear; body posts at the Infraction's positions.
+splitters front and rear; body posts at the Infraction's positions; HRC wheels on a wheel hex with more offset.
 Do not design the rest of the car (battery and electronics, body mounts, bumper, wing) until asked.
 
 ## Front bulkhead – Conrad's requirements
@@ -44,12 +44,17 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   `CVD_L`, `BONE_R`, `BONE_C`, `SPOOL` in `scripts/params.py`; list in `docs/donor_parts.md`). Photo values are
   +-1 mm, to be checked on the roller. CVD 94 mm is between the joint centres; dogbone lengths are taken as overall.
 - Limitless layout (Conrad chose it): the tyres stay at 310 mm; the kingpin is the outer CVD joint, 94 mm from the
-  joint in the diff outdrive (`KP_X` 120.2); the knuckle sits inside the rim (`KN_FIT`, rim inside Ø76 assumed).
-  The ARRMA axle and hex then set where the rim sits on the hex (`HUB_X`, to be checked on the Limitless rim).
-  Consequences: pivot balls 23 mm from the axle along the kingpin (`KN_BALL`) -> hinge pins at `Z_LO` 17.8 /
-  `Z_UP` 62.2; wishbones 70.4 mm; lower wishbone tapered to its tip; shock lug at 45 mm (`SHOCK_RUN`, clear of the
-  tyre at full lock) -> shock 63.2 mm at ride height, it must compress to 59.3 mm (27.7 mm from 87) - to be
-  checked on the donor shock.
+  joint in the diff outdrive (`KP_X` 120.2); the knuckle sits inside the rim (`KN_FIT`).
+- Wheels (Conrad): HRC60806B37, 1/8 foam on 17 mm hex wheels; trust HRC's data (100 x 42, inner diameter 75;
+  `TYRE`, `RIM_OD`). 75 is taken as the outside of the rim, wall 2.5 assumed (`RIM_WALL`) -> `RIM_ID` 70; the hub
+  seat is close to the outer face (Conrad; `RIM_HUB` 3). Both to be measured on the wheel.
+  Consequences: (1) wheel hex with 12 mm more offset than ARRMA's (`scripts/wheelhex.py`, `WHEEL_HEX`, `HUB_X`
+  152, aluminium, the SAME part on all four axles; `HUB_X0` = where an ARRMA hex would end; the ARRMA hexes are
+  not used); (2) knuckle inside the 70 mm rim: pivot balls 21.75 mm from the axle (`KN_BALL`), caps 21 mm with cut
+  corners and button head screws (`KN_CAP`, `KN_CAP_CUT`) -> hinge pins at `Z_LO` 19.0 / `Z_UP` 61.0; wishbones
+  70.4 mm, lower wishbone tapered to its tip, tips slim with cut edges (`TIP_Y`, `TIP_CUT`); shock lug at 47 mm
+  (`SHOCK_RUN`) -> shock 63.0 mm at ride height, it must compress to 59.1 mm (27.9 mm from 87) - to be checked on
+  the donor shock. `build.py` checks knuckle-rim >= `RIM_CLEAR`.
 - Steering knuckle like the ARRMA pivot ball upright (Conrad's reference photo): a tall plate with the axle in the
   middle and a socket at each end; the pivot balls are screwed horizontally into the wishbone tips and held in the
   sockets by retainer caps. Built from rectangles and triangles.
@@ -96,9 +101,11 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   `scripts/steering.py`: the ball on each bell crank sits where a wishbone would hinge (no bump steer). The build
   prints wheel angles, Ackermann, servo angles and toe change; checks run by bell crank angle (`STEER_BELL`).
   With the knuckle inside the rim, the rim swings in behind the knuckle at full lock: steering arm short
-  (`STEER_ARM` -17.25), its ball just inboard of the kingpin (`STEER_BALL_X`), `TIE_RUN` 22, bell crank arms 19.5
-  (`BELL_ARM`, clear of the motor can), `STEER_BELL` 22.5 -> 30.3 deg at the inner wheel, Ackermann 94-110 %,
-  steering link 1.8 mm from the rim. More Ackermann costs that room, less moves the bell cranks onto the pin plates.
+  (`STEER_ARM` -17.25), its ball 1.75 mm inboard of the kingpin (`STEER_BALL_X`), `TIE_RUN` 21, bell crank arms 19.5
+  (`BELL_ARM`, clear of the motor can), `STEER_BELL` 21.5 -> 30.1 deg at the inner wheel, Ackermann 101-118 %.
+  At full lock the long rod end at the knuckle passes between the rim (70 mm inside) and the tip of the upper
+  wishbone: 1.5 mm to each - moving the ball trades one for the other; less `TIE_RUN` moves the bell cranks onto
+  the pin plates.
   Conrad: the rod ends of the links are drawn black (render group `rodend`), so they stand out from the turnbuckles.
   Conrad: long rod ends for more adjustment, but the links keep their length - only the share of the rod ends
   grows (`ROD_END`: 19 mm ball -> end, 12 mm thread; servo link 48 mm, `SERVO_LINK`).
@@ -199,6 +206,7 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   servo / horn / links / tie rods (context).
 - `scripts/splitter.py` – splitter (carbon) and splitter mount (aluminium plate), the same at both ends.
 - `scripts/bodypost.py` – body post plate (carbon) and the ARRMA body posts (context), the same at both ends.
+- `scripts/wheelhex.py` – wheel hex (aluminium), the same on all four axles.
 - `scripts/wishbones.py` – lower and upper wishbone, front and rear. `scripts/knuckle.py` – steering knuckle and
   retainer cap. `scripts/hub_carrier.py` – rear hub carrier.
 - `scripts/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.

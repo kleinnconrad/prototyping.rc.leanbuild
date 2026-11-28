@@ -101,21 +101,21 @@ def knuckle():
 
 
 def retainer_cap():
-    """square cap that holds a pivot ball in its socket: it stops the knuckle from sliding inward along the
-    stud. A square opening in its middle shows the head of the pivot ball screw and lets a hex key reach it.
+    """square cap (corners cut off) that holds a pivot ball in its socket: it stops the knuckle from sliding
+    inward along the stud. A square opening in its middle shows the head of the pivot ball screw and lets a hex
+    key reach it. Two M3 button head screws on one diagonal (no countersink: the cap is as small as the rim asks).
     Part coordinates: ball centre at the origin, +x toward the wheel. The same part fits all four sockets (on
     the left knuckle turned by a quarter turn: its two screws then sit on the other diagonal, as in the
     mirrored knuckle)."""
     x0, x1, h, k = P.KN_OUT, P.KN_OUT + P.KN_CAP_T, P.KN_CAP, P.KN_CAP_SCREW
-    s = chbox(x0, x1, -h, h, -h, h)
-    d = P.SCREW_D * 1.9
+    c = P.KN_CAP_CUT
+    s = prism("yz", [(h, h - c), (h - c, h), (c - h, h), (-h, h - c), (-h, c - h), (c - h, -h), (h - c, -h), (h, c - h)],
+              x0, x1).edges().chamfer(CH)
     w, t = P.KN_CAP_WIN
     win = [(w, w - t), (w - t, w), (t - w, w), (-w, w - t), (-w, t - w), (t - w, -w), (w - t, -w), (w, t - w)]
     cuts = [sphere((0, 0, 0), RB, "x"),                                        # the ball seats in a shallow dish
             prism("yz", win, x0 - 1, x1 + 1),                                  # opening: square with corner triangles
             frustum("x", (0, 0), (w, w), (w + 0.9, w + 0.9), x1 - 0.4, x1 + 0.5)]   # its outer rim, broken
     for y, z in ((k, k), (-k, -k)):
-        cuts.append(cyl("x", (y, z), P.SCREW_D / 2, x0 - 1, x1 + 1))
-        cuts.append(wp(cq.Solid.makeCone(P.SCREW_D / 2, d / 2, (d - P.SCREW_D) / 2,
-                                         Vector(x1 - (d - P.SCREW_D) / 2, y, z), AX["x"])))   # countersink
+        cuts.append(chole("x", (y, z), P.SCREW_D / 2, x0, x1))
     return s.cut(union(*cuts))

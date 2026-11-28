@@ -38,7 +38,7 @@ def _wishbone(rect, lug, tip_y=0.0):
     """rect = length of the full-width rectangle; from there the wishbone narrows to the block of the tip.
     tip_y = position of the pivot ball across the wishbone: with caster the lower ball sits in front of the
     middle, the upper one behind it"""
-    ln, ty, tz, tl = P.ARM_L, P.TIP_Y, P.TIP_Z, P.TIP_L
+    ln, ty, tz, tl, tc = P.ARM_L, P.TIP_Y, P.TIP_Z, P.TIP_L, P.TIP_CUT
     raw = Polygon([(0, W), (rect, W), (ln - tl, tip_y + ty), (ln, tip_y + ty), (ln, tip_y - ty), (ln - tl, tip_y - ty),
                    (rect, -W), (0, -W)])
     outline = raw
@@ -50,9 +50,12 @@ def _wishbone(rect, lug, tip_y=0.0):
     s = union(
         extrude2d(plate, -T2, T2, CH),                                         # plate
         chcyl("y", (0, 0), P.BOSS_R, -W, W),                                   # hinge barrel
-        chbox(ln - tl, ln, tip_y - ty, tip_y + ty, -tz, tz),                   # block for the pivot ball thread
-        tri_prism("y", (ln - tl, T2), (-1, 1), tz - T2, tip_y - ty, tip_y + ty),      # triangles: block <-> plate
-        tri_prism("y", (ln - tl, -T2), (-1, -1), tz - T2, tip_y - ty, tip_y + ty),
+        prism("yz", [(tip_y + sy * y, z) for sy, y, z in (
+            (1, ty, tz - tc), (1, ty - tc, tz), (-1, ty - tc, tz), (-1, ty, tz - tc), (-1, ty, tc - tz), (-1, ty - tc, -tz),
+            (1, ty - tc, -tz), (1, ty, tc - tz))], ln - tl, ln).edges().chamfer(CH),   # block for the pivot ball thread:
+                                                                               # its long edges cut off (TIP_CUT)
+        tri_prism("y", (ln - tl, T2), (-1, 1), tz - T2, tip_y - ty + tc, tip_y + ty - tc),   # triangles: block <-> plate
+        tri_prism("y", (ln - tl, -T2), (-1, -1), tz - T2, tip_y - ty + tc, tip_y + ty - tc),
     )
     cuts = [
         chole("y", (0, 0), P.PIN_D / 2, -W, W),                                # hinge pin
