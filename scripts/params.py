@@ -287,5 +287,9 @@ PLATE_X = EAR_X + 0.25                 # half width at the axles: no wider than 
 PLATE_MID_X = CAR_WIDTH / 2            # half width between the wheels
 PLATE_END = 40.0                       # the plate ends this far beyond the axles
 PLATE_ARCH_F = 72.0                    # front wheel arches: from the axle back to here (tyre at full lock and full droop + 5)
-PLATE_ARCH_R = 51.0                    # rear wheel arches: from the axle forward to here (tyre at full droop + 5)
+PLATE_ARCH_CLEAR = PLATE_ARCH_F - DONOR_TYRE[0] / 2    # what that leaves between a front tyre and the plate, seen from
+                                       # above with the wheels straight: 22 mm
+_t = math.radians(REAR_TOE)            # rear wheel arches (Conrad: as much clearance as at the front): the same 22 mm
+PLATE_ARCH_R = (WHEEL_X + DONOR_TYRE[1] / 2 - KP_X) * math.sin(_t) + DONOR_TYRE[0] / 2 * math.cos(_t) + PLATE_ARCH_CLEAR
+                                       # in front of the front edge of the toed-in rear tyre
 PLATE_TRI = 26.0                       # stabilising triangle in the inside corner of each wheel arch

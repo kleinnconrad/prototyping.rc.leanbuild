@@ -22,8 +22,8 @@
    "part": "chassis_plate",
    "qty": 1,
    "process": "4 mm carbon plate, 2D cut",
-   "volume_cm3": 429.5,
-   "mass_g": 666,
+   "volume_cm3": 409.2,
+   "mass_g": 634,
    "size_mm": [
     310,
     486,
@@ -47,7 +47,7 @@
   "front": 321,
   "centre": 115,
   "rear": 308,
-  "car": 776
+  "car": 744
  },
  "gaps_mm": {
   "servo - motor": 23.4,

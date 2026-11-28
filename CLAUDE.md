@@ -87,7 +87,8 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
 - Conrad: join all three sections; ONE top brace that is fixed on each module. There is also one chassis plate.
   Both live in `scripts/chassis.py`; the modules have no brace or plate of their own any more.
 - Conrad: the chassis plate is as wide as the car over the tyres (310 mm) - between the wheels; wheel arches at
-  the axles. The top brace is CLOSED where it does not cover a module (openings only over diffs and spur gear).
+  the axles. Conrad: the rear tyres get as much clearance to the plate as the front ones (`PLATE_ARCH_CLEAR`,
+  the rear arch is derived from it and from the toe-in). The top brace is CLOSED where it does not cover a module (openings only over diffs and spur gear).
   The top brace does not cover the ears of the diff housings (Conrad: those tabs were obsolete): it is a plain
   strip as wide as the housings, plus the arm over the motor plate.
 - Conrad: module height no more than absolutely necessary. `Z_TOP` follows from `SHOCK_L_RIDE` (upper hinge pin =

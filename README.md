@@ -22,7 +22,8 @@ top brace.
   wide as the car over the tyres, 310 mm. At the axles it is 92 mm wide, because wheels and lower wishbones move
   through the plane of the plate. Each of the four wheel arches has a stabilising triangle of 26 mm in its inside
   corner. The front arches reach 72 mm behind the axle (tyre at full lock and full droop, plus 5 mm), the rear
-  ones 51 mm in front of the axle.
+  ones 74 mm in front of the axle. Both leave the same clearance: 22 mm between tyre and plate seen from above
+  with the wheels straight, 31 mm in space.
 - **Bores in the chassis plate:** 18 countersunk M3 from below. 4 for each diff housing, 6 for the spool
   housing, 2 for the steering posts, 2 for the servo mounts.
 - **Top brace** (3 mm carbon, 466 × 109 mm): one strip from the front diff housing to the rear one, 54.5 mm
@@ -68,14 +69,14 @@ The shock is the open point. To come down from 82 to 71 mm, the shock is 70 mm l
 | file | part | material | size | mass |
 |---|---|---|---|---|
 | step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 466 × 109 | 110 g |
-| step/chassis_plate.step, dxf/chassis_plate.dxf | chassis plate | 4 mm carbon | 486 × 310 | 666 g |
+| step/chassis_plate.step, dxf/chassis_plate.dxf | chassis plate | 4 mm carbon | 486 × 310 | 634 g |
 
 `step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 1.5 kg
-(front 321 g, centre 115 g, rear 308 g, the two plates 776 g).
+(front 321 g, centre 115 g, rear 308 g, the two plates 744 g).
 
 **What you should know**
-- **The chassis plate is heavy.** At full width it weighs 666 g, 283 g more than the narrow one before. A 3 mm
-  plate would weigh 500 g.
+- **The chassis plate is heavy.** At full width it weighs 634 g, 251 g more than the narrow one before. A 3 mm
+  plate would weigh 476 g.
 - **The centre driveshafts do not fit yet.** With the wheelbase of 406 mm this model needs 134 mm between the
   joint centres; the donor dogbones are 116 mm. The reason is that the input of the diffs and the outdrives of
   the spool are assumed, and probably shorter than the real ones. Measure both on the roller; then either the
