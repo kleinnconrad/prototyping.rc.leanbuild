@@ -24,6 +24,7 @@ DIFF_LIP_D = 15.0                      # opening of the lips: they hold the oute
                                        # outdrives pass through (spool: the head of the front outdrive, 14.3 mm)
 DIFF_CASE_R = 12.5 * _k                # diff case (cavity r 13.5 after the test print)
 RING_OD = 31.93 * _k                   # 42T ring gear (no. 27: 31.93)
+DIFF_RING_T, DIFF_PINION_T = 42, 15    # teeth: ARRMA ring gear 42T (ARA311017) and input gear 15T (ARA311016)
 RING_X = (5.0 * _k, 9.4 * _k)          # tooth tips / back face from the diff centre (photo)
 PINION_OD = 14.1 * _k                  # (no. 29: 14.1)
 PINION_POCKET_R = 8.25 * _k            # pocket for the pinion (test print)
@@ -99,9 +100,14 @@ NOSE_Y, NOSE_Z = (PIN_END_Y, -CAV_Y - 2.0), (Z_AX - NOSE_X, Z_AX + NOSE_X)
 STEP = 8.0                             # stabilising rectangle at the foot of each ear
 HINGE_X = OUT_X + STEP + 6.5           # hinge pins: clear of the stabilising rectangles
 EAR_X = HINGE_X + 7.5                  # outer edge of the ears
-PIN_D = 4.0                            # hinge pins: 4 mm, head at the rear, M3 thread on the front end
-PIN_HEAD = (7.0, 2.5)                  # head: diameter, height
-PIN_THREAD = 3.0
+PIN_D = 4.0                            # hinge pins: plain 4 mm steel pins (cut from 4 mm silver steel / hardened pin
+PIN_L = 2 * OUT_Y                      # stock), as long as the two ears are wide over their outer faces: 60 mm. The upper
+PIN_THREAD = 3.0                       # pins of the housings go on with an M3 end for the shock (the 4 -> 3 step sits at
+                                       # the outer face of the front ear)
+# Pin plates (Conrad: hold the hinge pins in place): a 2 mm carbon plate on the outer face of each ear covers the
+# ends of both pins; one M3 countersunk screw into an insert in the ear between the pins. On the shock side the
+# M3 end of the upper pin passes through it, so the plate also holds the 4 mm shoulder of that pin.
+PIN_PLATE = (7.5, 2.0, 6.0)            # half width around the pins (= the ear beside the pin), thickness, beyond the pins
 
 # ---------------------------------------------------------------- wheel position (from track width and tyre size)
 WHEEL_X = CAR_WIDTH / 2 - DONOR_TYRE[1] / 2      # wheel centre plane            133.5
@@ -183,9 +189,16 @@ SHOCK_RUN = 45.0                       # hinge pin -> lower shock mount: at full
 SHOCK_L_RIDE = math.hypot(SHOCK_RUN, Z_UP - Z_LO)   # length of the shock at ride height                 63.2
                                        # (the builds print the shortest and longest length it needs - to be checked
                                        # on the donor shock)
-SHOCK_Y = OUT_Y + DONOR_SHOCK_SPRING_R + 1.0     # shock plane: the spring just clears the front face
-SHOCK_BALL_D = 6.8                     # ball heads for both shock ends (to be matched to the ARRMA shock eyes)
-LUG_Y = SHOCK_Y - 4.5                  # front face of the shock lug on the lower wishbone: seat of the ball head screw
+SHOCK_Y = OUT_Y + PIN_PLATE[1] + DONOR_SHOCK_SPRING_R + 1.0     # shock plane: the spring just clears the pin plates
+# Ball ends of the shocks (Conrad): the ARRMA shocks have a composite ball with a 3 mm bore pressed into the eye of
+# the cap and of the rod end (ARAC3029; ARRMA mounts them on a 3 x 21.5 mm shock pin, ARAC8908). Upper end: the
+# ball sits on the M3 end of the upper hinge pin, on a sleeve from the pin plate, held by washer and locknut.
+# Lower end: an M3 screw through the ball and a sleeve into the insert of the lug. Sizes from the photos (assumed).
+SHOCK_BALL = (6.8, 5.0, 3.0)           # ball: diameter, width over its two flats, bore
+SHOCK_EYE = (11.5, 4.5)                # eye of the shock end around the ball: outer diameter, thickness (the ball stands
+                                       # proud of it, so sleeve and washer bear on the ball only)
+SHOCK_SLEEVE = 6.0                     # sleeves under the balls: outer diameter (M3 spacer)
+LUG_Y = SHOCK_Y - SHOCK_BALL[1] / 2 - 2.0       # front face of the shock lug: the sleeve under the lower ball is 2 mm
 Z_TOP = max(Z_UP + 7.0, 2 * Z_AX - T_PLATE - 3.0 + 2.0)    # top of housing and ears = underside of the top brace:
                                        # above the upper ears, and 2 mm above the tips of the largest pinion (they
                                        # stay 3 mm above the plate, so they reach 2 Z_AX - T_PLATE - 3 = 69)
@@ -271,8 +284,9 @@ BELL_BALL_H = 6.5                      # ... on the bell cranks: 2 mm more (a sp
                                        # rod end clears the edge of the rectangular bell crank at full droop
 TIE_ROD_D = 3.0                        # turnbuckle M3
 TIE_END_R = 4.75                       # rod end: radius of its head around the ball
-ROD_END = (6.0, 6.0, 14.0, 8.0)        # rod end: thickness of the head, diameter of its shank, ball centre -> open end,
-                                       # depth of its thread
+ROD_END = (6.0, 6.0, 20.0, 13.0)       # rod end: thickness of the head, diameter of its shank, ball centre -> open end,
+                                       # depth of its thread. Conrad: long rod ends, for more room to adjust (with at
+                                       # least 5 mm of thread engaged a link can be set +-8 mm; it was +-3 mm)
 # heights, from the centre driveshaft upward
 CENTRE_SHAFT_R = 3.75                  # centre driveshaft (envelope, as drawn in centre.dogbones)
 BELL_ARM = 19.5                        # both arms: post -> ball of the tie rod (forward), post -> bridge (rearward).
@@ -303,7 +317,9 @@ TIE_Z = BELL_Z + BELL_H + BELL_BALL_H  # plane of the steering links: horizontal
 # ball stud on the steering arm of the knuckle, on top of the arm: at the height of the tie rods. In the
 # coordinates of the upright knuckle (it is tilted about the axle by the caster afterwards): x, y, z
 _c = math.radians(CASTER)
-STEER_BALL = (KP_X + (KN_OUT - STEER_ARM[1] / 2), STEER_ARM[0],
+STEER_BALL_X = -0.5                    # the ball sits this far inboard of the kingpin: with the long rod ends the
+                                       # steering link then still clears the rim at full lock (1.8 mm)
+STEER_BALL = (KP_X + STEER_BALL_X, STEER_ARM[0],
               AXLE_Z + (TIE_Z - AXLE_Z - STEER_ARM[0] * math.sin(_c)) / math.cos(_c))
 STEER_ARM_Z = STEER_BALL[2] - TIE_BALL_H - STEER_ARM[1] / 2          # middle of the steering arm, upright knuckle
 TIE_OUT = (STEER_BALL[0], STEER_BALL[1] * math.cos(_c) - (STEER_BALL[2] - AXLE_Z) * math.sin(_c), TIE_Z)   # in the car
@@ -311,17 +327,19 @@ TIE_OUT = (STEER_BALL[0], STEER_BALL[1] * math.cos(_c) - (STEER_BALL[2] - AXLE_Z
 # hinge: KP_X - HINGE_X inboard of the outer ball. The tie rod then moves exactly like the wishbones and the wheel
 # does not steer when the suspension moves (no bump steer).
 POST_X = TIE_OUT[0] - (KP_X - HINGE_X) # steering posts, x
-TIE_RUN = 25.0                         # the tie rods run this far forward from the bell cranks to the steering arms:
-                                       # about 86 % Ackermann at small angles, 104 % at full lock. More Ackermann costs
-                                       # room between tie rod and rim at full lock
+TIE_RUN = 22.0                         # the tie rods run this far forward from the bell cranks to the steering arms:
+                                       # about 94 % Ackermann at small angles, 110 % at full lock. More Ackermann costs
+                                       # room between tie rod and rim at full lock; less brings the bell cranks closer
+                                       # to the pin plates of the housing (3.3 mm at full lock)
 POST_Y = TIE_OUT[1] - TIE_RUN - BELL_ARM          # steering posts, y
 POST_W = 7.5                           # half size of the square posts
 POST_PROUD = 0.2                       # the pin of a post ends this far above the upper bearing: what is clamped on top
                                        # of the posts rests on the pins, the bearings keep this much axial play
 POST_BRIDGE = (6.0, 3.0, 6.0)          # post bridge (Conrad): a carbon strip across the tops of the two posts. Half
                                        # width, thickness, how far it reaches beyond the posts
-SERVO_LINK = 48.0                      # servo link, ball centre to ball centre
-STEER_BELL = 24.0                      # the bell cranks turn this far, both ways (deg): 30.7 deg at the inner wheel
+SERVO_LINK = 58.0                      # servo link, ball centre to ball centre: 18 mm of turnbuckle between the long rod
+                                       # ends (hex and thread for adjusting)
+STEER_BELL = 22.5                      # the bell cranks turn this far, both ways (deg): 30.3 deg at the inner wheel
                                        # (the short steering arm turns the wheel more). The servo needs a different
                                        # angle for each side (inclined servo link): end points in the transmitter
 SERVO_MOUNT = (2 * (SERVO_HOLE[0] - 0.25), 16.0)      # servo mount blocks: width (across the car; centred on the

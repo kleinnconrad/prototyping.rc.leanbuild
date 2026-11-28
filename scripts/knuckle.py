@@ -57,7 +57,7 @@ def knuckle():
     ay, at = P.STEER_ARM
     az0, az1 = P.STEER_ARM_Z - at / 2, P.STEER_ARM_Z + at / 2               # the steering arm sits above the axle
     xa = X0                                                                     # steering arm: over the whole plate
-    xb = X1 - at / 2                                                            # its ball: flush with the wheel side
+    xb = P.STEER_BALL[0]                                                        # its ball, just inboard of the kingpin
     t_cap = min(TRI, ZU - P.KN_CAP - (P.AXLE_Z + b) - 0.35)                     # the retainer caps sit close above / below
     plan = Polygon([(X0, -P.KN_NOSE), (X0, P.KN_NOSE), (XS, wy), (X1, wy), (X1, -wy), (XS, -wy)])
     kb, kc = P.KN_BLOCK

@@ -12,6 +12,7 @@ standing on the carbon chassis plate (both plates: chassis.py). Same principles 
 
 Coordinates: spool axis = y axis at height Z_AX, origin = spool centre, +y = front of the car, motor at x < 0.
 """
+import math
 from cqkit import *
 import params as P
 import bulkhead as B
@@ -87,8 +88,8 @@ def spool():
     """ARRMA spool ARA311070 with the 34T spool gear ARA310944: long rear outdrive (the shaft), spacers, gear hub,
     front outdrive (sections from P.SPOOL)"""
     c = (0, P.Z_AX)
-    return union(*[cyl("y", c, d / 2, s0, s1) for s0, s1, d in P.SPOOL],
-                 cyl("y", c, P.SPUR_R + P.SPUR_MOD, *P.SPUR_Y))
+    spur = spur_gear("y", c, P.SPUR_T, P.SPUR_MOD, *P.SPUR_Y, phase=math.pi - math.pi / P.SPUR_T)   # a gap faces the pinion
+    return union(*[cyl("y", c, d / 2, s0, s1) for s0, s1, d in P.SPOOL], spur)
 
 
 def spool_bearings():
@@ -112,7 +113,7 @@ def motor(teeth=P.PINION_NOM, can_d=P.MOTOR_D, can_l=P.MOTOR_L):
     c = (x, P.Z_AX)
     can = cyl("y", c, can_d / 2, O0, O0 + can_l).edges().chamfer(2.0)
     drive = cyl("y", c, P.MOTOR_SHAFT_D / 2, P.SPUR_Y[0], O0).union(
-        cyl("y", c, teeth * P.SPUR_MOD / 2 + P.SPUR_MOD, *P.SPUR_Y))
+        spur_gear("y", c, teeth, P.SPUR_MOD, *P.SPUR_Y))                       # pinion: a tooth faces the spur gear
     hp = P.MOTOR_BOLT_PITCH / 2
     rs = P.MOTOR_BOLT_D / 2 - 0.2
     bolts = union(*[cyl("y", (x, P.Z_AX + s * hp), rs, C0 + 0.3, O0 + 6).union(

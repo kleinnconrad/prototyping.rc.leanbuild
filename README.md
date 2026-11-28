@@ -73,7 +73,7 @@ The DXF files hold the outline, the openings and every bore as a 3.3 mm circle. 
 of the chassis plate are not in the DXF; they are in the STEP and STL files.
 
 `step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 1.5 kg
-(front 316 g, centre 114 g, rear 313 g, the two plates 744 g).
+(front 326 g, centre 114 g, rear 336 g, the two plates 744 g).
 
 **What you should know**
 - **The chassis plate is heavy.** At full width it weighs 635 g, 252 g more than the narrow one before. A 3 mm
@@ -88,7 +88,7 @@ of the chassis plate are not in the DXF; they are in the STEP and STL files.
 - **The top brace is thin for its length.** With the chassis plate it forms a box; alone it is a 3 mm strip.
 - Not designed yet: battery and electronics, body mounts, bumper, wing.
 
-Checks run by `scripts/build_car.py`: both plates are valid solids; no overlap between any two of the 104 parts
+Checks run by `scripts/build_car.py`: both plates are valid solids; no overlap between any two of the 108 parts
 of the car, straight ahead and with the bell cranks at both ends of their travel. At full lock the front tyres
 stay 22 mm away from the chassis plate. It also prints the driveshaft lengths the car needs.
 
@@ -107,7 +107,8 @@ stay 22 mm away from the chassis plate. It also prints the driveshaft lengths th
 Diff, driveshafts, axles, pivot balls, pins, shocks, wheels, servo, servo horn, links, ball screws, bearings and the
 sleeves and washers of the bridge are context only. The images show the front part of the chassis plate and of the top brace. The fifth row shows the
 steering without the top brace, straight ahead and at full lock; the last row the inboard side of a knuckle with
-the bores for the studs of the pivot balls.
+the bores for the studs of the pivot balls. Ring gear and
+input gear of the diff are drawn with their teeth (42T and 15T bevel gears); the rod ends are drawn black.
 
 **How it works**
 - **Diff housing** (MJF PA12): a rectangular frame, open at the top and at the bottom. The carbon chassis plate
@@ -125,11 +126,18 @@ the bores for the studs of the pivot balls.
   inserts in the side walls. Side walls are 10 mm, front and rear walls 8 mm thick.
 - **Ears:** the front and rear walls continue sideways as four rectangular ears with a stabilising rectangle at
   the foot. Each ear carries the lower and the upper hinge pin.
-- **Hinge pins:** 4 mm, with a head at the rear ear and an M3 thread on the front end. The step from 4 to 3 mm is
-  a shoulder, so whatever is screwed on tightens against the pin and does not squeeze the ears. The lower pin
-  gets an M3 locknut. The upper pin is prolonged and gets the ball head for the shock.
-- **Shocks on the front face, on ball heads:** the upper ball head is screwed onto the upper hinge pin, the lower
-  one is a ball head screw in a tapered lug of the lower wishbone. No shock tower, no cross pin.
+- **Hinge pins: plain 4 × 60 mm steel pins,** as long as the two ears are wide over their outer faces (cut from
+  4 mm silver steel or hardened pin stock). No head, no thread.
+- **Pin plates hold them** (2 mm carbon, DXF): a plate on the outer face of each ear covers the ends of both
+  pins, the lower and the upper one. One M3 countersunk screw holds it, into an insert in the ear between the two
+  pins. Four plates per housing, all the same part, four screws.
+- **Only the upper pins have an M3 end** for the shock (a turned part, 4 × 60 + M3 × 22). The step from 4 to 3 mm
+  sits at the outer face of the front ear, behind the pin plate: the plate holds that pin as well.
+- **Shocks on the front face, on their own ball ends.** The ARRMA shocks have a composite ball with a 3 mm bore
+  in the eye of the cap and of the rod end (ARAC3029). Upper end: the M3 end of the upper hinge pin goes through
+  a 6 mm sleeve from the pin plate, through the ball, a washer and a locknut. The nut clamps pin plate, sleeve and
+  ball against the shoulder of the pin. Lower end: an M3 screw with a washer through the ball and a 2 mm sleeve
+  into the insert in the lug of the lower wishbone. No shock tower.
 - **Wishbones** (MJF PA12): flat 8 mm plates made of rectangles and triangles. Each ends in a block with an M6
   thread; the pivot ball is screwed in horizontally, as on the ARRMA arms. Each is the same part left and right.
   Both narrow toward the tip (rectangle + triangle): at full lock the rim swings in beside the tips.
@@ -178,8 +186,8 @@ The layout follows the steering of your other car
 ([prototyping.rc.speedrun](https://github.com/kleinnconrad/prototyping.rc.speedrun), `cad/generic_parts/steering`),
 adjusted to this build.
 
-- **Two steering posts** (MJF PA12 or metal print) stand on the chassis plate behind the diff housing, 79.5 mm
-  apart, 65 mm behind the axle. They are square columns of 15 × 15 mm, 41 mm tall, and lift the bell cranks above the centre driveshaft.
+- **Two steering posts** (MJF PA12 or metal print) stand on the chassis plate behind the diff housing, 75.5 mm
+  apart, 62 mm behind the axle. They are square columns of 15 × 15 mm, 41 mm tall, and lift the bell cranks above the centre driveshaft.
   On top each has a shoulder for the lower bearing and an 8 mm pin for the two bearings.
 - **A bell crank** (MJF PA12) turns on each post in two bearings 688. One bearing is pressed in from below, one
   from above; a lip of 1 × 1 mm divides them. The bell crank is a plain rectangle of 23 × 49 mm, 11 mm tall,
@@ -210,14 +218,18 @@ adjusted to this build.
 - **Steering links and servo link: a turnbuckle with a rod end at each end.** The rod ends snap onto ball screws
   with a 5.8 mm ball. Turning the turnbuckle changes the length without taking anything apart: toe on the
   steering links, the centre position on the servo link.
+- **Long rod ends,** for more room to adjust: 20 mm from the ball to the open end with 13 mm of thread (14 mm
+  and 8 mm before). With at least 5 mm of thread in each rod end a link can be set ±8 mm (±3 mm before).
 - **The servo link is level.** The ball on the horn is exactly as high as the ball on the bridge (48.5 mm). The
   hole of the horn therefore sets the height of the servo: 34.4 mm minus the hole distance. The 32 mm hole gives
   2.4 mm above the plate; the 35 mm hole would touch the plate, each hole further in lifts the servo by 3 mm.
-  The link (48 mm between the balls) runs straight across the car.
-- **The steering links** (85.7 mm between the balls) run from the bell cranks to the ball screws on top of the
+  The link (58 mm between the balls, 10 mm longer for the long rod ends: 18 mm of turnbuckle stay between them)
+  runs straight across the car.
+- **The steering links** (84.8 mm between the balls) run from the bell cranks to the ball screws on top of the
   steering arms of the knuckles, 11 mm above the axle. **The steering arm is short:** its ball sits 21 mm behind
-  the axle. At full lock the rim swings in behind the knuckle; with a longer arm it would hit the steering link.
-  It passes 1.3 mm from the rim at full lock and full droop.
+  the axle and 0.5 mm inboard of the kingpin. At full lock the rim swings in behind the knuckle; with a longer
+  arm, or the ball further out, it would hit the steering link. With the long rod ends it passes 1.8 mm from the
+  rim at full lock and full droop.
 - The top brace is not involved: the highest point of the steering is 17 mm below it.
 - **Ackermann:** the steering links run outward and forward from the bell cranks to the steering arms, so the
   inner wheel turns more than the outer one.
@@ -233,8 +245,8 @@ adjusted to this build.
 | steering knuckles, outer | ball bearing 688 (8 × 16 × 5), e.g. 688-2RS = ARRMA ARA610037 | 2 | bore 8 mm = the stub of the axle; the hex presses on its inner ring |
 | bell cranks | ball bearing 688 (8 × 16 × 5) | 4 | the same bearing: one size for the whole front section |
 | joints of the steering bridge | sintered bronze flanged bush 3 × 6 × 9 × 4 (flange 1.5 mm) | 4 | catalogue part at bearing dealers (e.g. Mädler 62350100, Oilite FFM0306-04); oil-impregnated, runs against PA12 |
-| steering links | turnbuckle M3 × 50, 2 rod ends for a 5.8 mm ball | 2 sets | standard RC parts |
-| servo link | turnbuckle M3 × 30, 2 rod ends for a 5.8 mm ball | 1 set | standard RC parts |
+| steering links | turnbuckle M3 × 65, 2 long rod ends for a 5.8 mm ball (20 mm ball to end) | 2 sets | standard RC parts |
+| servo link | turnbuckle M3 × 35, 2 long rod ends for a 5.8 mm ball | 1 set | standard RC parts |
 | links | ball screw M3 with a 5.8 mm ball | 6 | 2 on the steering arms, 2 on the bell cranks, 1 on the bridge, 1 on the servo horn |
 | diff | ball bearing 688 (8 × 16 × 5) | 2 | ARA610037, as in the ARRMA exploded view of the diff. The rest of the diff (pinion bearings 8 × 19 × 6 and 5 × 11 × 4 at ARRMA) is still the T410R placeholder |
 
@@ -252,9 +264,9 @@ adjusted to this build.
 
 | bell cranks | bridge travel | inner wheel | outer wheel | ideal outer wheel | Ackermann | servo, left / right turn |
 |---|---|---|---|---|---|---|
-| 8° | 2.7 mm | 9.2° | 8.5° | 8.4° | 85 % | 4.9° / 4.9° |
-| 16° | 5.4 mm | 19.2° | 16.3° | 16.1° | 92 % | 9.7° / 9.7° |
-| 24° (full lock) | 7.9 mm | 30.7° | 23.4° | 23.7° | 104 % | 14.4° / 14.3° |
+| 8° | 2.7 mm | 9.5° | 8.8° | 8.7° | 92 % | 4.9° / 4.9° |
+| 16° | 5.4 mm | 20.2° | 16.8° | 16.8° | 100 % | 9.7° / 9.7° |
+| 22.5° (full lock) | 7.5 mm | 30.4° | 22.8° | 23.5° | 110 % | 13.5° / 13.4° |
 
 100 % means both front wheels roll around the same point on the line of the rear axle.
 
@@ -280,14 +292,15 @@ adjusted to this build.
 |---|---|---|---|---|
 | step/diff_housing.step | diff housing (body 47.5 × 60 × 67) with ears and pinion block | MJF PA12 | 92 × 65 × 67 | 157 g |
 | step/bearing_cap.step (×2) | bearing cap | MJF PA12 | 7 × 35 × 33 | 7 g |
-| step/lower_wishbone.step (×2) | lower wishbone with shock lug | MJF PA12 | 76 × 59 × 12 | 19 g |
+| step/lower_wishbone.step (×2) | lower wishbone with shock lug | MJF PA12 | 76 × 61 × 12 | 19 g |
 | step/upper_wishbone.step (×2) | upper wishbone | MJF PA12 | 76 × 44 × 12 | 13 g |
 | step/steering_knuckle_R.step, _L.step | steering knuckle, right and mirrored left | MJF PA12 | 19 × 44 × 70 | 14 g |
 | step/retainer_cap.step (×4) | retainer cap for a pivot ball | MJF PA12 | 4 × 22 × 22 | 2 g |
 | step/steering_post.step (×2) | steering post | MJF PA12 or metal print | 15 × 15 × 41 | 7 g |
 | step/bell_crank.step (×2) | bell crank | MJF PA12 | 23 × 49 × 11 | 10 g |
-| step/steering_bridge.step | steering bridge | MJF PA12 | 92 × 14 × 4.5 | 3 g |
-| step/post_bridge.step, dxf/post_bridge.dxf | post bridge | 3 mm carbon | 92 × 12 | 5 g |
+| step/steering_bridge.step | steering bridge | MJF PA12 | 88 × 14 × 4.5 | 3 g |
+| step/post_bridge.step, dxf/post_bridge.dxf | post bridge | 3 mm carbon | 88 × 12 | 5 g |
+| step/pin_plate.step, dxf/pin_plate.dxf (×4) | pin plate: holds both hinge pins of one ear | 2 mm carbon | 15 × 56 | 2.5 g |
 | step/servo_mount.step (×2) | servo mount | MJF PA12 | 7 × 16 × 23 | 2 g |
 
 Every part is also in `stl/` under the same name.
@@ -336,13 +349,14 @@ Derived from that (10 mm ride height assumed):
 |---|---|---|
 | M3 × 10 countersunk | 4 | chassis plate → housing |
 | M3 × 40 | 4 | top brace + bearing cap → side wall |
-| M3 heat-set insert | 24 | 4 bottom, 4 under the bearing caps, 2 in the shock lugs, 8 in the knuckles, 6 in the servo mounts |
+| M3 heat-set insert | 28 | 4 bottom, 4 under the bearing caps, 4 in the ears for the pin plates, 2 in the shock lugs, 8 in the knuckles, 6 in the servo mounts |
 | ARRMA CVD ARAC3983 (94 mm), CVD axle ARAC3980, CVD rebuild set ARAC3990, hex ARA311035, wheel nut ARAC9763 | 2 each | from the roller |
 | M3 × 10 countersunk | 8 | retainer caps → knuckles |
-| hinge pin Ø4 × 60 with head, M3 thread | 2 | lower pins, with M3 locknut |
-| hinge pin Ø4 × 68 with head, M3 thread | 2 | upper pins, the ball head is screwed on |
-| ball head with M3 internal thread | 2 | upper shock mounts |
-| ball head screw M3 | 2 | lower shock mounts |
+| hinge pin Ø4 × 60, plain | 2 | lower pins (4 mm silver steel or hardened pin stock, cut to length) |
+| hinge pin Ø4 × 60 with an M3 × 22 end | 2 | upper pins: turned part; the ball of the shock sits on the M3 end |
+| M3 × 8 countersunk | 4 | pin plates → ears |
+| sleeve Ø6 × 9.5 for M3 (steel spacer) + washer + M3 locknut | 2 each | upper shock mounts |
+| M3 × 14 button head + washer + sleeve Ø6 × 2 | 2 each | lower shock mounts, into the insert of the lug |
 | pivot ball Ø14 (ARRMA AR330197) | 4 | screwed into the wishbone tips |
 | servo Savöx SB-2292SG | 1 | standard size, 25T spline |
 | servo horn Savöx SH-82 (SX-H-SH-82), aluminium, 25T | 1 | single clamp horn; ball screw in the 32 mm hole |
@@ -353,8 +367,8 @@ Derived from that (10 mm ride height assumed):
 | M3 × 25 with washer and locknut | 2 | joints of the steering bridge |
 | M3 × 10 countersunk | 2 | chassis plate → servo mounts |
 | M3 × 8 with washer | 4 | servo → servo mounts (the ears have open slots 4.6 mm wide) |
-| turnbuckle M3 with 2 rod ends (5.8 mm ball) | 2 | steering links, 85.7 mm between the balls (turnbuckle about M3 × 70, to be matched to the rod ends) |
-| turnbuckle M3 × 30 with 2 rod ends (5.8 mm ball) | 1 | servo link, 48 mm between the balls |
+| turnbuckle M3 × 65 with 2 long rod ends (5.8 mm ball, 20 mm ball to end) | 2 | steering links, 84.8 mm between the balls |
+| turnbuckle M3 × 35 with 2 long rod ends (5.8 mm ball) | 1 | servo link, 58 mm between the balls |
 | ball screw M3, 5.8 mm ball | 6 | 2 on the steering arms, 2 on the bell cranks (with a 2 mm spacer), 1 on the bridge, 1 on the servo horn (with an M3 locknut behind the horn) |
 
 The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are a simple turned part.
@@ -377,9 +391,12 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
 - **The diff is an estimate.** Its bearings are now the ARRMA ones (688), the rest is still the T410R × 1.25.
   The outdrive cups of the diff set where the CVDs start, and so the kingpin: every millimetre there moves the
   knuckle and the wheels.
-- **The ball heads are 6.8 mm placeholders.** They have to match the eyes of the ARRMA shocks.
-- **The upper ball head sits 12 mm in front of the ear,** because the shock spring has to clear the front face.
-  The 4 mm pin carries the shock load over that distance in bending; this needs a calculation.
+- **The shock balls are drawn from the photos** (Ø6.8, 5 mm over the flats, 3 mm bore); measure them on the
+  donor shocks: the bore sets the M3 end of the upper pin and the sleeves.
+- **The upper shock ball sits 14 mm in front of the ear,** because the shock spring has to clear the pin plate.
+  The M3 end carries the shock load over that distance; the clamped steel sleeve takes most of the bending. Use a
+  steel sleeve, not an aluminium one.
+- **The pin plates are clamped by the shock nut on the front face.** On the rear face they only cover the pins.
 - **The pivot ball dimensions are assumed** from the ARRMA part name (14 mm ball; I took a 6 mm neck and M6
   thread). A thicker neck needs a wider bore, which leaves less socket to hold the ball. The M6 thread is cut
   directly into the PA12 wishbone tip, as ARRMA does.
@@ -394,7 +411,7 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
 - **The shock lug moved in** to 45 mm from the hinge pin: at full lock the tyre swings in to the shock.
 - **What limits the steering now:** at ride height the wheel can turn 42.5° one way and 37.5° the other way
   before something touches.
-- **Full lock needs 14.4° of servo travel to the left and 14.3° to the right.** The small difference comes from
+- **Full lock needs 13.5° of servo travel to the left and 13.4° to the right.** The small difference comes from
   the bridge, which moves on an arc. Set the end points in the transmitter. The steering is fast now: the servo
   uses a third of its travel. For finer steering use the 26 or 23 mm hole of the horn; the servo then sits 8.4 or
   11.4 mm above the plate (`SERVO_HORN` in `scripts/params.py`, the mounts follow).
@@ -407,8 +424,9 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
 - **The Savöx page shows the servo with an aluminium double-arm clamp horn** of the same kind (SH-81). If it is
   in the box, you can use it instead of buying the SH-82: one arm has to be cut off, because it would point
   down into the chassis plate.
-- **Ackermann rises toward full lock:** 85 % at small angles, 92 % at 19° of the inner wheel, 104 % at full lock.
-  More is possible only with less room between steering link and rim at full lock (`TIE_RUN`).
+- **Ackermann rises toward full lock:** 92 % at small angles, 100 % at 20° of the inner wheel, 110 % at full lock.
+  More is possible only with less room between steering link and rim at full lock (`TIE_RUN`); less moves the
+  bell cranks forward onto the pin plates (3.3 mm left at full lock).
 - **How the ball is held:** toward the wishbone the socket is closed all round the bore. The bore is 9 mm wide
   and 8 mm tall at the ball centre, the ball is 14 mm. Above and below the bore the socket overlaps the ball by
   about 1.5 mm, at the sides by 0.5 mm. That needs a test print or a metal knuckle.
@@ -417,16 +435,17 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
   each post still stands alone.
 - **The pin of a post is 8 mm** (the bore of the bearing) with the M3 screw through it. In PA12 that is the
   weakest spot of the steering; a metal post is the safe choice.
-- **The rod end and turnbuckle dimensions are typical values** (head 9.5 mm, shank 6 mm, 14 mm from the ball to
-  the open end). Match the turnbuckle lengths to the rod ends you buy.
+- **The rod end and turnbuckle dimensions are typical values** (head 9.5 mm, shank 6 mm, 20 mm from the ball to
+  the open end, 13 mm of thread). Match the turnbuckle lengths to the rod ends you buy.
 - **The ball screw of the servo link is screwed into a thread in the PA12 bridge,** as in the other car. The bar
   is too slim for an insert.
 - **Force of the servo:** 31 kg·cm at 7.4 V (45 kg·cm at 8.4 V) on a 32 mm horn gives about 10 kg (14 kg) at
   the steering bridge.
 - **Tight spots of the steering:** the rod end of the servo link passes 3.0 mm above the centre dogbone, the
-  steering bridge 5.5 mm. At full lock a corner of a bell crank comes within 2.6 mm of the servo link. The
-  steering link passes 1.3 mm from the rim at full lock and full droop, and its rod end 3.0 mm from the retainer
-  cap.
+  steering bridge 5.5 mm. At full lock a corner of a bell crank comes within 3.5 mm of the servo link. The
+  steering link passes 1.8 mm from the rim at full lock and full droop, and **0.7 mm from the upper wishbone at
+  full lock and full compression** - the tightest spot now, from the long rod end at the knuckle. Its rod end
+  stays 4.3 mm from the retainer cap.
 - **The rod ends are drawn black,** so they stand out from the turnbuckles in the renders.
 - **Measure the servo before printing the mounts.** Case size and ear height are published. The hole pattern
   (48 × 10 mm), the ear thickness (2 mm) and the shaft position (10 mm from the case end) are measured in the
@@ -460,6 +479,8 @@ of the servo.
 
 Spool, bearings, motor, pinion, driveshaft ends and screws are context only. The renders show the 4274 motor
 with a 34T pinion (1 : 1).
+The gears are drawn with their teeth: the 34T spur gear and the motor pinion as involute gears (Mod 1, in
+mesh), the ring gear (42T) and input gear (15T) of the diffs as bevel gears.
 
 **How it works** – the same principles as the front bulkhead
 - **Housing** (MJF PA12 or metal print): rectangular walls, open at the top and at the bottom. The carbon chassis
@@ -570,8 +591,9 @@ the end of its travel.
   rectangular ears like the ears of the housing, two at the bottom and two at the top, each with a stabilising
   triangle at its foot. Because of the toe-in, left and right are mirrored parts.
 - **Hinge pins instead of pivot balls:** the outer end of each wishbone is a second hinge barrel that sits between
-  two ears of the carrier. The pin is the same one as the lower pin in the housing: 4 mm, head at one end, M3
-  thread with shoulder and locknut at the other. One rear corner needs three of them plus the prolonged upper pin.
+  two ears of the carrier. The pin is the same plain 4 × 60 mm pin as the lower one in the housing. **Two pin
+  plates per carrier** (2 mm carbon, DXF), one on the front and one on the rear face, cover the ends of both outer
+  pins; one M3 countersunk screw each, into an insert in the plate of the carrier.
 - **No toe link:** all four hinge axes of one side are parallel. The wishbones are equally long and parallel, so
   the carrier moves up and down without tilting or turning.
 - **Toe-in 2.5°, camber 0°.** The toe-in is built into the hub carrier: the bearing block and its bores are
@@ -582,8 +604,8 @@ the end of its travel.
   so the shock works as at the front. Each is the same part left and right.
 - **Driveline: the roller's rear parts.** Dogbone ARAC4031 (91 mm), wheel axle ARAC9420 (8 × 39 mm) with a
   slotted cup, hex ARAC9416 (17 mm, 16.5 mm). The wheel sits on the same hex seat as at the front.
-- **Shocks:** as at the front. Upper ball head on the prolonged upper hinge pin, lower ball head screw in the lug
-  of the lower wishbone.
+- **Shocks:** as at the front. The upper ball of the shock on the M3 end of the upper hinge pin, the lower one on
+  an M3 screw into the lug of the lower wishbone.
 - **Track and wheels** as at the front: 310 mm over the tyres, same tyre, the rim on the same hex seat.
 
 **Parts** (`cad/rear_section/`)
@@ -592,9 +614,11 @@ the end of its travel.
 |---|---|---|---|---|
 | step/diff_housing.step | diff housing – same part as at the front | MJF PA12 | 92 × 65 × 67 | 157 g |
 | step/bearing_cap.step (×2) | bearing cap – same part as at the front | MJF PA12 | 7 × 35 × 33 | 7 g |
-| step/rear_lower_wishbone.step (×2) | rear lower wishbone with shock lug | MJF PA12 | 69 × 59 × 11 | 19 g |
+| step/rear_lower_wishbone.step (×2) | rear lower wishbone with shock lug | MJF PA12 | 69 × 61 × 11 | 19 g |
 | step/rear_upper_wishbone.step (×2) | rear upper wishbone | MJF PA12 | 69 × 44 × 11 | 17 g |
 | step/hub_carrier_L.step, _R.step | hub carrier, left and mirrored right | MJF PA12 or metal print | 41 × 60 × 57 | 35 g |
+| step/pin_plate.step, dxf/pin_plate.dxf (×4) | pin plate of the housing – same part as at the front | 2 mm carbon | 15 × 56 | 2.5 g |
+| step/carrier_pin_plate.step, dxf/carrier_pin_plate.dxf (×4) | pin plate of the hub carrier | 2 mm carbon | 19 × 57 | 3 g |
 
 Top brace and chassis plate: see the whole car. `step/rear_section_assembly.step` holds the assembly as it sits
 in the car (pinion forward).

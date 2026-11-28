@@ -11,6 +11,7 @@ standing on the carbon chassis plate (both plates: chassis.py). The rear section
 - Shocks sit on the front face, on ball heads: the upper one is screwed onto the threaded end of the prolonged
   upper hinge pin, the lower one is a ball head screw in the lug of the lower wishbone. No shock tower.
 """
+from shapely.geometry import box as sbox
 from cqkit import *
 import params as P
 
@@ -126,6 +127,7 @@ def housing():
         chole("y", C, PR, ny0, y2, cb=0),                                      # outer pinion bearing, from outside
         at_corners(P.BASE_SCREWS, lambda x, y: chole("z", (x, y), P.INSERT_D / 2, Z0, Z0 + P.INSERT_L, cb=0)),
         cap_insert_holes(),
+        pin_plate_inserts(),
     ]
     for z in (P.Z_LO, P.Z_UP):                                                 # hinge pins: lead-in on every ear face
         for ya, yb in ((cy, oy), (-oy, -cy)):
@@ -143,3 +145,44 @@ def bearing_cap():
     x, ys = P.CAP_SCREWS[0]
     holes = union(*[chole("z", (x, sy * ys), P.SCREW_D / 2, P.Z_AX, zt) for sy in (1, -1)])
     return s.cut(bearing_bores()).cut(holes)
+
+
+# ---------------------------------------------------------------- pin plates (carbon)
+PIN_SCREW_Z = (P.Z_LO + P.Z_UP) / 2      # screw of a pin plate: in the ear, between the two pins
+
+
+def pin_plate_2d(px=P.HINGE_X):
+    """outline of a pin plate in the plane of the ear face: u = x, v = z"""
+    hw, _t, e = P.PIN_PLATE
+    return bevel2d(sbox(px - hw, P.Z_LO - e, px + hw, P.Z_UP + e), 1.5)
+
+
+def pin_plate_holes(px=P.HINGE_X):
+    """(u, v, d): the M3 countersunk screw, and the hole for the M3 end of the upper pin (it holds the 4 mm
+    shoulder of that pin; on the other face it is not needed but does no harm: the same part everywhere)"""
+    return [(px, PIN_SCREW_Z, P.SCREW_D), (px, P.Z_UP, P.PIN_THREAD + 0.2)]
+
+
+def flat_plate(outline, holes, t, y0, sink=(0,)):
+    """a carbon plate of thickness t in the plane y = y0 .. y0 + t, built flat and turned into place. holes =
+    [(u, v, d)] with u = x, v = z; the holes listed in `sink` get a countersink on the outer face (y0 + t)"""
+    s = extrude2d(outline, 0, t, 0.4)
+    d = P.SCREW_D * 1.9
+    cuts = []
+    for i, (u, v, dh) in enumerate(holes):
+        cuts.append(chole("z", (u, v), dh / 2, 0, t, ca=0.3, cb=0.3))
+        if i in sink:
+            cuts.append(wp(cq.Solid.makeCone(dh / 2, d / 2, (d - dh) / 2, Vector(u, v, t - (d - dh) / 2), AX["z"])))
+    s = s.cut(union(*cuts))
+    return s.rotate((0, 0, 0), (1, 0, 0), 90).mirror("XZ").translate((0, y0, 0))      # (u, v, w) -> (u, w, v)
+
+
+def pin_plate():
+    """pin plate, in place on the front face of the +x ear: covers both pin ends"""
+    return flat_plate(pin_plate_2d(), pin_plate_holes(), P.PIN_PLATE[1], P.OUT_Y)
+
+
+def pin_plate_inserts():
+    """M3 inserts for the pin plates: in the four ears, from their outer faces"""
+    hx, oy = P.HINGE_X, P.OUT_Y
+    return mirror_xy(chole("y", (hx, PIN_SCREW_Z), P.INSERT_D / 2, oy - P.INSERT_L, oy, cb=0))

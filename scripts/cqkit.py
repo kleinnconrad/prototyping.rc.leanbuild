@@ -233,3 +233,48 @@ def extrude2d(g, z0, z1, c=0.0):
             sol = sol.chamfer(c, None, ed)
         out = wp(sol) if out is None else out.union(wp(sol))
     return out
+
+
+# ---------------------------------------------------------------- gears (context parts: diff, spool, motor pinion)
+def gear_profile(z, m, phase=0.0, pa=20.0, n=5):
+    """outline of an involute spur gear in its plane, centred on the origin: [(u, v)]. Tooth 0 points along +u,
+    turned by `phase` (rad). Module m, pressure angle pa; root at 1.25 m below the pitch circle."""
+    r = z * m / 2
+    rb, ra, rf = r * math.cos(math.radians(pa)), r + m, r - 1.25 * m
+    inv = lambda a: math.tan(a) - a                                             # noqa: E731
+    half = lambda rho: math.pi / (2 * z) + inv(math.radians(pa)) - inv(math.acos(min(1.0, rb / rho)))  # noqa: E731
+    r0 = max(rb, rf)
+    radii = [r0 + (ra - r0) * i / n for i in range(n + 1)]
+    pol = lambda rho, a: (rho * math.cos(a), rho * math.sin(a))                 # noqa: E731
+    pts = []
+    for k in range(z):
+        c = phase + 2 * math.pi * k / z
+        if rf < rb:
+            pts.append(pol(rf, c - half(rb)))
+        pts += [pol(rho, c - half(rho)) for rho in radii]
+        pts += [pol(rho, c + half(rho)) for rho in reversed(radii)]
+        if rf < rb:
+            pts.append(pol(rf, c + half(rb)))
+        pts.append(pol(rf, c + math.pi / z))                                   # middle of the gap
+    return pts
+
+
+def _plane_point(axis, c, u, v, w):
+    """a point of a gear in the plane across `axis` (u, v as in prism) at position w along the axis"""
+    return {"x": Vector(w, c[0] + u, c[1] + v), "y": Vector(c[0] + u, w, c[1] + v), "z": Vector(c[0] + u, c[1] + v, w)}[axis]
+
+
+def spur_gear(axis, c, z, m, a, b, phase=0.0):
+    """involute spur gear along a main axis from a to b, centred at c (the two other coordinates, x-y-z order)"""
+    w = cq.Wire.makePolygon([_plane_point(axis, c, u, v, a) for u, v in gear_profile(z, m, phase)], close=True)
+    return wp(cq.Solid.extrudeLinear(cq.Face.makeFromWires(w), AX[axis] * (b - a)))
+
+
+def bevel_gear(axis, c, z, r_big, r_small, a_big, a_small, phase=0.0):
+    """bevel gear along a main axis: tip radius r_big at a_big, r_small at a_small; the teeth taper to the apex"""
+    m = 2 * r_big / (z + 2)
+    prof = gear_profile(z, m, phase)
+    k = r_small / r_big
+    w0 = cq.Wire.makePolygon([_plane_point(axis, c, u, v, a_big) for u, v in prof], close=True)
+    w1 = cq.Wire.makePolygon([_plane_point(axis, c, u * k, v * k, a_small) for u, v in prof], close=True)
+    return wp(cq.Solid.makeLoft([w0, w1], True))

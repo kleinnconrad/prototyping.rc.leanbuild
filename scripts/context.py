@@ -15,9 +15,9 @@ def diff_unit():
     """diff case, 42T ring gear, outdrives with joint cups, pinion with input cup (T410R dimensions)"""
     cx = P.CAV_X
     rx0, rx1 = P.RING_X
-    gear = wp(cq.Solid.makeCone(P.RING_OD / 2, P.RING_OD / 2 - 2.5, rx1 - rx0, Vector(rx1, 0, P.Z_AX), Vector(-1, 0, 0)))
+    gear = bevel_gear("x", C, P.DIFF_RING_T, P.RING_OD / 2, P.RING_OD / 2 - 2.5, rx1, rx0)          # ring gear
     py0, py1 = P.PINION_Y
-    pin = wp(cq.Solid.makeCone(P.PINION_OD / 2, P.PINION_OD / 2 - 2.0, py1 - py0, Vector(0, py0, P.Z_AX), AX["y"]))
+    pin = bevel_gear("y", C, P.DIFF_PINION_T, P.PINION_OD / 2, P.PINION_OD / 2 - 2.0, py0, py1)    # input gear
     cup_x = P.CVD_IN_X + P.CUP_L / 2
     return union(
         cyl("x", C, P.DIFF_CASE_R, -cx, cx), gear,
@@ -121,39 +121,58 @@ def _nut(y, x, z, af=5.5, h=2.4):
 
 
 def hinge_pin(x, z):
-    """plain hinge pin: 4 mm, head at the rear ear, M3 thread with locknut on the front end"""
-    oy, r, rt = P.OUT_Y, P.PIN_D / 2 - 0.02, P.PIN_THREAD / 2
-    hd, hh = P.PIN_HEAD
-    return union(cyl("y", (x, z), hd / 2, -oy - hh, -oy),
-                 cyl("y", (x, z), r, -oy, oy + 0.3),
-                 cyl("y", (x, z), rt, oy + 0.3, oy + 5.3),
-                 _nut(oy + 0.3, x, z, h=4.0))
+    """plain hinge pin 4 x 60 (x > 0 side): from the outer face of one ear to the other; the pin plates hold it"""
+    return cyl("y", (x, z), P.PIN_D / 2 - 0.02, -P.PIN_L / 2, P.PIN_L / 2)
+
+
+def _sleeve(x, z, y0, y1):
+    return ring("y", (x, z), P.SHOCK_SLEEVE, P.PIN_THREAD + 0.2, y0, y1)
+
+
+def _plate_screw(x, z, y_face, sign=1):
+    """M3 countersunk screw of a pin plate: head in the plate (outer face at y_face), shank into the insert"""
+    t = P.PIN_PLATE[1]
+    d = P.SCREW_D * 1.9
+    head = wp(cq.Solid.makeCone(1.5, d / 2 - 0.1, (d - P.SCREW_D) / 2, Vector(x, y_face - sign * (d - P.SCREW_D) / 2, z),
+                                Vector(0, sign, 0)))
+    y_in = y_face - sign * (t + P.INSERT_L - 1.0)
+    return head.union(cyl("y", (x, z), 1.45, *sorted((y_in, y_face - sign * 0.5))))
 
 
 def pins():
-    """hinge pins (x > 0 side): 4 mm, head at the rear ear, M3 thread on the front end.
-    lower pin: M3 locknut on the thread. upper pin: prolonged to the shock, the ball head is screwed on."""
-    oy, r, rt = P.OUT_Y, P.PIN_D / 2 - 0.02, P.PIN_THREAD / 2
-    hd, hh = P.PIN_HEAD
-    yb = P.SHOCK_Y - P.SHOCK_BALL_D / 2 - 0.2                  # shoulder of the upper pin = seat of the ball head
-    up = union(cyl("y", (P.HINGE_X, P.Z_UP), hd / 2, -oy - hh, -oy),
-               cyl("y", (P.HINGE_X, P.Z_UP), r, -oy, yb),
-               cyl("y", (P.HINGE_X, P.Z_UP), rt, yb, P.SHOCK_Y + 1),
-               sphere((P.HINGE_X, P.SHOCK_Y, P.Z_UP), P.SHOCK_BALL_D / 2))
-    return hinge_pin(P.HINGE_X, P.Z_LO).union(up)
+    """hinge pins of a housing (x > 0 side). Lower pin: plain 4 x 60. Upper pin: 4 x 60 with an M3 end on the
+    shock side; on it a sleeve from the pin plate to the ball of the shock, a washer and a locknut. The nut clamps
+    plate, sleeve and ball against the 4 mm shoulder of the pin (the ball itself is part of the shock)."""
+    hx, zu, oy = P.HINGE_X, P.Z_UP, P.OUT_Y
+    bw = P.SHOCK_BALL[1]
+    y_ball = P.SHOCK_Y + bw / 2                                 # front face of the ball
+    up = union(cyl("y", (hx, zu), P.PIN_D / 2 - 0.02, -oy, oy),
+               cyl("y", (hx, zu), P.PIN_THREAD / 2 - 0.05, oy, y_ball + 0.8 + 4.0 + 1.0),         # M3 end
+               _sleeve(hx, zu, oy + P.PIN_PLATE[1], P.SHOCK_Y - bw / 2),
+               ring("y", (hx, zu), 6.0, 3.2, y_ball, y_ball + 0.8),                               # washer
+               _nut(y_ball + 0.8 + 4.0, hx, zu, h=4.0))                                           # locknut
+    plates = union(*[_plate_screw(hx, (P.Z_LO + P.Z_UP) / 2, sy * (oy + P.PIN_PLATE[1]), sy) for sy in (1, -1)])
+    return union(hinge_pin(hx, P.Z_LO), up, plates)
 
 
 def outer_pins():
-    """rear section: the two hinge pins of the hub carrier (x > 0 side) - the same pin as the lower one in the housing"""
-    return hinge_pin(P.RP_X, P.Z_LO).union(hinge_pin(P.RP_X, P.Z_UP))
+    """rear section: the two hinge pins of the hub carrier (x > 0 side) - the same plain pin as the lower one in
+    the housing - and the screws of its two pin plates"""
+    x = (P.HC_X0 + P.HC_X1) / 2
+    plates = union(*[_plate_screw(x, (P.Z_LO + P.Z_UP) / 2, sy * (P.OUT_Y + P.PIN_PLATE[1]), sy) for sy in (1, -1)])
+    return union(hinge_pin(P.RP_X, P.Z_LO), hinge_pin(P.RP_X, P.Z_UP), plates)
 
 
 def shock_ball_screw():
-    """ball head screw M3 in the lug of the lower wishbone (x > 0 side)"""
-    x = P.HINGE_X + P.SHOCK_RUN
-    return union(sphere((x, P.SHOCK_Y, P.Z_LO), P.SHOCK_BALL_D / 2),
-                 cyl("y", (x, P.Z_LO), 1.5, P.LUG_Y - P.INSERT_L, P.SHOCK_Y),
-                 _nut(P.LUG_Y, x, P.Z_LO, h=1.5))                              # collar on the lug face
+    """lower shock mount (x > 0 side): an M3 screw through the lower ball of the shock and a 2 mm sleeve into the
+    insert of the lug of the lower wishbone, with a washer under its head"""
+    x, z = P.HINGE_X + P.SHOCK_RUN, P.Z_LO
+    bw = P.SHOCK_BALL[1]
+    y_ball = P.SHOCK_Y + bw / 2
+    return union(cyl("y", (x, z), P.PIN_THREAD / 2 - 0.05, P.LUG_Y - P.INSERT_L + 1, y_ball + 0.8),
+                 _sleeve(x, z, P.LUG_Y, P.SHOCK_Y - bw / 2),
+                 ring("y", (x, z), 6.0, 3.2, y_ball, y_ball + 0.8),                                # washer
+                 cyl("y", (x, z), 2.85, y_ball + 0.8, y_ball + 0.8 + 1.65))                       # button head
 
 
 def dogbone_end():
@@ -190,17 +209,17 @@ def shocks(lower=None):
     a, b = shock_points()
     b = Vector(*lower) if lower is not None else b
     d = (b - a).normalized()
-    rb = P.SHOCK_BALL_D / 2
+    bd, bw, bore = P.SHOCK_BALL
+    eo, et = P.SHOCK_EYE
     body = cyl2((a + d * 8).toTuple(), (a + d * 48).toTuple(), P.DONOR_SHOCK_BODY_R)
     spring = cyl2((a + d * 18).toTuple(), (b - d * 11).toTuple(), P.DONOR_SHOCK_SPRING_R).cut(
         cyl2((a + d * 17).toTuple(), (b - d * 10).toTuple(), P.DONOR_SHOCK_SPRING_R - 2.2))
-
-    cups = None
-    for p in (a, b):
-        c = cyl("y", (p.x, p.z), rb + 1.8, y - 3, y + 3).cut(sphere(p.toTuple(), rb)).cut(
-            cyl("y", (p.x, p.z), rb - 0.6, y - 4, y + 4))
-        cups = c if cups is None else cups.union(c)
-    rod = union(cyl2((a + d * (rb + 1)).toTuple(), (b - d * (rb + 1)).toTuple(), 2.0), cups)
+    ends = []
+    for p in (a, b):                                    # ball ends: an eye with the composite ball pressed in
+        eye = cyl("y", (p.x, p.z), eo / 2, y - et / 2, y + et / 2).cut(sphere(p.toTuple(), bd / 2))
+        ball = sphere(p.toTuple(), bd / 2).intersect(box(p.x - bd, p.x + bd, y - bw / 2, y + bw / 2, p.z - bd, p.z + bd))
+        ends += [eye, ball.cut(cyl("y", (p.x, p.z), bore / 2, y - bd, y + bd))]
+    rod = union(cyl2((a + d * (eo / 2 - 1)).toTuple(), (b - d * (eo / 2 - 1)).toTuple(), 2.0), *ends)
     return body, spring, rod
 
 

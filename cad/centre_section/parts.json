@@ -63,12 +63,12 @@
    "motor_to_spool": 5.8,
    "motor_to_plate": 13.0,
    "pinion_to_plate": 16.0,
-   "pinion_to_brace": 15.0,
+   "pinion_to_brace": 15.1,
    "pinion_to_housing": 2.0
   },
   "60T, 42 mm can": {
    "centre_distance": 47.0,
-   "motor_to_spool": 15.6,
+   "motor_to_spool": 15.7,
    "motor_to_plate": 13.0,
    "pinion_to_plate": 3.0,
    "pinion_to_brace": 2.0,

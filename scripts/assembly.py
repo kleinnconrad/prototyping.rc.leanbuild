@@ -46,7 +46,13 @@ def front_parts():
         "steering_bridge":    (solid(S.steering_bridge()), "pa12", 1, "MJF PA12"),
         "post_bridge":        (solid(S.post_bridge()), "carbon", 1, "3 mm carbon plate, 2D cut"),
         "servo_mount":        (solid(S.servo_mount()), "pa12", 2, "MJF PA12"),
+        "pin_plate":          (solid(B.pin_plate()), "carbon", 4, "2 mm carbon plate, 2D cut"),
     }
+
+
+def pin_plates(plate):
+    """the four pin plates of a housing (or of the two hub carriers): built on the front face of the +x side"""
+    return cq.Compound.makeCompound([plate, plate.mirror("YZ"), plate.mirror("XZ"), plate.mirror("YZ").mirror("XZ")])
 
 
 def front_instances(parts, plates=True):
@@ -74,6 +80,7 @@ def front_instances(parts, plates=True):
         ("post_bridge", "carbon", parts["post_bridge"][0], True),
         ("servo_mount_in", "cap", parts["servo_mount"][0], True),
         ("servo_mount_out", "cap", solid(S.servo_mount(outer=True)), True),
+        ("pin_plates", "carbon", pin_plates(parts["pin_plate"][0]), True),
         ("diff", "steel", solid(CX.diff_unit()), False),
         ("bearings", "bearing", solid(CX.bearings()), False),
         ("screws", "hardware", solid(CX.screws()), False),
@@ -206,6 +213,8 @@ def rear_parts():
         "rear_upper_wishbone": (solid(W.rear_upper_wishbone()), "pa12", 2, "MJF PA12"),
         "hub_carrier_L":       (solid(H.hub_carrier()), "pa12", 1, "MJF PA12 (or metal print)"),
         "hub_carrier_R":       (solid(H.hub_carrier().mirror("YZ")), "pa12", 1, "MJF PA12 (or metal print), mirrored"),
+        "pin_plate":           (solid(B.pin_plate()), "carbon", 4, "2 mm carbon plate, 2D cut" + SAME),
+        "carrier_pin_plate":   (solid(H.pin_plate()), "carbon", 4, "2 mm carbon plate, 2D cut"),
     }
 
 
@@ -225,6 +234,11 @@ def rear_instances(parts, plates=True):
         ("upper_wishbone_R", "arm", up.moved(T(-P.HINGE_X, 0, P.Z_UP) * R("y", 180)), True),
         ("hub_carrier_L", "knuckle", parts["hub_carrier_L"][0], True),
         ("hub_carrier_R", "knuckle", parts["hub_carrier_R"][0], True),                            # mirrored part
+        ("pin_plates", "carbon", pin_plates(parts["pin_plate"][0]), True),
+        ("carrier_pin_plates_L", "carbon", cq.Compound.makeCompound(
+            [parts["carrier_pin_plate"][0], parts["carrier_pin_plate"][0].mirror("XZ")]), True),
+        ("carrier_pin_plates_R", "carbon", cq.Compound.makeCompound(
+            [parts["carrier_pin_plate"][0].mirror("YZ"), parts["carrier_pin_plate"][0].mirror("YZ").mirror("XZ")]), True),
         ("diff", "steel", solid(CX.diff_unit()), False),
         ("bearings", "bearing", solid(CX.bearings()), False),
         ("screws", "hardware", solid(CX.screws()), False),

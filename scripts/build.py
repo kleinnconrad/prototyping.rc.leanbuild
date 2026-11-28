@@ -6,14 +6,15 @@ usage: python3 scripts/build.py [outdir]
 """
 import sys, json, math
 import params as P
-import assembly as A, steering as S, chassis as C
+import assembly as A, steering as S, chassis as C, bulkhead as B
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
 A.prepare(OUT, ("step", "stl_parts", "dxf", "stl", "stl_steer"))
 PARTS = A.front_parts()
 INST = A.front_instances(PARTS)
 ok, rows = A.export_parts(PARTS, OUT)
-C.write_dxf(f"{OUT}/dxf/post_bridge.dxf", S.post_bridge_2d(), S.post_bridge_holes())      # the flat carbon part
+C.write_dxf(f"{OUT}/dxf/post_bridge.dxf", S.post_bridge_2d(), S.post_bridge_holes())      # the flat carbon parts
+C.write_dxf(f"{OUT}/dxf/pin_plate.dxf", B.pin_plate_2d(), B.pin_plate_holes())
 A.export_assembly(INST, f"{OUT}/step/front_bulkhead_assembly.step", "front_section")
 A.export_stl(None, INST, f"{OUT}/stl")
 SUMMARY = dict(parts=rows, upper_pin_z=P.Z_UP, top_z=P.Z_TOP, arm_hinge_to_tip=P.ARM_L, kingpin_x=P.KP_X)

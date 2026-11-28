@@ -21,10 +21,17 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
 - The diff housing is closed by a carbon top brace with an opening that shows the diff from above.
 - Rectangular ears on the housing carry the upper and lower wishbone hinge pins. Each ear has a stabilising
   rectangle at its foot (no sharp inside corner at the root).
-- Shocks sit on the FRONT FACE of the housing, on ball heads. Upper end: the upper hinge pin is prolonged and has a
-  thread, a ball head is screwed onto it. Lower end: a ball head screw in the lower wishbone (no pin). No shock tower.
+- Shocks sit on the FRONT FACE of the housing. Upper end: the upper hinge pin is prolonged and has a thread.
+  Lower end: a screw in the lower wishbone (no pin). No shock tower. Conrad: ball ends where the shocks are
+  mounted - the ARRMA shocks have a composite ball with a 3 mm bore in each eye (ARAC3029): the M3 end of the
+  upper pin goes through the upper ball (sleeve from the pin plate, washer, locknut), an M3 screw through the
+  lower ball (sleeve) into the insert of the lug (`SHOCK_BALL`, `SHOCK_EYE`, `SHOCK_SLEEVE`).
 - Housing walls thick enough for M3 screws; the housing is fixed with M3 countersunk screws from below the chassis plate.
-- Hinge pins are 4 mm and must be secured (current solution: head at the rear, M3 thread with shoulder at the front).
+- Hinge pins are 4 mm and must be secured. Conrad: design a solution that holds them -> pin plates: plain 4 x 60
+  pins (standard stock); a 2 mm carbon pin plate (DXF) on the outer face of every ear covers both pin ends, one
+  M3 countersunk screw into an insert in the ear between the pins (`PIN_PLATE`, `bulkhead.pin_plate`; the hub
+  carriers have their own `hub_carrier.pin_plate`). Only the upper pins of the housings keep an M3 end for the
+  shock: its 4 mm shoulder sits behind the front pin plate.
 - Wishbones follow the same design idea: rectangular and triangular shapes. Their dimensions are estimated from
   the ARRMA Limitless arms, track width and wheel size (derivation in `scripts/params.py` and the README).
 - Diff dimensions: the Carten T410R diff measured in Conrad's repo `kleinnconrad/prototyping.rc.speedrun`
@@ -88,9 +95,13 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   `scripts/steering.py`: the ball on each bell crank sits where a wishbone would hinge (no bump steer). The build
   prints wheel angles, Ackermann, servo angles and toe change; checks run by bell crank angle (`STEER_BELL`).
   With the knuckle inside the rim, the rim swings in behind the knuckle at full lock: steering arm short
-  (`STEER_ARM` -17.25), `TIE_RUN` 25, `STEER_BELL` 19.5 -> 30.5 deg at the inner wheel, Ackermann 76-94 %, tie rod
-  1.4 mm from the rim. More Ackermann costs that room.
+  (`STEER_ARM` -17.25), its ball just inboard of the kingpin (`STEER_BALL_X`), `TIE_RUN` 22, bell crank arms 19.5
+  (`BELL_ARM`, clear of the motor can), `STEER_BELL` 22.5 -> 30.3 deg at the inner wheel, Ackermann 94-110 %,
+  steering link 1.8 mm from the rim. More Ackermann costs that room, less moves the bell cranks onto the pin plates.
   Conrad: the rod ends of the links are drawn black (render group `rodend`), so they stand out from the turnbuckles.
+  Conrad: long rod ends for more adjustment (`ROD_END`: 20 mm ball -> end, 13 mm thread; servo link 58 mm).
+- Conrad: the gears have teeth (context): involute spur gear and motor pinion (`cqkit.spur_gear`, meshing
+  phase set), bevel ring gear 42T and input gear 15T in the diffs (`cqkit.bevel_gear`).
 
 ## Centre section – what applies
 - Follows the bulkhead's principles: rectangular walls, carbon chassis plate below and carbon top brace above,

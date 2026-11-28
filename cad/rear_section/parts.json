@@ -4,7 +4,7 @@
    "part": "diff_housing",
    "qty": 1,
    "process": "MJF PA12 - same part as on the front bulkhead",
-   "volume_cm3": 155.5,
+   "volume_cm3": 155.1,
    "mass_g": 157,
    "size_mm": [
     92,
@@ -15,7 +15,7 @@
    "sharp_edges": {
     "straight_over_2mm": 4,
     "straight_short": 44,
-    "round": 25
+    "round": 33
    }
   },
   {
@@ -40,11 +40,11 @@
    "part": "rear_lower_wishbone",
    "qty": 2,
    "process": "MJF PA12",
-   "volume_cm3": 18.5,
+   "volume_cm3": 18.7,
    "mass_g": 19,
    "size_mm": [
     69,
-    59,
+    61,
     11
    ],
    "valid_single_solid": true,
@@ -76,7 +76,7 @@
    "part": "hub_carrier_L",
    "qty": 1,
    "process": "MJF PA12 (or metal print)",
-   "volume_cm3": 34.9,
+   "volume_cm3": 34.7,
    "mass_g": 35,
    "size_mm": [
     41,
@@ -87,14 +87,14 @@
    "sharp_edges": {
     "straight_over_2mm": 0,
     "straight_short": 4,
-    "round": 9
+    "round": 11
    }
   },
   {
    "part": "hub_carrier_R",
    "qty": 1,
    "process": "MJF PA12 (or metal print), mirrored",
-   "volume_cm3": 34.9,
+   "volume_cm3": 34.7,
    "mass_g": 35,
    "size_mm": [
     41,
@@ -105,7 +105,43 @@
    "sharp_edges": {
     "straight_over_2mm": 0,
     "straight_short": 4,
-    "round": 9
+    "round": 11
+   }
+  },
+  {
+   "part": "pin_plate",
+   "qty": 4,
+   "process": "2 mm carbon plate, 2D cut - same part as on the front bulkhead",
+   "volume_cm3": 1.6,
+   "mass_g": 2,
+   "size_mm": [
+    15,
+    2,
+    56
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 0
+   }
+  },
+  {
+   "part": "carrier_pin_plate",
+   "qty": 4,
+   "process": "2 mm carbon plate, 2D cut",
+   "volume_cm3": 2.1,
+   "mass_g": 3,
+   "size_mm": [
+    19,
+    2,
+    57
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 2
    }
   }
  ],
@@ -118,9 +154,9 @@
    "hub_carrier - lower_wishbone": 0.2,
    "hub_carrier - upper_wishbone": 0.2,
    "hub_carrier - tyre": 1.7,
-   "hub_carrier - shock_spring": 12.6,
+   "hub_carrier - shock_spring": 13.3,
    "hub_carrier - driveshaft": 6.2,
-   "outer_pins - shock_rod": 6.9,
+   "outer_pins - shock_rod": 13.1,
    "tyre - lower_wishbone": 13.4,
    "tyre - upper_wishbone": 13.4
   },
@@ -128,9 +164,9 @@
    "hub_carrier - lower_wishbone": 0.2,
    "hub_carrier - upper_wishbone": 0.2,
    "hub_carrier - tyre": 1.7,
-   "hub_carrier - shock_spring": 12.3,
+   "hub_carrier - shock_spring": 13.0,
    "hub_carrier - driveshaft": 6.2,
-   "outer_pins - shock_rod": 7.0,
+   "outer_pins - shock_rod": 13.1,
    "tyre - lower_wishbone": 13.1,
    "tyre - upper_wishbone": 13.7
   },
@@ -138,9 +174,9 @@
    "hub_carrier - lower_wishbone": 0.2,
    "hub_carrier - upper_wishbone": 0.2,
    "hub_carrier - tyre": 1.7,
-   "hub_carrier - shock_spring": 13.2,
+   "hub_carrier - shock_spring": 13.8,
    "hub_carrier - driveshaft": 6.2,
-   "outer_pins - shock_rod": 7.0,
+   "outer_pins - shock_rod": 13.1,
    "tyre - lower_wishbone": 13.7,
    "tyre - upper_wishbone": 13.1
   }

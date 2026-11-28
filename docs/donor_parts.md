@@ -32,6 +32,10 @@ Donor: **ARRMA Limitless V2 roller** (wheelbase 406 mm). Additional ARRMA parts 
 | bearings | 8 × 16 × 5 (688-2RS): diffs, spool, outer wheel bearings | ARA610037 |
 | | 15 × 21 × 4 (6702-2RS): inner wheel bearings | ARA610038 |
 | shocks | shock set 16 mm bore, 87 mm length | ARA330628 |
+| | composite balls of the shock ends (upper and lower shock ball, 3 mm bore; exploded view AR330483) | ARAC3029 |
+| | shock rod ends / shock caps (exploded view AR330338 / AR330337) | ARAC8971 / ARAC8970 |
+| | shock mount pin 3 × 21.5 / shock standoff (ARRMA's own mounts, not used here: the balls sit on the M3 end of the upper hinge pin and on an M3 screw) | ARAC8908 / ARAC8966 |
+| hinge pins (reference) | ARRMA plain 4 mm pins: lower 4 × 67.5, front upper 4 × 46, outer 4 × 45 (exploded view AR330381 / AR330380 / AR330194). This car uses plain 4 × 60 pins held by pin plates | ARAC5032 / ARAC5030 / ARAC5034 |
 | arms (reference only, not used) | front lower / front upper "M" arms | AR330503 / AR330215 |
 | | pivot ball 6 × 14 × 35 | AR330197 |
 | | 6S hinge pins lower 4 × 63.5 / upper 4 × 44.5 (fit not confirmed) | ARA330731 / ARA330732 |

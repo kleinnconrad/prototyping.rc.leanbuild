@@ -14,10 +14,13 @@ the centre of the dogbone joint (RJ_X); plate and ears stay square to the car. C
 Built for the x > 0 side of the front bulkhead coordinates (= the left side of the car, the rear section is
 turned by 180 deg): the front of the wheel is at -y there. The other side is the mirrored part.
 """
+from shapely.geometry import box as sbox
 from cqkit import *
 import params as P
+import bulkhead as B
 
 X0, X1 = P.HC_X0, P.HC_X1                             # inboard / wheel side of the plate
+PLATE_SCREW_X = (X0 + X1) / 2                         # screw of a pin plate: in the plate of the carrier
 
 
 def hub_carrier():
@@ -57,4 +60,23 @@ def hub_carrier():
     for zp in (P.Z_LO, P.Z_UP):                                                # hinge pins: lead-in on every ear face
         for ya, yb in ((cy, oy), (-oy, -cy)):
             cuts.append(chole("y", (P.RP_X, zp), P.PIN_D / 2, ya, yb))
+    for sy in (1, -1):                                                         # inserts for the pin plates
+        cuts.append(chole("y", (PLATE_SCREW_X, B.PIN_SCREW_Z), P.INSERT_D / 2, *sorted((sy * oy, sy * (oy - P.INSERT_L))),
+                          ca=0.4 if sy < 0 else 0, cb=0.4 if sy > 0 else 0))
     return s.cut(union(*cuts))
+
+
+def pin_plate_2d():
+    """pin plate of the hub carrier (carbon), in the plane of its front face: u = x, v = z. It covers the ends of
+    both outer hinge pins and is screwed to the plate of the carrier"""
+    h = P.HC_EAR
+    return bevel2d(sbox(P.RP_X - h, P.Z_LO - h, X1, P.Z_UP + h), 1.5)
+
+
+def pin_plate_holes():
+    return [(PLATE_SCREW_X, B.PIN_SCREW_Z, P.SCREW_D)]
+
+
+def pin_plate():
+    """in place on the front face (+y) of the carrier"""
+    return B.flat_plate(pin_plate_2d(), pin_plate_holes(), P.PIN_PLATE[1], P.OUT_Y)
