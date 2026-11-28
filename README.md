@@ -8,6 +8,10 @@ top brace.
 
 ![the car](renders/car/1_car.png)
 
+**Files:** every part is in `cad/<module>/step/` as STEP and in `cad/<module>/stl/` as STL, under the same name.
+The two flat carbon parts, chassis plate and top brace, are also in `cad/car/dxf/` as DXF cutting outlines.
+The modules are `front_bulkhead`, `centre_section`, `rear_section` and `car`.
+
 ## The whole car: one chassis plate, one top brace
 
 | | |
@@ -70,6 +74,9 @@ The shock is the open point. To come down from 82 to 71 mm, the shock is 70 mm l
 |---|---|---|---|---|
 | step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 466 × 109 | 110 g |
 | step/chassis_plate.step, dxf/chassis_plate.dxf | chassis plate | 4 mm carbon | 486 × 310 | 634 g |
+
+The DXF files hold the outline, the openings and every bore as a 3.3 mm circle. The countersinks on the underside
+of the chassis plate are not in the DXF; they are in the STEP and STL files.
 
 `step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 1.5 kg
 (front 327 g, centre 115 g, rear 308 g, the two plates 744 g).

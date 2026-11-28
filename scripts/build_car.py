@@ -1,6 +1,6 @@
 """Build the whole car: the three modules on one chassis plate and under one top brace.
 
-Exports the two plates (STEP + DXF) and the assembly of all designed parts, STLs for rendering (straight ahead
+Exports the two plates (STEP, STL and DXF) and the assembly of all designed parts, STLs for rendering (straight ahead
 and at full steering lock) and checks: valid single solids, no interference between any two parts of the whole
 car - straight ahead and with the bell cranks at both ends of their travel.
 
@@ -13,7 +13,7 @@ import params as P
 import assembly as A, chassis as C, steering as S
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out_car"
-A.prepare(OUT, ("step", "stl", "dxf", "stl_steer"))
+A.prepare(OUT, ("step", "stl_parts", "stl", "dxf", "stl_steer"))
 PARTS = dict(A.car_parts())
 ok, rows = A.export_parts(PARTS, OUT)
 C.write_dxf(f"{OUT}/dxf/top_brace.dxf", C.brace_2d(), [(x, y, P.SCREW_D) for x, y in C.brace_holes()])

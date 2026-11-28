@@ -1,4 +1,4 @@
-"""Build the front section: STEP for every designed part, STLs for rendering, part
+"""Build the front section: STEP and STL for every designed part, STLs for rendering, part
 list and checks (valid single solids, sharp edges left, no interference with the donor / context parts, steering
 lock, suspension travel, steering linkage).
 
@@ -9,7 +9,7 @@ import params as P
 import assembly as A, steering as S
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
-A.prepare(OUT, ("step", "stl", "stl_steer"))
+A.prepare(OUT, ("step", "stl_parts", "stl", "stl_steer"))
 PARTS = A.front_parts()
 INST = A.front_instances(PARTS)
 ok, rows = A.export_parts(PARTS, OUT)

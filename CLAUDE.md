@@ -106,7 +106,8 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
 ## Repository layout
 - `cad/` – CAD files only, one folder per module (`cad/front_bulkhead/`, `cad/centre_section/`, `cad/rear_section/`) and `cad/car/` for the
   two plates and the assembly of the whole car: `step/` (STEP per
-  part + assembly), `dxf/` (carbon cutting outlines), `parts.json` (part list, masses, check results).
+  part + assembly), `stl/` (STL per part, Conrad), `dxf/` (cutting outlines of the flat carbon parts, Conrad: every
+  2D part gets a DXF), `parts.json` (part list, masses, check results).
 - `scripts/` – all Python code (below). `renders/` – images. `docs/` – donor part list.
 
 ## Code (`scripts/`)
@@ -139,7 +140,8 @@ python3 scripts/build_car.py out_car                                # whole car,
 python3 scripts/render.py out_car/stl out_car/c.png car             # views: car carrear carchassis carside, cartop (portrait, e.g. 1070x1600)
 ```
 After a geometry change: rebuild (a change to a shared part or to a plate concerns several builds), check the
-output, look at a render, then copy STEP/DXF to `cad/<module>/` and renders to `renders/<module>/`.
+output, look at a render, then copy STEP (`step/`), STL (`stl_parts/` -> `stl/`) and DXF to `cad/<module>/` and
+renders to `renders/<module>/`.
 
 ## History
 Two earlier attempts were rejected and removed: the front-section designs v0.1–v0.3, and a whole-car concept.

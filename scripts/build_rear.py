@@ -1,4 +1,4 @@
-"""Build the rear section: STEP for every part, STLs for rendering, part list and checks
+"""Build the rear section: STEP and STL for every part, STLs for rendering, part list and checks
 (valid single solids, sharp edges left, no interference at ride height, full compression and full droop).
 
 The rear section is the front one turned by 180 deg: diff housing, bearing caps and hinge pins are the same
@@ -14,7 +14,7 @@ import params as P
 import assembly as A, context as CX
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out_rear"
-A.prepare(OUT, ("step", "stl", "stl_bump", "stl_droop"))
+A.prepare(OUT, ("step", "stl_parts", "stl", "stl_bump", "stl_droop"))
 PARTS = A.rear_parts()
 INST = A.rear_instances(PARTS)
 TURN, overlaps = A.TURN, A.overlaps

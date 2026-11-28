@@ -247,7 +247,8 @@ def prepare(out, folders):
 
 
 def export_parts(parts, out):
-    """STEP for every part, with volume, mass, size, validity and the sharp edges left. Returns (ok, rows)."""
+    """STEP and STL for every part (in the coordinates the part is built in, mm), with volume, mass, size,
+    validity and the sharp edges left. Returns (ok, rows)."""
     ok, rows = True, []
     for name, (s, mat, qty, proc) in parts.items():
         good = s.isValid() and len(s.Solids()) == 1
@@ -261,6 +262,7 @@ def export_parts(parts, out):
         rows.append(dict(part=name, qty=qty, process=proc, volume_cm3=round(vol, 1), mass_g=round(vol * P.RHO[mat]),
                          size_mm=[round(bb.xlen), round(bb.ylen), round(bb.zlen)], valid_single_solid=good, sharp_edges=sharp))
         cq.exporters.export(cq.Workplane("XY").newObject([s]), f"{out}/step/{name}.step")
+        s.exportStl(f"{out}/stl_parts/{name}.stl", tolerance=0.01, angularTolerance=0.1)       # for printing / viewing
         print(f"  {name:20s} x{qty}  {vol:6.1f} cm3  {vol * P.RHO[mat]:5.0f} g  {bb.xlen:.0f} x {bb.ylen:.0f} x {bb.zlen:.0f}  "
               f"{'ok' if good else 'INVALID'}  sharp edges left: {long_straight} straight > 2 mm, {sharp['straight_short']} short, "
               f"{sharp['round']} round")
