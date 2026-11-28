@@ -11,7 +11,7 @@ usage: python3 scripts/build_rear.py [outdir]
 import sys, json, math
 from cqkit import solid, R, T
 import params as P
-import assembly as A, context as CX, chassis as C, bulkhead as B, hub_carrier as H, splitter as SP
+import assembly as A, context as CX, chassis as C, bulkhead as B, hub_carrier as H, splitter as SP, bodypost as BP
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out_rear"
 A.prepare(OUT, ("step", "stl_parts", "dxf", "stl", "stl_bump", "stl_droop"))
@@ -25,6 +25,7 @@ C.write_dxf(f"{OUT}/dxf/pin_plate.dxf", B.pin_plate_2d(), B.pin_plate_holes())  
 C.write_dxf(f"{OUT}/dxf/carrier_pin_plate.dxf", H.pin_plate_2d(), H.pin_plate_holes())
 C.write_dxf(f"{OUT}/dxf/splitter.dxf", SP.splitter_2d(), [(x, y, P.SCREW_D) for x, y in SP.splitter_holes()])
 C.write_dxf(f"{OUT}/dxf/splitter_mount.dxf", SP.mount_2d(), [(x, y, P.TAP_D) for x, y in SP.mount_holes()])   # aluminium
+C.write_dxf(f"{OUT}/dxf/body_post_plate.dxf", BP.plate_2d(), BP.holes_dxf())
 A.export_assembly(INST, f"{OUT}/step/rear_section_assembly.step", "rear_section", TURN)
 A.export_stl(None, INST, f"{OUT}/stl", TURN)
 

@@ -269,6 +269,24 @@
     "straight_short": 0,
     "round": 0
    }
+  },
+  {
+   "part": "body_post_plate",
+   "qty": 1,
+   "process": "3 mm carbon plate, 2D cut",
+   "volume_cm3": 14.1,
+   "mass_g": 22,
+   "size_mm": [
+    164,
+    57,
+    3
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 0
+   }
   }
  ],
  "upper_pin_z": 62.216294004648574,

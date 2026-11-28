@@ -6,7 +6,7 @@ usage: python3 scripts/build.py [outdir]
 """
 import sys, json, math
 import params as P
-import assembly as A, steering as S, chassis as C, bulkhead as B, splitter as SP
+import assembly as A, steering as S, chassis as C, bulkhead as B, splitter as SP, bodypost as BP
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
 A.prepare(OUT, ("step", "stl_parts", "dxf", "stl", "stl_steer"))
@@ -17,6 +17,7 @@ C.write_dxf(f"{OUT}/dxf/post_bridge.dxf", S.post_bridge_2d(), S.post_bridge_hole
 C.write_dxf(f"{OUT}/dxf/pin_plate.dxf", B.pin_plate_2d(), B.pin_plate_holes())
 C.write_dxf(f"{OUT}/dxf/splitter.dxf", SP.splitter_2d(), [(x, y, P.SCREW_D) for x, y in SP.splitter_holes()])
 C.write_dxf(f"{OUT}/dxf/splitter_mount.dxf", SP.mount_2d(), [(x, y, P.TAP_D) for x, y in SP.mount_holes()])   # aluminium
+C.write_dxf(f"{OUT}/dxf/body_post_plate.dxf", BP.plate_2d(), BP.holes_dxf())
 A.export_assembly(INST, f"{OUT}/step/front_bulkhead_assembly.step", "front_section")
 A.export_stl(None, INST, f"{OUT}/stl")
 SUMMARY = dict(parts=rows, upper_pin_z=P.Z_UP, top_z=P.Z_TOP, arm_hinge_to_tip=P.ARM_L, kingpin_x=P.KP_X)

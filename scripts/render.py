@@ -137,7 +137,7 @@ def lift(group, name):
             "hub_carrier_R": 35, "hub_carrier_L": 35, "outer_pins_R": 35, "outer_pins_L": 35,
             "pin_plates": 35, "carrier_pin_plates_L": 35, "carrier_pin_plates_R": 35,
             "pins_R": 35, "pins_L": 35, "shock_ball_screw_R": 35, "shock_ball_screw_L": 35,
-            "splitter": 0, "splitter_mount": 18}.get(name, 0)
+            "splitter": 0, "splitter_mount": 18, "body_post_plate": 215, "body_posts": 245}.get(name, 0)
 
 
 def shift(group, name):

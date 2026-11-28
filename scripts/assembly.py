@@ -11,7 +11,7 @@ import cadquery as cq
 from cqkit import solid, R, T, edge_kinds
 import params as P
 import bulkhead as B, wishbones as W, knuckle as K, hub_carrier as H, centre as M, steering as S, chassis as C
-import splitter as SP
+import splitter as SP, bodypost as BP
 import context as CX
 
 TURN = R("z", 180)
@@ -50,6 +50,7 @@ def front_parts():
         "pin_plate":          (solid(B.pin_plate()), "carbon", 4, "2 mm carbon plate, 2D cut"),
         "splitter":           (solid(SP.splitter()), "carbon", 1, "4 mm carbon plate (the sheet of the chassis plate), 2D cut"),
         "splitter_mount":     (solid(SP.mount()), "alu", 1, "4 mm aluminium plate (7075), 2D cut, 4 threads M3"),
+        "body_post_plate":    (solid(BP.plate()), "carbon", 1, "3 mm carbon plate, 2D cut"),
     }
 
 
@@ -57,6 +58,12 @@ def splitter_instances(parts):
     """splitter, its mount and their four screws: the same at the front and (turned) at the rear"""
     return [("splitter", "carbon", parts["splitter"][0], True), ("splitter_mount", "alu", parts["splitter_mount"][0], True),
             ("splitter_screws", "hardware", solid(SP.screws()), False)]
+
+
+def body_post_instances(parts, rear=False):
+    """body post plate and the two ARRMA body posts of one end"""
+    return [("body_post_plate", "carbon", parts["body_post_plate"][0], True),
+            ("body_posts", "rodend", solid(BP.posts(rear)), False)]
 
 
 def pin_plates(plate):
@@ -90,7 +97,7 @@ def front_instances(parts, plates=True):
         ("servo_mount_in", "cap", parts["servo_mount"][0], True),
         ("servo_mount_out", "cap", solid(S.servo_mount(outer=True)), True),
         ("pin_plates", "carbon", pin_plates(parts["pin_plate"][0]), True),
-        *splitter_instances(parts),
+        *splitter_instances(parts), *body_post_instances(parts),
         ("diff", "steel", solid(CX.diff_unit()), False),
         ("bearings", "bearing", solid(CX.bearings()), False),
         ("screws", "hardware", solid(CX.screws()), False),
@@ -227,6 +234,7 @@ def rear_parts():
         "carrier_pin_plate":   (solid(H.pin_plate()), "carbon", 4, "2 mm carbon plate, 2D cut"),
         "splitter":            (solid(SP.splitter()), "carbon", 1, "4 mm carbon plate, 2D cut" + SAME),
         "splitter_mount":      (solid(SP.mount()), "alu", 1, "4 mm aluminium plate (7075), 2D cut" + SAME),
+        "body_post_plate":     (solid(BP.plate()), "carbon", 1, "3 mm carbon plate, 2D cut" + SAME),
     }
 
 
@@ -251,7 +259,7 @@ def rear_instances(parts, plates=True):
             [parts["carrier_pin_plate"][0], parts["carrier_pin_plate"][0].mirror("XZ")]), True),
         ("carrier_pin_plates_R", "carbon", cq.Compound.makeCompound(
             [parts["carrier_pin_plate"][0].mirror("YZ"), parts["carrier_pin_plate"][0].mirror("YZ").mirror("XZ")]), True),
-        *splitter_instances(parts),
+        *splitter_instances(parts), *body_post_instances(parts, rear=True),
         ("diff", "steel", solid(CX.diff_unit()), False),
         ("bearings", "bearing", solid(CX.bearings()), False),
         ("screws", "hardware", solid(CX.screws()), False),
