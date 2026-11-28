@@ -51,7 +51,11 @@ DONOR_TYRE = (100.0, 43.0)             # diameter, width
 DONOR_RIM_OD = 83.0                    # "inner tyre / outer wheel diameter 3.27 in"
 RIM_ID = DONOR_RIM_OD - 7.0            # inside of the rim barrel (assumed 3.5 mm wall)
 RIDE_H = 10.0                          # ground clearance under the chassis plate (assumed)
-DONOR_HUB_BRG = (8.0, 16.0, 5.0)       # wheel bearings (ARA610037)
+DONOR_HUB_BRG = (8.0, 16.0, 5.0)       # wheel bearings: 688 (8 x 16 x 5), a standard size; ARRMA ARA610037. Their
+                                       # bore is the diameter of the stub axle (ARRMA lists the CVD axle ARAC3980 as
+                                       # 8 x 33.5 mm): the axle turns with the inner rings
+BRG_LIP = (1.0, 1.0)                   # Conrad: two bearings in one bore are divided by a lip, 1 mm wide and 1 mm
+                                       # high. It touches the outer rings only (outer ring of a 688: 14.2 mm inside)
 DONOR_HEX = (17.0, 13.6)               # hex hub: across flats, width (ARAC9413)
 
 # ---------------------------------------------------------------- diff housing (rectangular frame, open top + bottom)
@@ -98,8 +102,9 @@ KN_END = 12.0                          # plate beyond the ball centres, top and 
 KN_CAP_SCREW = 8.0                     # the two M3 cap screws sit diagonally at (+-8, +-8) from the ball centre
 KP_X = WHEEL_IN_X - KN_OUT - KN_CAP_T - 1.5      # kingpin axis (vertical): the caps just clear the tyre
 KP_AXLE_X = KP_X
-KN_BRG_X = KP_X + CUP_L / 2 + 1.5      # inner face of the inner wheel bearing (outboard of the CVD joint)
-KN_BARREL_L = 14.0                     # two bearings 5 mm + 4 mm between
+KN_BARREL_L = 2 * DONOR_HUB_BRG[2] + BRG_LIP[0]         # the two wheel bearings and the lip between them: 11 mm
+KN_BRG_X = KP_X + CUP_L / 2 + 15.5 - KN_BARREL_L       # inner face of the inner wheel bearing. The outer face of the
+                                       # outer bearing (seat of the hex hub) is 15.5 mm outboard of the joint cup
 KN_BARREL = 11.0                       # half size of the square block around the wheel bearings
 STEER_ARM = (-27.0, 8.0)               # steering arm: y of the tie rod ball (behind the axle), section size
 STEER_LOCK = 30.0                      # steering angle the parts must clear, both ways (deg)
@@ -183,30 +188,43 @@ SERVO_SHAFT = 10.2                     # output shaft: distance from the outer e
 SERVO_SPLINE = (5.9, 3.4)              # 25T spline: diameter, height
 SERVO_HORN = (20.0, 4.3, 1.7)          # aluminium clamp horn: shaft -> ball (Conrad: shortened from the 28.4 mm of the
                                        # other car, so that the servo link is level), thickness, gap case -> horn
-TIE_BALL_D, TIE_ROD_D, TIE_END_R = 5.8, 4.0, 4.5      # ball studs, tie rods and links, their ball cups
-TIE_BALL_H = 4.5                       # ball centre above / in front of the face the ball stud is screwed to
+# steering links and servo link (Conrad): a turnbuckle with a rod end at each end; the rod ends snap onto ball
+# screws. Standard RC parts: M3 turnbuckle (right / left thread), rod end for 5.8 mm balls, ball screw M3 with a
+# 5.8 mm ball. The rod end dimensions are typical values, to be matched to the parts bought.
+TIE_BALL_D = 5.8                       # ball of the ball screws
+TIE_BALL_H = 4.5                       # ball centre above / in front of the face the ball screw is screwed to
+BELL_BALL_H = 6.5                      # ... on the bell cranks: 2 mm more (a spacer under the ball screw), so that the
+                                       # rod end clears the edge of the rectangular bell crank at full droop
+TIE_ROD_D = 3.0                        # turnbuckle M3
+TIE_END_R = 4.75                       # rod end: radius of its head around the ball
+ROD_END = (6.0, 6.0, 14.0, 8.0)        # rod end: thickness of the head, diameter of its shank, ball centre -> open end,
+                                       # depth of its thread
 # heights, from the centre driveshaft upward
 CENTRE_SHAFT_R = 3.75                  # centre driveshaft (envelope, as drawn in centre.dogbones)
 BELL_ARM = 24.0                        # both arms: post -> ball of the tie rod (forward), post -> bridge (rearward)
-BELL_BRG = (10.0, 15.0, 4.0)           # bearings of the bell cranks (6700); the other car has 5 x 8 x 2.5
-BELL_LIP = 0.5                         # lip between the two bearings (they touch it with their outer rings only)
-BELL_H = 2 * BELL_BRG[2] + BELL_LIP    # height of the bell cranks
+BELL_BRG = DONOR_HUB_BRG               # bearings of the bell cranks: the same 688 as in the knuckles (one size for
+                                       # the whole front section), one from below and one from above
+BELL_H = 2 * BELL_BRG[2] + BRG_LIP[0]  # height of the bell cranks: two bearings and the lip between them
 BELL_W = BELL_BRG[1] / 2 + 3.5         # half width of the bell cranks: a plain rectangle (Conrad), 3.5 mm around the bearings
 BELL_END = 5.0                         # the rectangle reaches this far beyond the two outer holes
-BRIDGE_SLEEVE = (4.8, 4.0)             # joints of the bridge: brass spacer sleeve for M3 (outer diameter, length)
-BRIDGE_WASHER = (7.0, 0.5)             # ... washer M3 DIN 125 (outer diameter, thickness)
-BRIDGE_PLAY = 0.1                      # axial play of a tower between its two washers
-BRIDGE_BAR = (6.0, 6.3)                # bar of the bridge: width along the car, height
+# joints of the bridge on the bell cranks (Conrad): flanged guide sleeves that stand 0.5 mm proud, a standard part.
+# Sintered bronze flanged bush 3 x 6 x 9 x 4 (ISO 2795 type, e.g. Maedler 62350100, Oilite FFM0306-04): one from
+# below and one from above, end to end. Together they are 0.5 mm longer than the bridge is thick, so the screw
+# clamps the two bushes to the bell crank and the bridge turns freely between their flanges.
+BRIDGE_BUSH = (3.0, 6.0, 9.0, 1.5, 4.0)                # bore, outer diameter, flange diameter, flange thickness, length
+BRIDGE_PLAY = 0.5                      # how far the two bushes stand proud of the bridge together
+BRIDGE_BAR = (6.0, 2 * (BRIDGE_BUSH[4] - BRIDGE_BUSH[3]) - BRIDGE_PLAY)    # bar of the bridge: width along the car, height
 BRIDGE_TOWER = 6.0                     # half size of the square towers
 BRIDGE_BOSS = (8.0, 5.0)               # boss for the ball of the servo link: width, depth behind the bar
 BRIDGE_TRI = 3.5                       # stabilising triangles beside the boss
 LINK_Z = Z_AX + CENTRE_SHAFT_R + TIE_END_R + 2.0      # ball of the servo link behind the middle of the bridge: its
                                        # ball cup passes 2 mm above the centre driveshaft
-BRIDGE_Z = LINK_Z - BRIDGE_BAR[1] / 2  # underside of the bridge: 3.4 mm above the centre driveshaft
+BRIDGE_Z = LINK_Z - BRIDGE_BAR[1] / 2  # underside of the bridge: 4.5 mm above the centre driveshaft
 SERVO_LIFT = LINK_Z - SERVO_HORN[0] - SERVO_W / 2 - T_PLATE      # the servo hangs on its mounts this far above the
                                        # chassis plate: its horn ball is as high as the ball on the bridge (level link)
-BELL_Z = BRIDGE_Z - BRIDGE_WASHER[1] - BELL_H         # underside of the bell cranks
-TIE_Z = BELL_Z + BELL_H + TIE_BALL_H   # plane of the tie rods: horizontal at ride height, as the wishbones
+BELL_Z = BRIDGE_Z - BRIDGE_BUSH[3] - BRIDGE_PLAY / 2 - BELL_H       # underside of the bell cranks (the lower flange
+                                       # lies on them)
+TIE_Z = BELL_Z + BELL_H + BELL_BALL_H  # plane of the steering links: horizontal at ride height, as the wishbones
 # ball stud on the steering arm of the knuckle, on top of the arm: at the height of the tie rods. In the
 # coordinates of the upright knuckle (it is tilted about the axle by the caster afterwards): x, y, z
 _c = math.radians(CASTER)
@@ -222,6 +240,10 @@ TIE_RUN = 14.0                         # the tie rods run this far forward from 
                                        # tuned for 100 % Ackermann at about 20 deg of the inner wheel
 POST_Y = TIE_OUT[1] - TIE_RUN - BELL_ARM          # steering posts, y
 POST_W = 7.5                           # half size of the square posts
+POST_PROUD = 0.2                       # the pin of a post ends this far above the upper bearing: what is clamped on top
+                                       # of the posts rests on the pins, the bearings keep this much axial play
+POST_BRIDGE = (6.0, 3.0, 6.0)          # post bridge (Conrad): a carbon strip across the tops of the two posts. Half
+                                       # width, thickness, how far it reaches beyond the posts
 SERVO_LINK = 48.0                      # servo link, ball centre to ball centre
 STEER_BELL = 32.0                      # the bell cranks turn this far, both ways (deg). The servo needs a different
                                        # angle for each side (inclined servo link): end points in the transmitter

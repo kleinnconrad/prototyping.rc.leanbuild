@@ -68,7 +68,7 @@ def knuckle():
     cuts = [
         chole("x", (0, P.AXLE_Z), hb[1] / 2, bx0, bx0 + hb[2], ca=0, cb=0),    # inner wheel bearing
         chole("x", (0, P.AXLE_Z), hb[1] / 2, bx1 - hb[2], bx1, ca=0),          # outer wheel bearing
-        cyl("x", (0, P.AXLE_Z), hb[1] / 2 - 2, bx0 - 1, bx1 + 1),
+        cyl("x", (0, P.AXLE_Z), hb[1] / 2 - P.BRG_LIP[1], bx0 - 1, bx1 + 1),              # the lip between the bearings
         chole("x", (0, P.AXLE_Z), hb[1] / 2 + 0.25, X0, bx0, cb=0),            # the inner bearing goes in from here;
                                                                                # room for the joint cup of the axle
         chole("z", ((xa + X1) / 2, ay), 1.6, az0, az1),                        # M3 for the tie rod ball

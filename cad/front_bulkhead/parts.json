@@ -76,11 +76,11 @@
    "part": "steering_knuckle_R",
    "qty": 1,
    "process": "MJF PA12 (or metal print)",
-   "volume_cm3": 20.4,
-   "mass_g": 21,
+   "volume_cm3": 20.1,
+   "mass_g": 20,
    "size_mm": [
     27,
-    56,
+    57,
     82
    ],
    "valid_single_solid": true,
@@ -94,11 +94,11 @@
    "part": "steering_knuckle_L",
    "qty": 1,
    "process": "MJF PA12 (or metal print), mirrored",
-   "volume_cm3": 20.4,
-   "mass_g": 21,
+   "volume_cm3": 20.1,
+   "mass_g": 20,
    "size_mm": [
     27,
-    56,
+    57,
     82
    ],
    "valid_single_solid": true,
@@ -130,7 +130,7 @@
    "part": "steering_post",
    "qty": 2,
    "process": "MJF PA12 (or metal print)",
-   "volume_cm3": 7.4,
+   "volume_cm3": 6.6,
    "mass_g": 7,
    "size_mm": [
     15,
@@ -148,12 +148,12 @@
    "part": "bell_crank",
    "qty": 2,
    "process": "MJF PA12",
-   "volume_cm3": 9.1,
-   "mass_g": 9,
+   "volume_cm3": 12.2,
+   "mass_g": 12,
    "size_mm": [
-    22,
+    23,
     58,
-    8
+    11
    ],
    "valid_single_solid": true,
    "sharp_edges": {
@@ -166,18 +166,36 @@
    "part": "steering_bridge",
    "qty": 1,
    "process": "MJF PA12",
-   "volume_cm3": 4.2,
-   "mass_g": 4,
+   "volume_cm3": 3.0,
+   "mass_g": 3,
    "size_mm": [
     92,
     14,
-    6
+    5
    ],
    "valid_single_solid": true,
    "sharp_edges": {
     "straight_over_2mm": 0,
     "straight_short": 32,
-    "round": 6
+    "round": 2
+   }
+  },
+  {
+   "part": "post_bridge",
+   "qty": 1,
+   "process": "3 mm carbon plate, 2D cut",
+   "volume_cm3": 3.2,
+   "mass_g": 5,
+   "size_mm": [
+    92,
+    12,
+    3
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 0
    }
   },
   {
@@ -189,7 +207,7 @@
    "size_mm": [
     8,
     16,
-    34
+    35
    ],
    "valid_single_solid": true,
    "sharp_edges": {

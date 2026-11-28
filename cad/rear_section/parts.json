@@ -76,7 +76,7 @@
    "part": "hub_carrier_L",
    "qty": 1,
    "process": "MJF PA12 (or metal print)",
-   "volume_cm3": 33.0,
+   "volume_cm3": 32.7,
    "mass_g": 33,
    "size_mm": [
     31,
@@ -94,7 +94,7 @@
    "part": "hub_carrier_R",
    "qty": 1,
    "process": "MJF PA12 (or metal print), mirrored",
-   "volume_cm3": 33.0,
+   "volume_cm3": 32.7,
    "mass_g": 33,
    "size_mm": [
     31,

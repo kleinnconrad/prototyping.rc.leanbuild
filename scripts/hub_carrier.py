@@ -47,7 +47,7 @@ def hub_carrier():
     cuts = [
         toe(chole("x", (0, za), hb[1] / 2, X0 - 0.5, bx0 + hb[2], cb=0)),      # inner wheel bearing, from inboard
         toe(chole("x", (0, za), hb[1] / 2, bx1 - hb[2], bx1, ca=0)),           # outer wheel bearing, from the wheel side
-        toe(cyl("x", (0, za), hb[1] / 2 - 2, bx0 + hb[2] - 1, bx1 - hb[2] + 1)),    # shoulder between them
+        toe(cyl("x", (0, za), hb[1] / 2 - P.BRG_LIP[1], bx0 + hb[2] - 1, bx1 - hb[2] + 1)),    # lip between them
     ]
     for zp in (P.Z_LO, P.Z_UP):                                                # hinge pins: lead-in on every ear face
         for ya, yb in ((cy, oy), (-oy, -cy)):

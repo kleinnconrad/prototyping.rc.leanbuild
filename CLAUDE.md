@@ -59,6 +59,14 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   `BELL_Z`, `TIE_Z`); the ball sits on top of the knuckle's steering arm. Conrad: the servo horn may be shortened
   so that the servo link is level: horn 20 mm, servo lifted on its mounts (`SERVO_HORN`, `SERVO_LIFT`). Different here: square/triangle
   outlines, square post columns, two fixed servo mount blocks instead of the floating mount.
+  Conrad, details of the front section: bearings must be standard parts available anywhere. Knuckle: two bearings
+  divided by a lip 1 mm wide and 1 mm high (`BRG_LIP`); their bore is the diameter of the stub axle of the CVD
+  (8 mm -> 688, 8 x 16 x 5). Bell cranks: two bearings per post, one from below and one from above, divided by a
+  lip (the same 688). Diff bearings: excluded until the donor diff is measured. Steering bridge on the bell
+  cranks: flanged guide sleeves standing 0.5 mm proud, a standard part (`BRIDGE_BUSH`: sintered bronze flanged
+  bush 3 x 6 x 9 x 4, two per joint). Steering links and servo link: a turnbuckle with two rod ends on ball screws
+  (`ROD_END`). A post bridge (carbon) connects the tops of the two steering posts: it holds bearings and bell
+  cranks in place without touching them and steadies the posts (`POST_BRIDGE`, `POST_PROUD`).
   `scripts/steering.py`: the ball on each bell crank sits where a wishbone would hinge (no bump steer). The build
   prints wheel angles, Ackermann, servo angles and toe change; checks run by bell crank angle (`STEER_BELL`).
 

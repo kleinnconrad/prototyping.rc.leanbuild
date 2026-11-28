@@ -44,6 +44,7 @@ def front_parts():
         "steering_post":      (solid(S.steering_post()), "pa12", 2, "MJF PA12 (or metal print)"),
         "bell_crank":         (solid(S.bell_crank()), "pa12", 2, "MJF PA12"),
         "steering_bridge":    (solid(S.steering_bridge()), "pa12", 1, "MJF PA12"),
+        "post_bridge":        (solid(S.post_bridge()), "carbon", 1, "3 mm carbon plate, 2D cut"),
         "servo_mount":        (solid(S.servo_mount()), "pa12", 2, "MJF PA12"),
     }
 
@@ -70,6 +71,7 @@ def front_instances(parts, plates=True):
         ("steering_post_R", "cap", post, True), ("steering_post_L", "cap", post.mirror("YZ"), True),
         ("bell_crank_R", "arm", bell, True), ("bell_crank_L", "arm", bell.mirror("YZ"), True),        # same part, turned over
         ("steering_bridge", "knuckle", parts["steering_bridge"][0], True),
+        ("post_bridge", "carbon", parts["post_bridge"][0], True),
         ("servo_mount_in", "cap", parts["servo_mount"][0], True),
         ("servo_mount_out", "cap", solid(S.servo_mount(outer=True)), True),
         ("diff", "steel", solid(CX.diff_unit()), False),

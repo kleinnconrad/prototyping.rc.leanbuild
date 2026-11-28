@@ -55,7 +55,7 @@ def axle():
     af, hw = P.DONOR_HEX
     hexhub = wp(cq.Workplane("YZ").polygon(6, af / math.cos(math.pi / 6)).extrude(hw).val()).translate((x1, 0, P.AXLE_Z))
     return union(cyl("x", c, P.CUP_D / 2, P.KP_X - P.CUP_L / 2, x0),
-                 cyl("x", c, P.DONOR_HUB_BRG[0] / 2, x0, x1 + hw + 14), hexhub)
+                 cyl("x", c, P.DONOR_HUB_BRG[0] / 2, x0, x1 + hw + 9), hexhub)      # 8 x 33.5 as the donor axle
 
 
 def hub_bearings():
