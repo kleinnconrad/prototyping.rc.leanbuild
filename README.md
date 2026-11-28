@@ -142,6 +142,10 @@ the bores for the studs of the pivot balls.
 - **Mounting the knuckle:** on the wheel side each socket is as wide as the ball, so the ball goes in from
   there; a square **retainer cap** with two diagonal M3 screws closes it. On the inboard side only the stud of
   the pivot ball passes, through a slim bore.
+- **What the caps are for:** the slim bore stops the knuckle from moving outward. The cap stops it from sliding
+  inward along the stud; without it the knuckle would have about 8 mm of play. Each cap has a square opening of
+  6 mm in its middle, with a triangle in each corner: the head of the pivot ball screw is visible, and a hex key
+  reaches it to set the camber with the cap in place. Around the opening the cap still covers the ball.
 - **Steering angle: 30° both ways,** checked at ride height, at full compression (+10 mm, chassis plate on the
   ground) and at full droop (−15 mm). Two features make room for it.
   The bore for the stud is slim at the ball and widens toward the wishbone like a fan: 37° to each side for the

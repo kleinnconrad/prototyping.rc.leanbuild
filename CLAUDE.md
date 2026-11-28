@@ -38,6 +38,8 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   Mounting (Conrad): on the outer face the socket bores are wide enough for the pivot ball (it goes in from the
   wheel side); on the inner face the bore is slim, only the stud passes, but shaped so that the knuckle can steer
   freely: a fan that widens toward the wishbone (`knuckle.stud_bore`, `SLOT_STEER`, `GROOVE_FLARE`).
+  The retainer caps stay (Conrad): they stop the knuckle from sliding inward along the studs. Each cap has a
+  square opening so that the pivot ball screw is visible (`KN_CAP_WIN`).
   Do not widen the inboard face of the plate or narrow the bores without re-checking.
 - Every sharp edge gets a chamfer, every sharp (inside) corner gets a stabilising triangle. Build parts from
   chamfered blocks (`chbox`) and add `tri_prism` gussets (`scripts/cqkit.py`); the build prints the sharp edges left.

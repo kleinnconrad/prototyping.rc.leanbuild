@@ -90,6 +90,9 @@ BALL_D = 14.0                          # pivot ball as ARRMA AR330197 (6 x 14 x 
 BALL_NECK_D, BALL_THREAD_D, BALL_THREAD_L = 6.0, 6.0, 16.0     # neck, M6 thread into the wishbone (assumed)
 KN_IN, KN_OUT = 6.5, 5.5               # plate thickness inboard / outboard of the ball centres
 KN_CAP_T = 4.0                         # retainer caps
+KN_CAP_WIN = (3.0, 1.0)                # opening in the middle of each cap (Conrad: the pivot ball screw is visible):
+                                       # half size of the square, triangle in each of its corners. The ball is 14 mm,
+                                       # so the cap still holds it all round the opening
 KN_Y = 12.0                            # half width of the plate (and of the caps)
 KN_END = 12.0                          # plate beyond the ball centres, top and bottom
 KN_CAP_SCREW = 8.0                     # the two M3 cap screws sit diagonally at (+-8, +-8) from the ball centre
