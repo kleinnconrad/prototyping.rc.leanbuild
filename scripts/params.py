@@ -188,6 +188,8 @@ BELL_ARM = 24.0                        # both arms: post -> ball of the tie rod 
 BELL_BRG = (10.0, 15.0, 4.0)           # bearings of the bell cranks (6700); the other car has 5 x 8 x 2.5
 BELL_LIP = 0.5                         # lip between the two bearings (they touch it with their outer rings only)
 BELL_H = 2 * BELL_BRG[2] + BELL_LIP    # height of the bell cranks
+BELL_RECT = False                      # outline of the bell cranks: False = a square around the bearings and a triangle
+                                       # to each end; True = one rectangle as wide as that square (checked: it fits)
 BRIDGE_SLEEVE = (4.8, 4.0)             # joints of the bridge: brass spacer sleeve for M3 (outer diameter, length)
 BRIDGE_WASHER = (7.0, 0.5)             # ... washer M3 DIN 125 (outer diameter, thickness)
 BRIDGE_PLAY = 0.1                      # axial play of a tower between its two washers

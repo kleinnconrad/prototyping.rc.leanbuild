@@ -157,7 +157,10 @@ def bell_2d():
     """outline of a bell crank, post at the origin: a square around the bearings and a triangle to each end.
     Symmetric front to rear and left to right."""
     h, e = P.BELL_BRG[1] / 2 + 3.5, 5.0
-    q = [(-h, 4), (-e, ARM), (-e, ARM + e), (e, ARM + e), (e, ARM), (h, 4)]
+    if P.BELL_RECT:                                   # plain rectangle, as wide as the square around the bearings
+        q = [(-h, ARM + e), (h, ARM + e)]
+    else:
+        q = [(-h, 4), (-e, ARM), (-e, ARM + e), (e, ARM + e), (e, ARM), (h, 4)]
     return bevel2d(Polygon(q + [(x, -y) for x, y in reversed(q)]), 1.5)
 
 
