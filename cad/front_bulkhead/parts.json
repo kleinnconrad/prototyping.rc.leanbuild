@@ -287,24 +287,6 @@
     "straight_short": 0,
     "round": 0
    }
-  },
-  {
-   "part": "wheel_hex",
-   "qty": 2,
-   "process": "aluminium 7075, turned and milled (or metal print)",
-   "volume_cm3": 4.6,
-   "mass_g": 13,
-   "size_mm": [
-    27,
-    19,
-    17
-   ],
-   "valid_single_solid": true,
-   "sharp_edges": {
-    "straight_over_2mm": 14,
-    "straight_short": 4,
-    "round": 11
-   }
   }
  ],
  "upper_pin_z": 61.008886721787235,

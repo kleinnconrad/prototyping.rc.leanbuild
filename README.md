@@ -78,8 +78,8 @@ The DXF files hold the outline, the openings and every bore as a 3.3 mm circle. 
 of the chassis plate are not in the DXF; they are in the STEP and STL files.
 
 `step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 2.1 kg
-(front 612 g and rear 627 g, each with 245 g of splitter and mount, 22 g of body post plate and two wheel hexes
-of 13 g; centre 114 g; the two plates 767 g). Over
+(front 587 g and rear 600 g, each with 245 g of splitter and mount and 22 g of body post plate; centre 114 g; the
+two plates 767 g). Over
 both splitters the car is 730 mm long, as long as the Limitless.
 
 **What you should know**
@@ -96,7 +96,7 @@ both splitters the car is 730 mm long, as long as the Limitless.
 - **The top brace is thin for its length.** With the chassis plate it forms a box; alone it is a 3 mm strip.
 - Not designed yet: battery and electronics, bumper, wing. Body posts: at the Infraction's positions (below).
 
-Checks run by `scripts/build_car.py`: both plates are valid solids; no overlap between any two of the 122 parts
+Checks run by `scripts/build_car.py`: both plates are valid solids; no overlap between any two of the 118 parts
 of the car, straight ahead and with the bell cranks at both ends of their travel. At full lock the front tyres
 stay 22 mm away from the chassis plate. It also prints the driveshaft lengths the car needs.
 
@@ -217,67 +217,43 @@ Bought per end: 2 ARRMA body posts with platforms (ARAC3476), 2 body clips (or t
   overall (data sheet), so the splitters stick out under an Infraction body.
 - Not done: the centre body support post of the Infraction (ARA320500).
 
-## Wheels: HRC foam tyres on a wheel hex with more offset – first sketch
+## Wheels: what a wheel must have to fit – second sketch
 
 | | |
 |---|---|
 | ![](renders/front_bulkhead/2_with_wheels.png) | ![](renders/front_bulkhead/7_knuckle.png) |
 
-Conrad: the wheels are HRC Racing HRC60806B37 - 1/8 foam tyres, 37 Shore, mounted on black Y-spoke wheels, 17 mm
-hex. HRC's data sheet: outside diameter 100 mm, inner diameter 75 mm, width 42 mm (Conrad: trust HRC; Berlinski
-lists about 95 × 40). The wheel differs from the Limitless wheel in two ways, and the car follows:
+Conrad: the driveshafts and hexes are the roller's, nothing is prolonged, and the car is as wide as the roller.
+That fixes where a wheel sits: on the ARRMA hex, 139.9 mm from the centre of the car. A wheel fits if it has
 
-**1. Its hub seat lies close to its outer face** (Conrad; taken as 3 mm inside the outer face of the tyre), so
-the tyre reaches inboard with nearly its full width. On the ARRMA hexes it would sit 12 mm further in: the car
-would be 286 mm wide and the tyres would run into the wishbones at full lock. The tyres stay at 310 mm instead:
-- **Wheel hex** (aluminium 7075, turned and milled, 13 g, ×4): the 17 mm hex of this car, with 12 mm more offset
-  than ARRMA's. 17 mm across the flats over its whole length (18.6 mm, from the outer wheel bearing to the hub
-  seat), an 8 mm bore for the stub of the ARRMA axle, a slot across its inboard face for the ARRMA hex pin
-  (2.5 × 16.8), an M5 thread through the rest of its length and a nose M12 × 1 for the ARRMA wheel nut.
-- **How it is held:** the pin drives it; an M5 × 12 set screw from the outer end presses on the end of the stub
-  and pulls the hex against the pin. ARRMA's hex works the same way (5 × 5 set screw).
-- **One part for all four axles.** The ARRMA front and rear hexes differ by a 1.9 mm collar; here the outer
-  bearing of the rear hub carrier sits 1.9 mm further out instead, against the same hex.
+| | needed | why |
+|---|---|---|
+| hex | 17 mm, for the ARRMA wheel nut | the hexes of the roller (ARA311035 front, ARAC9416 rear) |
+| tyre | about 100 mm diameter, about 42 mm wide | ground clearance 10 / 15 mm; the Limitless tyre is 42/100 |
+| hub seat | about 15 mm inside the outer face of the tyre (27 mm from its inner face) | then the car is 310 mm wide. Every millimetre less makes the car 2 mm narrower |
+| rim | at least 70 mm inside over the first 20 mm from its inner edge | the knuckle sits in there: at most 33.4 mm from the axle, 1.6 mm of room in a 70 mm rim |
 
-**2. Its rim is smaller:** 75 mm (the inner diameter of the foam = the outside of the rim) instead of 83 mm. With
-an assumed wall of 2.5 mm it is 70 mm inside, and the knuckle sits in there:
-- **Steering knuckle:** the pivot balls sit 21.75 mm from the axle instead of 23 mm, the plate is 4 mm shorter,
-  the retainer caps are 21 mm square with their corners cut off. Nothing of the knuckle is further than 33.4 mm
-  from the axle: 1.6 mm of room in the rim (the build checks at least 1.5 mm).
-- **Cap screws: M3 button heads** instead of countersunk ones - a sunk head needs a bigger cap.
-- **Hinge pins:** they follow the pivot balls: 19.0 and 61.0 mm above the plate underside (17.8 and 62.2 mm
-  before), in both diff housings and on the hub carriers. Pin plates and hub carrier plate are 2 mm shorter.
-- **Shock:** its lug on the lower wishbone moved from 45 to 47 mm, so the shock is as long as before.
-- **Steering:** the long rod end at the knuckle has to pass between the smaller rim and the upper wishbone at
-  full lock. The ball of the steering arm moved 1.25 mm inboard, the tips of the wishbones are 14 mm wide instead
-  of 16 mm with their long edges cut off, the bell cranks turn 21.5° for 30.1° at the inner wheel. 1.5 mm are
-  left on each side of the rod end. Ackermann went up to 101–118 %.
-- **Rear:** the barrel of the hub carrier is only 22 mm from the axle and fits easily. The carrier plate stays
-  1.5 mm from the toed-in tyre; with the 42 mm tyre it and the outer hinge pins moved 1 mm outward.
+**The wheels of the roller are like that.** ARRMA's photo of the roller from above shows arms and hub carriers
+ending at the inner edge of the tyres, front and rear; from there the axle reaches 20 to 28 mm further out to the
+hex. The hub seat of ARRMA's wheel lies about in the middle of the wheel.
 
-**Parts** (in `cad/front_bulkhead/` and, the same part, in `cad/rear_section/`)
+**The HRC60806B37 foam wheels do not fit** (1/8 "Rally Game", tyre 100 × 42, rim 75 mm outside). Their hub seat is
+close to their outer face, so on the ARRMA hexes each wheel sits 12 mm further in: the car would be 286 mm wide
+and the front tyres would run into the front shocks at full lock. A hex with 12 mm more offset would cure that;
+Conrad rejected it (the wheel would hang 6 mm beyond the end of the axle).
 
-| file | part | material | size | mass |
-|---|---|---|---|---|
-| step/wheel_hex.step (×4 in the car) | wheel hex, 12 mm more offset than the ARRMA hex | aluminium 7075, turned and milled (or metal print) | 17 across the flats, 26.7 long | 13 g |
-
-Not modelled on the hex: the M12 × 1 thread of the nose (check it on the ARRMA wheel nut) and the M5 thread.
+**What stays from the HRC wheel:** the car is drawn for a rim of only 70 mm inside (the HRC rim; the Limitless rim
+is about 76 mm). So the knuckle is smaller than before - pivot balls 21.75 mm from the axle, retainer caps 21 mm
+with cut corners and button head screws - and the hinge pins sit at 19.0 and 61.0 mm. Any wheel from the table
+fits, also one with a bigger rim.
 
 **What you should know**
-- **The 70 mm inside of the rim is the weak point of this sketch.** HRC publishes 75 mm as "inner diameter" and no
-  drawing. I took it as the outside of the rim, which is what HRC's photo shows, and assumed a 2.5 mm wall. If
-  the rim is thicker than that, or has ribs inside, the knuckle touches: measure the inside of the rim at its
-  inner edge and 18 mm deep before printing knuckles (`RIM_WALL`).
-- **The hub seat is taken from a photo** (3 mm inside the outer face, `RIM_HUB`). It only sets the length of the
-  wheel hex: measure it on the wheel before the hexes are made.
-- **The wheel nuts stand outside the tyres:** with the hub seat that far out, nose and nut reach 5 mm beyond the
-  outer face of the tyre. The car is 321 mm wide over them (310 mm over the front tyres).
-- **The wheel hangs further out on the axle:** its hub seat is 6 mm beyond the end of the axle stub, on the hex
-  alone. The hex sits on the stub over 12.8 mm. That is the price of this wheel on the ARRMA axle.
-- **Ground clearance** is drawn for a 100 mm tyre. If the tyres are 95 mm, as Berlinski lists them, the car sits
-  2.5 mm lower (7.5 mm front, 12.5 mm rear); foam also gets smaller with wear.
-- **Ackermann is over 100 %** over the whole range now. It is the price of the room for the long rod ends beside
-  the small rim; shorter rod ends at the knuckles would allow the old 92–110 %.
+- **Measure the hub seat of a wheel before buying four:** from the outer face of the tyre to the face the wheel
+  nut clamps. 15 mm gives 310 mm; 10 mm gives 300 mm.
+- **Wheels sold for the Limitless or the Infraction 6S** should have this mount. Foam tyres for them exist; I have
+  not checked a specific one.
+- **With a narrower car the front tyres come closer to the front shocks at full lock.** The build is checked for
+  the 310 mm position only.
 
 ## Front section: bulkhead, wishbones, steering knuckle, steering – eleventh sketch
 
@@ -333,8 +309,9 @@ cup joints are drawn as ARRMA builds them (below).
   Both narrow toward the tip (rectangle + triangle): at full lock the rim swings in beside the tips.
 - **Limitless layout: the knuckle sits inside the wheel.** The ARRMA CVD is 94 mm between its joints; its outer
   joint is the kingpin, so the kingpin sits 120.2 mm from the centre, 7 mm inside the inner face of the tyre.
-  Scrub radius 13.8 mm. The wheel sits on a wheel hex with more offset than ARRMA's (see Wheels).
-- **Hinge heights follow from the rim:** the knuckle has to fit in the rim of the HRC wheel (70 mm inside), so
+  The ARRMA axle and hex then put the hub seat of the wheel 5.9 mm outboard of the middle of the tyre. Scrub
+  radius 13.8 mm.
+- **Hinge heights follow from the rim:** the knuckle has to fit in a rim of 70 mm inside (see Wheels), so
   the pivot balls sit 21.75 mm from the axle along the kingpin (23 mm before, for a 76 mm rim). The wishbones
   stay level: lower hinge pin 19.0 mm, upper one 61.0 mm above the plate underside. The wishbones are 81.9 mm
   from hinge pin to ball.
@@ -367,7 +344,7 @@ cup joints are drawn as ARRMA builds them (below).
   at the inboard face of the plate, 6.5 mm further in. And the plate is a wedge in plan: 11 mm wide at
   its inboard face, 23.5 mm at the ball plane, so its corners stay clear of the wishbone tips.
 - **Driveshafts: ARRMA CVD ARAC3983** (94 mm between the joints), with the CVD axle ARAC3980 (8 × 33.5 mm) and
-  the wheel hex of this car (see Wheels; the ARRMA hex ARA311035 is not used). The inner end is a ball with a
+  the 17 mm hex ARA311035 (14.6 mm, with an outer thread for the wheel nut). The inner end is a ball with a
   cross pin in the outdrive cup of the diff.
 - **Cup joints, as ARRMA builds them.** Every ball (inner end of the CVD, both ends of the dogbones) carries a
   cross pin 2.5 × 12 mm square to its shaft. Every cup (outdrives of the diffs, input cups, the two cups of the
@@ -506,7 +483,6 @@ adjusted to this build.
 | step/splitter.step, dxf/splitter.dxf | splitter (see Splitters) | 4 mm carbon | 310 × 101 | 175 g |
 | step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount (see Splitters) | 4 mm aluminium 7075 | 180 × 56 | 70 g |
 | step/body_post_plate.step, dxf/body_post_plate.dxf | body post plate (see Body posts) | 3 mm carbon | 164 × 57 | 22 g |
-| step/wheel_hex.step (×2) | wheel hex (see Wheels) | aluminium 7075, turned and milled | 27 × 17 (19.6 over the corners) | 13 g |
 
 Every part is also in `stl/` under the same name.
 
@@ -521,13 +497,13 @@ Top brace and chassis plate: see the whole car.
 | pinion bearings, cups of the diff | 6.25 × 12.5 × 5, cups Ø12.5 – scaled envelopes | T410R × 1.25, placeholder until the donor diff is measured |
 | CVD | ARAC3983, 94 mm between the joints, shaft Ø5 | Horizon Hobby; the 124 mm CVD set (ARAC3984) = 4 + 94 + 26 shows how the 94 is measured; Ø from the photo |
 | CVD axle | ARAC3980, 8 × 33.5 mm; 8 mm stub 20.9 mm long, bearing seat Ø15, flange Ø17.5, joint 26 mm from the end of the stub, hex pin at 9.5 mm | Horizon Hobby; positions measured in the product photo (±1 mm) |
-| hex | ARRMA ARA311035: 17 mm, 14.6 mm long, flats 6.5 mm, outer thread Ø12 - the measure for the wheel hex of this car, which replaces it | Horizon Hobby; flats and thread from the photo |
+| hex | ARA311035, 17 mm, 14.6 mm long, flats 6.5 mm, outer thread Ø12 | Horizon Hobby; flats and thread from the photo |
 | wheel bearings | 6702 (15 × 21 × 4, ARA610038) on the cup, 688 (ARA610037) on the stub | ARRMA exploded view of the roller |
 | caster | 15° | Conrad |
 | shock | 16 mm bore, 87 mm long (ARA330628); 63.0 mm at ride height | ARRMA; the ride length follows from the hinge heights and the lug |
 | car | width 310 mm, wheelbase 406 mm | ARRMA Limitless V2 data sheet (listings give 310–312 mm; other 1:7 cars are 324–343 mm wide) |
-| wheels | HRC60806B37: tyre 100 × 42 mm, inner diameter 75 mm, 17 mm hex (Conrad) | HRC data sheet; Berlinski lists about 95 × 40 |
-| inside of the rim | Ø70 | HRC's 75 mm taken as the outside of the rim, 2.5 mm wall assumed: the knuckle has to fit in it - measure the rim |
+| wheels | 17 mm hex, tyre 100 × 42 mm, hub seat 15 mm inside the outer face (see Wheels) | what the ARRMA hexes and the 310 mm ask for |
+| inside of the rim | Ø70 or more | the smallest rim the knuckle is made for (drawn: 75 mm outside, 2.5 mm wall) |
 | servo | Savöx SB-2292SG: 40.3 × 20.2 × 38.7, 25T spline (Conrad) | savox-servo.com |
 | servo ears | underside 11.7 mm behind the output face, 25.9 mm above the bottom; 54 mm over the ears | dealer data sheets |
 | servo holes, shaft | holes 48 × 10 mm (open slots 4.6 mm wide), ears 2 mm thick, shaft 10 mm from the case end | measured in the manufacturer's photos; to be checked on the servo |
@@ -545,7 +521,7 @@ Derived from that (Conrad: 10 mm ground clearance at the front):
 | pivot balls | 14 mm as ARRMA AR330197, 6 mm neck and M6 thread assumed; both 120.2 mm from the centre, 21.75 mm from the axle along the kingpin |
 | caster / kingpin inclination / scrub radius | 15° / 0° / 13.8 mm |
 | steering knuckle | plate 12 mm thick, 23.5 mm wide, 63 mm long, tilted back by 15°; inside the rim, at most 33.4 mm from the axle |
-| hex seat of the rim | 152 mm from the centre, 3 mm inside the outer face of the tyre (an ARRMA hex would end at 139.9 mm) |
+| hub seat of the wheel | 139.9 mm from the centre, 15 mm inside the outer face of the tyre |
 | wheel axle | 40 mm above the plate underside; the diff axis is at 38 mm, so the driveshaft is almost level |
 | steering links and servo link | 51 and 48.5 mm above the plate underside, level |
 
@@ -556,8 +532,7 @@ Derived from that (Conrad: 10 mm ground clearance at the front):
 | M3 × 10 countersunk | 4 | chassis plate → housing |
 | M3 × 40 / M3 × 45 | 2 / 2 | top brace + bearing cap → side wall; the two outer ones also through the body post plate |
 | M3 heat-set insert | 28 | 4 bottom, 4 under the bearing caps, 4 in the ears for the pin plates, 2 in the shock lugs, 8 in the knuckles, 6 in the servo mounts |
-| ARRMA CVD ARAC3983 (94 mm), CVD axle ARAC3980, CVD rebuild set ARAC3990, hex pin 2.5 × 16.8 (ARAC8005), wheel nut ARAC9763 | 2 each | from the roller |
-| HRC wheels HRC60806B37 (pair) / set screw M5 × 12 | 1 / 2 | front wheels; the set screw holds the wheel hex on the axle |
+| ARRMA CVD ARAC3983 (94 mm), CVD axle ARAC3980, CVD rebuild set ARAC3990, hex ARA311035, wheel nut ARAC9763 | 2 each | from the roller |
 | M3 × 10 button head | 8 | retainer caps → knuckles (button heads: the caps are too small for a sunk head) |
 | hinge pin Ø4 × 60, plain | 2 | lower pins (4 mm silver steel or hardened pin stock, cut to length) |
 | hinge pin Ø4 × 60 with an M3 × 22 end | 2 | upper pins: turned part; the ball of the shock sits on the M3 end |
@@ -584,8 +559,8 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
 
 **What you should know about this sketch**
 - **The knuckle sits inside the wheel, as on the Limitless.** That is what the ARRMA CVD (94 mm between its
-  joints) and the ARRMA axle ask for. It has to fit in the rim of the HRC wheel: the build checks it against a
-  rim of 70 mm inside with 1.5 mm room and finds 1.6 mm. **Measure the inside of the rim** (see Wheels).
+  joints) and the ARRMA axle ask for. It has to fit in the rim: the build checks it against a rim of 70 mm
+  inside with 1.5 mm room and finds 1.6 mm (see Wheels).
 - **What is still sharp:** bearing seats, the bottoms of blind holes and the mouths of the ball sockets, on purpose.
   The build also counts short edges under 3 mm where chamfers meet (44 on the housing, 28 on each knuckle, 16
   on each wishbone, 8 on each bearing cap), and a few longer ones: 4 on the housing and 2 on each bearing cap at
@@ -793,7 +768,7 @@ rear axle.
   stands the other way round: the pinion points forward to the centre section, the shocks sit on the rear face.
   That also puts the ring gear on the other side, which is what a rear diff on the same centre shaft needs.
 - **Hub carrier** (MJF PA12 or metal print): a rectangular plate inboard of the wheel, as wide as the diff
-  housing, with a square barrel on the wheel side that reaches 20 mm into the rim for the bearings of the ARRMA
+  housing, with a square barrel on the wheel side that reaches 18 mm into the rim for the bearings of the ARRMA
   rear axle: a 6702 (15 × 21 × 4) on its cup, pressed in from the inboard side through the plate, and a 688 on
   its stub, pressed in from the wheel side; each against a lip 1 mm high. On its inboard side it has four
   rectangular ears like the ears of the housing, two at the bottom and two at the top, each with a stabilising
@@ -811,7 +786,7 @@ rear axle.
   windows. The lower one has the shock lug of the front wishbone, at the same distance from the housing (45 mm),
   so the shock works as at the front. Each is the same part left and right.
 - **Driveline: the roller's rear parts.** Dogbone ARAC4031 (91 mm), wheel axle ARAC9420 (8 × 39 mm) with a
-  slotted cup, and the wheel hex of this car (the same part as at the front; the ARRMA hex ARAC9416 is not used).
+  slotted cup, hex ARAC9416 (17 mm, 16.5 mm). The wheel sits on the same hub plane as at the front.
 - **Shocks:** as at the front. The upper ball of the shock on the M3 end of the upper hinge pin, the lower one on
   an M3 screw into the lug of the lower wishbone.
 - **Track and wheels** as at the front: 310 mm over the tyres, same tyre, the rim on the same hex seat.
@@ -824,13 +799,12 @@ rear axle.
 | step/bearing_cap.step (×2) | bearing cap – same part as at the front | MJF PA12 | 7 × 35 × 33 | 7 g |
 | step/rear_lower_wishbone.step (×2) | rear lower wishbone with shock lug | MJF PA12 | 69 × 61 × 11 | 19 g |
 | step/rear_upper_wishbone.step (×2) | rear upper wishbone | MJF PA12 | 69 × 44 × 11 | 17 g |
-| step/hub_carrier_L.step, _R.step | hub carrier, left and mirrored right | MJF PA12 or metal print | 42 × 60 × 55 | 35 g |
+| step/hub_carrier_L.step, _R.step | hub carrier, left and mirrored right | MJF PA12 or metal print | 40 × 60 × 55 | 34 g |
 | step/pin_plate.step, dxf/pin_plate.dxf (×4) | pin plate of the housing – same part as at the front | 2 mm carbon | 15 × 54 | 2.5 g |
 | step/carrier_pin_plate.step, dxf/carrier_pin_plate.dxf (×4) | pin plate of the hub carrier | 2 mm carbon | 19 × 55 | 3 g |
 | step/splitter.step, dxf/splitter.dxf | splitter – same part as at the front | 4 mm carbon | 310 × 101 | 175 g |
 | step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount – same part as at the front | 4 mm aluminium 7075 | 180 × 56 | 70 g |
 | step/body_post_plate.step, dxf/body_post_plate.dxf | body post plate – same part as at the front | 3 mm carbon | 164 × 57 | 22 g |
-| step/wheel_hex.step (×2) | wheel hex – same part as at the front | aluminium 7075 | 27 × 17 | 13 g |
 
 Top brace and chassis plate: see the whole car. `step/rear_section_assembly.step` holds the assembly as it sits
 in the car (pinion forward).
@@ -843,8 +817,8 @@ in the car (pinion forward).
 | ride height | 15 mm under the chassis plate (front: 10 mm); rear axle 35 mm above the plate underside | Conrad |
 | outer hinge pins | 97.7 mm from the centre, at the heights of the inner pins (19.0 and 61.0 mm) | the carrier plate ends 1.5 mm before the toed-in tyre |
 | rear wishbones | 59.4 mm from hinge pin to hinge pin | from the two pin positions |
-| hub carrier plate | 6 mm thick, 60 mm wide, 55 mm tall; barrel 27 mm square, to 133 mm from the centre, its axis 35 mm above the plate underside (5 mm below the middle between the pins) | as wide as the housing: the same pin fits |
-| wheel bearings | 6702 at 116.4–120.4 mm, 688 at 128.4–133.4 mm from the centre (against the wheel hex) | the ARRMA rear axle (photo, ±1 mm) |
+| hub carrier plate | 6 mm thick, 60 mm wide, 55 mm tall; barrel 27 mm square, to 131 mm from the centre, its axis 35 mm above the plate underside (5 mm below the middle between the pins) | as wide as the housing: the same pin fits |
+| wheel bearings | 6702 at 116.4–120.4 mm, 688 at 126.5–131.5 mm from the centre | the ARRMA rear axle (photo, ±1 mm) |
 | dogbone | 85.9 mm between the joints at ride height | from the outdrive cup of the diff to the cup of the ARRMA axle |
 | wheel travel | +15 mm compression, −10.9 mm droop | chassis plate on the ground / droop limited inside the shock |
 | shock length | 87 mm extended, 63.0 mm at ride height, 54.6 mm at full compression | the shock is 32.4 mm shorter than extended when the plate touches the ground |
@@ -858,10 +832,10 @@ in the car (pinion forward).
   is 314 mm wide over the tyres there, the chassis plate 310 mm.
 - **The toe-in is fixed.** Another angle needs other hub carriers (one number in `scripts/params.py`).
 - **Camber is fixed at 0°** as well: nothing on the rear axle is adjustable.
-- **The hub carrier is a solid plate** and weighs 35 g, more than the front knuckle (13 g). Windows above and below
+- **The hub carrier is a solid plate** and weighs 34 g, more than the front knuckle (13 g). Windows above and below
   the barrel would save some of that.
-- **The rear axle has its hex pin in the same plane as the front one,** so the same wheel hex fits both and
-  both rims sit on the same plane. That needs 85.9 mm between the joints of the rear dogbone; the ARRMA 91 mm dogbone has about 82.5 mm if
+- **The rear axle has the same hub plane as the front one:** both rims sit on the same plane. With the ARRMA axle
+  and hex that needs 85.9 mm between the joints of the rear dogbone; the ARRMA 91 mm dogbone has about 82.5 mm if
   91 is its overall length - its balls then sit 1.7 mm further out of the cups. Check on the roller.
 - **The rear shock has the most to do:** with 15 mm of ground clearance the rear wheel can go 15 mm up before
   the plate touches the ground, and on the shorter rear wishbone that takes the shock from 63.0 down to 54.6 mm,

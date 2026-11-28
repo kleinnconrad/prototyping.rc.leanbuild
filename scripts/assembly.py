@@ -11,7 +11,7 @@ import cadquery as cq
 from cqkit import solid, R, T, edge_kinds
 import params as P
 import bulkhead as B, wishbones as W, knuckle as K, hub_carrier as H, centre as M, steering as S, chassis as C
-import splitter as SP, bodypost as BP, wheelhex as WH
+import splitter as SP, bodypost as BP
 import context as CX
 
 TURN = R("z", 180)
@@ -51,7 +51,6 @@ def front_parts():
         "splitter":           (solid(SP.splitter()), "carbon", 1, "4 mm carbon plate (the sheet of the chassis plate), 2D cut"),
         "splitter_mount":     (solid(SP.mount()), "alu", 1, "4 mm aluminium plate (7075), 2D cut, 4 threads M3"),
         "body_post_plate":    (solid(BP.plate()), "carbon", 1, "3 mm carbon plate, 2D cut"),
-        "wheel_hex":          (solid(WH.wheel_hex()), "alu", 2, "aluminium 7075, turned and milled (or metal print)"),
     }
 
 
@@ -123,13 +122,11 @@ def front_instances(parts, plates=True):
                        ("shock_body", "shock", body), ("shock_spring", "spring", spring), ("shock_rod", "steel", rod),
                        ("tyre", "tyre", tyre), ("rim", "rim", rim)):
         inst += [(nm + "_R", grp, solid(w), False), (nm + "_L", grp, MIR(w), False)]
-    hx = parts["wheel_hex"][0].moved(T(P.HEX_IN_F, 0, P.AXLE_Z))
-    inst += [("wheel_hex_R", "alu", hx, True), ("wheel_hex_L", "alu", hx.mirror("YZ"), True)]
     return inst
 
 
 BALLS = ((P.BALL_Y_LO, P.Z_LO), (P.BALL_Y_UP, P.Z_UP))             # (y, z) of the two pivot balls
-STEERED = ("knuckle_R", "retainer_caps_R", "axle_R", "wheel_hex_R", "hub_bearings_R", "tyre_R", "rim_R")      # turn about the right kingpin
+STEERED = ("knuckle_R", "retainer_caps_R", "axle_R", "hub_bearings_R", "tyre_R", "rim_R")      # turn about the right kingpin
 WITH_ARM = {"lower_wishbone_R": P.Z_LO, "pivot_ball_lo_R": P.Z_LO, "shock_ball_screw_R": P.Z_LO,
             "upper_wishbone_R": P.Z_UP, "pivot_ball_up_R": P.Z_UP}
 ARM_R = P.KP_X - P.HINGE_X
@@ -238,7 +235,6 @@ def rear_parts():
         "splitter":            (solid(SP.splitter()), "carbon", 1, "4 mm carbon plate, 2D cut" + SAME),
         "splitter_mount":      (solid(SP.mount()), "alu", 1, "4 mm aluminium plate (7075), 2D cut" + SAME),
         "body_post_plate":     (solid(BP.plate()), "carbon", 1, "3 mm carbon plate, 2D cut" + SAME),
-        "wheel_hex":           (solid(WH.wheel_hex()), "alu", 2, "aluminium 7075, turned and milled" + SAME),
     }
 
 
@@ -279,9 +275,6 @@ def rear_instances(parts, plates=True):
                        ("shock_body", "shock", body), ("shock_spring", "spring", spring), ("shock_rod", "steel", rod),
                        ("tyre", "tyre", toe(tyre)), ("rim", "rim", toe(rim))):         # axle and wheel: toed in
         inst += [(nm + "_L", grp, solid(w), False), (nm + "_R", grp, MIR(w), False)]
-    hx = parts["wheel_hex"][0].moved(T(P.HEX_IN_R, 0, P.AXLE_Z_R)).rotate(
-        cq.Vector(P.RJ_X, 0, 0), cq.Vector(P.RJ_X, 0, 1), -P.REAR_TOE)         # toed in with axle and wheel
-    inst += [("wheel_hex_L", "alu", hx, True), ("wheel_hex_R", "alu", hx.mirror("YZ"), True)]
     return inst
 
 
@@ -355,8 +348,6 @@ def expected(a, b):
         return True                                             # rod ends on their balls and turnbuckle
     if "motor" in na and "motor" in nb:                         # shaft and screws in the motor
         return True
-    if "wheel_hex" in na + nb and ("axle" in na + nb or "rim" in na + nb):
-        return True                                             # the hex on stub and pin, the wheel and its nut on the hex
     return "axle" in na + nb and "rim" in na + nb               # the wheel sits on the axle
 
 

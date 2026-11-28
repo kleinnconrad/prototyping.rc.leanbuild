@@ -14,7 +14,7 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 Conrad wants to go step by step. Done so far: the front bulkhead with wishbones and steering knuckles; the centre
 section (spool housing + motor mount); the rear section (diff housing, wishbones, hub carriers, shocks); the
 three joined on one chassis plate and under one top brace; servo mount and steering in the front section;
-splitters front and rear; body posts at the Infraction's positions; HRC wheels on a wheel hex with more offset.
+splitters front and rear; body posts at the Infraction's positions.
 Do not design the rest of the car (battery and electronics, body mounts, bumper, wing) until asked.
 
 ## Front bulkhead – Conrad's requirements
@@ -45,12 +45,14 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   +-1 mm, to be checked on the roller. CVD 94 mm is between the joint centres; dogbone lengths are taken as overall.
 - Limitless layout (Conrad chose it): the tyres stay at 310 mm; the kingpin is the outer CVD joint, 94 mm from the
   joint in the diff outdrive (`KP_X` 120.2); the knuckle sits inside the rim (`KN_FIT`).
-- Wheels (Conrad): HRC60806B37, 1/8 foam on 17 mm hex wheels; trust HRC's data (100 x 42, inner diameter 75;
-  `TYRE`, `RIM_OD`). 75 is taken as the outside of the rim, wall 2.5 assumed (`RIM_WALL`) -> `RIM_ID` 70; the hub
-  seat is close to the outer face (Conrad; `RIM_HUB` 3). Both to be measured on the wheel.
-  Consequences: (1) wheel hex with 12 mm more offset than ARRMA's (`scripts/wheelhex.py`, `WHEEL_HEX`, `HUB_X`
-  152, aluminium, the SAME part on all four axles; `HUB_X0` = where an ARRMA hex would end; the ARRMA hexes are
-  not used); (2) knuckle inside the 70 mm rim: pivot balls 21.75 mm from the axle (`KN_BALL`), caps 21 mm with cut
+- Wheels (Conrad, "Option A"): wheels mounted like ARRMA's, on the ARRMA hexes of the roller. He needs the
+  roller's CVDs ("there is no other way") and rejected a prolonged hex ("you cannot just prolong the hex hub").
+  Do NOT bring back a wheel hex with offset, longer driveshafts or a narrower track. The ARRMA axle and hex put
+  the hub seat at `HUB_X` 139.9: a wheel fits if its hub seat is about 15 mm inside the outer face of the tyre
+  (`RIM_HUB`, derived), 17 mm hex, tyre about 100 x 42 (`TYRE`), rim at least 70 mm inside (`RIM_ID`). The HRC
+  wheels HRC60806B37 he looked at do NOT fit (hub seat at the outer face -> 286 mm wide, front tyres in the shocks).
+  The car stays drawn for a 70 mm rim (the HRC rim: `RIM_OD` 75, `RIM_WALL` 2.5), so any such wheel fits:
+  knuckle inside the 70 mm rim: pivot balls 21.75 mm from the axle (`KN_BALL`), caps 21 mm with cut
   corners and button head screws (`KN_CAP`, `KN_CAP_CUT`) -> hinge pins at `Z_LO` 19.0 / `Z_UP` 61.0; wishbones
   70.4 mm, lower wishbone tapered to its tip, tips slim with cut edges (`TIP_Y`, `TIP_CUT`); shock lug at 47 mm
   (`SHOCK_RUN`) -> shock 63.0 mm at ride height, it must compress to 59.1 mm (27.9 mm from 87) - to be checked on
@@ -206,7 +208,6 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   servo / horn / links / tie rods (context).
 - `scripts/splitter.py` – splitter (carbon) and splitter mount (aluminium plate), the same at both ends.
 - `scripts/bodypost.py` – body post plate (carbon) and the ARRMA body posts (context), the same at both ends.
-- `scripts/wheelhex.py` – wheel hex (aluminium), the same on all four axles.
 - `scripts/wishbones.py` – lower and upper wishbone, front and rear. `scripts/knuckle.py` – steering knuckle and
   retainer cap. `scripts/hub_carrier.py` – rear hub carrier.
 - `scripts/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.

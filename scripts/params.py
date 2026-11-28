@@ -45,13 +45,15 @@ DONOR_SHOCK_BODY_R, DONOR_SHOCK_SPRING_R = 9.5, 11.0
 # ---------------------------------------------------------------- donor: car and wheels (ARRMA Limitless V2 data sheet)
 CAR_WIDTH = 310.0                      # over the front tyres
 WHEELBASE = 406.0
-# Wheels (Conrad): HRC Racing HRC60806B37, 1/8 foam tyres mounted on black Y-spoke wheels, 17 mm hex. HRC's data
-# sheet: outside diameter 100, inner diameter 75, width 42 (Berlinski lists "ca. 95 x 40"; Conrad: trust HRC).
+# Wheels (Conrad): wheels mounted like ARRMA's - on the ARRMA hexes of the roller, nothing prolonged. What a wheel
+# must have to fit this car: 17 mm hex, tyre about 100 x 42 (the Limitless tyre: dBoots Hoons 42/100), its hub seat
+# about 15 mm inside the outer face of the tyre (RIM_HUB below, as on the wheels of the roller: ARRMA's photo of
+# the roller from above shows arms and hub carriers ending at the inner edge of the tyres), rim at least 70 mm inside.
+# The HRC60806B37 foam wheels (100 x 42, rim 75 outside) do NOT fit: their hub seat is at the outer face, so on the
+# ARRMA hexes they sit 12 mm further in (car 286 mm wide, front tyres in the shocks at full lock).
 TYRE = (100.0, 42.0)                   # diameter, width
-RIM_OD = 75.0                          # inner diameter of the foam = outside of the rim barrel (HRC; its photo agrees)
-RIM_WALL = 2.5                         # wall of the rim barrel (assumed - HRC gives no drawing; measure on the wheel)
-RIM_HUB = 3.0                          # Conrad: the mount of the wheel is close to its outer face. The face the wheel
-                                       # nut clamps lies this far inside the outer face of the tyre (photo, +-2)
+RIM_OD = 75.0                          # outside of the rim barrel: the smallest rim the car is drawn for (the HRC rim;
+RIM_WALL = 2.5                         # ... with this wall it is 70 mm inside). The Limitless rim is 83 mm outside
 RIDE_H = 10.0                          # Conrad: ground clearance under the chassis plate at the front axle
 RIDE_H_R = 15.0                        # Conrad: ... at the rear axle. The plate is flat, so the car rakes nose down
 DONOR_HUB_BRG = (8.0, 16.0, 5.0)       # wheel bearings: 688 (8 x 16 x 5), a standard size; ARRMA ARA610037. Their
@@ -76,12 +78,9 @@ AXLE_R = dict(L=39.0, stub=22.3, seat=(23.7, 30.2), flange=(34.3, 16.9), cup_d=1
                                        # rear: wheel axle ARAC9420 (AR310488), slotted cup for the dogbone ball
 HEX_AF = 17.0                          # wheel hexes, 17 mm, pinned to the axle (pin 2.5 x 16.8, ARAC8005, held by a set
                                        # screw); the wheel nut (ARAC9763) screws onto their outer thread
-HEX_ARRMA = 6.5                        # flats of the ARRMA hexes (front ARA311035, 14.6 mm long; rear ARAC9416, 16.5 mm
-                                       # with a 1.9 mm collar): the hex pin crosses the middle of the flats (photo).
-                                       # They are NOT used: with them the HRC wheels would sit 12 mm further in (see
-                                       # WHEEL_HEX below)
+HEX_F = (14.6, 6.5, 0.0)               # front ARA311035: overall length, length of the flats (photo), collar inboard
+HEX_R = (16.5, 6.5, 1.9)               # rear AR310484 = ARAC9416: 16.5 mm long; the 1.9 mm more is a collar (photo)
 HEX_THREAD_D = 12.0                    # outer thread of the hexes (photo)
-HEX_NOSE = 8.1                         # length of that thread beyond the flats, as on the ARRMA hex (14.6 - 6.5)
 CVD_L = 94.0                           # front CVD ARAC3983 (AR310455), between the joint centres: ARRMA's 124 mm CVD
                                        # set (ARAC3984) = 4 (inner ball) + 94 + 26 (joint -> end of the axle)
 CVD_SHAFT_D, CVD_BALL_D = 5.0, 9.0     # shaft, inner ball with its cross pin (photo)
@@ -143,22 +142,16 @@ RAKE = math.degrees(math.atan2(RIDE_H_R - RIDE_H, WHEELBASE))      # nose down, 
 
 # Limitless layout (Conrad): the tyres stay where they are (CAR_WIDTH); the ARRMA CVD sets the kingpin: its outer
 # joint lies on the kingpin axis, CVD_L from the joint in the outdrive cup of the diff. The knuckle sits inside
-# the rim. The ARRMA axle and its hex pin set where an ARRMA hex would seat a wheel (HUB_X0).
+# the rim. The ARRMA axle and hex then set where the wheel sits on the hex: HUB_X, the outer end of the hex flats.
 KP_X = CVD_IN_X + math.sqrt(CVD_L ** 2 - (AXLE_Z - Z_AX) ** 2)    # kingpin axis = outer CVD joint       120.2
 AXLE_END_F = KP_X + AXLE_F["joint"]    # outer end of the front axle stub
-HUB_X0 = AXLE_END_F - (AXLE_F["pin"] - HEX_ARRMA / 2)             # outer end of the flats of an ARRMA hex 139.9
-AXLE_END_R = HUB_X0 + AXLE_R["pin"] - HEX_ARRMA / 2               # rear axle: its hex pin in the same plane as the front one
+HUB_X = AXLE_END_F - (AXLE_F["pin"] - HEX_F[1] / 2)               # outer end of the hex flats = hub seat   139.9
+AXLE_END_R = HUB_X + AXLE_R["pin"] - HEX_R[1] / 2                 # rear: the same wheel on the same hub plane
 RJ_X = AXLE_END_R - AXLE_R["joint"]    # rear: centre of the dogbone joint in the axle                112.1
-# HRC wheel: its hub seat lies close to its outer face, so on an ARRMA hex the tyre would reach 12 mm further in
-# (car 286 mm wide, tyres in the wishbones at full lock). The tyres stay at CAR_WIDTH (Conrad), so the seat moves
-# out instead: one wheel hex with more offset, the same part on all four axles (wheelhex.py).
-HUB_X = CAR_WIDTH / 2 - RIM_HUB        # where the wheel nut clamps the wheel = outer end of the hex flats    152
-HEX_IN_F = AXLE_END_F - (AXLE_F["pin"] + HEX_ARRMA / 2)           # inboard face of the wheel hex: the outer wheel
-HEX_IN_R = AXLE_END_R - (AXLE_R["pin"] + HEX_ARRMA / 2)           # bearing sits against it (front / rear)
-WHEEL_HEX = (HUB_X - HEX_IN_F,         # wheel hex: length of its flats, from the bearing to the hub seat  18.55
-             HEX_ARRMA / 2,            # the slot for the hex pin: its depth from the inboard face (pin centre)
-             max(AXLE_F["pin"], AXLE_R["pin"]) + HEX_ARRMA / 2 + 0.4)   # depth of the 8 mm bore: the longer stub + 0.4
-HEX_OFFSET = HUB_X - HUB_X0            # what it adds to the ARRMA hex                                      12.05
+HEX_IN_F = AXLE_END_F - (AXLE_F["pin"] + HEX_F[1] / 2 + HEX_F[2])  # inboard face of the front hex: the outer wheel
+HEX_IN_R = AXLE_END_R - (AXLE_R["pin"] + HEX_R[1] / 2 + HEX_R[2])  # bearing sits against it; ... of the rear hex
+RIM_HUB = CAR_WIDTH / 2 - HUB_X        # what the wheel must have: its hub seat this far inside the outer face of the
+                                       # tyre, for the car to be CAR_WIDTH wide                              15.05
 RIM_ID = RIM_OD - 2 * RIM_WALL         # inside of the rim barrel: the knuckle has to fit in it               70
 RIM_CLEAR = 1.5                        # ... with this much room
 KN_FIT = RIM_ID / 2 - RIM_CLEAR        # radius around the axle that the knuckle may fill inside the rim   33.5

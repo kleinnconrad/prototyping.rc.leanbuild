@@ -18,7 +18,7 @@ A.prepare(OUT, ("step", "stl_parts", "dxf", "stl", "stl_bump", "stl_droop"))
 PARTS = A.rear_parts()
 INST = A.rear_instances(PARTS)
 TURN, overlaps = A.TURN, A.overlaps
-WITH_CARRIER = ("hub_carrier_L", "carrier_pin_plates_L", "outer_pins_L", "axle_L", "wheel_hex_L", "hub_bearings_L", "tyre_L", "rim_L")   # move with the wheel
+WITH_CARRIER = ("hub_carrier_L", "carrier_pin_plates_L", "outer_pins_L", "axle_L", "hub_bearings_L", "tyre_L", "rim_L")   # move with the wheel
 WITH_ARM = {"lower_wishbone_L": P.Z_LO, "shock_ball_screw_L": P.Z_LO, "upper_wishbone_L": P.Z_UP}
 ok, rows = A.export_parts(PARTS, OUT)
 C.write_dxf(f"{OUT}/dxf/pin_plate.dxf", B.pin_plate_2d(), B.pin_plate_holes())               # the flat carbon parts

@@ -39,14 +39,14 @@
  ],
  "wheelbase": 406.0,
  "size_mm": [
-  321,
+  314,
   730,
   138
  ],
  "mass_designed_parts_g": {
-  "front": 612,
+  "front": 587,
   "centre": 114,
-  "rear": 627,
+  "rear": 600,
   "car": 767
  },
  "gaps_mm": {

@@ -20,11 +20,11 @@ Donor: **ARRMA Limitless V2 roller** (wheelbase 406 mm). Additional ARRMA parts 
 | | CVD axle 8 × 33.5 mm (×2, AR310451) / CVD rebuild set: barrels + pins 2.5 × 14.8 (AR310452) | ARAC3980 / ARAC3990 |
 | | complete CVD set 124 mm (shaft + axle) | ARAC3984 |
 | | wheel bearings: inner 15 × 21 × 4 (on the cup of the axle) / outer 8 × 16 × 5 (on the stub) | ARA610038 / ARA610037 |
-| | wheel hex 17 mm, 14.6 mm, threaded (not used: the HRC wheels need 12 mm more offset, see the wheel hex in the README; its pin and nut are used) | ARA311035 |
+| | wheel hex 17 mm, 14.6 mm, threaded | ARA311035 |
 | rear | dogbone 91 mm (×2, exploded view AR310456) | ARAC4031 |
 | | wheel axle 8 × 39 mm (×2, AR310488) | ARAC9420 |
 | | wheel bearings: inner 15 × 21 × 4 / outer 8 × 16 × 5 | ARA610038 / ARA610037 |
-| | wheel hex 17 mm, 16.5 mm, threaded (exploded view AR310484; not used, as at the front) | ARAC9416 |
+| | wheel hex 17 mm, 16.5 mm, threaded (exploded view AR310484) | ARAC9416 |
 | wheels | wheel nut 17 mm (AR310449) / hex pin 2.5 × 16.8 (AR713009) / set screw 5 × 5 (AR724505) | ARAC9763 / ARAC8005 / ARAC9912 |
 | hexes | other 17 mm hex (not used) | ARAC9413 (13.6 mm) |
 | motor | 4274 motor (Ø42 × 74 mm), own motor mount in the centre section | – |
@@ -69,4 +69,4 @@ Not available in these four shops: ARRMA front spool/locker, dual motor mount.
 - SLM Al 6061 (JLC): ≥ 290 MPa, max 420×380×400 mm.
 - SLS EOS P 770: build volume 700×380×580 mm. Ultrasint PA6 MF: modulus 3300 MPa.
 
-**Wheels (not from the roller):** HRC Racing HRC60806B37, 1/8 foam tyres 37 Shore on black Y-spoke wheels, 17 mm hex, 2 pairs. HRC data sheet: outside diameter 100 mm, inner diameter 75 mm, width 42 mm (hrcdistribution.com); Berlinski lists about 95 × 40 mm.
+**Wheels:** any wheel mounted like ARRMA's fits (17 mm hex, tyre about 100 × 42 mm, hub seat about 15 mm inside the outer face of the tyre, rim at least 70 mm inside), for example the wheels of the roller. Checked and rejected: HRC Racing HRC60806B37 (1/8 foam, 100 × 42, rim 75 mm outside; hrcdistribution.com) - its hub seat is at the outer face, so the car would be 286 mm wide.

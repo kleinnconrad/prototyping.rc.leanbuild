@@ -108,19 +108,21 @@ def rear_dogbone(outer=None):
 
 
 def axle(rear=False):
-    """ARRMA axle with its joint cup (front: CVD axle ARAC3980, rear: wheel axle ARAC9420) and the wheel nut on the
-    thread of the wheel hex (the hex is a designed part: wheelhex.py), x > 0 side. Built from the outer end of the
-    stub inward (u)."""
-    a, end = (P.AXLE_R, P.AXLE_END_R) if rear else (P.AXLE_F, P.AXLE_END_F)
+    """ARRMA axle with its joint cup (front: CVD axle ARAC3980, rear: wheel axle ARAC9420), the hex (pinned) with
+    its outer thread and the wheel nut, x > 0 side. Built from the outer end of the stub inward (u)."""
+    a, end, hx = (P.AXLE_R, P.AXLE_END_R, P.HEX_R) if rear else (P.AXLE_F, P.AXLE_END_F, P.HEX_F)
     az = P.AXLE_Z_R if rear else P.AXLE_Z
     c = (0, az)
     x = lambda u: end - u                                                       # noqa: E731
     seat_d = P.HUB_BRG_IN[0]
     flare = wp(cq.Solid.makeCone(4.0, seat_d / 2, a["seat"][0] - a["stub"], Vector(x(a["stub"]), 0, az),
                                  Vector(-1, 0, 0)))
+    ln, fl, col = hx
+    hin, hout = a["pin"] + fl / 2, a["pin"] - fl / 2                            # the flats of the hex, u
+    hexf = wp(cq.Workplane("YZ").polygon(6, P.HEX_AF / math.cos(math.pi / 6)).extrude(fl).val()).translate(
+        (x(hin), 0, az))
     nut = wp(cq.Workplane("YZ").polygon(6, P.HEX_AF / math.cos(math.pi / 6)).extrude(6.0).val()).translate(
-        (P.HUB_X + 0.2, 0, az)).cut(cyl("x", c, P.HEX_THREAD_D / 2, P.HUB_X, P.HUB_X + 7))   # wheel nut, on the rim
-    hexpin = cyl("y", (x(a["pin"]), az), 1.25, -8.4, 8.4)                       # hex pin 2.5 x 16.8 through the stub
+        (x(hout) + 0.2, 0, az))                                           # wheel nut on the thread, on the rim
     body = union(cyl("x", c, 4.0, x(a["stub"]), x(0)), flare,
                  cyl("x", c, seat_d / 2, x(a["seat"][1]), x(a["seat"][0])),    # bearing seat
                  cyl("x", c, a["flange"][1] / 2, x(a["flange"][0]), x(a["seat"][1])),
@@ -137,7 +139,10 @@ def axle(rear=False):
             cyl2((j - pd * 1.2).toTuple(), (j + pd * 1.2).toTuple(), P.CVD_PIN[0] / 2 + 0.15))   # holes for the pin
         cvd = [cyl2((j - pd).toTuple(), (j + pd).toTuple(), P.CVD_PIN[0] / 2),
                cyl2((j - kd * bl).toTuple(), (j + kd * bl).toTuple(), bd)]
-    return union(body, hexpin, nut, *cvd)
+    parts = [body, hexf, cyl("x", c, P.HEX_THREAD_D / 2, x(hout), x(hin - ln + col)), nut] + cvd
+    if col:
+        parts.append(cyl("x", c, P.HEX_AF / 2 - 0.5, x(hin + col), x(hin)))     # collar of the rear hex
+    return union(*parts)
 
 
 def hub_bearings(rear=False):
