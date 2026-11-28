@@ -191,7 +191,7 @@ adjusted to this build.
   above the bearings, so the post bridge is clamped on the pins: it keeps the bearings and the bell cranks in
   place without touching them, and it ties the tops of the two posts together.
 - **The steering bridge** (MJF PA12) is a bar of 6 × 4.5 mm across the car with a square tower at each end.
-  Both bell cranks always turn by the same angle. **It passes above the centre driveshaft,** 4.5 mm over it.
+  Both bell cranks always turn by the same angle. **It passes above the centre dogbone,** 5.5 mm over it.
 - **Joints of the steering bridge: flanged guide sleeves.** In each tower sit two flanged sintered bronze
   bushes 3 × 6 × 9 × 4, one from below and one from above, end to end. Together they are 0.5 mm longer than the
   tower is thick. An M3 × 25 screw from the top clamps the two bushes to the rear arm of the bell crank; the
@@ -266,7 +266,7 @@ adjusted to this build.
 | outline of the bell cranks | hull of three circles | a plain rectangle |
 | steering bridge | bar with round towers, ball in the middle of the rear face on a boss with triangles | the same, with square towers |
 | joint of the steering bridge | brass sleeve between two washers | two flanged bronze bushes, 0.5 mm proud |
-| position of the steering bridge | 1 mm above the centre driveshaft | 4.5 mm above it; the rod end of the servo link 2 mm |
+| position of the steering bridge | 1 mm above the centre driveshaft | 5.5 mm above the ARRMA centre dogbone; the rod end of the servo link 3 mm |
 | posts | turned aluminium, hexagon, threads at both ends | square columns, one screw through the whole post |
 | top of the posts | a washer on each post | a post bridge across both posts |
 | servo | Savöx SC-1252MG+ (low profile) across the car, shaft forward, clamp horn up, no servo saver | the same layout with the Savöx SB-2292SG (standard size) |
