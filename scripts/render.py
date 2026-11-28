@@ -108,9 +108,9 @@ VIEWS = {
                       "diff", "bearings", "screws", "bearing_cap_L", "bearing_cap_R"), (40, -210, 170), (-88, 0, 42), 50),
     "rearexploded":  (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "screws") or n.startswith(("pins", "outer_pins", "shock_ball")),
                       (520, -690, 520), (0, 0, 130), 50),
-    "jointout": (lambda g, n: n in ("driveshaft_R", "axle_R"), (78, -40, 82), (117, 0, 40), 50),   # outer CVD joint
+    "jointout": (lambda g, n: n in ("driveshaft_R", "axle_R", "wheel_hex_R"), (78, -40, 82), (117, 0, 40), 50),   # outer CVD joint
     "jointin":  (lambda g, n: n in ("diff", "driveshaft_R"), (62, -48, 78), (27, 0, 38), 50),       # CVD in the outdrive
-    "rearjoints": (lambda g, n: n in ("driveshaft_L", "axle_L"), (-70, 50, 80), (-110, 0, 35), 50),  # dogbone in the axle
+    "rearjoints": (lambda g, n: n in ("driveshaft_L", "axle_L", "wheel_hex_L"), (-70, 50, 80), (-110, 0, 35), 50),  # dogbone in the axle
     "splitter":   (None, (300, 520, 150), (0, 75, 8), 50),                  # front splitter and its mount
     "rearsplitter": (None, (-300, -520, 150), (0, -75, 8), 50),
     "detail":   (lambda g, n: n in ("diff_housing", "chassis_plate", "bearing_cap_R", "bearing_cap_L", "diff", "bearings"),
@@ -137,13 +137,14 @@ def lift(group, name):
             "hub_carrier_R": 35, "hub_carrier_L": 35, "outer_pins_R": 35, "outer_pins_L": 35,
             "pin_plates": 35, "carrier_pin_plates_L": 35, "carrier_pin_plates_R": 35,
             "pins_R": 35, "pins_L": 35, "shock_ball_screw_R": 35, "shock_ball_screw_L": 35,
-            "splitter": 0, "splitter_mount": 18, "body_post_plate": 215, "body_posts": 245}.get(name, 0)
+            "splitter": 0, "splitter_mount": 18, "body_post_plate": 215, "body_posts": 245,
+            "wheel_hex_R": 35, "wheel_hex_L": 35}.get(name, 0)
 
 
 def shift(group, name):
     """x offset in the exploded view: wishbones and knuckles pulled off sideways"""
     d = {"lower_wishbone": 35, "upper_wishbone": 35, "pivot_ball_lo": 35, "pivot_ball_up": 35, "shock_ball_screw": 35, "knuckle": 75,
-         "retainer_caps": 105, "hub_carrier": 75, "outer_pins": 75}.get(name[:-2], 0)
+         "retainer_caps": 105, "hub_carrier": 75, "outer_pins": 75, "wheel_hex": 125}.get(name[:-2], 0)
     return d if name.endswith("_R") else -d
 
 
