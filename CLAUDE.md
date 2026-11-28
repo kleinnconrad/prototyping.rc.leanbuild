@@ -29,7 +29,19 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   the ARRMA Limitless arms, track width and wheel size (derivation in `scripts/params.py` and the README).
 - Diff dimensions: the Carten T410R diff measured in Conrad's repo `kleinnconrad/prototyping.rc.speedrun`
   (`cad/speedrun_parts/bulkhead/bulkhead_lower_parameters.json`), scaled by 1.25 (`DIFF_SCALE` in `scripts/params.py`).
-- CVD driveshafts are 3 mm in diameter.
+  Exception (Conrad, "688 everywhere"): the diff bearings are ARA610037 = 688, as in the ARRMA exploded view.
+- ARRMA driveline (Conrad): CVDs, centre dogbones, spool, cup joints (axles) and hex hubs are the parts of the
+  Limitless roller. Sources: exploded view ARA7116V2 (horizonhobby.com) for what sits where, Horizon product pages
+  for part numbers and published sizes, product photos for the rest (`AXLE_F`, `AXLE_R`, `HEX_F`, `HEX_R`,
+  `CVD_L`, `BONE_R`, `BONE_C`, `SPOOL` in `scripts/params.py`; list in `docs/donor_parts.md`). Photo values are
+  +-1 mm, to be checked on the roller. CVD 94 mm is between the joint centres; dogbone lengths are taken as overall.
+- Limitless layout (Conrad chose it): the tyres stay at 310 mm; the kingpin is the outer CVD joint, 94 mm from the
+  joint in the diff outdrive (`KP_X` 120.2); the knuckle sits inside the rim (`KN_FIT`, rim inside Ø76 assumed).
+  The ARRMA axle and hex then set where the rim sits on the hex (`HUB_X`, to be checked on the Limitless rim).
+  Consequences: pivot balls 23 mm from the axle along the kingpin (`KN_BALL`) -> hinge pins at `Z_LO` 17.8 /
+  `Z_UP` 62.2; wishbones 70.4 mm; lower wishbone tapered to its tip; shock lug at 45 mm (`SHOCK_RUN`, clear of the
+  tyre at full lock) -> shock 63.2 mm at ride height, it must compress to 59.3 mm (27.7 mm from 87) - to be
+  checked on the donor shock.
 - Steering knuckle like the ARRMA pivot ball upright (Conrad's reference photo): a tall plate with the axle in the
   middle and a socket at each end; the pivot balls are screwed horizontally into the wishbone tips and held in the
   sockets by retainer caps. Built from rectangles and triangles.
@@ -63,27 +75,38 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   the 32 mm hole (`SERVO_HORN_HOLES`) -> servo 2.4 mm above the plate. Hole pattern, ear thickness and shaft
   position of the servo are measured in photos - to be checked on the part. Different here: square/triangle
   outlines, square post columns, two fixed servo mount blocks instead of the floating mount.
-  Conrad, details of the front section: bearings must be standard parts available anywhere. Knuckle: two bearings
-  divided by a lip 1 mm wide and 1 mm high (`BRG_LIP`); their bore is the diameter of the stub axle of the CVD
-  (8 mm -> 688, 8 x 16 x 5). Bell cranks: two bearings per post, one from below and one from above, divided by a
-  lip (the same 688). Diff bearings: excluded until the donor diff is measured. Steering bridge on the bell
+  Conrad, details of the front section: bearings must be standard parts available anywhere. Knuckle: two bearings,
+  each against a lip 1 mm high (`BRG_LIP`), their bores the diameters of the axle. With the ARRMA CVD axle that is
+  ARRMA's own pair: 6702 (15 x 21 x 4, ARA610038) on the cup at the kingpin, 688 (8 x 16 x 5) on the stub
+  against the hex (`KN_BRG_IN`, `KN_BRG_OUT`); two 688 do not fit on the ARRMA stub (8 mm free, 11 needed).
+  Bell cranks: two bearings per post, one from below and one from above, divided by a
+  lip (the same 688). Diff bearings: 688 (ARA610037, exploded view). Steering bridge on the bell
   cranks: flanged guide sleeves standing 0.5 mm proud, a standard part (`BRIDGE_BUSH`: sintered bronze flanged
   bush 3 x 6 x 9 x 4, two per joint). Steering links and servo link: a turnbuckle with two rod ends on ball screws
   (`ROD_END`). A post bridge (carbon) connects the tops of the two steering posts: it holds bearings and bell
   cranks in place without touching them and steadies the posts (`POST_BRIDGE`, `POST_PROUD`).
   `scripts/steering.py`: the ball on each bell crank sits where a wishbone would hinge (no bump steer). The build
   prints wheel angles, Ackermann, servo angles and toe change; checks run by bell crank angle (`STEER_BELL`).
+  With the knuckle inside the rim, the rim swings in behind the knuckle at full lock: steering arm short
+  (`STEER_ARM` -17.25), `TIE_RUN` 25, `STEER_BELL` 19.5 -> 30.5 deg at the inner wheel, Ackermann 76-94 %, tie rod
+  1.4 mm from the rim. More Ackermann costs that room.
+  Conrad: the rod ends of the links are drawn black (render group `rodend`), so they stand out from the turnbuckles.
 
 ## Centre section – what applies
 - Follows the bulkhead's principles: rectangular walls, carbon chassis plate below and carbon top brace above,
   M3 countersunk screws from below, chamfer on every edge, stabilising triangle in every inside corner.
 - The spool bearings use the SAME bearing cap as the front bulkhead (`bulkhead.bearing_cap`, pocket code shared via
-  `bulkhead.cap_pocket`). The housing therefore has the same height `Z_TOP`.
+  `bulkhead.cap_pocket`). The housing therefore has the same height `Z_TOP`. The ARRMA spool has its bearings
+  further apart (`SPOOL_BRG`): the walls, seats, pockets and caps sit `centre.DC` further out than in the diff
+  housing, the cap is the same part.
+- Spool: ARRMA ARA311070 (long rear outdrive ARA311069 as the shaft, short front outdrive ARA311068, 688 bearings,
+  spacers ARA714000) with the 34T spool gear ARA310944 (Conrad: 34T). It is not symmetric, so the spool sits
+  10.3 mm off the middle of the wheelbase (`FRONT_Y`, `REAR_Y`) and both centre dogbones have the same length.
 - The front wall continues sideways as the motor plate; the side toward the motor is open for the pinion.
-- Motor: 4274 (Ø42 × 74 mm). Spool spur: 34 teeth. Both given by Conrad; everything else about spool and motor is
+- Motor: 4274 (Ø42 × 74 mm). Spool spur: 34 teeth. Both given by Conrad; everything else about the motor is
   an assumption (see `scripts/params.py`, section "centre section").
 - The motor must slide as far as possible, for as many gearing options as possible: the slot length is derived
-  from the housing (`PINION_T`, currently 23T–60T), never set by hand. Motor screws are M3, heads sunk into the plate.
+  from the housing (`PINION_T`, currently 20T–60T), never set by hand. Motor screws are M3, heads sunk into the plate.
 
 ## Rear section – what applies
 - Conrad's requirements: diff housing, shocks, upper and lower wishbone, hub carrier. The hub carrier hangs on
@@ -92,11 +115,13 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   layout (`build_rear.py` builds in front coordinates and turns everything at the end). Pinion forward, shocks on
   the rear face. Do not fork these parts for the rear.
 - Hub carrier (`scripts/hub_carrier.py`): rectangular plate with four ears like the housing ears, so the outer
-  hinge pins are the same pin as the lower pin of the housing.
+  hinge pins are the same pin as the lower pin of the housing. The plate stays outside the rim; a square barrel
+  reaches into the rim for the bearings of the ARRMA rear axle (6702 on the cup, 688 on the stub). Rear driveline:
+  dogbone ARAC4031 91 mm, wheel axle ARAC9420, hex 16.5 mm.
 - Rear wishbones: rectangles with a hinge barrel at each end; the lower one keeps the shock lug at `SHOCK_RUN`.
 - Conrad: rear toe-in 2.5 deg, camber 0 deg. All hinge axes parallel, equal wishbones, no toe link: the toe-in is
-  built into the hub carrier (`REAR_TOE`: bearing block and bores turned about the vertical through the driveshaft
-  joint). Left and right carriers are therefore mirrored parts.
+  built into the hub carrier (`REAR_TOE`: bearing block and bores turned about the vertical through the dogbone
+  joint `RJ_X`). Left and right carriers are therefore mirrored parts.
 
 ## Whole car – what applies
 - Conrad: join all three sections; ONE top brace that is fixed on each module. There is also one chassis plate.
@@ -106,14 +131,14 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   the rear arch is derived from it and from the toe-in). The top brace is CLOSED where it does not cover a module (openings only over diffs and spur gear).
   The top brace does not cover the ears of the diff housings (Conrad: those tabs were obsolete): it is a plain
   strip as wide as the housings, plus the arm over the motor plate.
-- Conrad: module height no more than absolutely necessary. `Z_TOP` follows from `SHOCK_L_RIDE` (upper hinge pin =
-  upper shock mount); 70 mm gives 71 mm, the limit set by the largest pinion (69 mm + 2). Needs 23 mm shock
-  stroke and a droop limit inside the shock (`DROOP_LIMIT`) - both to be confirmed on the donor shock.
+- Conrad: module height no more than absolutely necessary. `Z_TOP` = 71 mm, the limit set by the largest pinion
+  (69 mm + 2); the upper ears (62.2 + 7) stay below it. Droop limited inside the shock (`DROOP_LIMIT`).
 - Car coordinates: origin = spool centre, front axle at `FRONT_Y`, rear axle at `REAR_Y` (wheelbase 406 mm).
 - The module builds check and render against the piece of the two plates that lies over them
   (`chassis.section`, split at `SPLIT_Y`); `build_car.py` checks the whole car.
-- Known mismatch: the model needs 134 mm centre driveshafts, the donor ones are 116 mm (diff input and spool
-  outdrives are assumed). To be settled when the roller is measured.
+- Driveshaft lengths (between joint centres): centre 104.1 mm needed vs about 107 for the 116 mm dogbone, rear
+  85.9 vs about 82.5 for the 91 mm dogbone - inside the plunge of a dogbone in its cups if the lengths are
+  overall; to be checked on the roller together with the diff outdrive and input cup (diff still a placeholder).
 
 ## Repository layout
 - `cad/` – CAD files only, one folder per module (`cad/front_bulkhead/`, `cad/centre_section/`, `cad/rear_section/`) and `cad/car/` for the

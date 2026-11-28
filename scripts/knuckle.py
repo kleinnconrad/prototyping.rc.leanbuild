@@ -1,10 +1,12 @@
 """Steering knuckle (MJF PA12, or metal print): ARRMA-style pivot ball upright made of rectangles and triangles.
 
-- a vertical plate inboard of the wheel, as tall as the distance between the wishbones,
+- a vertical plate inside the rim, as tall as the distance between the wishbones,
 - a socket for a pivot ball at the bottom and at the top. The balls are screwed horizontally into the wishbone
   tips. On the wheel side each socket is as wide as the ball: the ball goes in from there and a square retainer
   cap with two screws holds it. On the inboard side only the stud passes, through a slim bore,
-- a square block around the two wheel bearings in the middle, on the wheel side,
+- the wheel bearings of the ARRMA axle: a 6702 (15 x 21 x 4) on the cup of the axle, in the plate at the kingpin,
+  pressed in from the inboard side; a 688 (8 x 16 x 5) on the stub, in a square block on the wheel side, pressed
+  in from there. Each one against a lip 1 mm high,
 - a steering arm behind the axle.
 The kingpin axis runs through the two ball centres; the centre of the outer CVD joint lies on it.
 
@@ -46,32 +48,44 @@ def stud_bore(z):
 
 
 def knuckle():
-    hb = P.DONOR_HUB_BRG
+    bi, bo = P.HUB_BRG_IN, P.HUB_BRG_OUT
     wy, b, e, t = P.KN_Y, P.KN_BARREL, 2.0, 2.5
     z0, z1 = ZL - P.KN_END, ZU + P.KN_END
-    bx0, bx1 = P.KN_BRG_X, P.KN_BRG_X + P.KN_BARREL_L
+    (i0, i1), (o0, o1) = P.KN_BRG_IN, P.KN_BRG_OUT
+    bx1 = o1 - P.BRG_PROUD                                                      # end of the block: the hex clears it
+    lip = P.BRG_LIP[0]
     ay, at = P.STEER_ARM
     az0, az1 = P.STEER_ARM_Z - at / 2, P.STEER_ARM_Z + at / 2               # the steering arm sits above the axle
-    xa = X1 - at                                                                # steering arm: flush with the wheel side
-    t_up = min(TRI, ZU - P.KN_Y - (P.AXLE_Z + b) - 0.35)                        # the upper retainer cap sits close above
+    xa = X0                                                                     # steering arm: over the whole plate
+    xb = X1 - at / 2                                                            # its ball: flush with the wheel side
+    t_cap = min(TRI, ZU - P.KN_CAP - (P.AXLE_Z + b) - 0.35)                     # the retainer caps sit close above / below
     plan = Polygon([(X0, -P.KN_NOSE), (X0, P.KN_NOSE), (XS, wy), (X1, wy), (X1, -wy), (XS, -wy)])
+    kb, kc = P.KN_BLOCK
+    za = P.AXLE_Z
+    octagon = [(kb - kc, kb), (kc - kb, kb), (-kb, kb - kc), (-kb, kc - kb), (kc - kb, -kb), (kb - kc, -kb),
+               (kb, kc - kb), (kb, kb - kc)]
     s = union(
         extrude2d(bevel2d(plan, 0.8), z0, z1, CH),                             # the plate: a wedge in plan
-        chbox(X1 - e, bx1, -wy, wy, P.AXLE_Z - b, P.AXLE_Z + b),               # bearing block, as wide as the plate
-        tri_prism("y", (X1, P.AXLE_Z + b), (1, 1), t_up, -wy, wy),            # triangles: bearing block <-> plate
-        tri_prism("y", (X1, P.AXLE_Z - b), (1, -1), TRI, -wy, wy),
+        prism("yz", [(y, za + z) for y, z in octagon], X0, X1).edges().chamfer(CH),   # block of the inner bearing
+        chbox(X1 - e, bx1, -kb, kb, P.AXLE_Z - b, P.AXLE_Z + b),               # block of the outer bearing: as wide as
+    )                                                                          # the one of the inner bearing, inside its outline
+    if t_cap > 0.4:
+        s = s.union(tri_prism("y", (X1, P.AXLE_Z + b), (1, 1), t_cap, -kb, kb))    # triangles: block <-> plate
+        s = s.union(tri_prism("y", (X1, P.AXLE_Z - b), (1, -1), t_cap, -kb, kb))
+    s = union(
+        s,
         chbox(xa, X1, ay - 5, -wy + e, az0, az1),                              # steering arm
-        tri_prism("x", (-wy, az1), (-1, 1), t, xa, X1),                        # triangles: steering arm <-> plate
-        tri_prism("x", (-wy, az0), (-1, -1), t, xa, X1),
-        tri_prism("z", (X1, -wy), (1, -1), t, az0, min(az1, P.AXLE_Z + b)),    # ... and <-> bearing block
+        tri_prism("x", (-wy, az1), (-1, 1), t, XS, X1),                        # triangles: steering arm <-> plate
+        tri_prism("x", (-kb, az0), (-1, -1), t, xa, X1),                       # ... <-> block of the inner bearing
+        tri_prism("z", (X1, -kb), (1, -1), t, az0, min(az1, P.AXLE_Z + b)),    # ... <-> block of the outer bearing
     )
     cuts = [
-        chole("x", (0, P.AXLE_Z), hb[1] / 2, bx0, bx0 + hb[2], ca=0, cb=0),    # inner wheel bearing
-        chole("x", (0, P.AXLE_Z), hb[1] / 2, bx1 - hb[2], bx1, ca=0),          # outer wheel bearing
-        cyl("x", (0, P.AXLE_Z), hb[1] / 2 - P.BRG_LIP[1], bx0 - 1, bx1 + 1),              # the lip between the bearings
-        chole("x", (0, P.AXLE_Z), hb[1] / 2 + 0.25, X0, bx0, cb=0),            # the inner bearing goes in from here;
-                                                                               # room for the joint cup of the axle
-        chole("z", ((xa + X1) / 2, ay), 1.6, az0, az1),                        # M3 for the tie rod ball
+        chole("x", (0, za), bi[1] / 2, X0, i1, cb=0),                          # 6702, pressed in from inboard; the
+                                                                               # cup and flange of the axle turn in it
+        cyl("x", (0, za), bi[1] / 2 - P.BRG_LIP[1], i1 - 1, o0 - lip),         # its lip, the flare of the axle
+        cyl("x", (0, za), bo[1] / 2 - P.BRG_LIP[1], o0 - lip - 1, o0 + 1),     # lip of the 688
+        chole("x", (0, za), bo[1] / 2, o0, bx1 + 1, ca=0),                     # 688, pressed in from the wheel side
+        chole("z", (xb, ay), 1.6, az0, az1),                                   # M3 for the tie rod ball
     ]
     k = P.KN_CAP_SCREW
     for z in (ZL, ZU):
@@ -92,7 +106,7 @@ def retainer_cap():
     Part coordinates: ball centre at the origin, +x toward the wheel. The same part fits all four sockets (on
     the left knuckle turned by a quarter turn: its two screws then sit on the other diagonal, as in the
     mirrored knuckle)."""
-    x0, x1, h, k = P.KN_OUT, P.KN_OUT + P.KN_CAP_T, P.KN_Y, P.KN_CAP_SCREW
+    x0, x1, h, k = P.KN_OUT, P.KN_OUT + P.KN_CAP_T, P.KN_CAP, P.KN_CAP_SCREW
     s = chbox(x0, x1, -h, h, -h, h)
     d = P.SCREW_D * 1.9
     w, t = P.KN_CAP_WIN

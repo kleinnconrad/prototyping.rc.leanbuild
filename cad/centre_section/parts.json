@@ -4,11 +4,11 @@
    "part": "centre_housing",
    "qty": 1,
    "process": "MJF PA12 or metal print (motor heat)",
-   "volume_cm3": 99.3,
-   "mass_g": 100,
+   "volume_cm3": 100.1,
+   "mass_g": 101,
    "size_mm": [
-    109,
-    64,
+    107,
+    68,
     67
    ],
    "valid_single_solid": true,
@@ -22,11 +22,11 @@
    "part": "bearing_cap",
    "qty": 2,
    "process": "MJF PA12 - same part as on the front bulkhead",
-   "volume_cm3": 7.1,
+   "volume_cm3": 6.6,
    "mass_g": 7,
    "size_mm": [
     7,
-    38,
+    35,
     33
    ],
    "valid_single_solid": true,
@@ -38,12 +38,12 @@
   }
  ],
  "pinion_range": [
-  23,
+  20,
   60
  ],
  "smallest_pinion": {
-  "36 mm can": 23,
-  "40 mm can": 23,
+  "36 mm can": 20,
+  "40 mm can": 22,
   "42 mm can": 24,
   "46 mm can": 28,
   "50 mm can": 32,
@@ -52,27 +52,27 @@
  "gaps_mm": {
   "24T, 42 mm can": {
    "centre_distance": 29.0,
-   "motor_to_spool": 1.8,
+   "motor_to_spool": 0.8,
    "motor_to_plate": 13.0,
    "pinion_to_plate": 21.0,
    "pinion_to_brace": 20.0,
-   "pinion_to_housing": 0.5
+   "pinion_to_housing": 2.0
   },
   "34T, 42 mm can": {
    "centre_distance": 34.0,
-   "motor_to_spool": 6.8,
+   "motor_to_spool": 5.8,
    "motor_to_plate": 13.0,
    "pinion_to_plate": 16.0,
    "pinion_to_brace": 15.0,
-   "pinion_to_housing": 0.5
+   "pinion_to_housing": 2.0
   },
   "60T, 42 mm can": {
    "centre_distance": 47.0,
-   "motor_to_spool": 14.5,
+   "motor_to_spool": 15.6,
    "motor_to_plate": 13.0,
    "pinion_to_plate": 3.0,
    "pinion_to_brace": 2.0,
-   "pinion_to_housing": 0.5
+   "pinion_to_housing": 2.0
   }
  },
  "top_z": 71.0

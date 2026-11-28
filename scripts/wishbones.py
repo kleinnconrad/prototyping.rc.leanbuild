@@ -1,8 +1,9 @@
 """Wishbones (MJF PA12): flat plates made of rectangles and triangles.
 
-front, lower: one rectangle with two triangular windows.
-              A tapered lug on the front edge carries the ball head screw of the shock.
+front, lower: rectangle + triangle, two triangular windows. A tapered lug on the front edge of the rectangle
+              carries the ball head screw of the shock.
 front, upper: short rectangle + triangle.
+Both narrow toward the tip: the knuckle sits inside the wheel, and at full lock the rim swings in beside the tips.
 Both end in a block with an M6 thread: the pivot ball is screwed in horizontally, as on the ARRMA arms.
 
 rear: the wheel does not steer, so the outer end is a second hinge, the same as the inner one. Both rear
@@ -34,20 +35,17 @@ def _windows(outline, x0, x1, diagonal):
 
 
 def _wishbone(rect, lug, tip_y=0.0):
-    """rect = length of the full-width rectangle; the lower wishbone (lug) is rectangular over its whole length.
+    """rect = length of the full-width rectangle; from there the wishbone narrows to the block of the tip.
     tip_y = position of the pivot ball across the wishbone: with caster the lower ball sits in front of the
     middle, the upper one behind it"""
     ln, ty, tz, tl = P.ARM_L, P.TIP_Y, P.TIP_Z, P.TIP_L
+    raw = Polygon([(0, W), (rect, W), (ln - tl, tip_y + ty), (ln, tip_y + ty), (ln, tip_y - ty), (ln - tl, tip_y - ty),
+                   (rect, -W), (0, -W)])
+    outline = raw
+    x1 = ln - tl - RIM / 2
     if lug:
-        raw = Polygon([(0, W), (ln, W), (ln, -W), (0, -W)])
         r, lw, ly = P.SHOCK_RUN, P.LUG_W, P.LUG_Y                              # shock lug: wide foot, narrow seat
         outline = raw.union(Polygon([(r - lw - 9, W - 1), (r + lw, W - 1), (r + lw - 3, ly), (r - lw + 3, ly)]))
-        x1 = ln - tl - RIM / 2
-    else:
-        raw = Polygon([(0, W), (rect, W), (ln - tl, tip_y + ty), (ln, tip_y + ty), (ln, tip_y - ty), (ln - tl, tip_y - ty),
-                       (rect, -W), (0, -W)])
-        outline = raw
-        x1 = ln - tl - RIM / 2
     plate = bevel2d(outline, 1.5, TRI).difference(_windows(raw, P.BOSS_R + 3.5, x1, diagonal=lug))
     s = union(
         extrude2d(plate, -T2, T2, CH),                                         # plate
@@ -56,12 +54,6 @@ def _wishbone(rect, lug, tip_y=0.0):
         tri_prism("y", (ln - tl, T2), (-1, 1), tz - T2, tip_y - ty, tip_y + ty),      # triangles: block <-> plate
         tri_prism("y", (ln - tl, -T2), (-1, -1), tz - T2, tip_y - ty, tip_y + ty),
     )
-    if lug:                                                                    # the plate is wider than the block here:
-        t, xc = tz - T2, ln - tl / 2                                           # triangles all round = a flat pyramid
-        up = frustum("z", (xc, tip_y), (tl / 2 + t + 2, ty + t + 2), (tl / 2 + CH, ty + CH), T2 - 2, tz - CH)
-        s = s.union(up.union(up.mirror("XY")).cut(box(ln, ln + 20, -30, 30, -20, 20)))
-        s = s.cut(union(edge_cut("y", (ln, tz), (-1, -1), CH, tip_y - ty, tip_y + ty),
-                        edge_cut("y", (ln, -tz), (-1, 1), CH, tip_y - ty, tip_y + ty)))
     cuts = [
         chole("y", (0, 0), P.PIN_D / 2, -W, W),                                # hinge pin
         chole("x", (tip_y, 0), P.BALL_THREAD_D / 2 - 0.5, ln - P.BALL_THREAD_L - 1, ln, ca=0),   # M6 for the pivot ball
@@ -79,7 +71,7 @@ EAR_RELIEF = TRI + 0.4      # 45 deg cut on the corners of the hinge barrels: th
 
 
 def lower_wishbone():
-    return _wishbone(P.ARM_L, lug=True, tip_y=P.BALL_Y_LO)
+    return _wishbone(P.ARM_LO_RECT, lug=True, tip_y=P.BALL_Y_LO)
 
 
 def upper_wishbone():

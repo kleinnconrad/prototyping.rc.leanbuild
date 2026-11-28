@@ -16,10 +16,12 @@ Z_AX = 38.0                            # diff / pinion axis height (close to the
 # diff is measured - bearings do not scale, so the bearing sizes below are envelopes, not catalogue sizes.
 DIFF_SCALE = 1.25
 _k = DIFF_SCALE
-DIFF_BRG = (10.0 * _k, 15.0 * _k, 4.0 * _k)      # diff bearings d x D x B (manual: 10 x 15 x 4)
+DIFF_BRG = (8.0, 16.0, 5.0)            # diff bearings: ARRMA ARA610037 = 688 (8 x 16 x 5), as in the exploded view of
+                                       # the Limitless roller (Conrad: 688 everywhere; the spool runs on the same)
 DIFF_OVER_BRG = 30.0 * _k              # diff with both bearings (no. 28: 30.0)
 DIFF_LIP_X = 15.35 * _k                # inner face of the lips that hold the bearings (no. 14: 30.7 apart)
-DIFF_LIP_D = 12.28 * _k                # opening of the lips (no. 12); the outdrives pass through
+DIFF_LIP_D = 15.0                      # opening of the lips: they hold the outer rings of the 688s by 0.5 mm; the
+                                       # outdrives pass through (spool: the head of the front outdrive, 14.3 mm)
 DIFF_CASE_R = 12.5 * _k                # diff case (cavity r 13.5 after the test print)
 RING_OD = 31.93 * _k                   # 42T ring gear (no. 27: 31.93)
 RING_X = (5.0 * _k, 9.4 * _k)          # tooth tips / back face from the diff centre (photo)
@@ -31,16 +33,11 @@ PIN_SEAT_Y = -18.65 * _k               # inner end of the pinion bearing seat (d
 PIN_RIB = (0.9 * _k, 9.4 * _k)         # rib between the two pinion bearings: thickness, opening (test print)
 PIN_END_Y = -27.9 * _k                 # end of the pinion housing (photo)
 CUP_D, CUP_L = 10.0 * _k, 7.5 * _k     # joint cups: outer diameter, length
-CVD_BALL_D = 6.0 * _k                  # end balls of the CVD driveshafts
-CVD_D = 3.0                            # driveshaft diameter (Conrad: 3 mm, not scaled; the T410R bone is 4 mm)
-CVD_IN_X = DIFF_LIP_X + CUP_L * 0.75   # inner CVD joint centre, in the outdrive cup
+CVD_IN_X = DIFF_LIP_X + CUP_L * 0.75   # inner joint centre of the front CVD / rear dogbone, in the outdrive cup of
+                                       # the diff (placeholder until the donor diff is measured)
 
 # ---------------------------------------------------------------- donor: shock (ARRMA ARA330628: 16 mm bore, 87 mm long)
 DONOR_SHOCK_L = 87.0                   # eye to eye, fully extended
-SHOCK_L_RIDE = 70.0                    # length at ride height. This sets the height of the diff housings (upper hinge
-                                       # pin = upper shock mount): 70 mm is as short as the largest pinion of the
-                                       # centre section allows the modules to be (see Z_TOP). The shock then needs
-                                       # 23 mm of stroke up to full compression - to be checked on the donor shock.
 DROOP_LIMIT = 15.0                     # droop of the wheel, limited inside the shock (spacer on the shaft)
 DONOR_SHOCK_BODY_R, DONOR_SHOCK_SPRING_R = 9.5, 11.0
 
@@ -49,14 +46,39 @@ CAR_WIDTH = 310.0                      # over the front tyres
 WHEELBASE = 406.0
 DONOR_TYRE = (100.0, 43.0)             # diameter, width
 DONOR_RIM_OD = 83.0                    # "inner tyre / outer wheel diameter 3.27 in"
-RIM_ID = DONOR_RIM_OD - 7.0            # inside of the rim barrel (assumed 3.5 mm wall)
 RIDE_H = 10.0                          # ground clearance under the chassis plate (assumed)
 DONOR_HUB_BRG = (8.0, 16.0, 5.0)       # wheel bearings: 688 (8 x 16 x 5), a standard size; ARRMA ARA610037. Their
                                        # bore is the diameter of the stub axle (ARRMA lists the CVD axle ARAC3980 as
                                        # 8 x 33.5 mm): the axle turns with the inner rings
 BRG_LIP = (1.0, 1.0)                   # Conrad: two bearings in one bore are divided by a lip, 1 mm wide and 1 mm
                                        # high. It touches the outer rings only (outer ring of a 688: 14.2 mm inside)
-DONOR_HEX = (17.0, 13.6)               # hex hub: across flats, width (ARAC9413)
+
+# ---------------------------------------------------------------- donor: ARRMA driveline
+# Conrad: CVDs, centre driveshafts, spool, cup joints and hex hubs come from the Limitless roller. Part numbers:
+# exploded view ARA7116V2 of the roller; names and published sizes: Horizon Hobby product pages. Values marked
+# (photo) are measured in the product photos, scaled by a published size of the same part: about +-1 mm, to be
+# checked on the roller.
+HUB_BRG_IN = (15.0, 21.0, 4.0)         # ARA610038 15 x 21 x 4 (6702-2RS): inner wheel bearing, on the cup of the axle
+HUB_BRG_OUT = DONOR_HUB_BRG            # ARA610037 8 x 16 x 5 (688-2RS): outer wheel bearing, on the 8 mm stub
+# Axles with joint cup (photo, scaled to the published length). u = distance from the outer end of the 8 mm stub
+# toward the joint: length, end of the 8 mm stub, bearing seat (start, end = flange), end of the flange and its
+# diameter, diameter of the cup, centre of the joint, cross hole for the hex pin
+AXLE_F = dict(L=33.5, stub=20.9, seat=(25.3, 29.3), flange=(31.7, 17.5), cup_d=15.4, joint=26.0, pin=9.5)
+                                       # front: CVD axle ARAC3980 (AR310451); the CVD pin crosses the cup at the joint
+AXLE_R = dict(L=39.0, stub=22.3, seat=(23.7, 30.2), flange=(34.3, 16.9), cup_d=15.0, joint=34.5, pin=9.9)
+                                       # rear: wheel axle ARAC9420 (AR310488), slotted cup for the dogbone ball
+HEX_AF = 17.0                          # wheel hexes, 17 mm, pinned to the axle (pin 2.5 x 16.8, ARAC8005, held by a set
+                                       # screw); the wheel nut (ARAC9763) screws onto their outer thread
+HEX_F = (14.6, 6.5, 0.0)               # front ARA311035: overall length, length of the flats (photo), collar inboard
+HEX_R = (16.5, 6.5, 1.9)               # rear AR310484 = ARAC9416: 16.5 mm long; the 1.9 mm more is a collar (photo)
+HEX_THREAD_D = 12.0                    # outer thread of the hexes (photo)
+CVD_L = 94.0                           # front CVD ARAC3983 (AR310455), between the joint centres: ARRMA's 124 mm CVD
+                                       # set (ARAC3984) = 4 (inner ball) + 94 + 26 (joint -> end of the axle)
+CVD_SHAFT_D, CVD_BALL_D = 5.0, 9.0     # shaft, inner ball with its cross pin (photo)
+BONE_R = (91.0, 5.8, 8.5)              # rear dogbone ARAC4031 (AR310456): length, shaft, balls (photo)
+BONE_C = (116.0, 5.6, 9.0)             # centre dogbones ARAC4032 (AR310472), two
+                                       # The dogbone lengths are taken as overall lengths (ball end to ball end): the
+                                       # joint centres are one ball diameter less apart. To be checked on the roller.
 
 # ---------------------------------------------------------------- diff housing (rectangular frame, open top + bottom)
 CAV_X = DIFF_OVER_BRG / 2 - DIFF_BRG[2]          # half width of the cavity = inner faces of the bearings
@@ -80,15 +102,27 @@ EAR_X = HINGE_X + 7.5                  # outer edge of the ears
 PIN_D = 4.0                            # hinge pins: 4 mm, head at the rear, M3 thread on the front end
 PIN_HEAD = (7.0, 2.5)                  # head: diameter, height
 PIN_THREAD = 3.0
-Z_LO = 11.0                            # lower hinge pin (the barrel just clears the chassis plate)
 
 # ---------------------------------------------------------------- wheel position (from track width and tyre size)
 WHEEL_X = CAR_WIDTH / 2 - DONOR_TYRE[1] / 2      # wheel centre plane            133.5
 WHEEL_IN_X = CAR_WIDTH / 2 - DONOR_TYRE[1]       # inner face of the tyre        112
 AXLE_Z = DONOR_TYRE[0] / 2 - RIDE_H              # wheel axle above plate underside 40
 
+# Limitless layout (Conrad): the tyres stay where they are (CAR_WIDTH); the ARRMA CVD sets the kingpin: its outer
+# joint lies on the kingpin axis, CVD_L from the joint in the outdrive cup of the diff. The ARRMA axle and hex then
+# set where the wheel sits on the hex: HUB_X, the outer end of the hex flats (the rim of the Limitless must have its
+# hex seat there - to be checked on the roller). The knuckle sits inside the rim.
+KP_X = CVD_IN_X + math.sqrt(CVD_L ** 2 - (AXLE_Z - Z_AX) ** 2)    # kingpin axis = outer CVD joint       120.2
+AXLE_END_F = KP_X + AXLE_F["joint"]    # outer end of the front axle stub
+HUB_X = AXLE_END_F - (AXLE_F["pin"] - HEX_F[1] / 2)               # outer end of the hex flats            139.9
+AXLE_END_R = HUB_X + AXLE_R["pin"] - HEX_R[1] / 2                 # rear: the same wheel on the same hub plane
+RJ_X = AXLE_END_R - AXLE_R["joint"]    # rear: centre of the dogbone joint in the axle                112.1
+RIM_ID = DONOR_RIM_OD - 7.0            # inside of the rim barrel (assumed 3.5 mm wall): the knuckle has to fit in it
+RIM_CLEAR = 1.5                        # ... with this much room
+KN_FIT = RIM_ID / 2 - RIM_CLEAR        # radius around the axle that the knuckle may fill inside the rim   36.5
+
 # ---------------------------------------------------------------- steering knuckle: ARRMA-style pivot ball upright
-# A vertical plate inboard of the wheel. The two pivot balls are screwed horizontally into the wishbone tips and
+# A vertical plate inside the rim. The two pivot balls are screwed horizontally into the wishbone tips and
 # sit in sockets of the plate; a retainer cap with two screws closes each socket from the wheel side.
 BALL_D = 14.0                          # pivot ball as ARRMA AR330197 (6 x 14 x 35)
 BALL_NECK_D, BALL_THREAD_D, BALL_THREAD_L = 6.0, 6.0, 16.0     # neck, M6 thread into the wishbone (assumed)
@@ -97,16 +131,27 @@ KN_CAP_T = 4.0                         # retainer caps
 KN_CAP_WIN = (3.0, 1.0)                # opening in the middle of each cap (Conrad: the pivot ball screw is visible):
                                        # half size of the square, triangle in each of its corners. The ball is 14 mm,
                                        # so the cap still holds it all round the opening
-KN_Y = 12.0                            # half width of the plate (and of the caps)
-KN_END = 12.0                          # plate beyond the ball centres, top and bottom
-KN_CAP_SCREW = 8.0                     # the two M3 cap screws sit diagonally at (+-8, +-8) from the ball centre
-KP_X = WHEEL_IN_X - KN_OUT - KN_CAP_T - 1.5      # kingpin axis (vertical): the caps just clear the tyre
-KP_AXLE_X = KP_X
-KN_BARREL_L = 2 * DONOR_HUB_BRG[2] + BRG_LIP[0]         # the two wheel bearings and the lip between them: 11 mm
-KN_BRG_X = KP_X + CUP_L / 2 + 15.5 - KN_BARREL_L       # inner face of the inner wheel bearing. The outer face of the
-                                       # outer bearing (seat of the hex hub) is 15.5 mm outboard of the joint cup
-KN_BARREL = 11.0                       # half size of the square block around the wheel bearings
-STEER_ARM = (-27.0, 8.0)               # steering arm: y of the tie rod ball (behind the axle), section size
+KN_Y = 11.75                           # half width of the plate (the cap screws keep 2.25 mm of wall to its sides)
+KN_BARREL = HUB_BRG_OUT[1] / 2 + 2.5   # half height of the block around the outer wheel bearing (2.5 mm around it)
+KN_BLOCK = (HUB_BRG_IN[1] / 2 + 3.0, HUB_BRG_IN[1] / 2 + 3.0 - KN_BARREL)   # block around the inner wheel bearing
+                                       # in the plate: half size (3 mm around the bore) and corner cuts, so that it just
+                                       # holds the block of the outer bearing; the rod end of the steering link
+                                       # passes 1.5 mm above its corner
+KN_CAP = 11.0                          # half size of the square caps: the cap screws just fit beside the ball
+KN_CAP_SCREW = 7.5                     # the two M3 cap screws sit diagonally at (+-7.5, +-7.5) from the ball centre
+KN_BALL = 23.0                         # ball centres from the axle, along the kingpin: the caps clear the block of the
+                                       # outer bearing, the plate and the caps stay inside the rim (KN_FIT)
+KN_END = 10.5                          # plate beyond the ball centres, top and bottom
+# wheel bearings in the knuckle (and in the rear hub carrier), set by the ARRMA axle: the 6702 sits on the cup
+# against the flange, the 688 on the stub against the hex. Each is pressed in against a lip 1 mm high (BRG_LIP)
+KN_BRG_IN = (AXLE_END_F - AXLE_F["seat"][1], AXLE_END_F - AXLE_F["seat"][1] + HUB_BRG_IN[2])    # x: inner bearing
+HEX_IN_F = AXLE_END_F - (AXLE_F["pin"] + HEX_F[1] / 2 + HEX_F[2])  # inboard face of the front hex
+KN_BRG_OUT = (HEX_IN_F - HUB_BRG_OUT[2], HEX_IN_F)                # x: outer bearing
+BRG_PROUD = 0.5                        # the outer bearing stands this far out of its block: the hex clears the block
+
+STEER_ARM = (-17.25, 8.0)              # steering arm: y of the tie rod ball (behind the axle), section size. Close to
+                                       # the axle: at full lock the rim swings in behind the knuckle and the tie rod
+                                       # passes it with about 1.4 mm; the rod end clears the plate by 0.75 mm
 STEER_LOCK = 30.0                      # steering angle the parts must clear, both ways (deg)
 KN_NOSE = 5.5                          # half width of the plate's inboard face: the plate is wedge-shaped in plan
 KN_FLANK = 4.0                         # ... and reaches its full width this far outboard of the inboard face
@@ -114,6 +159,11 @@ SLOT_STEER = 37.0                      # the bores for the studs of the pivot ba
                                        # both ways: a little more than the steering lock (deg)
 GROOVE_FLARE = 20.0                    # ... and up and down by this angle, for the suspension travel (deg)
 SLOT_PLAY = 0.7                        # clearance around the neck of the pivot ball
+
+# hinge pins at the heights of the ball centres (level wishbones): the knuckle inside the rim sets them
+_cc = math.cos(math.radians(15.0))     # = cos(CASTER), the balls lie on the tilted kingpin
+Z_LO = AXLE_Z - KN_BALL * _cc          # lower hinge pin                                                17.8
+Z_UP = AXLE_Z + KN_BALL * _cc          # upper hinge pin = upper shock mount                            62.2
 
 # ---------------------------------------------------------------- wishbones
 ARM_T = 8.0                            # plate thickness of the wishbones
@@ -123,16 +173,22 @@ TIP_GAP = 11.5                         # ball centre -> tip face of the wishbone
 ARM_L = KP_X - TIP_GAP - HINGE_X       # hinge pin -> tip face; the same for both wishbones
 TIP_Y, TIP_Z, TIP_L = 8.0, 6.0, BALL_THREAD_L + 2.0      # block for the M6 thread: half width, half height, length
 ARM_UP_RECT = 16.0                     # length of the rectangular part of the upper wishbone
+ARM_LO_RECT = 51.0                     # ... of the lower wishbone: it carries the shock lug; beyond it the wishbone
+                                       # narrows to the tip, out of the way of the rim at full lock
 
 # ---------------------------------------------------------------- shocks: on the front face, on ball heads
 LUG_W = 6.0                            # half width of the seat of the shock lug
-SHOCK_RUN = ARM_L - LUG_W              # hinge pin -> lower shock mount: as far out as the lower wishbone allows
+SHOCK_RUN = 45.0                       # hinge pin -> lower shock mount: at full lock the front tyre swings in to about
+                                       # 6 mm from the shock here (the knuckle sits inside the wheel)
+SHOCK_L_RIDE = math.hypot(SHOCK_RUN, Z_UP - Z_LO)   # length of the shock at ride height                 63.2
+                                       # (the builds print the shortest and longest length it needs - to be checked
+                                       # on the donor shock)
 SHOCK_Y = OUT_Y + DONOR_SHOCK_SPRING_R + 1.0     # shock plane: the spring just clears the front face
 SHOCK_BALL_D = 6.8                     # ball heads for both shock ends (to be matched to the ARRMA shock eyes)
 LUG_Y = SHOCK_Y - 4.5                  # front face of the shock lug on the lower wishbone: seat of the ball head screw
-Z_UP = round(Z_LO + math.sqrt(SHOCK_L_RIDE ** 2 - SHOCK_RUN ** 2))   # upper hinge pin = upper shock mount
-Z_TOP = Z_UP + 7.0                     # top of housing and ears = underside of the top brace. Lower limits: the tips of
-                                       # the largest pinion reach Z_AX + 31 = 69, the ring gears of the diffs 58.
+Z_TOP = max(Z_UP + 7.0, 2 * Z_AX - T_PLATE - 3.0 + 2.0)    # top of housing and ears = underside of the top brace:
+                                       # above the upper ears, and 2 mm above the tips of the largest pinion (they
+                                       # stay 3 mm above the plate, so they reach 2 Z_AX - T_PLATE - 3 = 69)
 
 # suspension travel of the wheel, from ride height (checked by the build together with full steering lock)
 TRAVEL_BUMP = RIDE_H                   # compression: until the chassis plate touches the ground
@@ -141,7 +197,7 @@ TRAVEL_DROOP = min(DROOP_LIMIT, (KP_X - HINGE_X) * (DONOR_SHOCK_L ** 2 - SHOCK_R
 
 # caster: the kingpin axis leans back at the top. The hinge pins stay level; the pivot ball of the lower wishbone
 # sits in front of the axle, the one of the upper wishbone behind it. The axis passes through the axle centre.
-CASTER = 15.0                          # Conrad (deg)
+CASTER = 15.0                          # Conrad (deg); also in _cc above
 BALL_Y_LO = (AXLE_Z - Z_LO) * math.tan(math.radians(CASTER))       # lower pivot ball, y
 BALL_Y_UP = -(Z_UP - AXLE_Z) * math.tan(math.radians(CASTER))      # upper pivot ball, y
 CAP_SCREW_L = 40.0                     # M3 screws through top brace and bearing cap into the insert below the cap
@@ -154,7 +210,10 @@ CAP_SCREW_L = 40.0                     # M3 screws through top brace and bearing
 HC_T = 6.0                             # plate of the hub carrier
 HC_EAR = 6.5                           # the ears reach this far around the hinge pin (4.5 mm of material)
 REAR_TOE = 2.5                         # Conrad: toe-in of the rear wheels (deg). The axle bore of the hub carrier is
-                                       # set at this angle, about the vertical through the driveshaft joint; camber 0
+                                       # set at this angle, about the vertical through the dogbone joint (RJ_X); camber 0
+HC_BRG_IN = (AXLE_END_R - AXLE_R["seat"][1], AXLE_END_R - AXLE_R["seat"][1] + HUB_BRG_IN[2])     # x: inner bearing
+HEX_IN_R = AXLE_END_R - (AXLE_R["pin"] + HEX_R[1] / 2 + HEX_R[2])
+HC_BRG_OUT = (HEX_IN_R - HUB_BRG_OUT[2], HEX_IN_R)                # x: outer bearing
 HC_X1 = WHEEL_IN_X - 1.5 - OUT_Y * math.sin(math.radians(REAR_TOE))    # wheel side of the plate: 1.5 mm to the tyre
                                        # where the toed-in wheel comes closest (the front edge of the plate)
 HC_X0 = HC_X1 - HC_T                   # inboard face of the plate
@@ -216,7 +275,8 @@ ROD_END = (6.0, 6.0, 14.0, 8.0)        # rod end: thickness of the head, diamete
                                        # depth of its thread
 # heights, from the centre driveshaft upward
 CENTRE_SHAFT_R = 3.75                  # centre driveshaft (envelope, as drawn in centre.dogbones)
-BELL_ARM = 24.0                        # both arms: post -> ball of the tie rod (forward), post -> bridge (rearward)
+BELL_ARM = 19.5                        # both arms: post -> ball of the tie rod (forward), post -> bridge (rearward).
+                                       # Short enough that the bell cranks clear the motor can by 3 mm
 BELL_BRG = DONOR_HUB_BRG               # bearings of the bell cranks: the same 688 as in the knuckles (one size for
                                        # the whole front section), one from below and one from above
 BELL_H = 2 * BELL_BRG[2] + BRG_LIP[0]  # height of the bell cranks: two bearings and the lip between them
@@ -251,8 +311,9 @@ TIE_OUT = (STEER_BALL[0], STEER_BALL[1] * math.cos(_c) - (STEER_BALL[2] - AXLE_Z
 # hinge: KP_X - HINGE_X inboard of the outer ball. The tie rod then moves exactly like the wishbones and the wheel
 # does not steer when the suspension moves (no bump steer).
 POST_X = TIE_OUT[0] - (KP_X - HINGE_X) # steering posts, x
-TIE_RUN = 14.0                         # the tie rods run this far forward from the bell cranks to the steering arms:
-                                       # tuned for 100 % Ackermann at about 20 deg of the inner wheel
+TIE_RUN = 25.0                         # the tie rods run this far forward from the bell cranks to the steering arms:
+                                       # about 86 % Ackermann at small angles, 104 % at full lock. More Ackermann costs
+                                       # room between tie rod and rim at full lock
 POST_Y = TIE_OUT[1] - TIE_RUN - BELL_ARM          # steering posts, y
 POST_W = 7.5                           # half size of the square posts
 POST_PROUD = 0.2                       # the pin of a post ends this far above the upper bearing: what is clamped on top
@@ -260,7 +321,8 @@ POST_PROUD = 0.2                       # the pin of a post ends this far above t
 POST_BRIDGE = (6.0, 3.0, 6.0)          # post bridge (Conrad): a carbon strip across the tops of the two posts. Half
                                        # width, thickness, how far it reaches beyond the posts
 SERVO_LINK = 48.0                      # servo link, ball centre to ball centre
-STEER_BELL = 32.0                      # the bell cranks turn this far, both ways (deg). The servo needs a different
+STEER_BELL = 24.0                      # the bell cranks turn this far, both ways (deg): 30.7 deg at the inner wheel
+                                       # (the short steering arm turns the wheel more). The servo needs a different
                                        # angle for each side (inclined servo link): end points in the transmitter
 SERVO_MOUNT = (2 * (SERVO_HOLE[0] - 0.25), 16.0)      # servo mount blocks: width (across the car; centred on the
                                        # mounting holes, 0.25 mm beside the end of the servo case, so that both
@@ -271,13 +333,28 @@ RHO = {"carbon": 1.55, "pa12": 1.01}
 # ================================================================ centre section: spool housing + motor mount
 # Own origin: spool centre in X/Y, z = 0 = underside of the chassis plate. The spool axis runs along Y at the
 # driveline height Z_AX, in line with the pinions of the front and rear diff.
-# Spool: ARRMA centre spool with outdrives ARA311068/9 - no dimensions published. Conrad: the spur has 34 teeth.
-# Assumed: Mod 1, same bearings and same width over the bearings as the diff (DIFF_BRG, DIFF_OVER_BRG); the spur
-# gear sits at one end of the spool, next to the front bearing.
-SPUR_T, SPUR_MOD, SPUR_W = 34, 1.0, 8.0
+# Spool: ARRMA spool set ARA311070 (exploded view): the long rear outdrive ARA311069 is the shaft. From the rear
+# it carries a bearing (ARA610037 = 688), a spacer 8 x 12 x 9 (ARA714000), the spur gear, a spacer 8 x 12 x 2,
+# the second bearing and the short front outdrive ARA311068; gear and front outdrive are fixed with M4 screw pins
+# (ARA727415). Conrad: 34 teeth -> ARRMA spool gear ARA310944, 34T Mod 1, 8 mm bore (the roller has the 39T
+# ARA310951 with the same bore). Lengths and diameters: photo of ARA311070 (scaled by the 41 mm gear, the 16 mm
+# bearing and the 8 mm journal), +-1 mm.
+# Along the spool, s = 0 in the middle between the two bearings, + = front: (s0, s1, diameter) of each section
+SPOOL_BRG = 15.8                       # inner faces of the two bearings at +-SPOOL_BRG (9 + 20.6 + 2 mm between them)
+SPOOL = [(-73.8, -52.8, 13.0),         # rear cup
+         (-52.8, -24.8, 7.0),          # shaft
+         (-24.8, -20.8, 9.7),          # collar against the rear bearing
+         (-20.8, 20.8, 8.0),           # journal through the bearings
+         (-15.8, -6.8, 12.0),          # spacer 9 mm
+         (-6.8, 7.8, 16.0),            # hub of the spur gear (with its screw pin)
+         (13.8, 15.8, 12.0),           # spacer 2 mm
+         (20.8, 25.2, 10.3),           # front outdrive: collar against the bearing,
+         (25.2, 34.2, 14.3),           # its head (screw pin),
+         (34.2, 53.2, 13.0)]           # its cup
+SPOOL_JOINT = (-66.8, 46.2)            # dogbone joints in the two cups: 7 mm inside the cup ends
+SPUR_T, SPUR_MOD, SPUR_W = 34, 1.0, 6.0
 SPUR_R = SPUR_T * SPUR_MOD / 2                   # pitch radius 17
-SPUR_Y = (CAV_X - 0.5 - SPUR_W, CAV_X - 0.5)     # the spur gear runs 0.5 mm behind the front wall
-SPOOL_BODY_R = 9.0
+SPUR_Y = (SPOOL_BRG - 2.0 - SPUR_W, SPOOL_BRG - 2.0)    # the gear, 2 mm behind the front bearing (the 2 mm spacer)
 # Motor (Conrad): 4274 = 42 mm diameter, 74 mm long. Assumed as usual for this size: 5 mm shaft, threads M3
 # and M4 on 25 mm, bearing boss up to 13 mm. The mount uses the M3 threads, one above and one below the shaft:
 # with M4 only 1.8 mm of plate would stay between the sunk screw heads and the shaft slot.
@@ -297,7 +374,7 @@ CUP_CLEAR = 1.5                        # gap between the motor can and the outdr
 
 def min_pinion(can_d):
     """smallest pinion a motor of this diameter can run: its can has to clear the outdrive cup of the spool"""
-    cd = can_d / 2 + CUP_D / 2 + CUP_CLEAR
+    cd = can_d / 2 + SPOOL[-1][2] / 2 + CUP_CLEAR
     return max(PINION_T[0], math.ceil(2 * (cd - SPUR_R) / SPUR_MOD))
 
 
@@ -309,17 +386,24 @@ MID_WALL_X = 8.0                       # side wall (it carries no bearing)
 MID_OUT_X = MID_CAV_X + MID_WALL_X
 MOTOR_PLATE_X = MOTOR_X[0] - MOTOR_D / 2 - 9.5   # outer end of the motor plate = front wall continued sideways
 FOOT = (8.0, 16.0, 10.0)               # stabilising rectangles at the foot of the motor plate: width, depth, height
-MID_BASE_SCREWS = [(MID_CAV_X + MID_WALL_X / 2, CAV_X + WALL_X / 2), (MID_CAV_X + MID_WALL_X / 2, -CAV_X - WALL_X / 2),
-                   (-MID_CAV_X + 6.0, -CAV_X - WALL_X / 2), (-30.0, CAV_X + WALL_X / 2),
-                   (MOTOR_PLATE_X + 4.0, OUT_X + 9.0), (MID_OUT_X - 5.0, OUT_X + 9.0)]   # M3 countersunk from below
-MID_BRACE_SCREWS = [(-50.0, CAV_X + WALL_X / 2), (MOTOR_PLATE_X + 4.0, CAV_X + WALL_X / 2)]   # brace -> motor plate
+_w = SPOOL_BRG + WALL_X / 2            # middle of the front and rear wall of the spool housing
+MID_BASE_SCREWS = [(MID_CAV_X + MID_WALL_X / 2, _w), (MID_CAV_X + MID_WALL_X / 2, -_w),
+                   (-MID_CAV_X + 6.0, -_w), (-30.0, _w),
+                   (MOTOR_PLATE_X + 4.0, SPOOL_BRG + WALL_X + 9.0), (MID_OUT_X - 5.0, SPOOL_BRG + WALL_X + 9.0)]
+                                       # M3 countersunk from below
+MID_BRACE_SCREWS = [(-50.0, _w), (MOTOR_PLATE_X + 4.0, _w)]   # brace -> motor plate
 
 # ---------------------------------------------------------------- the whole car
 # Car coordinates: origin = centre of the spool, y forward. The three modules stand on one chassis plate and
 # under one top brace.
-FRONT_Y, REAR_Y = WHEELBASE / 2, -WHEELBASE / 2      # front / rear axle
+# The spool is not symmetric (long rear outdrive): it sits off the middle of the wheelbase by half the difference
+# of its two joints, so that both centre dogbones have the same length.
+_d = (SPOOL_JOINT[1] + SPOOL_JOINT[0]) / 2
+FRONT_Y, REAR_Y = WHEELBASE / 2 + _d, -WHEELBASE / 2 + _d      # front / rear axle                     192.7 / -213.3
+DIFF_IN_Y = PIN_END_Y - 0.5 - CUP_L * 0.75     # joint centre in the input cup of a diff, from the diff centre
+BONE_C_JOINTS = FRONT_Y + DIFF_IN_Y - SPOOL_JOINT[1]    # centre dogbones, between the joint centres
 SPLIT_Y = 105.0                        # centre and rear section meet here (-y); the front section reaches back to
-FRONT_SPLIT_Y = 42.0                   # this y. Used only for the checks and renders of one module.
+FRONT_SPLIT_Y = 30.0                   # this y. Used only for the checks and renders of one module.
 BRACE_WIN = (CAV_X - 2.0, CAV_Y - 4.0) # half size of the opening over each diff
 BRACE_X = OUT_X + 3.5                  # half width of the top brace between the modules = over the diff housings
 BRACE_RIM = 8.0                        # frame of the top brace around the opening over the spur gear
@@ -332,6 +416,6 @@ PLATE_ARCH_F = 72.0                    # front wheel arches: from the axle back 
 PLATE_ARCH_CLEAR = PLATE_ARCH_F - DONOR_TYRE[0] / 2    # what that leaves between a front tyre and the plate, seen from
                                        # above with the wheels straight: 22 mm
 _t = math.radians(REAR_TOE)            # rear wheel arches (Conrad: as much clearance as at the front): the same 22 mm
-PLATE_ARCH_R = (WHEEL_X + DONOR_TYRE[1] / 2 - KP_X) * math.sin(_t) + DONOR_TYRE[0] / 2 * math.cos(_t) + PLATE_ARCH_CLEAR
+PLATE_ARCH_R = (WHEEL_X + DONOR_TYRE[1] / 2 - RJ_X) * math.sin(_t) + DONOR_TYRE[0] / 2 * math.cos(_t) + PLATE_ARCH_CLEAR
                                        # in front of the front edge of the toed-in rear tyre
 PLATE_TRI = 26.0                       # stabilising triangle in the inside corner of each wheel arch

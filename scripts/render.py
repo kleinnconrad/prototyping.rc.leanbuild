@@ -58,6 +58,7 @@ MATS = {
     "bearing": mat("bearing", (0.75, 0.76, 0.78), rough=0.2, metal=1.0),
     "pin": mat("pin", (0.80, 0.80, 0.82), rough=0.2, metal=1.0),
     "hardware": mat("hardware", (0.10, 0.10, 0.11), rough=0.35, metal=1.0),
+    "rodend": mat("rodend", (0.012, 0.012, 0.013), rough=0.45),
     "shock": mat("shock", (0.10, 0.10, 0.11), rough=0.3, metal=1.0),
     "spring": mat("spring", (0.9, 0.28, 0.04), rough=0.4, metal=0.6),
     "arm": mat("pa12arm", (0.33, 0.34, 0.36), rough=0.7),
@@ -108,7 +109,7 @@ VIEWS = {
                       (520, -690, 520), (0, 0, 130), 50),
     "detail":   (lambda g, n: n in ("diff_housing", "chassis_plate", "bearing_cap_R", "bearing_cap_L", "diff", "bearings"),
                  (150, -85, 150), (20, 0, 52), 60),
-    "exploded": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "screws", "servo", "servo_screws", "servo_horn", "servo_link", "bridge_joints") or n.startswith(("pivot_ball", "pins", "shock_ball", "tie_rod", "post_hardware")),
+    "exploded": (lambda g, n: g in DESIGNED or n in ("diff", "bearings", "screws", "servo", "servo_screws", "servo_horn", "servo_link", "servo_link_ends", "bridge_joints") or n.startswith(("pivot_ball", "pins", "shock_ball", "tie_rod", "post_hardware")),
                  (520, 690, 520), (0, 0, 130), 50),
 }
 
@@ -122,7 +123,8 @@ def lift(group, name):
             "bearing_cap_R": 150, "bearing_cap_L": 150, "top_brace": 200, "screws": 235,
             "steering_post_R": 35, "steering_post_L": 35, "bell_crank_R": 70, "bell_crank_L": 70, "post_hardware_R": 70,
             "post_hardware_L": 70, "steering_bridge": 100, "bridge_joints": 125, "post_bridge": 130, "servo_mount_in": 35, "servo_mount_out": 35,
-            "servo": 35, "servo_screws": 35, "servo_horn": 35, "servo_link": 100, "tie_rod_R": 70, "tie_rod_L": 70,
+            "servo": 35, "servo_screws": 35, "servo_horn": 35, "servo_link": 100, "servo_link_ends": 100, "tie_rod_R": 70, "tie_rod_L": 70,
+            "tie_rod_ends_R": 70, "tie_rod_ends_L": 70,
             "centre_plate": 0, "centre_housing": 35, "spool": 95, "spool_bearings": 95, "bearing_cap_F": 150,
             "bearing_cap_B": 150, "centre_top_brace": 200, "centre_screws": 235, "motor": 35, "motor_pinion": 35,
             "motor_bolts": 35,

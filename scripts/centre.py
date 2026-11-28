@@ -17,7 +17,10 @@ import params as P
 import bulkhead as B
 
 Z0 = P.T_PLATE
-C0, O0 = P.CAV_X, P.OUT_X               # inner / outer face of the bearing walls (|y|)
+C0 = P.SPOOL_BRG                        # inner face of the bearing walls (|y|): the bearings of the ARRMA spool
+O0 = C0 + P.WALL_X                      # outer face; the walls are as thick as those of the diff housing
+DC = C0 - P.CAV_X                       # the shared seat, cap pocket and cap sit this much further out than in
+                                        # the diff housing
 XL, XR, XC = P.MOTOR_PLATE_X, P.MID_OUT_X, P.MID_CAV_X
 
 
@@ -28,6 +31,7 @@ def rot(w, deg=90):
 
 def both_walls(w):
     """a feature of the +x wall of the bulkhead on the front and on the rear wall of the spool housing"""
+    w = w.translate((DC, 0, 0))
     return rot(w, 90).union(rot(w, -90))
 
 
@@ -58,9 +62,9 @@ def housing():
     hp = P.MOTOR_BOLT_PITCH / 2
     (xa, xb), za = P.MOTOR_X, P.Z_AX
     cuts = [
-        rot(B.bearing_bores()),
-        both_walls(chole("x", (0, za), P.DIFF_LIP_D / 2, P.DIFF_LIP_X, O0, ca=0)),     # lead-in at the outer faces
-        rot(B.cap_insert_holes()),
+        both_walls(B.bearing_bore()),
+        both_walls(chole("x", (0, za), P.DIFF_LIP_D / 2, P.DIFF_LIP_X, P.OUT_X, ca=0)),  # lead-in at the outer faces
+        both_walls(B.cap_insert_hole_pair()),
         chslot_y(xa, xb, za, P.MOTOR_BOSS_D / 2, C0, O0),                              # motor shaft
         chslot_y(xa, xb, za + hp, P.MOTOR_BOLT_D / 2, C0, O0),                         # 2 x M3
         chslot_y(xa, xb, za - hp, P.MOTOR_BOLT_D / 2, C0, O0),
@@ -75,16 +79,15 @@ def housing():
 
 def cap_screws():
     x, y = P.CAP_SCREWS[0]              # bulkhead: (along the axis, across) -> here (across, along the axis)
-    return [(sx * y, sy * x) for sx in (1, -1) for sy in (1, -1)]
+    return [(sx * y, sy * (x + DC)) for sx in (1, -1) for sy in (1, -1)]
 
 
 # ---------------------------------------------------------------- context (not manufactured)
 def spool():
-    """centre spool with spur gear and outdrive cups (envelope)"""
+    """ARRMA spool ARA311070 with the 34T spool gear ARA310944: long rear outdrive (the shaft), spacers, gear hub,
+    front outdrive (sections from P.SPOOL)"""
     c = (0, P.Z_AX)
-    y_cup = P.CVD_IN_X + P.CUP_L / 2
-    return union(cyl("y", c, P.DIFF_BRG[0] / 2, -y_cup, y_cup),                # journals + outdrives + cups
-                 cyl("y", c, P.SPOOL_BODY_R, -C0, P.SPUR_Y[0]),
+    return union(*[cyl("y", c, d / 2, s0, s1) for s0, s1, d in P.SPOOL],
                  cyl("y", c, P.SPUR_R + P.SPUR_MOD, *P.SPUR_Y))
 
 
@@ -96,10 +99,11 @@ def spool_bearings():
 
 
 def dogbones():
-    """ends of the two centre driveshafts in the cups"""
-    c, y0 = (0, P.Z_AX), P.CVD_IN_X
-    return union(cyl("y", c, 3.75, y0, y0 + 45), cyl("y", c, 3.75, -y0 - 45, -y0),
-                 sphere((0, y0, P.Z_AX), P.CVD_BALL_D / 2), sphere((0, -y0, P.Z_AX), P.CVD_BALL_D / 2))
+    """ends of the two centre dogbones (ARAC4032) in the cups of the spool"""
+    c, (yr, yf) = (0, P.Z_AX), P.SPOOL_JOINT
+    _l, d, b = P.BONE_C
+    return union(cyl("y", c, d / 2, yf, yf + 45), cyl("y", c, d / 2, yr - 45, yr),
+                 sphere((0, yf, P.Z_AX), b / 2), sphere((0, yr, P.Z_AX), b / 2))
 
 
 def motor(teeth=P.PINION_NOM, can_d=P.MOTOR_D, can_l=P.MOTOR_L):

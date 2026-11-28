@@ -35,11 +35,15 @@ def cap_screw_holes(z0, z1, d=P.SCREW_D):
     return at_corners(P.CAP_SCREWS, lambda x, y: cyl("z", (x, y), d / 2, z0, z1))
 
 
+def bearing_bore():
+    """bearing seat on the +x side; cut from the housing (lower half) and from the cap (upper half).
+    As on the T410R the bearing is held only by a lip on the outside; the seat opens into the cavity."""
+    return union(cyl("x", C, BR, P.CAV_X - 1, P.DIFF_LIP_X),                             # seat
+                 cyl("x", C, P.DIFF_LIP_D / 2, P.DIFF_LIP_X - 0.1, P.OUT_X + 1))            # lip, outdrive passes
+
+
 def bearing_bores():
-    """diff bearing seats; cut from the housing (lower half) and from the caps (upper half).
-    As on the T410R the bearings are held only by a lip on the outside; the seat opens into the cavity."""
-    return mirror_x(union(cyl("x", C, BR, P.CAV_X - 1, P.DIFF_LIP_X),                    # seat
-                          cyl("x", C, P.DIFF_LIP_D / 2, P.DIFF_LIP_X - 0.1, P.OUT_X + 1)))   # lip, outdrive passes
+    return mirror_x(bearing_bore())
 
 
 CAP_TRI = 1.4       # triangles floor <-> sides of the cap pockets; the caps have a matching chamfer
@@ -78,9 +82,15 @@ def cap_pocket_triangles():
     ).cut(box(xp - 1, ox + 1, -ru, ru, za, zt + 1))
 
 
+def cap_insert_hole_pair():
+    """M3 inserts under the bearing cap on the +x side"""
+    x, y = P.CAP_SCREWS[0]
+    return union(*[chole("z", (x, sy * y), P.INSERT_D / 2, P.Z_AX - P.INSERT_L - 2, P.Z_AX, ca=0) for sy in (1, -1)])
+
+
 def cap_insert_holes():
     """M3 inserts under the bearing caps, +x and -x side"""
-    return at_corners(P.CAP_SCREWS, lambda x, y: chole("z", (x, y), P.INSERT_D / 2, P.Z_AX - P.INSERT_L - 2, P.Z_AX, ca=0))
+    return mirror_x(cap_insert_hole_pair())
 
 
 def housing():

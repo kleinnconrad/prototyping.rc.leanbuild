@@ -297,23 +297,28 @@ def _rod_end(ball, toward, axis):
     return head.union(cyl2((ball + d * 2.0).toTuple(), (ball + d * ln).toTuple(), sd / 2))
 
 
-def _link(p0, p1, axis0, axis1):
-    """turnbuckle with a rod end at each end, between two ball centres; axis0 / axis1 = axes of the ball screws"""
+def _link(p0, p1, axis0, axis1, ends=False):
+    """turnbuckle with a rod end at each end, between two ball centres; axis0 / axis1 = axes of the ball screws.
+    ends=False: the turnbuckle (steel); ends=True: the two rod ends (black plastic)"""
     a, b = Vector(*p0), Vector(*p1)
     d = (b - a).normalized()
     ln, mid = P.ROD_END[2], (a + b) * 0.5
+    if ends:
+        return _rod_end(p0, p1, axis0).union(_rod_end(p1, p0, axis1))
     return union(cyl2((a + d * (ln - 1)).toTuple(), (b - d * (ln - 1)).toTuple(), P.TIE_ROD_D / 2),      # turnbuckle
-                 cyl2((mid - d * 3.0).toTuple(), (mid + d * 3.0).toTuple(), 2.3),                        # its wrench flats
-                 _rod_end(p0, p1, axis0), _rod_end(p1, p0, axis1))
+                 cyl2((mid - d * 3.0).toTuple(), (mid + d * 3.0).toTuple(), 2.3))                        # its wrench flats
 
 
-def tie_rod(side=1, theta=0.0, steer=None, bump=0.0):
+def tie_rod(side=1, theta=0.0, steer=None, bump=0.0, ends=False):
     """steering link of one side with its two ball screws (one solid): a turnbuckle with two rod ends, from the
-    bell crank turned by theta to the steering arm of the knuckle. steer = wheel angle; None: follows from theta"""
+    bell crank turned by theta to the steering arm of the knuckle. steer = wheel angle; None: follows from theta.
+    ends=True: only the two rod ends (drawn black, so that they stand out from the turnbuckle)"""
     steer = steer_angle(side, theta, bump) if steer is None else steer
     i, o = bell_ball(side, theta), knuckle_ball(side, steer, bump)
     # the ball screw on the knuckle stands on the steering arm and is tilted with the knuckle (caster, steering)
     up = _rot(_rot((0.0, 0.0, 1.0), (1, 0, 0), P.CASTER), KD, steer)
+    if ends:
+        return _link(i, o, (0, 0, 1), up, ends=True)
     low = tuple(o[k] - up[k] * (P.TIE_BALL_H + P.STEER_ARM[1] + 2.4) for k in range(3))
     z0, z1 = Z_BELL
     return union(_link(i, o, (0, 0, 1), up),
@@ -323,11 +328,13 @@ def tie_rod(side=1, theta=0.0, steer=None, bump=0.0):
                  cyl("z", (i[0], i[1]), 3.0, z0 - 4.0, z0))                                            # locknut
 
 
-def servo_link(phi=0.0, theta=None):
+def servo_link(phi=0.0, theta=None, ends=False):
     """servo link with its two ball screws: a turnbuckle with two rod ends, from the servo horn to the ball
-    behind the bridge. Both ball screws point along the car."""
+    behind the bridge. Both ball screws point along the car. ends=True: only the two rod ends"""
     theta = bell_angle(phi) if theta is None else theta
     h, b = horn_ball(phi), bridge_ball(theta)
+    if ends:
+        return _link(h, b, (0, 1, 0), (0, 1, 0), ends=True)
     return union(_link(h, b, (0, 1, 0), (0, 1, 0)),
                  sphere(h, P.TIE_BALL_D / 2), cyl("y", (h[0], h[2]), 1.45, HORN_Y[0] - 2.4, h[1]),
                  sphere(b, P.TIE_BALL_D / 2), cyl("y", (b[0], b[2]), 1.2, b[1], b[1] + P.TIE_BALL_H + 7.0))

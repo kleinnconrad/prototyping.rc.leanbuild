@@ -40,7 +40,7 @@ def posed(bump):
     dx = -P.REAR_ARM_L * (1 - math.cos(rad))
     body_, spring_, rod_ = CX.shocks((P.HINGE_X + P.SHOCK_RUN * math.cos(rad), P.SHOCK_Y, P.Z_LO + P.SHOCK_RUN * math.sin(rad)))
     new = {"shock_body_L": solid(body_), "shock_spring_L": solid(spring_), "shock_rod_L": solid(rod_),
-           "driveshaft_L": solid(CX.driveshafts((P.KP_X + dx, 0, P.AXLE_Z + bump)))}
+           "driveshaft_L": solid(CX.rear_dogbone((P.RJ_X + dx, 0, P.AXLE_Z + bump)))}
     out = []
     for n, g, s, d in INST:
         if n.endswith("_R"):
@@ -67,13 +67,13 @@ def gaps(inst):
 SUMMARY = dict(parts=rows, upper_pin_z=P.Z_UP, top_z=P.Z_TOP, outer_pin_x=P.RP_X, arm_hinge_to_hinge=P.REAR_ARM_L,
                gaps_mm={"ride height": gaps([i for i in INST if not i[0].endswith("_R")])}, travel_checked_mm=[])
 print("gaps at ride height:", SUMMARY["gaps_mm"]["ride height"])
-p0, p1 = CX.cvd_points()
+p0, p1 = CX.rear_points()
 len0 = math.dist(p0, p1)
 for bump, label, folder in ((P.TRAVEL_BUMP, "full compression", "stl_bump"), (-P.REAR_TRAVEL_DROOP, "full droop", "stl_droop")):
     inst, dx = posed(bump)
     bad = overlaps(inst)
     g = gaps(inst)
-    plunge = math.dist(p0, (P.KP_X + dx, 0, P.AXLE_Z + bump)) - len0
+    plunge = math.dist(p0, (P.RJ_X + dx, 0, P.AXLE_Z + bump)) - len0
     print(f"{label} ({bump:+.1f} mm): {len(bad)} overlapping pairs {bad or ''}; driveshaft length {plunge:+.2f} mm; gaps {g}")
     ok &= not bad
     SUMMARY["gaps_mm"][label] = g
@@ -83,10 +83,11 @@ for bump, label, folder in ((P.TRAVEL_BUMP, "full compression", "stl_bump"), (-P
 # beyond the ground: how far could the wheel go up if the chassis plate did not touch the ground first?
 RESERVE = 20.0
 inst, dx = posed(RESERVE)
-bad = overlaps(inst)
+bad = overlaps([i for i in inst if not i[0].startswith("shock_")])   # the shock would have bottomed out long before
 rad = math.asin(RESERVE / P.REAR_ARM_L)
 shock = math.hypot(P.SHOCK_RUN * math.cos(rad), P.Z_UP - P.Z_LO - P.SHOCK_RUN * math.sin(rad))
-print(f"reserve: wheel +{RESERVE:.0f} mm (shock {P.DONOR_SHOCK_L - shock:.1f} mm shorter than extended): {len(bad)} overlapping pairs {bad or ''}")
+print(f"reserve: wheel +{RESERVE:.0f} mm, shocks left out (they would be {P.DONOR_SHOCK_L - shock:.1f} mm shorter than "
+      f"extended): {len(bad)} overlapping pairs {bad or ''}")
 ok &= not bad
 SUMMARY["reserve_checked_mm"] = RESERVE
 SUMMARY["shock_compression_mm"] = {"at full compression": round(P.DONOR_SHOCK_L - math.hypot(

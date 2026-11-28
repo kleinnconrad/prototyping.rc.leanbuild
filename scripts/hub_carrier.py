@@ -5,10 +5,12 @@
 - four rectangular ears on its inboard side, like the ears of the housing: two at the bottom, two at the top.
   The outer hinge barrel of a wishbone sits between each pair; the hinge pin is the same pin as the lower one
   in the housing. Every ear has a stabilising triangle at its foot and a small one in the corner beside it,
-- a square block around the two wheel bearings in the middle, on the wheel side.
+- a square barrel on the wheel side for the wheel bearings of the ARRMA rear axle (it reaches into the rim): a
+  6702 (15 x 21 x 4) on the cup of the axle, pressed in from the inboard side through the plate, and a 688
+  (8 x 16 x 5) on the stub, pressed in from the wheel side; each against a lip 1 mm high.
 Both hinge axes are parallel to the ones in the housing, so the carrier moves up and down without turning:
 no toe link is needed. Toe-in: the bearing block and its bores are turned by REAR_TOE about the vertical through
-the centre of the driveshaft joint; plate and ears stay square to the car. Camber is 0.
+the centre of the dogbone joint (RJ_X); plate and ears stay square to the car. Camber is 0.
 Built for the x > 0 side of the front bulkhead coordinates (= the left side of the car, the rear section is
 turned by 180 deg): the front of the wheel is at -y there. The other side is the mirrored part.
 """
@@ -19,16 +21,18 @@ X0, X1 = P.HC_X0, P.HC_X1                             # inboard / wheel side of 
 
 
 def hub_carrier():
-    hb = P.DONOR_HUB_BRG
+    bi, bo = P.HUB_BRG_IN, P.HUB_BRG_OUT
     oy, cy, h, e, t = P.OUT_Y, P.CAV_Y, P.HC_EAR, 2.0, P.HC_TRI
-    b, za = P.KN_BARREL, P.AXLE_Z
+    b, za = bi[1] / 2 + 3.0, P.AXLE_Z                                          # barrel: 3 mm around the 6702
     z0, z1 = P.Z_LO - h, P.Z_UP + h
-    bx0, bx1 = P.KN_BRG_X, P.KN_BRG_X + P.KN_BARREL_L
+    (i0, i1), (o0, o1) = P.HC_BRG_IN, P.HC_BRG_OUT
+    bx1 = o1 - P.BRG_PROUD                                                     # end of the barrel: the hex clears it
+    lip = P.BRG_LIP[0]
     xe = P.RP_X - h                                                            # inboard edge of the ears
-    toe = lambda w: w.rotate((P.KP_X, 0, 0), (P.KP_X, 0, 1), -P.REAR_TOE)  # noqa: E731  front of the wheel (-y) inward
+    toe = lambda w: w.rotate((P.RJ_X, 0, 0), (P.RJ_X, 0, 1), -P.REAR_TOE)  # noqa: E731  front of the wheel (-y) inward
     parts = [
         chbox(X0, X1, -oy, oy, z0, z1),                                        # plate
-        toe(chbox(X1 - e, bx1, -b, b, za - b, za + b)),                        # bearing block
+        toe(chbox(X1 - e, bx1, -b, b, za - b, za + b)),                        # barrel of the wheel bearings
         toe(frustum("x", (0, za), (b + TRI + e, b + TRI + e), (b, b), X1 - e, X1 + TRI)),   # triangles around it
     ]
     for zp, sz in ((P.Z_LO, 1), (P.Z_UP, -1)):
@@ -45,9 +49,10 @@ def hub_carrier():
                       tri_prism("z", (X0, sy * cy), (-1, -sy), TRI, za_, zb_, ends="a" if sz > 0 else "b").intersect(under)]
     s = union(*parts)
     cuts = [
-        toe(chole("x", (0, za), hb[1] / 2, X0 - 0.5, bx0 + hb[2], cb=0)),      # inner wheel bearing, from inboard
-        toe(chole("x", (0, za), hb[1] / 2, bx1 - hb[2], bx1, ca=0)),           # outer wheel bearing, from the wheel side
-        toe(cyl("x", (0, za), hb[1] / 2 - P.BRG_LIP[1], bx0 + hb[2] - 1, bx1 - hb[2] + 1)),    # lip between them
+        toe(chole("x", (0, za), bi[1] / 2, X0 - 0.5, i1, cb=0)),               # 6702, from inboard through the plate
+        toe(cyl("x", (0, za), bi[1] / 2 - P.BRG_LIP[1], i1 - 1, o0 - lip)),    # its lip
+        toe(cyl("x", (0, za), bo[1] / 2 - P.BRG_LIP[1], o0 - lip - 1, o0 + 1)),    # lip of the 688
+        toe(chole("x", (0, za), bo[1] / 2, o0, bx1 + 1, ca=0)),                # 688, from the wheel side
     ]
     for zp in (P.Z_LO, P.Z_UP):                                                # hinge pins: lead-in on every ear face
         for ya, yb in ((cy, oy), (-oy, -cy)):
