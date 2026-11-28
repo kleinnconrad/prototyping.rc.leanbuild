@@ -6,7 +6,7 @@ steering), adjusted to the principles of this build - see params.py, section ste
   columns that lift the bell cranks above the centre driveshaft. One M3 countersunk screw from below goes
   through plate and post to a washer and a locknut on top,
 - a bell crank (MJF PA12) turns on each post in two bearings, pressed in from both faces against a lip. A
-  straight lever with two equal arms and three holes in line: no front and rear, the same part on both sides.
+  plain rectangle with two equal arms and three holes in line: no front and rear, the same part on both sides.
   Front arm: ball for the tie rod on top. Rear arm: joint of the bridge,
 - the steering bridge (MJF PA12) is a bar across the car with a square tower at each end. Each tower turns on a
   brass sleeve between two washers on the rear arm of a bell crank; screw head and upper washer lie in a bore of
@@ -27,7 +27,7 @@ Geometry:
 Angles: + = left turn. Coordinates: those of the front bulkhead (x right, y forward, origin = diff centre).
 """
 import math
-from shapely.geometry import Polygon
+from shapely.geometry import box as sbox
 from cqkit import *
 import params as P
 
@@ -154,14 +154,10 @@ def steering_post():
 
 
 def bell_2d():
-    """outline of a bell crank, post at the origin: a square around the bearings and a triangle to each end.
+    """outline of a bell crank, post at the origin: one rectangle, its corners cut flat.
     Symmetric front to rear and left to right."""
-    h, e = P.BELL_BRG[1] / 2 + 3.5, 5.0
-    if P.BELL_RECT:                                   # plain rectangle, as wide as the square around the bearings
-        q = [(-h, ARM + e), (h, ARM + e)]
-    else:
-        q = [(-h, 4), (-e, ARM), (-e, ARM + e), (e, ARM + e), (e, ARM), (h, 4)]
-    return bevel2d(Polygon(q + [(x, -y) for x, y in reversed(q)]), 1.5)
+    h, ln = P.BELL_W, ARM + P.BELL_END
+    return bevel2d(sbox(-h, -ln, h, ln), 1.5)
 
 
 def bell_crank():

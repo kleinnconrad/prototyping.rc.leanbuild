@@ -49,7 +49,8 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   right side; steering posts (with bores in the chassis plate), bell cranks and a steering bridge; Ackermann
   geometry. Conrad: the steering of `kleinnconrad/prototyping.rc.speedrun` (`cad/generic_parts/steering`,
   `running_gear_parameters.json`) is the model - adapt it to the principles of this build. Taken from there:
-  symmetric straight bell cranks (three holes in line, bearings against a lip), bridge bar with towers and the
+  symmetric straight bell cranks (three holes in line, bearings against a lip; Conrad: their outline is a plain
+  rectangle), bridge bar with towers and the
   servo-link ball in the middle of its rear face on a boss with triangles, sleeve-and-washer bridge joint, Savox
   SC-1252MG+ across the car with clamp horn up, no servo saver. Conrad: the steering posts are tall and the bridge
   passes ABOVE the centre driveshaft (heights are derived upward from the driveshaft: `LINK_Z`, `BRIDGE_Z`,
