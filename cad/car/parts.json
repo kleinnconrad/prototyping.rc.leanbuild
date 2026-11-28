@@ -44,13 +44,13 @@
   100
  ],
  "mass_designed_parts_g": {
-  "front": 335,
+  "front": 331,
   "centre": 115,
   "rear": 308,
   "car": 744
  },
  "gaps_mm": {
-  "servo - motor": 23.4,
+  "servo - motor": 25.3,
   "steering bridge - centre driveshaft": 4.5,
   "largest pinion - top brace": 2.0,
   "motor - top brace": 12.0,

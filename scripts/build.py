@@ -74,6 +74,15 @@ for bump, label in ((0.0, "ride height"), (P.TRAVEL_BUMP, "full compression"), (
         print(f"  {label}, bell cranks {theta:+.0f} deg (wheel {steer:+.1f}): {len(bad)} overlapping pairs {bad or ''}; "
               f"tie rod nearest {gap}; servo link nearest {link}")
         ok &= not bad
+# 3. the servo (Conrad): it hangs on its mounts, at least SERVO_MIN_LIFT above the chassis plate; so does its horn,
+# over the whole servo travel. The ball of the horn sits in one of the holes of the horn.
+d0 = {n: s for n, _g, s, _d in INST}
+servo_gap = round(d0["servo"].distance(d0["chassis_plate"]), 1)
+horn_gap = min(round(A.solid(S.servo_horn(S.servo_angle(t))).distance(d0["chassis_plate"]), 1) for t in (0.0, P.STEER_BELL, -P.STEER_BELL))
+print(f"servo: {servo_gap} mm above the chassis plate (at least {P.SERVO_MIN_LIFT}), its horn {horn_gap} mm; ball in the "
+      f"{P.SERVO_HORN[0]:.0f} mm hole of the horn (holes {[int(h) for h in P.SERVO_HORN_HOLES]}), servo link level at {P.LINK_Z} mm")
+ok &= servo_gap >= P.SERVO_MIN_LIFT and horn_gap >= P.SERVO_MIN_LIFT and P.SERVO_HORN[0] in P.SERVO_HORN_HOLES
+SUMMARY.update(servo_above_plate_mm=servo_gap, servo_horn_above_plate_mm=horn_gap, servo_horn_hole_mm=P.SERVO_HORN[0])
 # the same assembly at full lock to the right: right wheel = inner wheel
 A.export_stl(A.front_both(INST, -P.STEER_BELL), INST, f"{OUT}/stl_steer")
 SUMMARY.update(steering_checked_deg=P.STEER_LOCK, travel_checked_mm=[P.TRAVEL_BUMP, -round(P.TRAVEL_DROOP, 1)],

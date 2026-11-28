@@ -179,15 +179,30 @@ REAR_TRAVEL_DROOP = TRAVEL_DROOP * REAR_ARM_L / (KP_X - HINGE_X)     # same shoc
 # Different from the other car: rectangles and triangles instead of round outlines; two servo mount blocks
 # screwed to the chassis plate instead of the floating mount with a top plate.
 # The y values are in front bulkhead coordinates.
-# Servo as in the other car: Savox SC-1252MG+, low profile (spec 40.8 x 20.2 x 25.4 with the spline). Ear
-# positions as assumed there: flush with the output face of the case.
-SERVO_L, SERVO_W, SERVO_H = 40.8, 20.2, 22.0           # case: across the car, height, along the car (without spline)
-SERVO_EAR = (7.0, 2.5)                 # ears: length beyond the case, thickness
-SERVO_HOLE = (4.35, 5.0)               # mounting holes: distance from the case end, +- from the middle of the height
-SERVO_SHAFT = 10.2                     # output shaft: distance from the outer end of the case
-SERVO_SPLINE = (5.9, 3.4)              # 25T spline: diameter, height
-SERVO_HORN = (20.0, 4.3, 1.7)          # aluminium clamp horn: shaft -> ball (Conrad: shortened from the 28.4 mm of the
-                                       # other car, so that the servo link is level), thickness, gap case -> horn
+# Servo (Conrad): Savox SB-2292SG, standard size, aluminium case, 25T spline. Manufacturer: 40.3 x 20.2 x 38.7 mm
+# (savox-servo.com). Dealers: bottom -> underside of the ears 25.9, top -> underside of the ears 11.7, 54 mm over
+# the ears. Measured in the manufacturer's photos (to be checked on the servo): hole pattern 48 x 10 mm, open
+# slots 4.6 mm wide, ears 2 mm thick, shaft 10 mm from the case end, boss 14.2 x 1.1 mm around the shaft.
+SERVO_L, SERVO_W, SERVO_H = 40.3, 20.2, 37.6           # case: across the car, height, along the car (output face ->
+                                       # bottom = 11.7 + 25.9; the 38.7 includes the boss around the shaft)
+SERVO_EAR = (6.85, 2.0, 11.7)          # ears: length beyond the case, thickness, output face -> underside of the ears
+                                       # (the face that lies on the mounts)
+SERVO_HOLE = (3.85, 5.0)               # mounting holes: distance from the case end, +- from the middle of the height
+SERVO_SHAFT = 10.0                     # output shaft: distance from the outer end of the case
+SERVO_BOSS = (14.2, 1.1)               # boss around the shaft: diameter, height
+SERVO_SPLINE = (5.9, 4.1)              # 25T spline: diameter, height above the boss
+# Servo horn: Savox SH-82, single aluminium clamp horn for the 25T spline (two clamp screws beside the spline, the
+# same horn as the double-arm one shown with the servo). Holes 23 / 26 / 29 / 32 / 35 / 38 mm from the shaft.
+# The servo link is level, so the hole used sets the height of the servo: lift = 34.4 mm - hole distance. Conrad:
+# the servo is at least 2 mm above the chassis plate (SERVO_MIN_LIFT) -> the 32 mm hole, the servo 2.4 mm above
+# the plate. Each hole further in lifts the servo by 3 mm. Thickness of arm and hub: assumed, to be measured;
+# they only move the servo along the car.
+SERVO_HORN_HOLES = (23.0, 26.0, 29.0, 32.0, 35.0, 38.0)
+SERVO_HORN = (32.0, 3.0, 5.6)          # hole used: shaft -> ball; thickness of the arm; gap case -> arm (boss 1.1,
+                                       # 0.5 play, the hub stands 4 mm behind the arm)
+SERVO_HORN_HUB = (9.6, 42.0, 18.0, 7.5)                # horn outline: radius of the hub, shaft -> tip, width at the
+                                       # hub, width at the tip
+SERVO_MIN_LIFT = 2.0                   # Conrad: the servo does not touch the chassis plate (vibrations)
 # steering links and servo link (Conrad): a turnbuckle with a rod end at each end; the rod ends snap onto ball
 # screws. Standard RC parts: M3 turnbuckle (right / left thread), rod end for 5.8 mm balls, ball screw M3 with a
 # 5.8 mm ball. The rod end dimensions are typical values, to be matched to the parts bought.
@@ -247,7 +262,9 @@ POST_BRIDGE = (6.0, 3.0, 6.0)          # post bridge (Conrad): a carbon strip ac
 SERVO_LINK = 48.0                      # servo link, ball centre to ball centre
 STEER_BELL = 32.0                      # the bell cranks turn this far, both ways (deg). The servo needs a different
                                        # angle for each side (inclined servo link): end points in the transmitter
-SERVO_MOUNT = (8.0, 16.0)              # servo mount blocks: width (across the car), depth (behind the ear)
+SERVO_MOUNT = (2 * (SERVO_HOLE[0] - 0.25), 16.0)      # servo mount blocks: width (across the car; centred on the
+                                       # mounting holes, 0.25 mm beside the end of the servo case, so that both
+                                       # mounts are the same part), depth (behind the ear)
 
 RHO = {"carbon": 1.55, "pa12": 1.01}
 
@@ -302,7 +319,7 @@ MID_BRACE_SCREWS = [(-50.0, CAV_X + WALL_X / 2), (MOTOR_PLATE_X + 4.0, CAV_X + W
 # under one top brace.
 FRONT_Y, REAR_Y = WHEELBASE / 2, -WHEELBASE / 2      # front / rear axle
 SPLIT_Y = 105.0                        # centre and rear section meet here (-y); the front section reaches back to
-FRONT_SPLIT_Y = 58.0                   # this y. Used only for the checks and renders of one module.
+FRONT_SPLIT_Y = 42.0                   # this y. Used only for the checks and renders of one module.
 BRACE_WIN = (CAV_X - 2.0, CAV_Y - 4.0) # half size of the opening over each diff
 BRACE_X = OUT_X + 3.5                  # half width of the top brace between the modules = over the diff housings
 BRACE_RIM = 8.0                        # frame of the top brace around the opening over the spur gear

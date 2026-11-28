@@ -53,11 +53,15 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   `running_gear_parameters.json`) is the model - adapt it to the principles of this build. Taken from there:
   symmetric straight bell cranks (three holes in line, bearings against a lip; Conrad: their outline is a plain
   rectangle), bridge bar with towers and the
-  servo-link ball in the middle of its rear face on a boss with triangles, sleeve-and-washer bridge joint, Savox
-  SC-1252MG+ across the car with clamp horn up, no servo saver. Conrad: the steering posts are tall and the bridge
+  servo-link ball in the middle of its rear face on a boss with triangles, sleeve-and-washer bridge joint, servo
+  across the car with clamp horn up, no servo saver. Conrad: the steering posts are tall and the bridge
   passes ABOVE the centre driveshaft (heights are derived upward from the driveshaft: `LINK_Z`, `BRIDGE_Z`,
-  `BELL_Z`, `TIE_Z`); the ball sits on top of the knuckle's steering arm. Conrad: the servo horn may be shortened
-  so that the servo link is level: horn 20 mm, servo lifted on its mounts (`SERVO_HORN`, `SERVO_LIFT`). Different here: square/triangle
+  `BELL_Z`, `TIE_Z`); the ball sits on top of the knuckle's steering arm. Conrad: the servo link is level; the
+  hole of the horn used sets the height of the servo (`SERVO_HORN`, `SERVO_LIFT`). Conrad: the servo is the Savox
+  SB-2292SG (standard size; ears 11.7 mm behind the output face) and must be at least 2 mm above the chassis plate
+  (`SERVO_MIN_LIFT`, checked by the build, also for the horn). Horn: Savox SH-82 aluminium clamp horn, ball in
+  the 32 mm hole (`SERVO_HORN_HOLES`) -> servo 2.4 mm above the plate. Hole pattern, ear thickness and shaft
+  position of the servo are measured in photos - to be checked on the part. Different here: square/triangle
   outlines, square post columns, two fixed servo mount blocks instead of the floating mount.
   Conrad, details of the front section: bearings must be standard parts available anywhere. Knuckle: two bearings
   divided by a lip 1 mm wide and 1 mm high (`BRG_LIP`); their bore is the diameter of the stub axle of the CVD

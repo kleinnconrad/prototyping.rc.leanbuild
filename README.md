@@ -79,7 +79,7 @@ The DXF files hold the outline, the openings and every bore as a 3.3 mm circle. 
 of the chassis plate are not in the DXF; they are in the STEP and STL files.
 
 `step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 1.5 kg
-(front 335 g, centre 115 g, rear 308 g, the two plates 744 g).
+(front 331 g, centre 115 g, rear 308 g, the two plates 744 g).
 
 **What you should know**
 - **The chassis plate is heavy.** At full width it weighs 634 g, 251 g more than the narrow one before. A 3 mm
@@ -187,15 +187,22 @@ adjusted to this build.
   bridge is not clamped and turns freely between the two flanges.
 - **The ball screw for the servo link** sits in the middle of the rear face of the bridge, on a boss with a
   stabilising triangle on each side.
-- **The servo lies across the car behind the bridge, right of the centre,** output shaft forward, horn pointing
-  up, between two **servo mounts**: rectangular PA12 blocks behind the ears of the servo, each fixed with one M3
-  screw from below.
+- **The servo is the Savöx SB-2292SG** (standard size, aluminium case, 40.3 × 20.2 × 38.7 mm, 81 g, 25T spline).
+  It lies across the car behind the bridge, right of the centre, output shaft forward, horn pointing up.
+- **The servo hangs on two servo mounts, 2.4 mm above the chassis plate.** It touches the car only at its ears.
+  The mounts are rectangular PA12 blocks behind the ears, beside the two ends of the case, each fixed with one M3
+  screw from below. Both mounts are the same part. The ears of this servo sit 11.7 mm behind the output face,
+  so the mounts stand beside the case and are only as tall as the servo (23 mm).
+- **Servo horn: Savöx SH-82,** the single aluminium clamp horn for the 25T spline (two clamp screws beside the
+  spline). Its holes are 23, 26, 29, 32, 35 and 38 mm from the shaft. The ball screw of the servo link sits in
+  the **32 mm hole**. The lower end of the horn passes 2.9 mm above the chassis plate.
 - **Steering links and servo link: a turnbuckle with a rod end at each end.** The rod ends snap onto ball screws
   with a 5.8 mm ball. Turning the turnbuckle changes the length without taking anything apart: toe on the
   steering links, the centre position on the servo link.
-- **The servo link is level.** The horn is shortened to 20 mm (28.4 mm in the other car) and the servo hangs
-  14 mm above the chassis plate on its mounts, so the ball on the horn is exactly as high as the ball on the
-  bridge. The link (48 mm between the balls) runs straight across the car.
+- **The servo link is level.** The ball on the horn is exactly as high as the ball on the bridge (48.5 mm). The
+  hole of the horn therefore sets the height of the servo: 34.4 mm minus the hole distance. The 32 mm hole gives
+  2.4 mm above the plate; the 35 mm hole would touch the plate, each hole further in lifts the servo by 3 mm.
+  The link (48 mm between the balls) runs straight across the car.
 - **The steering links** (64.3 mm between the balls) run from the bell cranks to the ball screws on top of the
   steering arms of the knuckles. The steering arm sits 10 mm above the axle for that.
 - The top brace is not involved: the highest point of the steering is 17 mm below it.
@@ -229,10 +236,10 @@ adjusted to this build.
 
 | bell cranks | bridge travel | inner wheel | outer wheel | ideal outer wheel | Ackermann | servo, left / right turn |
 |---|---|---|---|---|---|---|
-| 10° | 4.2 mm | 9.1° | 8.5° | 8.4° | 88 % | 12.0° / 12.0° |
-| 20° | 8.2 mm | 18.8° | 16.2° | 16.2° | 100 % | 24.4° / 24.1° |
-| 30° | 12.0 mm | 29.8° | 22.9° | 24.1° | 119 % | 37.9° / 35.9° |
-| 32° (full lock) | 12.7 mm | 32.3° | 24.1° | 25.7° | 124 % | 40.9° / 38.3° |
+| 10° | 4.2 mm | 9.1° | 8.5° | 8.4° | 88 % | 7.5° / 7.5° |
+| 20° | 8.2 mm | 18.8° | 16.2° | 16.2° | 100 % | 14.9° / 14.8° |
+| 30° | 12.0 mm | 29.8° | 22.9° | 24.1° | 119 % | 22.3° / 21.7° |
+| 32° (full lock) | 12.7 mm | 32.3° | 24.1° | 25.7° | 124 % | 23.8° / 23.0° |
 
 100 % means both front wheels roll around the same point on the line of the rear axle.
 
@@ -247,8 +254,8 @@ adjusted to this build.
 | position of the steering bridge | 1 mm above the centre driveshaft | 4.5 mm above it; the rod end of the servo link 2 mm |
 | posts | turned aluminium, hexagon, threads at both ends | square columns, one screw through the whole post |
 | top of the posts | a washer on each post | a post bridge across both posts |
-| servo | Savöx SC-1252MG+ across the car, shaft forward, clamp horn up, no servo saver | the same servo and layout |
-| servo horn and link | ball 28.4 mm from the shaft, link inclined by 22.9° | horn shortened to 20 mm, servo 14 mm above the plate, link level |
+| servo | Savöx SC-1252MG+ (low profile) across the car, shaft forward, clamp horn up, no servo saver | the same layout with the Savöx SB-2292SG (standard size) |
+| servo horn and link | ball 28.4 mm from the shaft, link inclined by 22.9° | ball 32 mm from the shaft, servo 2.4 mm above the plate, link level |
 | servo mount | floating: top plate on a fixed and a hanging post | two fixed blocks: one part twice, two screws from below |
 | ball on the steering arm | on top of the arm | the same |
 
@@ -266,7 +273,7 @@ adjusted to this build.
 | step/bell_crank.step (×2) | bell crank | MJF PA12 | 23 × 58 × 11 | 12 g |
 | step/steering_bridge.step | steering bridge | MJF PA12 | 92 × 14 × 4.5 | 3 g |
 | step/post_bridge.step, dxf/post_bridge.dxf | post bridge | 3 mm carbon | 92 × 12 | 5 g |
-| step/servo_mount.step (×2) | servo mount | MJF PA12 | 8 × 16 × 35 | 4 g |
+| step/servo_mount.step (×2) | servo mount | MJF PA12 | 7 × 16 × 23 | 2 g |
 
 Every part is also in `stl/` under the same name.
 
@@ -284,8 +291,11 @@ Top brace and chassis plate: see the whole car.
 | shock | 16 mm bore, 87 mm long (ARA330628); 70 mm at ride height | ARRMA; the ride length follows from the module height |
 | car | width 310 mm, wheelbase 406 mm, tyre 100 × 43 mm, rim 83 mm | ARRMA Limitless V2 data sheet (listings give 310–312 mm; other 1:7 cars are 324–343 mm wide) |
 | wheel bearings, hex | 8 × 16 × 5, hex 17 × 13.6 | ARRMA part list |
-| servo | Savöx SC-1252MG+, low profile: 40.8 × 20.2 × 25.4 | spec in prototyping.rc.speedrun; ear positions assumed there |
-| servo horn | ball 20 mm from the shaft | Conrad: shortened so that the servo link is level |
+| servo | Savöx SB-2292SG: 40.3 × 20.2 × 38.7, 25T spline (Conrad) | savox-servo.com |
+| servo ears | underside 11.7 mm behind the output face, 25.9 mm above the bottom; 54 mm over the ears | dealer data sheets |
+| servo holes, shaft | holes 48 × 10 mm (open slots 4.6 mm wide), ears 2 mm thick, shaft 10 mm from the case end | measured in the manufacturer's photos; to be checked on the servo |
+| servo horn | Savöx SH-82: holes 23–38 mm in steps of 3 mm, 53 mm long; ball in the 32 mm hole | savox-servo.com; hole distances from its photo and a dealer listing |
+| servo above the plate | at least 2 mm; 2.4 mm here | Conrad; follows from the level servo link and the hole of the horn |
 | toe / camber | 0° / 0° | Conrad |
 
 Derived from that (10 mm ride height assumed):
@@ -314,16 +324,17 @@ Derived from that (10 mm ride height assumed):
 | ball head with M3 internal thread | 2 | upper shock mounts |
 | ball head screw M3 | 2 | lower shock mounts |
 | pivot ball Ø14 (ARRMA AR330197) | 4 | screwed into the wishbone tips |
-| servo Savöx SC-1252MG+ with aluminium clamp horn 25T | 1 | as in the other car; the horn needs a ball 20 mm from the shaft |
+| servo Savöx SB-2292SG | 1 | standard size, 25T spline |
+| servo horn Savöx SH-82 (SX-H-SH-82), aluminium, 25T | 1 | single clamp horn; ball screw in the 32 mm hole |
 | ball bearing 688 (8 × 16 × 5) | 8 | 4 in the knuckles, 4 in the bell cranks |
 | M3 × 55 countersunk with locknut | 2 | chassis plate + steering post + post bridge |
 | sintered bronze flanged bush 3 × 6 × 9 × 4 | 4 | two in each joint of the steering bridge |
 | M3 × 25 with washer and locknut | 2 | joints of the steering bridge |
 | M3 × 10 countersunk | 2 | chassis plate → servo mounts |
-| M3 × 8 | 4 | servo → servo mounts |
+| M3 × 8 with washer | 4 | servo → servo mounts (the ears have open slots 4.6 mm wide) |
 | turnbuckle M3 × 50 with 2 rod ends (5.8 mm ball) | 2 | steering links, 64.3 mm between the balls |
 | turnbuckle M3 × 30 with 2 rod ends (5.8 mm ball) | 1 | servo link, 48 mm between the balls |
-| ball screw M3, 5.8 mm ball | 6 | 2 on the steering arms, 2 on the bell cranks (with a 2 mm spacer), 1 on the bridge, 1 on the servo horn |
+| ball screw M3, 5.8 mm ball | 6 | 2 on the steering arms, 2 on the bell cranks (with a 2 mm spacer), 1 on the bridge, 1 on the servo horn (with an M3 locknut behind the horn) |
 
 The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are a simple turned part.
 
@@ -353,9 +364,19 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
   full droop) and the bores for the studs allow 20°.
 - **What limits the steering now:** at ride height the wheel can turn 37.5° one way and 42.5° the other way
   before something touches. The driveshaft joint is not checked; it is a placeholder.
-- **Full lock needs 41° of servo travel to the left and 38° to the right.** The small difference comes from the
-  bridge, which moves on an arc. Set the end points in the transmitter.
-- **The servo hangs 14 mm above the chassis plate,** held only by its two mounts. The space under it is free.
+- **Full lock needs 24° of servo travel to the left and 23° to the right.** The small difference comes from the
+  bridge, which moves on an arc. Set the end points in the transmitter. The long horn makes the steering fast:
+  the servo uses less than half of its travel. If you want it slower and finer, use the 29 or 26 mm hole; the
+  servo then sits 5.4 or 8.4 mm above the plate (`SERVO_HORN` in `scripts/params.py`, the mounts follow).
+- **The servo hangs 2.4 mm above the chassis plate,** held only by its two mounts. The build fails if the servo
+  or its horn comes closer than 2 mm to the plate.
+- **The holes of the SH-82 horn are small pilot holes** (about 1.5 mm in the photo). Drill the 32 mm hole to
+  3 mm for the ball screw and lock it with an M3 nut behind the horn, or drill 2.5 mm and cut an M3 thread.
+- **The horn is longer than needed:** it ends 42 mm from the shaft, 58 mm above the plate underside. That is
+  below the top brace (71 mm). It can be cut off behind the 32 mm hole.
+- **The Savöx page shows the servo with an aluminium double-arm clamp horn** of the same kind (SH-81). If it is
+  in the box, you can use it instead of buying the SH-82: one arm has to be cut off, because it would point
+  down into the chassis plate.
 - **Ackermann rises toward full lock:** 88 % at small angles, 100 % at 19° of the inner wheel, 124 % at full lock.
 - **How the ball is held:** toward the wishbone the socket is closed all round the bore. The bore is 9 mm wide
   and 8 mm tall at the ball centre, the ball is 14 mm. Above and below the bore the socket overlaps the ball by
@@ -369,13 +390,19 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
   the open end). Match the turnbuckle lengths to the rod ends you buy.
 - **The ball screw of the servo link is screwed into a thread in the PA12 bridge,** as in the other car. The bar
   is too slim for an insert.
-- **The servo is the one of your 1:10 car.** It has 7 kg·cm. This car is bigger and has 100 mm tyres; a stronger
-  servo of the same low-profile size fits the same mounts.
+- **Force of the servo:** 31 kg·cm at 7.4 V (45 kg·cm at 8.4 V) on a 32 mm horn gives about 10 kg (14 kg) at
+  the steering bridge.
 - **Tight spots of the steering:** the rod end of the servo link passes 2.0 mm above the centre driveshaft, the
   post bridge 2.9 mm, the steering bridge 4.5 mm (the driveshaft is drawn 7.5 mm thick). At full lock to the
-  right a corner of the right bell crank comes within 2.8 mm of the servo link. The steering links come within
+  right a corner of the right bell crank comes within 3.2 mm of the servo link. The steering links come within
   5.5 mm of the rim.
-- **The ear positions of the servo are assumed** (as in the other car). Check them before printing the mounts.
+- **Measure the servo before printing the mounts.** Case size and ear height are published. The hole pattern
+  (48 × 10 mm), the ear thickness (2 mm) and the shaft position (10 mm from the case end) are measured in the
+  manufacturer's photos. The data sheet and the STEP file on the Savöx page could not be opened from here.
+- **Thickness of the horn is assumed** (arm 3 mm, hub 4 mm behind the arm). It only moves the servo along the
+  car; measure it and set `SERVO_HORN`.
+- **A wall of 1.6 mm is left beside the inserts in the servo mounts.** The mounts are 7.2 mm wide, because the
+  holes of the servo are only 3.85 mm from the end of its case and both mounts shall be the same part.
 - **No servo saver,** as in the other car. A hit on a front wheel goes into the servo gears.
 - The bottom of the knuckle is 3.5 mm below the underside of the chassis plate (6.5 mm above the ground).
 - **The lower hinge pin is low:** its barrel clears the chassis plate by 1.5 mm.

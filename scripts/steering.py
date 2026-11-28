@@ -56,7 +56,8 @@ SERVO_Y0 = SERVO_Y1 - P.SERVO_H
 SERVO_XB = SERVO_X + P.SERVO_SHAFT                    # outer end of the case
 SERVO_XA = SERVO_XB - P.SERVO_L                       # inner end
 SERVO_Z = (P.T_PLATE + P.SERVO_LIFT, P.T_PLATE + P.SERVO_LIFT + P.SERVO_W)
-EAR_Y = (SERVO_Y1 - P.SERVO_EAR[1], SERVO_Y1)         # ears of the servo: flush with the output face
+EAR_Y = (SERVO_Y1 - P.SERVO_EAR[2], SERVO_Y1 - P.SERVO_EAR[2] + P.SERVO_EAR[1])   # ears of the servo; their
+                                                      # underside (rear face) lies on the mounts
 KD = (0.0, -math.sin(math.radians(P.CASTER)), math.cos(math.radians(P.CASTER)))        # kingpin direction
 ARM_R = P.KP_X - P.HINGE_X
 
@@ -224,8 +225,9 @@ def mount_x():
 
 
 def servo_mount(outer=False):
-    """servo mount, in place: a rectangular block behind one ear of the servo. Two M3 inserts for the servo
-    screws in its front face, one in its base for the screw from below. Both mounts are the same part."""
+    """servo mount, in place: a rectangular block behind one ear of the servo, beside the end of the case. Two M3
+    inserts for the servo screws in its front face, one in its base for the screw from below. The servo hangs on
+    the two mounts, clear of the chassis plate. Both mounts are the same part."""
     w, d = P.SERVO_MOUNT
     x = mount_x()[1 if outer else 0]
     y1, z0, z1 = EAR_Y[0], P.T_PLATE, SERVO_Z[1]
@@ -243,20 +245,26 @@ def chassis_holes():
 
 # ---------------------------------------------------------------- context (bought parts)
 def servo():
-    """low-profile servo across the car: case, ears, spline"""
+    """standard-size servo across the car: case, ears, boss, spline"""
     el = P.SERVO_EAR[0]
     z0, z1 = SERVO_Z
+    yb = SERVO_Y1 + P.SERVO_BOSS[1]
     return union(box(SERVO_XA, SERVO_XB, SERVO_Y0, SERVO_Y1, z0, z1),
                  box(SERVO_XA - el, SERVO_XB + el, EAR_Y[0], EAR_Y[1], z0, z1),
-                 cyl("y", (SERVO_X, SERVO_ZS), P.SERVO_SPLINE[0] / 2, SERVO_Y1, SERVO_Y1 + P.SERVO_SPLINE[1]))
+                 cyl("y", (SERVO_X, SERVO_ZS), P.SERVO_BOSS[0] / 2, SERVO_Y1, yb),
+                 cyl("y", (SERVO_X, SERVO_ZS), P.SERVO_SPLINE[0] / 2, yb, yb + P.SERVO_SPLINE[1]))
 
 
 def servo_horn(phi=0.0):
-    """aluminium clamp horn: hub on the spline and an arm to the ball, servo turned by phi"""
+    """aluminium clamp horn (Savox SH-82): hub on the spline, tapered arm with the row of holes, the ball screw
+    in the hole used and its locknut behind the arm; servo turned by phi"""
     y0, y1 = HORN_Y
-    hx, _, hz = horn_ball(phi)
-    arm = cyl2((SERVO_X, (y0 + y1) / 2, SERVO_ZS), (hx, (y0 + y1) / 2, hz), HORN_T / 2)
-    return union(cyl("y", (SERVO_X, SERVO_ZS), 4.5, SERVO_Y1 + 0.5, y1), arm, cyl("y", (hx, hz), 3.5, y0, y1))
+    rh, tip, w0, w1 = P.SERVO_HORN_HUB
+    arm = prism("xz", [(-w0 / 2, 0), (w0 / 2, 0), (w1 / 2, tip - w1 / 2), (-w1 / 2, tip - w1 / 2)], y0, y1)
+    arm = arm.union(cyl("y", (0, tip - w1 / 2), w1 / 2, y0, y1)).union(cyl("y", (0, 0), rh, SERVO_Y1 + P.SERVO_BOSS[1] + 0.5, y1))
+    holes = union(*[cyl("y", (0, r), 0.8, y0 - 1, y1 + 1) for r in P.SERVO_HORN_HOLES if r != HORN_R])
+    horn = arm.cut(holes).union(cyl("y", (0, HORN_R), 3.0, y0 - 2.4, y0))             # locknut of the ball screw
+    return horn.rotate((0, 0, 0), (0, 1, 0), -phi).translate((SERVO_X, 0, SERVO_ZS))
 
 
 def servo_screws():
@@ -321,7 +329,7 @@ def servo_link(phi=0.0, theta=None):
     theta = bell_angle(phi) if theta is None else theta
     h, b = horn_ball(phi), bridge_ball(theta)
     return union(_link(h, b, (0, 1, 0), (0, 1, 0)),
-                 sphere(h, P.TIE_BALL_D / 2), cyl("y", (h[0], h[2]), 1.45, HORN_Y[0], h[1]),
+                 sphere(h, P.TIE_BALL_D / 2), cyl("y", (h[0], h[2]), 1.45, HORN_Y[0] - 2.4, h[1]),
                  sphere(b, P.TIE_BALL_D / 2), cyl("y", (b[0], b[2]), 1.2, b[1], b[1] + P.TIE_BALL_H + 7.0))
 
 
