@@ -1,4 +1,4 @@
-"""Build the centre section: STEP for every designed part, STLs for rendering, part list and checks (valid
+"""Build the centre section: STEP and STL for every designed part, STLs for rendering, part list and checks (valid
 single solids, sharp edges left, no interference over the whole pinion range).
 
 usage: python3 scripts/build_centre.py [outdir]
@@ -8,7 +8,7 @@ import params as P
 import assembly as A
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out_centre"
-A.prepare(OUT, ("step", "stl"))
+A.prepare(OUT, ("step", "stl_parts", "stl"))
 PARTS = A.centre_parts()
 INST = A.centre_instances(PARTS)
 ok, rows = A.export_parts(PARTS, OUT)

@@ -53,9 +53,10 @@ def top_brace():
 # ---------------------------------------------------------------- chassis plate
 def plate_2d():
     """narrow at the axles, full width between the wheels; a triangle in the inside corner of each wheel arch"""
-    a, b, e, t = P.PLATE_X, P.PLATE_MID_X, YF + P.PLATE_END, P.PLATE_TRI
+    a, b, t = P.PLATE_X, P.PLATE_MID_X, P.PLATE_TRI
+    ef, er = YF + P.PLATE_END, YR - P.PLATE_END                                # the ends: 40 mm beyond each axle
     yf, yr = YF - P.PLATE_ARCH_F, YR + P.PLATE_ARCH_R
-    q = [(a, e), (a, yf + t), (a + t, yf), (b, yf), (b, yr), (a + t, yr), (a, yr - t), (a, -e)]
+    q = [(a, ef), (a, yf + t), (a + t, yf), (b, yf), (b, yr), (a + t, yr), (a, yr - t), (a, er)]
     return bevel2d(Polygon(q + [(-x, y) for x, y in reversed(q)]), 5.0)
 
 

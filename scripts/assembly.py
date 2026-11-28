@@ -44,8 +44,15 @@ def front_parts():
         "steering_post":      (solid(S.steering_post()), "pa12", 2, "MJF PA12 (or metal print)"),
         "bell_crank":         (solid(S.bell_crank()), "pa12", 2, "MJF PA12"),
         "steering_bridge":    (solid(S.steering_bridge()), "pa12", 1, "MJF PA12"),
+        "post_bridge":        (solid(S.post_bridge()), "carbon", 1, "3 mm carbon plate, 2D cut"),
         "servo_mount":        (solid(S.servo_mount()), "pa12", 2, "MJF PA12"),
+        "pin_plate":          (solid(B.pin_plate()), "carbon", 4, "2 mm carbon plate, 2D cut"),
     }
+
+
+def pin_plates(plate):
+    """the four pin plates of a housing (or of the two hub carriers): built on the front face of the +x side"""
+    return cq.Compound.makeCompound([plate, plate.mirror("YZ"), plate.mirror("XZ"), plate.mirror("YZ").mirror("XZ")])
 
 
 def front_instances(parts, plates=True):
@@ -70,8 +77,10 @@ def front_instances(parts, plates=True):
         ("steering_post_R", "cap", post, True), ("steering_post_L", "cap", post.mirror("YZ"), True),
         ("bell_crank_R", "arm", bell, True), ("bell_crank_L", "arm", bell.mirror("YZ"), True),        # same part, turned over
         ("steering_bridge", "knuckle", parts["steering_bridge"][0], True),
+        ("post_bridge", "carbon", parts["post_bridge"][0], True),
         ("servo_mount_in", "cap", parts["servo_mount"][0], True),
         ("servo_mount_out", "cap", solid(S.servo_mount(outer=True)), True),
+        ("pin_plates", "carbon", pin_plates(parts["pin_plate"][0]), True),
         ("diff", "steel", solid(CX.diff_unit()), False),
         ("bearings", "bearing", solid(CX.bearings()), False),
         ("screws", "hardware", solid(CX.screws()), False),
@@ -79,6 +88,7 @@ def front_instances(parts, plates=True):
         ("servo_horn", "hardware", solid(S.servo_horn()), False),
         ("servo_screws", "hardware", solid(S.servo_screws()), False),
         ("servo_link", "pin", solid(S.servo_link()), False),
+        ("servo_link_ends", "rodend", solid(S.servo_link(ends=True)), False),
         ("bridge_joints", "hardware", solid(S.bridge_joints()), False),
     ]
     if plates:
@@ -90,7 +100,8 @@ def front_instances(parts, plates=True):
                        ("hub_bearings", "bearing", CX.hub_bearings()),
                        ("pivot_ball_lo", "pin", CX.pivot_ball(P.Z_LO, P.BALL_Y_LO)),
                        ("pivot_ball_up", "pin", CX.pivot_ball(P.Z_UP, P.BALL_Y_UP)),
-                       ("tie_rod", "pin", S.tie_rod()), ("post_hardware", "bearing", S.post_hardware()),
+                       ("tie_rod", "pin", S.tie_rod()), ("tie_rod_ends", "rodend", S.tie_rod(ends=True)),
+                       ("post_hardware", "bearing", S.post_hardware()),
                        ("shock_body", "shock", body), ("shock_spring", "spring", spring), ("shock_rod", "steel", rod),
                        ("tyre", "tyre", tyre), ("rim", "rim", rim)):
         inst += [(nm + "_R", grp, solid(w), False), (nm + "_L", grp, MIR(w), False)]
@@ -123,7 +134,7 @@ def front_posed(inst, steer, bump=0.0):
                "driveshaft_R": solid(CX.driveshafts((P.KP_X + dx, 0, P.AXLE_Z + bump)))}
     out = []
     for n, g, s, d in inst:
-        if n.endswith("_L") or n == "tie_rod_R":
+        if n.endswith("_L") or n in ("tie_rod_R", "tie_rod_ends_R"):
             continue
         if n in new:
             s = new[n]
@@ -144,9 +155,11 @@ def front_linked(inst, theta, bump=0.0):
     dx, dy = S.bridge_shift(theta)
     new = {"bell_crank_R": lambda s: s.moved(R("z", -theta, about=(S.PX, S.PY, 0))),
            "steering_bridge": lambda s: s.moved(T(dx, dy, 0)), "bridge_joints": lambda s: s.moved(T(dx, dy, 0)),
-           "servo_horn": lambda s: solid(S.servo_horn(phi)), "servo_link": lambda s: solid(S.servo_link(phi, theta))}
+           "servo_horn": lambda s: solid(S.servo_horn(phi)), "servo_link": lambda s: solid(S.servo_link(phi, theta)),
+           "servo_link_ends": lambda s: solid(S.servo_link(phi, theta, ends=True))}
     out = [(n, g, new[n](s) if n in new else s, d) for n, g, s, d in front_posed(inst, steer, bump)]
     out.append(("tie_rod_R", "pin", solid(S.tie_rod(1, theta, steer, bump)), False))
+    out.append(("tie_rod_ends_R", "rodend", solid(S.tie_rod(1, theta, steer, bump, ends=True)), False))
     return out, steer
 
 
@@ -175,8 +188,8 @@ def centre_instances(parts, teeth=P.PINION_NOM, can_d=P.MOTOR_D, can_l=P.MOTOR_L
     cap = parts["bearing_cap"][0]
     inst = [
         ("centre_housing", "pa12", parts["centre_housing"][0], True),
-        ("bearing_cap_F", "cap", cap.moved(R("z", 90)), True),
-        ("bearing_cap_B", "cap", cap.moved(R("z", -90)), True),
+        ("bearing_cap_F", "cap", cap.moved(R("z", 90) * T(M.DC, 0, 0)), True),
+        ("bearing_cap_B", "cap", cap.moved(R("z", -90) * T(M.DC, 0, 0)), True),
         ("spool", "steel", solid(M.spool()), False),
         ("spool_bearings", "bearing", solid(M.spool_bearings()), False),
         ("motor", "motor", solid(can), False),
@@ -200,15 +213,17 @@ def rear_parts():
         "rear_upper_wishbone": (solid(W.rear_upper_wishbone()), "pa12", 2, "MJF PA12"),
         "hub_carrier_L":       (solid(H.hub_carrier()), "pa12", 1, "MJF PA12 (or metal print)"),
         "hub_carrier_R":       (solid(H.hub_carrier().mirror("YZ")), "pa12", 1, "MJF PA12 (or metal print), mirrored"),
+        "pin_plate":           (solid(B.pin_plate()), "carbon", 4, "2 mm carbon plate, 2D cut" + SAME),
+        "carrier_pin_plate":   (solid(H.pin_plate()), "carbon", 4, "2 mm carbon plate, 2D cut"),
     }
 
 
 def rear_instances(parts, plates=True):
     """sides are named as they end up in the car: x > 0 here is the LEFT side after turning"""
     cap, lo, up = (parts[n][0] for n in ("bearing_cap", "rear_lower_wishbone", "rear_upper_wishbone"))
-    toe = lambda w: w.rotate((P.KP_X, 0, 0), (P.KP_X, 0, 1), -P.REAR_TOE)     # noqa: E731  as the bearings of the carrier
+    toe = lambda w: w.rotate((P.RJ_X, 0, 0), (P.RJ_X, 0, 1), -P.REAR_TOE)     # noqa: E731  as the bearings of the carrier
     body, spring, rod = CX.shocks()
-    tyre, rim = CX.wheel()
+    tyre, rim = CX.wheel(rear=True)
     inst = [
         ("diff_housing", "pa12", parts["diff_housing"][0], True),
         ("bearing_cap_L", "cap", cap, True),
@@ -219,6 +234,11 @@ def rear_instances(parts, plates=True):
         ("upper_wishbone_R", "arm", up.moved(T(-P.HINGE_X, 0, P.Z_UP) * R("y", 180)), True),
         ("hub_carrier_L", "knuckle", parts["hub_carrier_L"][0], True),
         ("hub_carrier_R", "knuckle", parts["hub_carrier_R"][0], True),                            # mirrored part
+        ("pin_plates", "carbon", pin_plates(parts["pin_plate"][0]), True),
+        ("carrier_pin_plates_L", "carbon", cq.Compound.makeCompound(
+            [parts["carrier_pin_plate"][0], parts["carrier_pin_plate"][0].mirror("XZ")]), True),
+        ("carrier_pin_plates_R", "carbon", cq.Compound.makeCompound(
+            [parts["carrier_pin_plate"][0].mirror("YZ"), parts["carrier_pin_plate"][0].mirror("YZ").mirror("XZ")]), True),
         ("diff", "steel", solid(CX.diff_unit()), False),
         ("bearings", "bearing", solid(CX.bearings()), False),
         ("screws", "hardware", solid(CX.screws()), False),
@@ -229,8 +249,8 @@ def rear_instances(parts, plates=True):
                  ("dogbone", "steel", solid(CX.dogbone_end()), False)]
     for nm, grp, w in (("pins", "pin", CX.pins()), ("outer_pins", "pin", CX.outer_pins()),
                        ("shock_ball_screw", "pin", CX.shock_ball_screw()),
-                       ("driveshaft", "steel", CX.driveshafts()), ("axle", "steel", toe(CX.axle())),
-                       ("hub_bearings", "bearing", toe(CX.hub_bearings())),
+                       ("driveshaft", "steel", CX.rear_dogbone()), ("axle", "steel", toe(CX.axle(rear=True))),
+                       ("hub_bearings", "bearing", toe(CX.hub_bearings(rear=True))),
                        ("shock_body", "shock", body), ("shock_spring", "spring", spring), ("shock_rod", "steel", rod),
                        ("tyre", "tyre", toe(tyre)), ("rim", "rim", toe(rim))):         # axle and wheel: toed in
         inst += [(nm + "_L", grp, solid(w), False), (nm + "_R", grp, MIR(w), False)]
@@ -247,7 +267,8 @@ def prepare(out, folders):
 
 
 def export_parts(parts, out):
-    """STEP for every part, with volume, mass, size, validity and the sharp edges left. Returns (ok, rows)."""
+    """STEP and STL for every part (in the coordinates the part is built in, mm), with volume, mass, size,
+    validity and the sharp edges left. Returns (ok, rows)."""
     ok, rows = True, []
     for name, (s, mat, qty, proc) in parts.items():
         good = s.isValid() and len(s.Solids()) == 1
@@ -261,6 +282,7 @@ def export_parts(parts, out):
         rows.append(dict(part=name, qty=qty, process=proc, volume_cm3=round(vol, 1), mass_g=round(vol * P.RHO[mat]),
                          size_mm=[round(bb.xlen), round(bb.ylen), round(bb.zlen)], valid_single_solid=good, sharp_edges=sharp))
         cq.exporters.export(cq.Workplane("XY").newObject([s]), f"{out}/step/{name}.step")
+        s.exportStl(f"{out}/stl_parts/{name}.stl", tolerance=0.01, angularTolerance=0.1)       # for printing / viewing
         print(f"  {name:20s} x{qty}  {vol:6.1f} cm3  {vol * P.RHO[mat]:5.0f} g  {bb.xlen:.0f} x {bb.ylen:.0f} x {bb.zlen:.0f}  "
               f"{'ok' if good else 'INVALID'}  sharp edges left: {long_straight} straight > 2 mm, {sharp['straight_short']} short, "
               f"{sharp['round']} round")
@@ -299,8 +321,10 @@ def expected(a, b):
         return True
     if {a[1], b[1]} == {"tyre", "rim"}:
         return True
-    if {na.replace("front_", ""), nb.replace("front_", "")} <= {"servo", "servo_horn", "servo_screws", "servo_link"}:
-        return True                                             # horn on the spline, screws in the ears
+    if {na.replace("front_", ""), nb.replace("front_", "")} <= {"servo", "servo_horn", "servo_screws", "servo_link", "servo_link_ends"}:
+        return True                                             # horn on the spline, screws in the ears, rod ends on the balls
+    if "rodend" in (a[1], b[1]) and na.replace("_ends", "") == nb.replace("_ends", ""):
+        return True                                             # rod ends on their balls and turnbuckle
     if "motor" in na and "motor" in nb:                         # shaft and screws in the motor
         return True
     return "axle" in na + nb and "rim" in na + nb               # the wheel sits on the axle
