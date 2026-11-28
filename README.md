@@ -22,10 +22,12 @@ top brace.
   wide as the car over the tyres, 310 mm. At the axles it is 92 mm wide, because wheels and lower wishbones move
   through the plane of the plate. Each of the four wheel arches has a stabilising triangle of 26 mm in its inside
   corner. The front arches reach 72 mm behind the axle (tyre at full lock and full droop, plus 5 mm), the rear
-  ones 51 mm in front of the axle.
+  ones 74 mm in front of the axle. Both leave the same clearance: 22 mm between tyre and plate seen from above
+  with the wheels straight, 31 mm in space.
 - **Bores in the chassis plate:** 18 countersunk M3 from below. 4 for each diff housing, 6 for the spool
   housing, 2 for the steering posts, 2 for the servo mounts.
-- **Top brace** (3 mm carbon, 466 × 123 mm): one plate from the front diff housing to the rear one. It is fixed
+- **Top brace** (3 mm carbon, 466 × 109 mm): one strip from the front diff housing to the rear one, 54.5 mm
+  wide. It covers the housings, not their ears; over the motor plate it has one arm to the side. It is fixed
   on each module with the screws that also clamp the bearing caps: 4 on the front housing, 4 on the spool
   housing, 4 on the rear housing, and 2 more into the motor plate. All three housings have the same height, so
   the brace is flat.
@@ -66,15 +68,15 @@ The shock is the open point. To come down from 82 to 71 mm, the shock is 70 mm l
 
 | file | part | material | size | mass |
 |---|---|---|---|---|
-| step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 466 × 123 | 121 g |
-| step/chassis_plate.step, dxf/chassis_plate.dxf | chassis plate | 4 mm carbon | 486 × 310 | 666 g |
+| step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 466 × 109 | 110 g |
+| step/chassis_plate.step, dxf/chassis_plate.dxf | chassis plate | 4 mm carbon | 486 × 310 | 634 g |
 
 `step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 1.5 kg
-(front 321 g, centre 115 g, rear 308 g, the two plates 787 g).
+(front 327 g, centre 115 g, rear 308 g, the two plates 744 g).
 
 **What you should know**
-- **The chassis plate is heavy.** At full width it weighs 666 g, 283 g more than the narrow one before. A 3 mm
-  plate would weigh 500 g.
+- **The chassis plate is heavy.** At full width it weighs 634 g, 251 g more than the narrow one before. A 3 mm
+  plate would weigh 476 g.
 - **The centre driveshafts do not fit yet.** With the wheelbase of 406 mm this model needs 134 mm between the
   joint centres; the donor dogbones are 116 mm. The reason is that the input of the diffs and the outdrives of
   the spool are assumed, and probably shorter than the real ones. Measure both on the roller; then either the
@@ -140,6 +142,10 @@ the bores for the studs of the pivot balls.
 - **Mounting the knuckle:** on the wheel side each socket is as wide as the ball, so the ball goes in from
   there; a square **retainer cap** with two diagonal M3 screws closes it. On the inboard side only the stud of
   the pivot ball passes, through a slim bore.
+- **What the caps are for:** the slim bore stops the knuckle from moving outward. The cap stops it from sliding
+  inward along the stud; without it the knuckle would have about 8 mm of play. Each cap has a square opening of
+  6 mm in its middle, with a triangle in each corner: the head of the pivot ball screw is visible, and a hex key
+  reaches it to set the camber with the cap in place. Around the opening the cap still covers the ball.
 - **Steering angle: 30° both ways,** checked at ride height, at full compression (+10 mm, chassis plate on the
   ground) and at full droop (−15 mm). Two features make room for it.
   The bore for the stud is slim at the ball and widens toward the wishbone like a fan: 37° to each side for the
@@ -161,8 +167,8 @@ adjusted to this build.
   M3 × 50 countersunk screw from below goes through the chassis plate and the whole post to a washer and a
   locknut on top.
 - **A bell crank** (MJF PA12) turns on each post in two bearings, pressed in from both faces against a 0.5 mm
-  lip. It is a straight lever with two arms of 24 mm and its three holes in line: no front and rear, the same
-  part on both sides. The front arm carries the ball for the tie rod on top, the rear arm the joint of the bridge.
+  lip. It is a plain rectangle of 22 × 58 mm with two arms of 24 mm and its three holes in line: no front and
+  rear, the same part on both sides. The front arm carries the ball for the tie rod on top, the rear arm the joint of the bridge.
 - **The steering bridge** (MJF PA12) is a bar of 6 × 6.3 mm across the car with a square tower at each end. Each
   tower turns on a brass sleeve between two washers on the rear arm of a bell crank; the screw head and the upper
   washer lie in a bore of the tower. Both bell cranks always turn by the same angle. **The bridge passes above
@@ -198,7 +204,7 @@ adjusted to this build.
 | | other car | here |
 |---|---|---|
 | bell cranks | straight, symmetric, arms 15 mm, bearings 5 × 8 × 2.5 against a 0.5 mm lip | the same idea; arms 24 mm, bearings 10 × 15 × 4 |
-| outline of the bell cranks | hull of three circles | a square and two triangles |
+| outline of the bell cranks | hull of three circles | a plain rectangle |
 | bridge | bar with round towers, ball in the middle of the rear face on a boss with triangles | the same, with square towers |
 | bridge joint | brass sleeve 4.8 × 3.2 × 4.0, washers M3, M3 × 16 from above, locknut below | the same parts |
 | position of the bridge | 1 mm above the centre driveshaft | 3.4 mm above it; the ball cup of the servo link 2 mm |
@@ -219,7 +225,7 @@ adjusted to this build.
 | step/steering_knuckle_R.step, _L.step | steering knuckle, right and mirrored left | MJF PA12 | 27 × 54 × 82 | 21 g |
 | step/retainer_cap.step (×4) | retainer cap for a pivot ball | MJF PA12 | 4 × 24 × 24 | 2 g |
 | step/steering_post.step (×2) | steering post | MJF PA12 or metal print | 15 × 15 × 41 | 7 g |
-| step/bell_crank.step (×2) | bell crank | MJF PA12 | 22 × 58 × 8.5 | 6 g |
+| step/bell_crank.step (×2) | bell crank | MJF PA12 | 22 × 58 × 8.5 | 9 g |
 | step/steering_bridge.step | steering bridge | MJF PA12 | 92 × 14 × 6.3 | 4 g |
 | step/servo_mount.step (×2) | servo mount | MJF PA12 | 8 × 16 × 34 | 4 g |
 
@@ -320,7 +326,8 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
 - **The servo is the one of your 1:10 car.** It has 7 kg·cm. This car is bigger and has 100 mm tyres; a stronger
   servo of the same low-profile size fits the same mounts.
 - **Tight spots of the steering:** the ball cup of the servo link passes 2.0 mm above the centre driveshaft, the
-  bridge 3.4 mm (the driveshaft is drawn 7.5 mm thick). The tie rods come within 6.9 mm of the rim.
+  bridge 3.4 mm (the driveshaft is drawn 7.5 mm thick). At full lock to the left a corner of the right bell
+  crank comes within 2.7 mm of the servo link. The tie rods come within 6.9 mm of the rim.
 - **The ear positions of the servo are assumed** (as in the other car). Check them before printing the mounts.
 - **No servo saver,** as in the other car. A hit on a front wheel goes into the servo gears.
 - The bottom of the knuckle is 3.5 mm below the underside of the chassis plate (6.5 mm above the ground).

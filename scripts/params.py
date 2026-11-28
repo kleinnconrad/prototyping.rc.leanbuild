@@ -90,6 +90,9 @@ BALL_D = 14.0                          # pivot ball as ARRMA AR330197 (6 x 14 x 
 BALL_NECK_D, BALL_THREAD_D, BALL_THREAD_L = 6.0, 6.0, 16.0     # neck, M6 thread into the wishbone (assumed)
 KN_IN, KN_OUT = 6.5, 5.5               # plate thickness inboard / outboard of the ball centres
 KN_CAP_T = 4.0                         # retainer caps
+KN_CAP_WIN = (3.0, 1.0)                # opening in the middle of each cap (Conrad: the pivot ball screw is visible):
+                                       # half size of the square, triangle in each of its corners. The ball is 14 mm,
+                                       # so the cap still holds it all round the opening
 KN_Y = 12.0                            # half width of the plate (and of the caps)
 KN_END = 12.0                          # plate beyond the ball centres, top and bottom
 KN_CAP_SCREW = 8.0                     # the two M3 cap screws sit diagonally at (+-8, +-8) from the ball centre
@@ -188,6 +191,8 @@ BELL_ARM = 24.0                        # both arms: post -> ball of the tie rod 
 BELL_BRG = (10.0, 15.0, 4.0)           # bearings of the bell cranks (6700); the other car has 5 x 8 x 2.5
 BELL_LIP = 0.5                         # lip between the two bearings (they touch it with their outer rings only)
 BELL_H = 2 * BELL_BRG[2] + BELL_LIP    # height of the bell cranks
+BELL_W = BELL_BRG[1] / 2 + 3.5         # half width of the bell cranks: a plain rectangle (Conrad), 3.5 mm around the bearings
+BELL_END = 5.0                         # the rectangle reaches this far beyond the two outer holes
 BRIDGE_SLEEVE = (4.8, 4.0)             # joints of the bridge: brass spacer sleeve for M3 (outer diameter, length)
 BRIDGE_WASHER = (7.0, 0.5)             # ... washer M3 DIN 125 (outer diameter, thickness)
 BRIDGE_PLAY = 0.1                      # axial play of a tower between its two washers
@@ -285,5 +290,9 @@ PLATE_X = EAR_X + 0.25                 # half width at the axles: no wider than 
 PLATE_MID_X = CAR_WIDTH / 2            # half width between the wheels
 PLATE_END = 40.0                       # the plate ends this far beyond the axles
 PLATE_ARCH_F = 72.0                    # front wheel arches: from the axle back to here (tyre at full lock and full droop + 5)
-PLATE_ARCH_R = 51.0                    # rear wheel arches: from the axle forward to here (tyre at full droop + 5)
+PLATE_ARCH_CLEAR = PLATE_ARCH_F - DONOR_TYRE[0] / 2    # what that leaves between a front tyre and the plate, seen from
+                                       # above with the wheels straight: 22 mm
+_t = math.radians(REAR_TOE)            # rear wheel arches (Conrad: as much clearance as at the front): the same 22 mm
+PLATE_ARCH_R = (WHEEL_X + DONOR_TYRE[1] / 2 - KP_X) * math.sin(_t) + DONOR_TYRE[0] / 2 * math.cos(_t) + PLATE_ARCH_CLEAR
+                                       # in front of the front edge of the toed-in rear tyre
 PLATE_TRI = 26.0                       # stabilising triangle in the inside corner of each wheel arch

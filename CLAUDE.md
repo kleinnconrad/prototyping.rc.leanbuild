@@ -38,6 +38,8 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   Mounting (Conrad): on the outer face the socket bores are wide enough for the pivot ball (it goes in from the
   wheel side); on the inner face the bore is slim, only the stud passes, but shaped so that the knuckle can steer
   freely: a fan that widens toward the wishbone (`knuckle.stud_bore`, `SLOT_STEER`, `GROOVE_FLARE`).
+  The retainer caps stay (Conrad): they stop the knuckle from sliding inward along the studs. Each cap has a
+  square opening so that the pivot ball screw is visible (`KN_CAP_WIN`).
   Do not widen the inboard face of the plate or narrow the bores without re-checking.
 - Every sharp edge gets a chamfer, every sharp (inside) corner gets a stabilising triangle. Build parts from
   chamfered blocks (`chbox`) and add `tri_prism` gussets (`scripts/cqkit.py`); the build prints the sharp edges left.
@@ -49,7 +51,8 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   right side; steering posts (with bores in the chassis plate), bell cranks and a steering bridge; Ackermann
   geometry. Conrad: the steering of `kleinnconrad/prototyping.rc.speedrun` (`cad/generic_parts/steering`,
   `running_gear_parameters.json`) is the model - adapt it to the principles of this build. Taken from there:
-  symmetric straight bell cranks (three holes in line, bearings against a lip), bridge bar with towers and the
+  symmetric straight bell cranks (three holes in line, bearings against a lip; Conrad: their outline is a plain
+  rectangle), bridge bar with towers and the
   servo-link ball in the middle of its rear face on a boss with triangles, sleeve-and-washer bridge joint, Savox
   SC-1252MG+ across the car with clamp horn up, no servo saver. Conrad: the steering posts are tall and the bridge
   passes ABOVE the centre driveshaft (heights are derived upward from the driveshaft: `LINK_Z`, `BRIDGE_Z`,
@@ -87,7 +90,10 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
 - Conrad: join all three sections; ONE top brace that is fixed on each module. There is also one chassis plate.
   Both live in `scripts/chassis.py`; the modules have no brace or plate of their own any more.
 - Conrad: the chassis plate is as wide as the car over the tyres (310 mm) - between the wheels; wheel arches at
-  the axles. The top brace is CLOSED where it does not cover a module (openings only over diffs and spur gear).
+  the axles. Conrad: the rear tyres get as much clearance to the plate as the front ones (`PLATE_ARCH_CLEAR`,
+  the rear arch is derived from it and from the toe-in). The top brace is CLOSED where it does not cover a module (openings only over diffs and spur gear).
+  The top brace does not cover the ears of the diff housings (Conrad: those tabs were obsolete): it is a plain
+  strip as wide as the housings, plus the arm over the motor plate.
 - Conrad: module height no more than absolutely necessary. `Z_TOP` follows from `SHOCK_L_RIDE` (upper hinge pin =
   upper shock mount); 70 mm gives 71 mm, the limit set by the largest pinion (69 mm + 2). Needs 23 mm shock
   stroke and a droop limit inside the shock (`DROOP_LIMIT`) - both to be confirmed on the donor shock.

@@ -69,7 +69,9 @@ def pivot_ball(z, y=0.0):
     """14 mm pivot ball (x > 0 side), screwed horizontally into the tip of the wishbone at height z;
     y = its position across the wishbone (caster)"""
     xt = P.HINGE_X + P.ARM_L                      # tip face of the wishbones
-    return union(sphere((P.KP_X, y, z), P.BALL_D / 2 - 0.03),
+    r = P.BALL_D / 2 - 0.03
+    hexagon = wp(cq.Workplane("YZ").polygon(6, 5.0 / math.cos(math.pi / 6)).extrude(4.0).val()).translate((P.KP_X + r - 3.5, y, z))
+    return union(sphere((P.KP_X, y, z), r).cut(hexagon),                               # ball with its hex socket
                  cyl("x", (y, z), P.BALL_NECK_D / 2, xt, P.KP_X),                      # neck
                  cyl("x", (y, z), P.BALL_NECK_D / 2 + 1.5, xt, xt + 2.0),              # collar on the tip face
                  cyl("x", (y, z), P.BALL_THREAD_D / 2 - 0.55, xt - P.BALL_THREAD_L, xt))    # M6 thread
