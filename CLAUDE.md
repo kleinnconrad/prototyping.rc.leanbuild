@@ -269,13 +269,15 @@ python3 scripts/build_rear.py out_rear                              # rear secti
 python3 scripts/render.py out_rear/stl out_rear/r.png rearhero      # views: rearhero rearfront reartop rearback rearwheels rearcarrier rearcarrierin rearexploded rearjoints rearsplitter
 python3 scripts/build_car.py out_car                                # whole car, ~1 min: plates, assembly, interference incl. full lock
 python3 scripts/render.py out_car/stl out_car/c.png car             # views: car carrear carchassis carside battery, cartop (portrait, e.g. 1070x1600)
-bash scripts/render_all.sh                                          # the 15 pictures of renders/, ~15 min (after the four builds)
+bash scripts/render_all.sh                                          # the 16 pictures of renders/, ~16 min (after the four builds)
 ```
 After a geometry change: rebuild (a change to a shared part or to a plate concerns several builds), check the
 output, look at a render, then copy STEP (`step/`), STL (`stl_parts/` -> `stl/`) and DXF to `cad/<module>/` and
 re-render `renders/` with `scripts/render_all.sh`. Conrad: at most 15 pictures in `renders/` - the list is in
 `scripts/render_all.sh` (car: hero, top, side, full lock, rear, battery tray; front: assembly, exploded, knuckle,
-steering; centre: assembly, exploded; rear: assembly, exploded, hub carrier). Other views are for checking only.
+steering; centre: assembly, exploded; rear: assembly, exploded, hub carrier). Conrad added two: the hero view
+without tyres and rims (view `carbare`, `renders/car/1_car_no_tyres.png`, in the script, right below the first
+picture of the root README) and the electronics picture (not in the script). Other views are for checking only.
 `build_car.py` also writes `car_assembly.stl` (Conrad: every designed part in place, one file) next to
 `car_assembly.step`.
 
