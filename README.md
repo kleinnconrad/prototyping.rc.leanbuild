@@ -35,7 +35,7 @@ All details of every part are in [`cad/README.md`](cad/README.md).
 | ground clearance | 10 mm front, 15 mm rear, under a flat chassis plate (the car stands nose down by 0.7°) |
 | height | 71 mm from the underside of the chassis plate to the top brace |
 | driveline | 4WD: ARRMA diffs front and rear, ARRMA spool in the centre, CVDs at the front, dogbones at the rear |
-| motor and gearing | Hobbywing 4278 (Ø42 × 78 mm) behind the spool, shaft forward, on a sliding mount; 34T spur with pinions from 24T to 60T |
+| motor and gearing | Hobbywing 4278 (Ø42 × 78 mm) behind the spool, shaft forward, on a sliding mount; 34T spool gear, realistic pinions 24T–28T (the slots take up to 60T) |
 | steering | servo Savöx SB-2292SG, bell cranks and steering bridge; 30° lock, Ackermann 101–118 %, no bump steer |
 | front geometry | caster 15°, toe 0°, camber 0° (both adjustable) |
 | rear geometry | toe-in 2.5°, camber 0° (both fixed) |
@@ -127,40 +127,32 @@ would run, not to their real lengths.
 
 ## Gearing and top speed
 
-Theoretical top speed for every pinion that fits the 34T spool gear with the 4278 motor (24T to 60T): Hobbywing
-4278SD G2R with 2250 kV, the two 3S packs in series (6S), diff ratio 42/15 = 2.8, tyre 100 mm.
+The pinions that are realistic with this setup – Hobbywing 4278SD G2R with 2250 kV and the EzRun MAX8 G2S on two
+3S packs in series (6S), 34T spool gear, diff ratio 42/15 = 2.8, tyre 100 mm – with their theoretical top speed:
 
-| pinion | overall ratio | km/h at 22.2 V | km/h at 25.2 V | pinion | overall ratio | km/h at 22.2 V | km/h at 25.2 V |
-|---|---|---|---|---|---|---|---|
-| 24T | 3.97 : 1 | 237 | 269 | 43T | 2.21 : 1 | 425 | 483 |
-| 25T | 3.81 : 1 | 247 | 281 | 44T | 2.16 : 1 | 435 | 494 |
-| 26T | 3.66 : 1 | 257 | 292 | 45T | 2.12 : 1 | 445 | 505 |
-| 27T | 3.53 : 1 | 267 | 303 | 46T | 2.07 : 1 | 455 | 516 |
-| 28T | 3.40 : 1 | 277 | 314 | 47T | 2.03 : 1 | 465 | 528 |
-| 29T | 3.28 : 1 | 287 | 326 | 48T | 1.98 : 1 | 475 | 539 |
-| 30T | 3.17 : 1 | 297 | 337 | 49T | 1.94 : 1 | 485 | 550 |
-| 31T | 3.07 : 1 | 307 | 348 | 50T | 1.90 : 1 | 495 | 561 |
-| 32T | 2.98 : 1 | 316 | 359 | 51T | 1.87 : 1 | 504 | 573 |
-| 33T | 2.88 : 1 | 326 | 370 | 52T | 1.83 : 1 | 514 | 584 |
-| 34T | 2.80 : 1 | 336 | 382 | 53T | 1.80 : 1 | 524 | 595 |
-| 35T | 2.72 : 1 | 346 | 393 | 54T | 1.76 : 1 | 534 | 606 |
-| 36T | 2.64 : 1 | 356 | 404 | 55T | 1.73 : 1 | 544 | 617 |
-| 37T | 2.57 : 1 | 366 | 415 | 56T | 1.70 : 1 | 554 | 629 |
-| 38T | 2.51 : 1 | 376 | 427 | 57T | 1.67 : 1 | 564 | 640 |
-| 39T | 2.44 : 1 | 386 | 438 | 58T | 1.64 : 1 | 574 | 651 |
-| 40T | 2.38 : 1 | 396 | 449 | 59T | 1.61 : 1 | 584 | 662 |
-| 41T | 2.32 : 1 | 405 | 460 | 60T | 1.59 : 1 | 593 | 674 |
-| 42T | 2.27 : 1 | 415 | 472 |  | | |  |
+| pinion | overall ratio | km/h at 22.2 V | km/h at 25.2 V | use |
+|---|---|---|---|---|
+| 24T | 3.97 : 1 | 237 | 269 | start here |
+| 25T | 3.81 : 1 | 247 | 281 | one step up – watch the temperatures |
+| 26T | 3.66 : 1 | 257 | 292 | one step up – watch the temperatures |
+| 27T | 3.53 : 1 | 267 | 303 | one step up – watch the temperatures |
+| 28T | 3.40 : 1 | 277 | 314 | the limit |
 
-- **Overall ratio** = 34 / pinion × 42 / 15 (motor turns per wheel turn).
-- **Top speed** = 2250 kV × voltage / overall ratio × π × 0.1 m: the motor at no load, the tyre at its nominal
-  size. 22.2 V is the nominal voltage of the two packs (3.7 V per cell), 25.2 V the voltage when they are full
-  (4.2 V per cell).
-- **The real top speed is lower:** under load the motor turns slower than kV × voltage, and the voltage drops.
-  A foam tyre does not grow much, a rubber tyre grows at speed and raises it again.
-- **Not every pinion is usable:** the bigger the pinion, the higher the load on motor, ESC and batteries; watch
-  their temperatures. Motor, ESC and voltage themselves are within Hobbywing's limit for this ESC (a 4278 motor
-  on 6S up to 2400 kV).
+- **24T is the smallest pinion that fits** next to the spool with a 42 mm motor; the slots take pinions up to 60T,
+  but above 28T the car gets no faster, only hotter.
+- **Why 28T is the limit:** the MAX8 delivers 160 A continuous, about 3.4 kW at 6S under load; with losses in
+  motor, ESC and driveline about 2.6 kW reach the tyres. That pushes a 1:7 car to about 235 km/h (estimate: air
+  drag of a 1:7 body, CdA about 0.015 m²). A motor delivering that much power runs at about 85 % of its no-load
+  speed, so a theoretical top speed above about 275 km/h only adds current and heat.
+- **The combination is already close to its limit:** Limitless owners report a MAX8 combo overheating on the
+  Limitless stock gearing (27T on the same 34T spool and 2.8 diffs). Start with 24T, go up one tooth at a time and
+  log the temperatures (the MAX8 records them). If 24T runs hot, more reduction needs a bigger spool gear, e.g.
+  the roller's own 39T (ARA310951), which the spool housing would have to be checked for.
+- **Theoretical top speed** = 2250 kV × voltage / overall ratio × π × 0.1 m: the motor at no load, the tyre at its
+  nominal size; 22.2 V is the nominal voltage of the two packs, 25.2 V full. The real top speed is lower: under
+  load the motor turns slower and the voltage drops. Overall ratio = 34 / pinion × 42 / 15.
+- The motor itself is not the limit in rpm: Hobbywing rates the 4278SD G2R up to 60,000 rpm, 2250 kV × 25.2 V
+  is 56,700 rpm.
 
 ## Wheels that fit
 
