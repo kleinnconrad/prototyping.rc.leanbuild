@@ -18,6 +18,7 @@ from an ARRMA Limitless V2 roller; everything else is designed here.
 - [Design principles](#design-principles)
 - [How the car is built](#how-the-car-is-built)
 - [With the electronics](#with-the-electronics)
+- [Gearing and top speed](#gearing-and-top-speed)
 - [Wheels that fit](#wheels-that-fit)
 - [Open points](#open-points)
 - [Files](#files)
@@ -34,11 +35,11 @@ All details of every part are in [`cad/README.md`](cad/README.md).
 | ground clearance | 10 mm front, 15 mm rear, under a flat chassis plate (the car stands nose down by 0.7°) |
 | height | 71 mm from the underside of the chassis plate to the top brace |
 | driveline | 4WD: ARRMA diffs front and rear, ARRMA spool in the centre, CVDs at the front, dogbones at the rear |
-| motor and gearing | 4274 motor on a sliding mount; 34T spur with pinions from 24T to 60T |
+| motor and gearing | Hobbywing 4278 (Ø42 × 78 mm) behind the spool, shaft forward, on a sliding mount; 34T spur with pinions from 24T to 60T |
 | steering | servo Savöx SB-2292SG, bell cranks and steering bridge; 30° lock, Ackermann 101–118 %, no bump steer |
 | front geometry | caster 15°, toe 0°, camber 0° (both adjustable) |
 | rear geometry | toe-in 2.5°, camber 0° (both fixed) |
-| batteries | two 3S LiPos (138 × 46 × 35 mm) in trays on the outer edges of the chassis plate, toward the rear |
+| batteries | two 3S LiPos (138 × 46 × 35 mm) in series, in trays on the outer edges of the chassis plate, toward the front |
 | body | body posts at the positions of the ARRMA Infraction 6S, so its bodies fit |
 | designed parts | 45 parts, about 2.1 kg |
 
@@ -68,10 +69,10 @@ All details of every part are in [`cad/README.md`](cad/README.md).
 | module | what it holds | mass of the designed parts |
 |---|---|---|
 | **Front section** | diff housing, upper and lower wishbones, steering knuckles on pivot balls inside the rims, shocks on the front face of the housing (no shock tower), steering | 587 g |
-| **Centre section** | spool housing; its front wall continues sideways as the motor plate, with slots for the sliding motor | 114 g |
+| **Centre section** | spool housing with the ARRMA spool turned end for end; its rear wall continues sideways as the motor plate, with slots for the sliding motor | 114 g |
 | **Rear section** | the front diff housing turned by 180°, wishbones, hub carriers on hinge pins, shocks on the rear face | 600 g |
 | **Chassis plate and top brace** | 4 mm and 3 mm carbon. With the three housings they form a closed box from axle to axle | 767 g |
-| **Battery trays** | one on each outer edge of the chassis plate, in front of the rear wheel arches | 48 g |
+| **Battery trays** | one on each outer edge of the chassis plate, behind the front wheel arches | 48 g |
 
 Front and rear section each include a **splitter** (4 mm carbon, in the plane of the chassis plate) on an
 aluminium **splitter mount** (245 g per end) and a carbon **body post plate** on the top brace (22 g).
@@ -89,8 +90,13 @@ aluminium **splitter mount** (245 g per end) and a carbon **body post plate** on
 - **The steering bridge passes above the centre driveshaft** on tall steering posts; a carbon post bridge ties
   the two posts together. The servo hangs between two mounts, 2.4 mm above the chassis plate.
 - **The rear toe-in is built into the hub carriers:** no toe link, all hinge axes parallel.
+- **The motor sits behind the spool, its shaft forward:** the ARRMA spool is turned end for end, so both centre
+  dogbones stay the same. Behind the motor there is room up to the rear diff housing: motors up to about 125 mm
+  long fit.
 - **The motor slides 20 mm** in slots as long as the housing allows. The largest pinion (60T) sets the height of
   all three modules.
+- **Weight:** the batteries at the front and the motor at the rear balance each other: of the 1.2 kg of motor
+  and batteries, about 49 % rest on the rear axle.
 
 | steering knuckle | steering | hub carrier | battery tray |
 |---|---|---|---|
@@ -111,12 +117,50 @@ aluminium. The masses in this README and in the part lists are those of the PA12
 | receiver | Konect RG209S (9 channels) |
 | gyro | SkyRC GC301 |
 
-The ESC sits on the right side of the chassis plate in front of the battery; receiver, gyro and the on/off switch
-of the ESC sit on the top brace. The motor wires cross the car on the chassis plate in front of the servo.
+The ESC sits on the right side of the chassis plate behind the right battery. Receiver, gyro and the on/off
+switch of the ESC sit on the top brace: the gyro in front of the spool housing near the servo, receiver and switch
+behind it near the ESC. The motor wires and the series cables of the two packs cross the car on the chassis plate
+behind the spool housing. The full list with sizes and sources: [docs/electronics.md](docs/electronics.md).
 
 This is a picture only: ESC, receiver, gyro and switch have no mounts yet, and the cables are drawn where they
-would run, not to their real lengths. The 4278 motor is 4 mm longer than the 4274 the car is drawn for; it fits,
-1.1 mm from the left bell crank at full lock.
+would run, not to their real lengths.
+
+## Gearing and top speed
+
+Theoretical top speed for every pinion that fits the 34T spool gear with the 4278 motor (24T to 60T): Hobbywing
+4278SD G2R with 2250 kV, the two 3S packs in series (6S), diff ratio 42/15 = 2.8, tyre 100 mm.
+
+| pinion | overall ratio | km/h at 22.2 V | km/h at 25.2 V | pinion | overall ratio | km/h at 22.2 V | km/h at 25.2 V |
+|---|---|---|---|---|---|---|---|
+| 24T | 3.97 : 1 | 237 | 269 | 43T | 2.21 : 1 | 425 | 483 |
+| 25T | 3.81 : 1 | 247 | 281 | 44T | 2.16 : 1 | 435 | 494 |
+| 26T | 3.66 : 1 | 257 | 292 | 45T | 2.12 : 1 | 445 | 505 |
+| 27T | 3.53 : 1 | 267 | 303 | 46T | 2.07 : 1 | 455 | 516 |
+| 28T | 3.40 : 1 | 277 | 314 | 47T | 2.03 : 1 | 465 | 528 |
+| 29T | 3.28 : 1 | 287 | 326 | 48T | 1.98 : 1 | 475 | 539 |
+| 30T | 3.17 : 1 | 297 | 337 | 49T | 1.94 : 1 | 485 | 550 |
+| 31T | 3.07 : 1 | 307 | 348 | 50T | 1.90 : 1 | 495 | 561 |
+| 32T | 2.98 : 1 | 316 | 359 | 51T | 1.87 : 1 | 504 | 573 |
+| 33T | 2.88 : 1 | 326 | 370 | 52T | 1.83 : 1 | 514 | 584 |
+| 34T | 2.80 : 1 | 336 | 382 | 53T | 1.80 : 1 | 524 | 595 |
+| 35T | 2.72 : 1 | 346 | 393 | 54T | 1.76 : 1 | 534 | 606 |
+| 36T | 2.64 : 1 | 356 | 404 | 55T | 1.73 : 1 | 544 | 617 |
+| 37T | 2.57 : 1 | 366 | 415 | 56T | 1.70 : 1 | 554 | 629 |
+| 38T | 2.51 : 1 | 376 | 427 | 57T | 1.67 : 1 | 564 | 640 |
+| 39T | 2.44 : 1 | 386 | 438 | 58T | 1.64 : 1 | 574 | 651 |
+| 40T | 2.38 : 1 | 396 | 449 | 59T | 1.61 : 1 | 584 | 662 |
+| 41T | 2.32 : 1 | 405 | 460 | 60T | 1.59 : 1 | 593 | 674 |
+| 42T | 2.27 : 1 | 415 | 472 |  | | |  |
+
+- **Overall ratio** = 34 / pinion × 42 / 15 (motor turns per wheel turn).
+- **Top speed** = 2250 kV × voltage / overall ratio × π × 0.1 m: the motor at no load, the tyre at its nominal
+  size. 22.2 V is the nominal voltage of the two packs (3.7 V per cell), 25.2 V the voltage when they are full
+  (4.2 V per cell).
+- **The real top speed is lower:** under load the motor turns slower than kV × voltage, and the voltage drops.
+  A foam tyre does not grow much, a rubber tyre grows at speed and raises it again.
+- **Not every pinion is usable:** the bigger the pinion, the higher the load on motor, ESC and batteries; watch
+  their temperatures. Motor, ESC and voltage themselves are within Hobbywing's limit for this ESC (a 4278 motor
+  on 6S up to 2400 kV).
 
 ## Wheels that fit
 
@@ -158,6 +202,7 @@ happen before the parts are made, in this order:
 | `cad/car/step/car_assembly.step` | the whole car assembled, every part as its own named solid |
 | `cad/car/stl/car_assembly.stl` | the whole car assembled as one STL mesh |
 | [`docs/donor_parts.md`](docs/donor_parts.md) | the ARRMA parts of the roller with their part numbers |
+| [`docs/electronics.md`](docs/electronics.md) | the electronics: motor, ESC, servo, batteries, receiver, gyro; where they sit, wiring, sources |
 | `scripts/` | the Python code that generates everything; all dimensions are in `scripts/params.py` |
 | `renders/` | the pictures: the 16 of `scripts/render_all.sh` and the car with its electronics |
 

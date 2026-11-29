@@ -27,7 +27,7 @@ Donor: **ARRMA Limitless V2 roller** (wheelbase 406 mm). Additional ARRMA parts 
 | | wheel hex 17 mm, 16.5 mm, threaded (exploded view AR310484) | ARAC9416 |
 | wheels | wheel nut 17 mm (AR310449) / hex pin 2.5 × 16.8 (AR713009) / set screw 5 × 5 (AR724505) | ARAC9763 / ARAC8005 / ARAC9912 |
 | hexes | other 17 mm hex (not used) | ARAC9413 (13.6 mm) |
-| motor | 4274 motor (Ø42 × 74 mm), own motor mount in the centre section | – |
+| motor | Hobbywing EzRun 4278SD G2R 2250 kV (Ø42 × 78 mm), own motor mount in the centre section; all electronics: [electronics.md](electronics.md) | – |
 | | ARRMA sliding motor mount + 56-series plate (not used: the mount is designed here) | ARA320664 + ARA320722 |
 | bearings | 8 × 16 × 5 (688-2RS): diffs, spool, outer wheel bearings | ARA610037 |
 | | 15 × 21 × 4 (6702-2RS): inner wheel bearings | ARA610038 |

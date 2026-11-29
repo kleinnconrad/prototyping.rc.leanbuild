@@ -18,7 +18,7 @@ every dimension is in [`scripts/params.py`](../scripts/params.py), the ARRMA par
 - [Rear section: diff housing, wishbones, hub carrier, shocks](#rear-section-diff-housing-wishbones-hub-carrier-shocks)
 - [Splitters: front and rear](#splitters-front-and-rear)
 - [Body posts: where the Infraction 6S has them](#body-posts-where-the-infraction-6s-has-them)
-- [Battery trays: two LiPos toward the rear](#battery-trays-two-lipos-toward-the-rear)
+- [Battery trays: two LiPos toward the front](#battery-trays-two-lipos-toward-the-front)
 - [Wheels: what a wheel must have to fit](#wheels-what-a-wheel-must-have-to-fit)
 
 ## Files
@@ -72,11 +72,11 @@ the checks). A part that is used in two modules is in both folders under the sam
   The plate is flat, so the car stands nose down by 0.7°. The rear axle sits 35 mm above the underside of the
   plate, the front axle 40 mm: the hub carriers hold the rear bearings 5 mm lower. The housing and the hinge
   pins are the same parts at both ends, and at ride height the wishbones are level at both ends.
-- **Positions:** the ARRMA spool is not symmetric (its rear outdrive is the long shaft), so it sits 10.3 mm in
-  front of the middle of the wheelbase (406 mm, as the Limitless): then both centre dogbones have the same length.
-  The front axle is 192.7 mm in front of the spool, the rear axle 213.3 mm behind it. The motor lies in front of
-  the spool on the left; the steering servo lies across the car right of the centre, behind the front diff
-  housing and the steering bridge.
+- **Positions:** the ARRMA spool is not symmetric (one outdrive is the long shaft). It is turned end for end, with
+  the long outdrive forward, so it sits 10.3 mm behind the middle of the wheelbase (406 mm, as the Limitless):
+  then both centre dogbones have the same length. The front axle is 213.3 mm in front of the spool, the rear axle
+  192.7 mm behind it. The motor lies behind the spool on the left, its shaft forward; the steering servo lies
+  across the car right of the centre, behind the front diff housing and the steering bridge.
 
 ### Height of the modules: 71 mm, as low as the parts allow
 
@@ -234,8 +234,7 @@ adjusted to this build.
   On top each has a shoulder for the lower bearing and an 8 mm pin for the two bearings.
 - **A bell crank** (MJF PA12) turns on each post in two bearings 688. One bearing is pressed in from below, one
   from above; a lip of 1 × 1 mm divides them. The bell crank is a plain rectangle of 23 × 49 mm, 11 mm tall,
-  with two arms of 19.5 mm and its three holes in line: no front and rear, the same part on both sides. The arms
-  are short so that the bell cranks clear the motor can by 3 mm. The front
+  with two arms of 19.5 mm and its three holes in line: no front and rear, the same part on both sides. The front
   arm carries the ball screw for the steering link, the rear arm the joint of the steering bridge.
 - **The post bridge** (3 mm carbon) lies across the tops of the two pins. One M3 × 55 countersunk screw from
   below goes through the chassis plate, the post and the post bridge to a locknut on top. The pins end 0.2 mm
@@ -522,7 +521,7 @@ of the servo.
 |---|---|
 | ![](../renders/centre_section/2_exploded.png) | ![](../renders/car/2_top.png) |
 
-Spool, bearings, motor, pinion, driveshaft ends and screws are context only. The renders show the 4274 motor
+Spool, bearings, motor, pinion, driveshaft ends and screws are context only. The renders show the 4278 motor
 with a 34T pinion (1 : 1).
 The gears are drawn with their teeth: the 34T spur gear and the motor pinion as involute gears (Mod 1, in
 mesh), the ring gear (42T) and input gear (15T) of the diffs as bevel gears.
@@ -533,20 +532,24 @@ The same principles as the front bulkhead.
 - **Housing** (MJF PA12 or metal print): rectangular walls, open at the top and at the bottom. The carbon chassis
   plate closes it below, a carbon **top brace** above.
 - **The spool is the ARRMA spool set ARA311070** with the 34T spool gear ARA310944 (34T Mod 1, 8 mm bore; the
-  roller has the 39T ARA310951). Its long rear outdrive is the shaft; it carries a 688, a 9 mm spacer, the spur
-  gear, a 2 mm spacer, the second 688 and the short front outdrive; gear and front outdrive are pinned with M4
-  screw pins. 127 mm long.
+  roller has the 39T ARA310951). Its long outdrive is the shaft; it carries a 688, a 9 mm spacer, the spur gear,
+  a 2 mm spacer, the second 688 and the short outdrive; gear and short outdrive are pinned with M4 screw pins.
+  127 mm long.
+- **The spool is turned end for end (Conrad):** the long outdrive points forward, the spur gear sits 2 mm in
+  front of the rear bearing. So the motor can sit behind the spool housing with its shaft forward, where there is
+  room for long motors up to the rear diff housing. Both centre dogbones keep the same length.
 - **Spool bearings** (688) sit in the front and the rear wall, each under a bearing cap in a pocket of the wall,
   with a U-slot for the outdrive. The caps are **the same part as on the front bulkhead**, and the housing has the
   same height, so one flat top brace fits all modules. The ARRMA spool has its bearings 31.6 mm apart inside, so
   the walls, seats and pockets sit 2 mm further out than in the diff housing.
-- **Motor mount:** the front wall continues sideways as the motor plate. The motor sits in front of it, next to
-  the front driveshaft; its shaft goes through the plate and the pinion meets the spur gear right behind it.
+- **Motor mount:** the rear wall continues sideways as the motor plate. The motor sits behind it, next to the
+  rear centre driveshaft; its shaft goes forward through the plate and the pinion meets the spur gear right in
+  front of it.
 - **Sliding range:** three slots (shaft and two M3 screws, one above and one below the shaft) let the motor slide
   20 mm sideways. The slots are as long as the housing allows: toward the spool they stop 3 mm before the
   pocket of the bearing cap, outward they stop where the pinion would come closer than 3 mm to the chassis plate.
   That is every pinion from **20T to 60T** on the 34T spur. The screw heads are sunk into the plate, because the
-  pinion runs 2 mm behind it.
+  pinion runs 2 mm in front of it.
 - **Stabilising rectangles** stand at the foot of the motor plate, one on each side of the motor, each with a
   triangle on top and one in the corner beside it.
 - **The side toward the motor is open,** so the pinion can reach the spur gear. The top brace has a rectangular
@@ -555,11 +558,11 @@ The same principles as the front bulkhead.
   two from the top into the motor plate.
 - Every outer edge is chamfered, every inside corner has a stabilising triangle, the slots have chamfered mouths.
 
-### Gearing options with the 4274 motor and the 34T spur
+### Gearing options with the 4278 motor and the 34T spur
 
 | pinion | ratio motor : spool | centre distance | what limits it |
 |---|---|---|---|
-| 24T (smallest) | 1.42 : 1 | 29 mm | the motor can is 0.8 mm from the front outdrive of the spool |
+| 24T (smallest) | 1.42 : 1 | 29 mm | the motor can is 0.8 mm from the outdrive cup of the spool |
 | 34T | 1 : 1 | 34 mm | – |
 | 60T (largest) | 0.57 : 1 | 47 mm | the pinion is 3 mm above the chassis plate and 2 mm under the top brace |
 
@@ -583,10 +586,10 @@ Top brace and chassis plate: see the whole car.
 | | ARRMA ARA310944, Mod 1 (pitch Ø34), 8 mm bore; 6 mm wide (photo) | Horizon Hobby |
 | spool | ARA311070: bearings 688 (ARA610037), spacers 8 × 12 × 9 and 8 × 12 × 2 (ARA714000), M4 × 15 screw pins | ARRMA exploded view, Horizon Hobby |
 | | lengths and diameters (cups Ø13, bearings 31.6 mm apart inside, 127 mm overall) | measured in the product photo, ±1 mm |
-| position of the spur gear | 2 mm behind the front bearing (the 2 mm spacer) | follows from the spool |
+| position of the spur gear | 2 mm in front of the rear bearing (the 2 mm spacer; the spool turned end for end) | follows from the spool |
 | centre dogbones | ARAC4032, 116 mm | Horizon Hobby |
-| motor | 4274: Ø42 × 74 mm | Conrad |
-| | 5 mm shaft, M3 threads on 25 mm, bearing boss up to 13 mm | assumed as usual for this size – check on the motor |
+| motor | Hobbywing EzRun 4278SD G2R 2250 kV: Ø42 × 78 mm, 5 mm shaft, 465 g | Conrad; hobbywing.com |
+| | M3 threads on 25 mm, bearing boss up to 13 mm | assumed as usual for this size – check on the motor |
 | driveline height | 38 mm, the same as the pinions of the diffs | this design |
 
 ### Notes
@@ -598,13 +601,17 @@ Top brace and chassis plate: see the whole car.
 - **Motor heat.** The motor is bolted straight to the housing. PA12 softens at about 95 °C under load, which a
   speedrun motor can reach. This is the part to print in metal, or to give a separate aluminium motor plate.
 - **The motor hangs on the plate alone.** A second support at its far end is not designed yet.
+- **Room for longer motors:** behind the 4278 there are 54 mm left to the rear diff housing, so motors up to
+  about 125 mm long fit (less some room for the wires at the end bell).
 - **The largest pinion sets the height of all modules.** The tips of the 60T pinion reach 69 mm; the top brace
   lies at 71 mm, 2 mm above them. A lower car means fewer pinion sizes: 1 mm for every 2 teeth.
 - **The spool is the ARRMA one, measured in photos.** Bearings, gear and spacers are ARRMA part numbers; the
   lengths are from the product photo (±1 mm). Check the distance between the two bearings on the roller: it sets
   where the walls stand.
-- **The spool sits 10.3 mm in front of the middle of the wheelbase,** so that both centre dogbones have the same
+- **The spool sits 10.3 mm behind the middle of the wheelbase,** so that both centre dogbones have the same
   length (104.1 mm between the joints).
+- **Turn the motor the other way in the ESC.** With the motor behind the spur gear, the spool turns the other way
+  for the same motor direction than with a motor in front of it: set the motor direction in the ESC.
 - **Sharp edges left:** the split lines of the bearing seats (4) and the seats of the motor screw heads (8), plus
   40 edges under 2 mm where chamfers meet.
 - Not designed yet: the motor support.
@@ -831,24 +838,25 @@ Bought per end: 2 ARRMA body posts with platforms (ARAC3476), 2 body clips (or t
   overall (data sheet), so the splitters stick out under an Infraction body.
 - Not done: the centre body support post of the Infraction (ARA320500).
 
-## Battery trays: two LiPos toward the rear
+## Battery trays: two LiPos toward the front
 
 | | |
 |---|---|
 | ![](../renders/car/6_battery.png) | ![](../renders/car/2_top.png) |
 
 Conrad: two battery trays like the one of his speedrun car (`kleinnconrad/prototyping.rc.speedrun`,
-`cad/speedrun_parts/battery_tray`), one on each side, on the outer ends of the chassis plate, toward the rear.
+`cad/speedrun_parts/battery_tray`), one on each side, on the outer ends of the chassis plate, toward the front.
 
 ### Where they sit
 - **On the outer ends of the chassis plate:** one tray at each outer edge of the wide part of the plate, the long
   side of the battery along the car. The ears at the straps end 1 mm inside the edge of the plate; the tray spans
   97–154 mm from the centre line.
-- **Toward the rear:** each tray ends 2 mm in front of the rear wheel arch of the plate. It reaches from 137.5 mm
-  behind the spool to 16.5 mm in front of it; the middle of the battery is 153 mm in front of the rear axle.
-  62 % of the weight of the two batteries (740 g) rests on the rear axle.
-- **Clearances:** tray 26.8 mm and battery 32.2 mm from the rear tyre, at ride height and at full bump; the left
-  tray 22.5 mm from the spool housing. No overlap with any part of the car, also at full steering lock.
+- **Toward the front (Conrad):** each tray ends 2 mm behind the front wheel arch of the plate. It reaches from
+  14.7 mm behind the spool to 139.3 mm in front of it; the middle of the battery is 151 mm behind the front axle.
+  37 % of the weight of the two batteries (740 g) rests on the rear axle.
+- **Clearances:** with the wheels straight the front tyre stays 32 mm from the battery. At full steering lock
+  the inner front tyre comes within 19.1 mm of its tray and 23.2 mm of the battery. No overlap with any part of
+  the car.
 
 ### The tray
 
@@ -880,9 +888,10 @@ The speedrun tray, built by the principles of this car:
 20 mm, 4 × M3 × 8 countersunk.
 
 ### Notes
-- **Weight:** the batteries put 62 % of their weight on the rear axle, and far out to the sides (125 mm from the
-  centre line). If the car should turn in more willingly, the trays can move forward along the plate, up to the
-  front wheel arches (`TRAY_BACK` in `scripts/params.py`; the car build checks the clearances).
+- **Weight:** the batteries put 37 % of their weight on the rear axle, the motor behind the spool 69 % of its
+  465 g. Together that is about 49 % on the rear axle. The batteries sit far out to the sides (125 mm from the
+  centre line). Their place along the car is one number (`TRAY_FRONT` in `scripts/params.py`; the car build
+  checks the clearances).
 - **Battery size from the manufacturer** (as on the speedrun car). A different LiPo needs only `BATT` in
   `scripts/params.py`; the tray follows.
 - **The straps run across the car** (left – right) as on the speedrun car.

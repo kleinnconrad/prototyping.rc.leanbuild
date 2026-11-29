@@ -60,6 +60,9 @@ for theta in (P.STEER_BELL, -P.STEER_BELL):
     bad = A.overlaps(inst + CHECK)
     d = {n: s for n, _g, s, _d in inst}
     gaps = {f"tyre {side} - chassis plate": round(d[f"front_tyre_{side}"].distance(d["chassis_plate"]), 1) for side in "RL"}
+    gaps.update({f"tyre {side} - battery tray / battery": (round(d[f"front_tyre_{side}"].distance(d[f"battery_tray_{side}"]), 1),
+                 round(min(b.distance(d[f"front_tyre_{side}"]) for n, _g, b, _d in CHECK if n == f"battery_{side}"), 1))
+                 for side in "RL"})
     print(f"bell cranks {theta:+.0f} deg: {len(bad)} overlapping pairs {bad or ''}; {gaps}")
     ok &= not bad
     if theta < 0:
@@ -71,8 +74,10 @@ gaps = {"servo - motor": round(d["front_servo"].distance(d["motor"]), 1),
         "largest pinion - top brace": round(P.Z_TOP - (P.Z_AX + P.PINION_T[1] * P.SPUR_MOD / 2 + P.SPUR_MOD), 1),
         "motor - top brace": round(d["motor"].distance(d["top_brace"]), 1),
         "motor - chassis plate": round(d["motor"].distance(d["chassis_plate"]), 1),
-        "battery - rear tyre": round(min(b.distance(d[f"rear_tyre_{s}"]) for n, _g, b, _d in CHECK
-                                         for s in "RL" if n.startswith("battery_") and n[-1] == s), 1)}
+        "battery - front tyre": round(min(b.distance(d[f"front_tyre_{s}"]) for n, _g, b, _d in CHECK
+                                          for s in "RL" if n.startswith("battery_") and n[-1] == s), 1),
+        "motor - rear diff housing": round(d["motor"].distance(d["rear_diff_housing"]), 1),
+        "motor - rear centre dogbone": round(d["motor"].distance(d["centre_dogbones"]), 1)}
 print("gaps:", gaps)
 bb = cq.Compound.makeCompound([s for _n, _g, s, _d in INST]).BoundingBox()
 designed = {}

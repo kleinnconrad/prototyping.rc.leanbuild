@@ -7,10 +7,13 @@ Conrad's parts, built in detail from the manufacturers' data and photos:
   batteries    2 x Absima GreenHorn V2 3S 5000 mAh hardcase (138 x 46 x 35 mm) in the battery trays, with their straps
   receiver     Konect RG209S (36 x 22.8 x 12.6 mm) - konect-rc.com
   gyro         SkyRC GC301 (21 x 21 x 11 mm) - skyrc.com
-Sizes are the published ones; details, colours and lettering follow the product photos by eye. Places (Conrad):
-the ESC on the right side of the chassis plate in front of the battery; receiver, gyro and the switch of the ESC
-on the top brace. None of them has a mount in the design (double-sided tape). The cables are drawn where they
-would run, not to their real lengths.
+Sizes are the published ones; details, colours and lettering follow the product photos by eye. Places: the motor
+behind the rear wall of the spool housing, its shaft forward (the spool turned end for end, SPOOL_FLIP); the
+batteries in the trays at the front; the ESC on the right side of the chassis plate, behind the right battery;
+receiver, gyro and the switch of the ESC on the top brace (Conrad) - the gyro in front of the spool housing near
+the servo, receiver and switch behind it near the ESC. None of them has a mount in the design (double-sided
+tape). The cables are drawn where they would run, not to their real lengths: the two packs in series (XT90 behind
+each pack), the series cables and the motor wires cross the car on the chassis plate behind the spool housing.
 
 Everything is built in car coordinates (mm, z = 0 = underside of the chassis plate) under one parent, which is
 raked like the STLs of build_car.py and scaled to the scene.
@@ -25,22 +28,24 @@ ZP = P.T_PLATE                                           # top face of the chass
 
 # ---- positions (car coordinates). Motor, servo and trays as build_car.py places them.
 MOTOR_X, MOTOR_Z = -(P.SPUR_R + P.PINION_NOM * P.SPUR_MOD / 2), P.Z_AX
-MOTOR_Y0 = 25.8                                          # front face of the motor plate (centre.O0)
-MOTOR_L, MOTOR_R = 78.0, 21.0
+D = P.SF                                                 # the motor body points this way along y (-1: to the rear)
+MOTOR_Y0 = D * (P.SPOOL_BRG + P.WALL_X)                  # face of the motor (shaft side) on the motor plate
+MOTOR_L, MOTOR_R = P.MOTOR_L, P.MOTOR_D / 2
 OUTLET = -50.0                                           # the motor is turned so that its wires leave here (deg from +x)
-SERVO = dict(x=(17.7, 58.0), y=(48.7, 87.4), z=(6.4, 26.6), ear_x=(10.9, 64.8), shaft_x=48.0)
+_SY = (P.FRONT_Y - 144.0, P.FRONT_Y - 105.3)             # the servo, from the front axle (steering.py)
+SERVO = dict(x=(17.7, 58.0), y=_SY, z=(6.4, 26.6), ear_x=(10.9, 64.8), shaft_x=48.0)
 BL, BW, BH, _r = P.BATT
 _EX = BW / 2 - 0.5 + P.TRAY_STRAP[2] + P.TRAY_EAR
 _OY = BL / 2 + P.BATT_CLEAR + P.TRAY_STOP[0]
 TRAY_X = P.PLATE_MID_X - P.TRAY_OUT - _EX
-TRAY_Y = P.REAR_Y + P.PLATE_ARCH_R + P.TRAY_BACK + _OY
+TRAY_Y = P.FRONT_Y - P.PLATE_ARCH_F - P.TRAY_FRONT - _OY  # battery.place()
 BATT_Z = ZP + P.TRAY_FLOOR
-# Conrad: the ESC on the right side in front of the battery; receiver, gyro and the switch of the ESC on the top brace
-ESC = dict(x=(70.0, 130.0), y=(55.0, 103.0))             # sockets at the inboard end, battery wires outboard
+ESC = dict(sock=142.0, caps=82.0, y=(-100.0, -52.0))      # bullet sockets outboard, battery wires inboard
+XT_Y = -33.0                                             # the XT90 pairs, across the car behind the packs
 ZB = P.Z_TOP + P.T_BRACE                                 # top face of the top brace
-RX = dict(x=(-18.0, 18.0), y=(100.0, 122.8))
-GYRO = dict(x=(-10.5, 10.5), y=(68.0, 89.0))
-SWITCH = dict(x=(-8.0, 8.0), y=(134.0, 146.0))
+GYRO = dict(x=(-10.5, 10.5), y=(36.0, 57.0))
+RX = dict(x=(-18.0, 18.0), y=(-64.0, -41.2))
+SWITCH = dict(x=(-8.0, 8.0), y=(-86.0, -74.0))
 
 
 # ---------------------------------------------------------------- materials
@@ -259,25 +264,29 @@ def xt90(name, c, along, z):
 
 # ---------------------------------------------------------------- the parts
 def motor():
-    x, z, y0, y1 = MOTOR_X, MOTOR_Z, MOTOR_Y0, MOTOR_Y0 + MOTOR_L
-    cyl("motor_front", (x, z), MOTOR_R, y0, y0 + 7.0, "y", M["anod"], 1.0)
-    can = cyl("motor_can", (x, z), MOTOR_R - 0.3, y0 + 7.0, y1 - 13.0, "y", M["motor_can"], 0.0, n=128)
-    cyl("motor_ring", (x, z), MOTOR_R, y1 - 14.0, y1 - 12.0, "y", M["anod"], 0.5)
-    cyl("motor_bell", (x, z), MOTOR_R, y1 - 12.0, y1, "y", M["anod"], 1.6)
-    cyl("motor_bell_cap", (x, z), 13.0, y1, y1 + 1.2, "y", M["anod"], 0.5)
+    x, z, y0 = MOTOR_X, MOTOR_Z, MOTOR_Y0
+    y1 = y0 + D * MOTOR_L                                                   # the end bell
+    cyl("motor_front", (x, z), MOTOR_R, y0, y0 + D * 7.0, "y", M["anod"], 1.0)
+    can = cyl("motor_can", (x, z), MOTOR_R - 0.3, y0 + D * 7.0, y1 - D * 13.0, "y", M["motor_can"], 0.0, n=128)
+    cyl("motor_ring", (x, z), MOTOR_R, y1 - D * 14.0, y1 - D * 12.0, "y", M["anod"], 0.5)
+    cyl("motor_bell", (x, z), MOTOR_R, y1 - D * 12.0, y1, "y", M["anod"], 1.6)
+    cyl("motor_bell_cap", (x, z), 13.0, y1, y1 + D * 1.2, "y", M["anod"], 0.5)
     for k in range(8):                                                      # screws and ribs of the end bell
         a = math.radians(22.5 + 45 * k)
-        cyl(f"motor_bell_screw{k}", (x + 16.5 * math.cos(a), z + 16.5 * math.sin(a)), 1.5, y1 - 0.5, y1 + 0.5, "y",
-            M["steel"], 0.2, n=16)
-    cyl("motor_shaft", (x, z), 2.5, 7.8, y0, "y", M["steel"], 0.2)
+        cyl(f"motor_bell_screw{k}", (x + 16.5 * math.cos(a), z + 16.5 * math.sin(a)), 1.5, y1 - D * 0.5, y1 + D * 0.5,
+            "y", M["steel"], 0.2, n=16)
+    cyl("motor_shaft", (x, z), 2.5, D * 7.8, y0, "y", M["steel"], 0.2)
     a = math.radians(OUTLET)                                                # wire outlet: down and toward the ESC
     ox, oz = x + (MOTOR_R + 0.5) * math.cos(a), z + (MOTOR_R + 0.5) * math.sin(a)
-    box("motor_outlet", (ox - 5.0, ox + 5.0), (y1 - 13.5, y1 - 0.8), (oz - 10.0, oz + 10.0), M["anod"], 1.2, rot=(0, -OUTLET, 0))
+    box("motor_outlet", (ox - 5.0, ox + 5.0), sorted((y1 - D * 13.5, y1 - D * 0.8)), (oz - 10.0, oz + 10.0), M["anod"], 1.2,
+        rot=(0, -OUTLET, 0))
     return can
 
 
 def esc():
-    (x0, x1), (y0, y1) = ESC["x"], ESC["y"]                                 # x0: socket end, x1: capacitors
+    xs, xc, (y0, y1) = ESC["sock"], ESC["caps"], ESC["y"]                   # socket end, capacitor end
+    d = 1 if xc > xs else -1                                                # from the sockets toward the capacitors
+    x0, x1 = sorted((xs, xc))
     ym = (y0 + y1) / 2
     z0 = ZP + 0.8                                                           # on a pad of double-sided tape
     box("esc_tape", (x0 + 4, x1 - 4), (y0 + 4, y1 - 4), (ZP, z0), M["lead"], 0.0)
@@ -286,7 +295,8 @@ def esc():
     text("EZRUN MAX8 G2S", 4.4, ((x0 + x1) / 2, y1 + 0.2, z0 + 7.6), (90, 0, 180), M["ink"], bold=True)
     text("HOBBYWING", 2.3, ((x0 + x1) / 2, y1 + 0.2, z0 + 13.0), (90, 0, 180), M["ink"])
     # heat sink with fins along the ESC, the frameless fan on top
-    hx0, hx1, zb = x0 + 11.0, x1 - 14.0, z0 + 19.0
+    hx0, hx1 = sorted((xs + d * 11.0, xc - d * 14.0))
+    zb = z0 + 19.0
     box("esc_sink_base", (hx0, hx1), (y0 + 2.0, y1 - 2.0), (zb, zb + 3.0), M["anod"], 0.4)
     n = 15
     for k in range(n):
@@ -307,10 +317,10 @@ def esc():
         sx, sy = (1, 1, -1, -1)[k], (1, -1, 1, -1)[k]
         cyl(f"esc_fan_screw{k}", (fx + sx * 12.6, ym + sy * 12.6), 1.6, fz + 9.6, fz + 10.4, "z", M["steel"], 0.2, n=16)
     for k, yy in enumerate((ym - 13.0, ym, ym + 13.0)):                     # capacitors at the battery end
-        cyl(f"esc_cap{k}", (x1 - 7.0, yy), 5.6, zb, zb + 17.0, "z", M["cap"], 0.6)
-        cyl(f"esc_cap_top{k}", (x1 - 7.0, yy), 4.9, zb + 17.0, zb + 17.15, "z", M["alu"], 0.0)
+        cyl(f"esc_cap{k}", (xc - d * 7.0, yy), 5.6, zb, zb + 17.0, "z", M["cap"], 0.6)
+        cyl(f"esc_cap_top{k}", (xc - d * 7.0, yy), 4.9, zb + 17.0, zb + 17.15, "z", M["alu"], 0.0)
     for k, yy in enumerate((ym - 14.0, ym, ym + 14.0)):                     # bullet sockets, open to the top
-        cyl(f"esc_bullet{k}", (x0 + 5.5, yy), 4.2, zb - 0.5, zb + 5.0, "z", M["gold"], 0.4)
+        cyl(f"esc_bullet{k}", (xs + d * 5.5, yy), 4.2, zb - 0.5, zb + 5.0, "z", M["gold"], 0.4)
     return z0
 
 
@@ -356,15 +366,16 @@ def battery(side):
             xa, xb = sorted((cx + q * xs, cx + q * (xs + t)))
             box(f"strap_side_{side}{k}{q}", (xa, xb), (a, b), (ZP + 0.5, z1 + 0.6), M["velcro"], 0.4)
         box(f"strap_end_{side}{k}", (cx - 14.0, cx + 16.0), (a + 0.4, b - 0.4), (z1 + t, z1 + 2 * t), M["velcro"], 0.5)
-    # leads at the front end: the two main wires with their boots, and the balance lead
-    zl = z0 + 26.0
+    # leads at the rear end (toward the ESC): the two main wires with their boots, and the balance lead
+    zl, ye, e = z0 + 26.0, y0, -1
     for q, mat in ((-1, "red"), (1, "black")):
-        cyl(f"batt_boot_{side}{q}", (cx + q * 9.0, zl), 3.6, y1 - 0.5, y1 + 5.0, "y", M["plastic"], 0.6)
-    cable(f"batt_balance_{side}", [(cx, y1 - 0.5, z0 + 31.0), (cx, y1 + 9.0, z0 + 32.5), (cx + s * 4.0, y1 + 13.0, z0 + 37.0),
-                                   (cx + s * 6.0, y1 + 3.0, z1 + 5.5), (cx + s * 6.0, y1 - 12.0, z1 + 3.4)], 1.7, M["white"])
-    box(f"batt_balance_plug_{side}", (cx + s * 6.0 - 6.2, cx + s * 6.0 + 6.2), (y1 - 22.0, y1 - 12.0), (z1 + 0.3, z1 + 6.0),
-        M["white"], 0.6)
-    return cx, y1, zl
+        cyl(f"batt_boot_{side}{q}", (cx + q * 9.0, zl), 3.6, ye - e * 0.5, ye + e * 5.0, "y", M["plastic"], 0.6)
+    cable(f"batt_balance_{side}", [(cx, ye - e * 0.5, z0 + 31.0), (cx, ye + e * 9.0, z0 + 32.5),
+                                   (cx + s * 4.0, ye + e * 13.0, z0 + 37.0), (cx + s * 6.0, ye + e * 3.0, z1 + 5.5),
+                                   (cx + s * 6.0, ye - e * 12.0, z1 + 3.4)], 1.7, M["white"])
+    box(f"batt_balance_plug_{side}", (cx + s * 6.0 - 6.2, cx + s * 6.0 + 6.2), sorted((ye - e * 22.0, ye - e * 12.0)),
+        (z1 + 0.3, z1 + 6.0), M["white"], 0.6)
+    return cx, ye, zl
 
 
 def receiver():
@@ -414,79 +425,78 @@ def plug(name, c, z, mat=None, along="x"):
 
 def cables(z_esc, batt, z_rx, z_gyro):
     r, rs = 2.75, 1.35                                                       # 10 AWG silicone wire, servo lead
-    (ex0, ex1), (ey0, ey1) = ESC["x"], ESC["y"]
+    xs, xc, (ey0, ey1) = ESC["sock"], ESC["caps"], ESC["y"]
+    d = 1 if xc > xs else -1
     eym, zc = (ey0 + ey1) / 2, ZP
-    y1 = MOTOR_Y0 + MOTOR_L
-    # motor -> ESC: the three phase wires leave the motor downward, cross the car as a bundle on the chassis plate
-    # (in front of the servo horn, under the centre driveshaft) and come down into the sockets from above
+    y1 = MOTOR_Y0 + D * MOTOR_L                                              # the end bell of the motor
+    # motor -> ESC: the three phase wires leave the end bell downward, run behind the motor and the ESC on the
+    # chassis plate (under the rear centre dogbone) and come down into the sockets from above
     a = math.radians(OUTLET)
     px, pz = MOTOR_X + (MOTOR_R + 5.0) * math.cos(a), MOTOR_Z + (MOTOR_R + 5.0) * math.sin(a)
-    xb, zb = ex0 + 5.5, z_esc + 24.0                                         # top of the sockets
-    lanes = ((100.2, zc + r), (103.0, zc + r + 4.85), (105.8, zc + r))        # two on the plate, one on top
+    xb, zb = xs + d * 5.5, z_esc + 24.0                                      # the sockets, their top
+    lanes = ((-106.0, zc + r), (-108.75, zc + r + 4.85), (-111.5, zc + r))   # two on the plate, one on top
     for k, ((ly, lz), yb) in enumerate(zip(lanes, (eym + 14.0, eym, eym - 14.0))):
-        ys = y1 - 11.5 + 4.6 * k
+        ys = y1 - D * (11.5 - 4.6 * k)
         cyl(f"bullet_plug{k}", (xb, yb), 3.7, zb - 1.0, zb + 11.0, "z", M["plastic"], 0.8)
-        cable(f"phase{k}", [(px - 1.5, ys, pz + 2.0), (px + 5.0, ys + 1.0, pz - 5.5), (px + 15.0, ly, lz + 1.0),
-                            (20.0, ly, lz), (48.0, ly, lz), (61.0, ly - 1.0, lz + 5.0),
-                            (xb - 5.0, (ly + yb) / 2 + 5.0, zb + 21.0 + 4.0 * k), (xb - 0.5, yb + 1.5, zb + 19.0),
+        cable(f"phase{k}", [(px - 1.5, ys, pz + 2.0), (px + 5.0, ys + D * 1.0, pz - 5.5), (px + 14.0, ly, lz + 1.0),
+                            (30.0, ly, lz), (100.0, ly, lz), (xb - 12.0, ly + 2.0, lz + 5.0),
+                            (xb - 2.0 + 2.0 * k, (ly + yb) / 2 - 2.0, zb + 21.0 + 4.0 * k), (xb + 0.5, yb - 1.5, zb + 19.0),
                             (xb, yb, zb + 9.0)], r, M["black"])
     zs = zc + 2 * r + 4.85 + 1.6                                              # the sensor lead rides on the bundle
-    cable("sensor", [(MOTOR_X + 8.0, y1 + 0.5, MOTOR_Z + 15.0), (MOTOR_X + 13.0, y1 + 6.0, MOTOR_Z + 8.0),
-                     (MOTOR_X + 24.0, y1 + 2.0, zs + 6.0), (-2.0, 103.0, zs + 0.5), (20.0, 103.0, zs), (48.0, 103.0, zs),
-                     (60.0, 104.5, zs + 3.0), (ex0 + 2.0, ey1 + 5.0, z_esc + 15.0), (ex0 + 8.0, ey1 + 0.3, z_esc + 12.0)],
+    cable("sensor", [(MOTOR_X + 8.0, y1 + D * 0.5, MOTOR_Z + 15.0), (MOTOR_X + 13.0, y1 + D * 6.0, MOTOR_Z + 8.0),
+                     (MOTOR_X + 24.0, y1 + D * 3.0, zs + 6.0), (20.0, -108.75, zs + 0.5), (60.0, -108.75, zs),
+                     (100.0, -108.75, zs), (xb - 8.0, ey0 - 6.0, z_esc + 15.0), (xb - 8.0, ey0 - 0.3, z_esc + 12.0)],
           1.5, M["lead"])
-    box("sensor_plug", (MOTOR_X + 4.5, MOTOR_X + 11.5), (y1 - 0.5, y1 + 3.5), (MOTOR_Z + 12.5, MOTOR_Z + 17.5), M["plastic"], 0.5)
-    # battery side of the ESC: the series harness with one XT90 for each pack, in front of the two trays
-    zw = z_esc + 9.0
-    xe, xo = 142.5, -142.5                                                   # connector beside the ESC / on the other side
-    yc0, yc1 = 30.0, 76.0
-    xt90("xt90_R", (xe, (yc0 + yc1) / 2), "y", zc)
-    xt90("xt90_L", (xo, (yc0 + yc1) / 2), "y", zc)
-    zx = zc + 5.5
-    # ESC minus -> the right connector
-    cable("esc_minus", [(ex1 - 2.0, eym + 9.0, zw), (ex1 + 7.0, eym + 12.0, zw - 1.0), (xe - 4.5, eym + 14.0, zx + 3.0),
-                        (xe - 4.2, yc1 + 12.0, zx + 0.6), (xe - 4.2, yc1 - 1.0, zx)], r, M["black"])
-    # jumper: right connector -> left connector; ESC plus -> left connector. Both cross the car on the plate in
-    # front of the phase wires
-    yj, yp = 117.7, 111.9
-    cable("jumper", [(xe + 4.2, yc1 - 1.0, zx), (xe + 4.4, yc1 + 12.0, zx + 0.4), (xe + 3.0, yj - 10.5, zc + r + 0.3),
-                     (xe - 12.0, yj - 0.2, zc + r), (60.0, yj, zc + r), (0.0, yj, zc + r), (-62.0, yj, zc + r),
-                     (xo + 10.0, yj - 1.2, zc + r), (xo - 3.8, yj - 13.5, zc + r + 0.3), (xo - 4.2, yc1 + 12.0, zx + 0.4),
-                     (xo - 4.2, yc1 - 1.0, zx)], r, M["red"])
-    cable("esc_plus", [(ex1 - 2.0, eym - 9.0, zw), (ex1 + 5.0, eym - 11.0, zw + 3.0), (ex1 + 6.0, eym + 3.0, zw + 8.5),
-                       (ex1 + 3.0, ey1 + 2.0, zw + 4.0), (ex1 - 10.0, yp - 0.4, zc + r + 0.4), (60.0, yp, zc + r),
-                       (0.0, yp, zc + r), (-66.0, yp, zc + r), (xo + 21.0, yp - 2.1, zc + r),
-                       (xo + 5.4, yp - 14.6, zc + r + 0.3), (xo + 4.2, yc1 + 12.0, zx + 0.4), (xo + 4.2, yc1 - 1.0, zx)],
-          r, M["red"])
-    # battery leads: from the front end of each pack forward into its connector
-    for side, (cx, yb1, zl) in batt.items():
-        xc = xo if side == "L" else xe
+    box("sensor_plug", (MOTOR_X + 4.5, MOTOR_X + 11.5), sorted((y1 - D * 0.5, y1 + D * 3.5)), (MOTOR_Z + 12.5, MOTOR_Z + 17.5),
+        M["plastic"], 0.5)
+    # the series harness: an XT90 pair behind each pack, lying across the car (pack outboard, harness inboard)
+    zw, zx = z_esc + 9.0, zc + 5.5
+    xr, xl = 123.0, -123.0
+    xt90("xt90_R", (xr, XT_Y), "x", zc)
+    xt90("xt90_L", (xl, XT_Y), "x", zc)
+    hi, ho = 23.0 - 1.0, 23.0 - 1.0                                          # the inboard / outboard end of a pair
+    # ESC minus -> right pack
+    cable("esc_minus", [(xc - d * 2.0, eym + 9.0, zw), (xc + d * 7.0, eym + 12.0, zw - 1.0), (xc + d * 6.0, ey1 + 6.0, zx + 4.0),
+                        (xr - hi - 8.0, XT_Y - 4.2, zx + 1.0), (xr - hi, XT_Y - 4.2, zx)], r, M["black"])
+    # jumper: right pack -> left pack; ESC plus -> left pack. Both cross the car on the chassis plate behind the
+    # spool housing, under the motor
+    yj, yp = -51.0, -56.6
+    cable("jumper", [(xr - hi, XT_Y + 4.2, zx), (xr - hi - 8.0, XT_Y + 2.0, zx + 1.0), (xc + d * 4.0, yj + 1.5, zc + r + 0.4),
+                     (60.0, yj, zc + r), (0.0, yj, zc + r), (-60.0, yj, zc + r), (xl + hi + 12.0, yj + 4.0, zc + r + 0.4),
+                     (xl + hi + 6.0, XT_Y - 4.2, zx + 1.0), (xl + hi, XT_Y - 4.2, zx)], r, M["red"])
+    cable("esc_plus", [(xc - d * 2.0, eym - 9.0, zw), (xc + d * 7.0, eym - 12.0, zw), (xc + d * 9.0, yp - 3.0, zc + r + 1.5),
+                       (60.0, yp, zc + r), (0.0, yp, zc + r), (-60.0, yp, zc + r), (xl + hi + 16.0, yp + 3.0, zc + r + 0.4),
+                       (xl + hi + 9.0, XT_Y + 6.0, zx + 2.0), (xl + hi, XT_Y + 4.2, zx)], r, M["red"])
+    # battery leads: from the rear end of each pack back and outboard into its connector
+    for side, (cx, ye, zl) in batt.items():
         s = 1 if side == "R" else -1
+        xo = s * (abs(xr) + ho)
         for q, mat in ((-1, "red"), (1, "black")):
-            cable(f"batt_lead_{side}{q}", [(cx + q * 9.0, yb1 + 4.0, zl), (cx + q * 9.0 + s * 2.0, yb1 + 10.0, zl - 1.5),
-                                           (xc + q * 4.6, yc0 - 6.0, zx + 5.0), (xc + q * 4.2, yc0 + 1.0, zx)], 2.6, M[mat])
-    # on the top brace: receiver, gyro and the switch of the ESC, with the leads that come up to them
+            cable(f"batt_lead_{side}{q}", [(cx + q * 9.0, ye - 4.0, zl), (cx + q * 9.0 + s * 5.0, ye - 10.0, zl - 4.0),
+                                           (xo + s * 7.0, XT_Y + q * 4.2 + 5.0, zx + 5.0), (xo + s * 3.0, XT_Y + q * 4.2, zx + 0.5),
+                                           (xo, XT_Y + q * 4.2, zx)], 2.6, M[mat])
+    # on the top brace: gyro in front of the spool housing, receiver and switch behind it, with their leads
     (rx0, rx1), (ry0, ry1) = RX["x"], RX["y"]
     (gx0, gx1), (gy0, gy1) = GYRO["x"], GYRO["y"]
-    zr, edge = z_rx + 6.0, P.BRACE_X if hasattr(P, "BRACE_X") else 27.25
+    zr, edge = z_rx + 6.0, P.BRACE_X
     for k, yy in enumerate((ry0 + 5.5, ry0 + 11.4)):
         box(f"rx_plug{k}", (rx1 - 0.5, rx1 + 6.0), (yy - 3.9, yy + 3.9), (zr - 1.3, zr + 1.3), M["plastic"], 0.3)
-    cable("esc_lead", [(ex0 + 0.3, eym - 19.0, z_esc + 7.0), (ex0 - 4.0, eym - 16.0, z_esc + 12.0), (56.0, eym + 12.0, 52.0),
-                       (40.0, ry0 + 13.0, ZB + 4.0), (edge + 1.0, ry0 + 12.0, ZB + 5.0), (rx1 + 9.0, ry0 + 11.4, zr),
-                       (rx1 + 5.0, ry0 + 11.4, zr)], rs, M["lead"])
+    cable("esc_lead", [(xc - d * 0.3, ey1 - 6.0, z_esc + 7.0), (xc + d * 4.0, ey1 - 3.0, z_esc + 14.0), (45.0, ry0 + 12.0, 55.0),
+                       (edge + 2.0, ry0 + 11.4, ZB + 4.0), (rx1 + 9.0, ry0 + 11.4, zr), (rx1 + 5.0, ry0 + 11.4, zr)], rs, M["lead"])
+    (wx0, wx1), (wy0, wy1) = SWITCH["x"], SWITCH["y"]
+    cable("switch_lead", [(xc - d * 0.3, ey0 + 8.0, z_esc + 7.0), (xc + d * 4.0, ey0 + 6.0, z_esc + 14.0),
+                          (46.0, (wy0 + wy1) / 2 + 2.0, 54.0), (edge + 2.0, (wy0 + wy1) / 2, ZB + 4.5),
+                          (wx1 + 6.0, (wy0 + wy1) / 2, ZB + 4.5), (wx1 - 0.5, (wy0 + wy1) / 2, ZB + 4.5)], 1.1, M["lead"])
     sx, sy, sz = SERVO["x"][1] - 6.0, SERVO["y"][0], (SERVO["z"][0] + SERVO["z"][1]) / 2
     gpx, gpy, zg = gx0 + 6.0, gy0 + 3.4, z_gyro + 10.0
     plug("gyro_plug_servo", (gpx, gpy), zg - 2.0)
     plug("gyro_plug_rx", (gpx, gpy + 5.6), zg - 2.0)
-    cable("servo_lead", [(sx, sy + 0.5, sz), (sx + 0.5, sy - 6.0, sz + 1.0), (sx - 6.0, sy - 9.0, sz + 16.0),
-                         (edge + 6.0, gy0 - 8.0, ZB - 14.0), (edge + 0.5, gy0 - 4.0, ZB + 3.5), (gx1 + 6.0, gy0 - 3.0, ZB + 4.0),
+    cable("servo_lead", [(sx, sy + 0.5, sz), (sx + 0.5, sy - 6.0, sz + 1.0), (sx - 4.0, sy - 9.0, sz + 16.0),
+                         (edge + 6.0, gy1 + 6.0, ZB - 14.0), (edge + 0.5, gy1 + 2.0, ZB + 3.5), (gx1 + 6.0, gy0 + 2.0, ZB + 4.0),
                          (gpx + 6.0, gpy - 4.0, zg + 11.0), (gpx, gpy, zg + 5.5)], rs, M["lead"])
-    cable("gyro_lead", [(gpx, gpy + 5.6, zg + 5.5), (gpx + 3.0, gpy + 9.0, zg + 11.0), (gx1 + 4.0, gy1 + 2.0, ZB + 3.0),
-                        (edge - 3.0, ry0 - 2.0, ZB + 2.5), (rx1 + 9.5, ry0 + 4.5, zr), (rx1 + 5.0, ry0 + 5.5, zr)], rs, M["lead"])
-    (wx0, wx1), (wy0, wy1) = SWITCH["x"], SWITCH["y"]
-    cable("switch_lead", [(ex0 + 0.3, eym + 19.0, z_esc + 7.0), (ex0 - 5.0, eym + 22.0, z_esc + 12.0), (54.0, 116.0, 50.0),
-                          (38.0, 132.0, ZB + 2.0), (edge + 1.0, 139.0, ZB + 4.5), (wx1 + 6.0, (wy0 + wy1) / 2, ZB + 4.5),
-                          (wx1 - 0.5, (wy0 + wy1) / 2, ZB + 4.5)], 1.1, M["lead"])
+    cable("gyro_lead", [(gpx, gpy + 5.6, zg + 5.5), (gpx + 4.0, gpy + 2.0, zg + 11.0), (22.5, gy0 - 4.0, ZB + 2.5),
+                        (22.5, 0.0, ZB + 2.5), (22.5, ry1 + 4.0, ZB + 2.5), (rx1 + 9.5, ry0 + 4.5, zr), (rx1 + 5.0, ry0 + 5.5, zr)],
+          rs, M["lead"])
     cable("antenna", [(rx0 + 0.5, ry0 + 5.0, z_rx + 9.0), (rx0 - 5.0, ry0 + 5.0, z_rx + 9.5), (rx0 - 8.0, ry0 + 6.0, z_rx + 18.0),
                       (rx0 - 8.5, ry0 + 6.5, z_rx + 60.0), (rx0 - 8.5, ry0 + 6.5, z_rx + 96.0)], 0.6, M["white"])
     cyl("antenna_tip", (rx0 - 8.5, ry0 + 6.5), 0.9, z_rx + 70.0, z_rx + 97.0, "z", M["plastic"], 0.2, n=16)
