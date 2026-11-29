@@ -12,14 +12,14 @@ every dimension is in [`scripts/params.py`](../scripts/params.py), the ARRMA par
 **Contents**
 
 - [Files](#files)
-- [Whole car: chassis plate and top brace](#whole-car-chassis-plate-and-top-brace) – [How the modules are joined](#how-the-modules-are-joined) · [Height of the modules: 71 mm, as low as the parts allow](#height-of-the-modules-71-mm-as-low-as-the-parts-allow) · [Parts](#parts-cadcar) · [Notes](#notes)
-- [Front section: bulkhead, wishbones, steering knuckle, steering](#front-section-bulkhead-wishbones-steering-knuckle-steering) – [How it works](#how-it-works) · [Steering: posts, bell cranks, bridge – with Ackermann geometry](#steering-posts-bell-cranks-bridge--with-ackermann-geometry) · [Bearings and standard parts of the front section](#bearings-and-standard-parts-of-the-front-section) · [Compared with the steering of the speedrun car](#compared-with-the-steering-of-the-speedrun-car) · [Parts](#parts-cadfront_bulkhead) · [Where the dimensions come from](#where-the-dimensions-come-from) · [Bought parts of the front section](#bought-parts-of-the-front-section) · [Notes](#notes-1)
-- [Centre section: spool housing with motor mount](#centre-section-spool-housing-with-motor-mount) – [How it works](#how-it-works-1) · [Gearing options with the 4274 motor and the 34T spur](#gearing-options-with-the-4274-motor-and-the-34t-spur) · [Parts](#parts-cadcentre_section) · [Given and assumed](#given-and-assumed) · [Notes](#notes-2)
-- [Rear section: diff housing, wishbones, hub carrier, shocks](#rear-section-diff-housing-wishbones-hub-carrier-shocks) – [How it works](#how-it-works-2) · [Parts](#parts-cadrear_section) · [Dimensions](#dimensions) · [Notes](#notes-3)
-- [Splitters: front and rear](#splitters-front-and-rear) – [How it works](#how-it-works-3) · [Parts](#parts-in-cadfront_bulkhead-and-the-same-parts-in-cadrear_section) · [Notes](#notes-4)
-- [Body posts: where the Infraction 6S has them](#body-posts-where-the-infraction-6s-has-them) – [How it is built here](#how-it-is-built-here) · [Parts](#parts-in-cadfront_bulkhead-and-the-same-part-in-cadrear_section) · [Notes](#notes-5)
-- [Battery trays: two LiPos toward the rear](#battery-trays-two-lipos-toward-the-rear) – [Where they sit](#where-they-sit) · [The tray](#the-tray) · [Notes](#notes-6)
-- [Wheels: what a wheel must have to fit](#wheels-what-a-wheel-must-have-to-fit) – [Notes](#notes-7)
+- [Whole car: chassis plate and top brace](#whole-car-chassis-plate-and-top-brace)
+- [Front section: bulkhead, wishbones, steering knuckle, steering](#front-section-bulkhead-wishbones-steering-knuckle-steering)
+- [Centre section: spool housing with motor mount](#centre-section-spool-housing-with-motor-mount)
+- [Rear section: diff housing, wishbones, hub carrier, shocks](#rear-section-diff-housing-wishbones-hub-carrier-shocks)
+- [Splitters: front and rear](#splitters-front-and-rear)
+- [Body posts: where the Infraction 6S has them](#body-posts-where-the-infraction-6s-has-them)
+- [Battery trays: two LiPos toward the rear](#battery-trays-two-lipos-toward-the-rear)
+- [Wheels: what a wheel must have to fit](#wheels-what-a-wheel-must-have-to-fit)
 
 ## Files
 
