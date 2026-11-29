@@ -89,27 +89,19 @@ is at the outer face, so the car would be 286 mm wide and the front tyres would 
 
 ## Open points
 
-**Measure on the roller before ordering parts**
-- **The diff is a placeholder** (a Carten T410R diff scaled by 1.25, with the ARRMA bearings). Its outdrive cups
-  set where the CVDs start, and so where the kingpins and wheels sit.
-- **Stroke of the shocks:** they must compress from 87 mm to 59.1 mm at the front and to 54.6 mm at the rear.
-  ARRMA publishes no stroke.
-- **Driveshaft lengths:** the centre dogbones (116 mm) sit 1.5 mm deeper in each cup than drawn, the rear ones
-  (91 mm) 1.7 mm further out, if ARRMA's lengths are overall lengths.
-- **ARRMA axles, hexes and spool** are measured in product photos (±1 mm). The distance between the spool
-  bearings sets where the walls of the spool housing stand.
-- **Servo, servo horn and motor:** hole patterns and shaft positions are taken from photos and usual values.
+The car is drawn from published sizes and product photos; no donor part has been measured yet. What has to
+happen before the parts are made, in this order:
 
-**Weak spots**
-- **Motor heat:** the motor is bolted to the spool housing, and PA12 softens at about 95 °C under load. This is
-  the part to print in metal. The motor has no second support at its far end.
-- **Steering posts:** the 8 mm pin of a post carries the bell crank bearings; a metal post is the safe choice.
-- **No servo saver:** a hit on a front wheel goes into the servo gears.
-- **The chassis plate** weighs 658 g and is 528 mm long: it does not fit a 500 mm carbon sheet.
-- **The batteries sit far back and far out:** 62 % of their weight rests on the rear axle. The trays can move
-  forward along the plate.
-
-**Not designed yet:** electronics (speed controller, receiver), bumper, wing, motor support.
+- **Buy the roller.** The ARRMA Limitless V2 roller supplies the donor parts
+  ([`docs/donor_parts.md`](docs/donor_parts.md)).
+- **Measure the donor parts with a caliper:** diffs, spool, driveshafts, axles, hexes and shocks. The values
+  replace the estimates in `scripts/params.py`.
+- **Redo the parts where the measurements differ.** Any designed part may have to change to fit the real donor
+  parts.
+- **Look closer at the mounting of the wishbones and of the shocks.** Both need more investigation before
+  they are final.
+- **Print the parts in FDM to verify them:** fit of the donor parts, assembly, suspension travel and steering.
+- **Order the parts** once the verification prints are fine: carbon plates, MJF PA12 prints, aluminium plates.
 
 ## Files
 
