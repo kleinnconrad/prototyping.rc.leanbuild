@@ -63,7 +63,7 @@ The ESC, receiver, gyro and switch are drawn as taped down; their mounts are not
 | voltage | 6S from two 3S packs in series: within 3–6S of ESC and motor | hobbywing.com |
 | BEC voltage | set it to 7.4 V (or 8.4 V): the servo is a high-voltage servo, the receiver takes up to 9 V, the gyro up to 8.4 V | savox-servo.com, konect-rc.com, skyrc.com |
 | motor direction | the motor sits behind the spur gear: set its direction in the ESC so that the car drives forward | this design |
-| top speed | see the table in the [root README](../README.md#gearing-and-top-speed) | – |
+| pinions | 24T to 28T on the 34T spool: above 28T the car gets no faster, only hotter; start with 24T and log the temperatures | [root README](../README.md#gearing-and-top-speed), arrmaforum.com |
 
 Sizes are the published ones. Check hole patterns, wire lengths and connectors on the parts before the mounts
 are designed.

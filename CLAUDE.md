@@ -250,8 +250,11 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   housing, receiver and switch behind it; the ESC on the right side of the chassis plate (Conrad), behind the
   right battery (the batteries moved to the front); XT90 behind each pack; series cables and motor wires cross
   the car on the plate behind the spool housing.
-- Root README, "Gearing and top speed" (Conrad): every pinion that fits (24T-60T) on the 34T spool, diff 42/15,
-  2250 kV, 6S (22.2 / 25.2 V), tyre 100 mm - theoretical no-load top speed. Recompute it when one of them changes.
+- Root README, "Gearing and top speed" (Conrad: only pinions that are realistic and do not blow motor and ESC):
+  24T (smallest that fits) to 28T on the 34T spool, diff 42/15, 2250 kV, 6S (22.2 / 25.2 V), tyre 100 mm -
+  theoretical no-load top speed. Limit 28T: MAX8 160 A x ~21 V -> ~2.6 kW at the tyres -> ~235 km/h (CdA 0.015
+  assumed), motor at ~85 % of no-load speed -> no more than ~275 km/h theoretical; Limitless owners report a MAX8
+  combo overheating on 27T/34T with 2.8 diffs. Recompute it when one of them changes.
 - `scripts/wishbones.py` – lower and upper wishbone, front and rear. `scripts/knuckle.py` – steering knuckle and
   retainer cap. `scripts/hub_carrier.py` – rear hub carrier.
 - `scripts/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.
