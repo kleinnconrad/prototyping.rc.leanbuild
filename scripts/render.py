@@ -3,7 +3,7 @@
 usage: python3 scripts/render.py <stl_dir> <out.png> <view> [WxH] [samples]
 views: hero, rear, top, front, wheels, knuckle, knucklein, detail, exploded, steering; steer, steertop, steerlink (use
        out/stl_steer);
-       electronics (the car with its electronics, built by electronics.py; elecleft and elecright are close-ups);
+       electronics (the car with its electronics, built by electronics.py; elecbrace and elecright are close-ups);
        car, carrear, carchassis, cartop, carside, battery (use the STLs of build_car.py; cartop is a portrait image, e.g.
        1070x1600; out_car/stl_steer holds the car at full lock);
        centre, centrerear, centretop, centrehousing, centreexploded (use the STLs of build_centre.py);
@@ -150,8 +150,8 @@ VIEWS = {
     "battery":    (None, (420, 160, 240), (112, -60, 4), 50),           # right battery tray
     # the car with its electronics (electronics.py): the detailed motor and servo replace the envelopes
     "electronics": (lambda g, n: n not in ("motor", "front_servo"), (360, 790, 880), (0, 22, 0), 50),
-    "elecleft":    (lambda g, n: n not in ("motor", "front_servo"), (-330, 330, 300), (-80, 70, 15), 50),   # checks
-    "elecright":   (lambda g, n: n not in ("motor", "front_servo"), (330, 300, 300), (95, 50, 10), 50),
+    "elecbrace":   (lambda g, n: n not in ("motor", "front_servo"), (-230, 400, 330), (0, 95, 50), 50),   # checks
+    "elecright":   (lambda g, n: n not in ("motor", "front_servo"), (360, 330, 320), (85, 60, 15), 50),
     # centre section (use the STLs of scripts/build_centre.py)
     "centre":         (None, (-250, 330, 250), (-25, 30, 40), 50),
     "centrerear":     (None, (250, -300, 240), (-20, 10, 40), 50),
@@ -229,13 +229,13 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.stl"))):
     except Exception:
         bpy.ops.object.shade_flat()
 
-if VIEW in ("electronics", "elecleft", "elecright"):
+if VIEW in ("electronics", "elecbrace", "elecright"):
     import electronics
     electronics.add(S)
 
 # with wheels the car stands on its tyres: 10 mm under the plate at the front, 15 mm at the rear (the car STLs of
 # build_car.py are raked: their front and rear tyres both stand on z = -10)
-ground_z = {"wheels": -10.0, "splitter": -10.0, "battery": -10.0, "electronics": -10.0, "elecleft": -10.0, "elecright": -10.0, "rearwheels": -15.0, "rearsplitter": -15.0, "car": -10.0, "carrear": -10.0,
+ground_z = {"wheels": -10.0, "splitter": -10.0, "battery": -10.0, "electronics": -10.0, "elecbrace": -10.0, "elecright": -10.0, "rearwheels": -15.0, "rearsplitter": -15.0, "car": -10.0, "carrear": -10.0,
             "cartop": -10.0, "carside": -10.0}.get(VIEW, 0.0)
 bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, ground_z * S - 0.0005))
 bpy.context.object.data.materials.append(mat("ground", (0.80, 0.81, 0.82), rough=0.9))
