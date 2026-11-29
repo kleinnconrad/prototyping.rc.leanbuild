@@ -11,6 +11,19 @@ from an ARRMA Limitless V2 roller; everything else is designed here.
 
 ![the car](renders/car/1_car.png)
 
+**Contents**
+- [At a glance](#at-a-glance)
+- [Design principles](#design-principles)
+- [How the car is built](#how-the-car-is-built)
+- [With the electronics](#with-the-electronics)
+- [Wheels that fit](#wheels-that-fit)
+- [Open points](#open-points)
+- [Files](#files)
+- [Build it](#build-it)
+- [Copyright](#copyright)
+
+All details of every part are in [`cad/README.md`](cad/README.md).
+
 ## At a glance
 
 | | |
@@ -84,6 +97,25 @@ aluminium **splitter mount** (245 g per end) and a carbon **body post plate** on
 The pictures show the aluminium version: housings, wishbones, knuckles, hub carriers and steering parts in
 aluminium. The masses in this README and in the part lists are those of the PA12 version.
 
+## With the electronics
+
+![the car with its electronics](renders/car/7_electronics.png)
+
+| | |
+|---|---|
+| motor and ESC | Hobbywing combo HW38010607: EzRun 4278SD G2R 2250 kV and EzRun MAX8 G2S |
+| servo | Savöx SB-2292SG with the Savöx SH-82 aluminium clamp horn |
+| batteries | 2 × Absima GreenHorn V2 3S 5000 mAh hardcase, connected in series (6S) |
+| receiver | Konect RG209S (9 channels) |
+| gyro | SkyRC GC301 |
+
+The ESC sits on the right side of the chassis plate in front of the battery; receiver, gyro and the on/off switch
+of the ESC sit on the top brace. The motor wires cross the car on the chassis plate in front of the servo.
+
+This is a picture only: ESC, receiver, gyro and switch have no mounts yet, and the cables are drawn where they
+would run, not to their real lengths. The 4278 motor is 4 mm longer than the 4274 the car is drawn for; it fits,
+1.1 mm from the left bell crank at full lock.
+
 ## Wheels that fit
 
 The wheels sit on the ARRMA hexes of the roller. A wheel fits if it has
@@ -125,7 +157,7 @@ happen before the parts are made, in this order:
 | `cad/car/stl/car_assembly.stl` | the whole car assembled as one STL mesh |
 | [`docs/donor_parts.md`](docs/donor_parts.md) | the ARRMA parts of the roller with their part numbers |
 | `scripts/` | the Python code that generates everything; all dimensions are in `scripts/params.py` |
-| `renders/` | the 15 pictures |
+| `renders/` | the pictures: the 15 of `scripts/render_all.sh` and the car with its electronics |
 
 ## Build it
 
@@ -136,6 +168,7 @@ python3 scripts/build_centre.py out_centre  # centre section
 python3 scripts/build_rear.py out_rear      # rear section
 python3 scripts/build_car.py out_car        # whole car: plates, battery tray, assembly, checks
 bash scripts/render_all.sh                  # the 15 pictures in renders/ (~15 min)
+python3 scripts/render.py out_car/stl renders/car/7_electronics.png electronics 1920x1280 80   # with electronics
 ```
 
 Every build must end with `ALL CHECKS PASSED`. The builds check that every part is one valid solid and that no
