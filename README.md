@@ -14,17 +14,17 @@ the two LiPos, toward the rear.
 
 **Files:** every part is in `cad/<module>/step/` as STEP and in `cad/<module>/stl/` as STL, under the same name.
 The two flat carbon parts, chassis plate and top brace, are also in `cad/car/dxf/` as DXF cutting outlines; the
-battery tray (MJF PA12) is in `cad/car/` with them.
+battery tray (MJF PA12) is in `cad/car/` with them. **The whole car assembled:** `cad/car/step/car_assembly.step`
+(every designed part as its own named solid) and `cad/car/stl/car_assembly.stl` (the same parts in place as one
+mesh, for viewers that only read STL).
 The modules are `front_bulkhead`, `centre_section`, `rear_section` and `car`.
 
 ## The whole car: one chassis plate, one top brace
 
 | | |
 |---|---|
-| ![](renders/car/3_chassis.png) | ![](renders/car/6_rear.png) |
-| ![](renders/car/2_top.png) | ![](renders/car/5_full_lock.png) |
-
-![side](renders/car/4_side.png)
+| ![](renders/car/5_rear.png) | ![](renders/car/3_side.png) |
+| ![](renders/car/2_top.png) | ![](renders/car/4_full_lock.png) |
 
 **How the modules are joined**
 - **Chassis plate** (4 mm carbon, 528 × 310 mm): one plate under all three modules. Between the wheels it is as
@@ -81,7 +81,8 @@ lower wishbone: 63.0 mm long at ride height, 59.1 mm at full compression, 68.5 m
 The DXF files hold the outline, the openings and every bore as a 3.3 mm circle. The countersinks on the underside
 of the chassis plate are not in the DXF; they are in the STEP and STL files.
 
-`step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 2.1 kg
+`step/car_assembly.step` holds every designed part in its place; `stl/car_assembly.stl` is the same as one STL
+mesh (no part names or colours). All designed parts together weigh about 2.1 kg
 (front 587 g and rear 600 g, each with 245 g of splitter and mount and 22 g of body post plate; centre 114 g; the
 two plates 767 g, the two battery trays 48 g). Over both splitters the car is 730 mm long, as long as the
 Limitless.
@@ -90,7 +91,7 @@ Limitless.
 
 | | |
 |---|---|
-| ![](renders/car/7_battery.png) | ![](renders/car/2_top.png) |
+| ![](renders/car/6_battery.png) | ![](renders/car/2_top.png) |
 
 Conrad: two battery trays like the one of his speedrun car (`kleinnconrad/prototyping.rc.speedrun`,
 `cad/speedrun_parts/battery_tray`), one on each side, on the outer ends of the chassis plate, toward the rear.
@@ -165,7 +166,7 @@ stay 22 mm away from the chassis plate. It also prints the driveshaft lengths th
 
 | front | rear |
 |---|---|
-| ![](renders/front_bulkhead/17_splitter.png) | ![](renders/rear_section/11_splitter.png) |
+| ![](renders/car/1_car.png) | ![](renders/car/5_rear.png) |
 
 Conrad: a splitter like the one of the ARRMA Limitless, by the principles of this car; the splitter a carbon plate,
 the mount an aluminium plate (a flat plate keeps it cheap). The same two parts at the front and at the rear.
@@ -222,7 +223,7 @@ overlap with any other part, in any of the poses the builds check.
 
 | | |
 |---|---|
-| ![](renders/car/4_side.png) | ![](renders/front_bulkhead/17_splitter.png) |
+| ![](renders/car/3_side.png) | ![](renders/front_bulkhead/1_assembly.png) |
 
 Conrad: body posts at the positions of the ARRMA Infraction 6S, because there is a wide range of bodies for it.
 The Infraction 6S V2 has the same 406 mm wheelbase, is 310 mm wide and runs the same 100 mm tyres.
@@ -282,7 +283,7 @@ Bought per end: 2 ARRMA body posts with platforms (ARAC3476), 2 body clips (or t
 
 | | |
 |---|---|
-| ![](renders/front_bulkhead/2_with_wheels.png) | ![](renders/front_bulkhead/7_knuckle.png) |
+| ![](renders/car/3_side.png) | ![](renders/front_bulkhead/3_knuckle.png) |
 
 Conrad: the driveshafts and hexes are the roller's, nothing is prolonged, and the car is as wide as the roller.
 That fixes where a wheel sits: on the ARRMA hex, 139.9 mm from the centre of the car. A wheel fits if it has
@@ -322,18 +323,12 @@ fits, also one with a bigger rim.
 
 | | |
 |---|---|
-| ![](renders/front_bulkhead/2_with_wheels.png) | ![](renders/front_bulkhead/7_knuckle.png) |
-| ![](renders/front_bulkhead/9_full_lock.png) | ![](renders/front_bulkhead/10_full_lock_top.png) |
-| ![](renders/front_bulkhead/3_exploded.png) | ![](renders/front_bulkhead/8_detail.png) |
-| ![](renders/front_bulkhead/11_steering.png) | ![](renders/front_bulkhead/12_steering_top.png) |
-| ![](renders/front_bulkhead/13_knuckle_bore.png) | ![](renders/front_bulkhead/14_knuckle_bore_full_lock.png) |
-| ![](renders/front_bulkhead/15_cvd_outer_joint.png) | ![](renders/front_bulkhead/16_cvd_inner_joint.png) |
+| ![](renders/front_bulkhead/2_exploded.png) | ![](renders/front_bulkhead/3_knuckle.png) |
+| ![](renders/front_bulkhead/4_steering.png) | ![](renders/car/4_full_lock.png) |
 
 Diff, driveshafts, axles, pivot balls, pins, shocks, wheels, servo, servo horn, links, ball screws, bearings and the
-sleeves and washers of the bridge are context only. The images show the front part of the chassis plate and of the top brace. The fifth row shows the
-steering without the top brace, straight ahead and at full lock; the sixth row the inboard side of a knuckle with
-the bores for the studs of the pivot balls; the last row the two joints of a CVD: the head in the cup of the
-CVD axle (the pin ends show on the cup) and the inner ball with its cross pin in the slotted outdrive of the diff. Ring gear and
+sleeves and washers of the bridge are context only. The images show the front part of the chassis plate and of the top brace; the steering is shown without the top
+brace, and the last image is the whole car at full lock, from above. Ring gear and
 input gear of the diff are drawn with their teeth (42T and 15T bevel gears); the rod ends are drawn black. The
 cup joints are drawn as ARRMA builds them (below).
 
@@ -716,8 +711,7 @@ of the servo.
 
 | | |
 |---|---|
-| ![](renders/centre_section/2_housing.png) | ![](renders/centre_section/3_exploded.png) |
-| ![](renders/centre_section/4_top.png) | ![](renders/centre_section/5_rear.png) |
+| ![](renders/centre_section/2_exploded.png) | ![](renders/car/2_top.png) |
 
 Spool, bearings, motor, pinion, driveshaft ends and screws are context only. The renders show the 4274 motor
 with a 34T pinion (1 : 1).
@@ -814,15 +808,9 @@ overlap between any two parts with the motor at the smallest, the 1 : 1 and the 
 
 | | |
 |---|---|
-| ![](renders/rear_section/2_with_wheels.png) | ![](renders/rear_section/3_exploded.png) |
-| ![](renders/rear_section/4_hub_carrier.png) | ![](renders/rear_section/5_hub_carrier_wheel_side.png) |
-| ![](renders/rear_section/6_top.png) | ![](renders/rear_section/7_from_behind.png) |
-| ![](renders/rear_section/8_full_compression.png) | ![](renders/rear_section/9_full_droop.png) |
-| ![](renders/rear_section/10_dogbone_joint.png) | |
+| ![](renders/rear_section/2_exploded.png) | ![](renders/rear_section/3_hub_carrier.png) |
 
-Diff, driveshafts, axles, pins, shocks and wheels are context only. In images 8 and 9 the left wheel is at the
-end of its travel; the last image shows the ball of the dogbone with its cross pin in the slotted cup of the
-rear axle.
+Diff, driveshafts, axles, pins, shocks and wheels are context only.
 
 **How it works** – the front bulkhead turned by 180°, with a hub carrier instead of the steering knuckle
 - **Same parts as at the front:** diff housing, bearing caps, hinge pins and shocks. The housing
@@ -928,6 +916,7 @@ python3 scripts/build_centre.py out_centre                          # centre sec
 python3 scripts/build_rear.py out_rear                              # rear section
 python3 scripts/build_car.py out_car                                # whole car: the two plates, assembly, checks
 python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
+bash scripts/render_all.sh                                          # the 15 pictures in renders/ (after the four builds)
 ```
 **The look of the renders:** every carbon plate is drawn as 2×2 twill carbon under a clear coat; the housings,
 wishbones, servo mounts, steering bridge, steering posts, bell cranks, knuckles and hub carriers are drawn in
