@@ -7,12 +7,14 @@ from them, as on the Limitless. Three modules: **the front section** (diff
 housing, wishbones, steering knuckles, steering), **the centre section** (spool housing and motor mount) and
 **the rear section** (diff housing, wishbones, hub carriers). They stand on one chassis plate and under one
 top brace. A carbon splitter on an aluminium plate closes each end of the floor; body posts stand where the
-ARRMA Infraction 6S has them, so its bodies fit.
+ARRMA Infraction 6S has them, so its bodies fit. Two battery trays on the outer ends of the chassis plate carry
+the two LiPos, toward the rear.
 
 ![the car](renders/car/1_car.png)
 
 **Files:** every part is in `cad/<module>/step/` as STEP and in `cad/<module>/stl/` as STL, under the same name.
-The two flat carbon parts, chassis plate and top brace, are also in `cad/car/dxf/` as DXF cutting outlines.
+The two flat carbon parts, chassis plate and top brace, are also in `cad/car/dxf/` as DXF cutting outlines; the
+battery tray (MJF PA12) is in `cad/car/` with them.
 The modules are `front_bulkhead`, `centre_section`, `rear_section` and `car`.
 
 ## The whole car: one chassis plate, one top brace
@@ -31,8 +33,9 @@ The modules are `front_bulkhead`, `centre_section`, `rear_section` and `car`.
   corner. The front arches reach 72 mm behind the axle, the rear ones 74 mm in front of the axle. Both leave the
   same clearance: 22 mm between tyre and plate seen from above with the wheels straight. The plate ends 61 mm
   beyond each axle, where the splitters begin (it ended at 40 mm before the splitters).
-- **Bores in the chassis plate:** 22 countersunk M3 from below. 4 for each diff housing, 6 for the spool
-  housing, 2 for the steering posts, 2 for the servo mounts, 2 at each end for the splitter mount.
+- **Bores in the chassis plate:** 30 countersunk M3 from below. 4 for each diff housing, 6 for the spool
+  housing, 2 for the steering posts, 2 for the servo mounts, 2 at each end for the splitter mount, 4 for each
+  battery tray.
 - **Top brace** (3 mm carbon, 466 × 109 mm): one strip from the front diff housing to the rear one, 54.5 mm
   wide. It covers the housings, not their ears; over the motor plate it has one arm to the side. It is fixed
   on each module with the screws that also clamp the bearing caps: 4 on the front housing, 4 on the spool
@@ -73,14 +76,70 @@ lower wishbone: 63.0 mm long at ride height, 59.1 mm at full compression, 68.5 m
 |---|---|---|---|---|
 | step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 466 × 107 | 109 g |
 | step/chassis_plate.step, dxf/chassis_plate.dxf | chassis plate | 4 mm carbon | 528 × 310 | 658 g |
+| step/battery_tray.step, stl/battery_tray.stl | battery tray (2×, the same part left and right) | MJF PA12 | 57 × 154 × 12 | 24 g each |
 
 The DXF files hold the outline, the openings and every bore as a 3.3 mm circle. The countersinks on the underside
 of the chassis plate are not in the DXF; they are in the STEP and STL files.
 
 `step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 2.1 kg
 (front 587 g and rear 600 g, each with 245 g of splitter and mount and 22 g of body post plate; centre 114 g; the
-two plates 767 g). Over
-both splitters the car is 730 mm long, as long as the Limitless.
+two plates 767 g, the two battery trays 48 g). Over both splitters the car is 730 mm long, as long as the
+Limitless.
+
+## Battery trays: two LiPos toward the rear – first sketch
+
+| | |
+|---|---|
+| ![](renders/car/7_battery.png) | ![](renders/car/2_top.png) |
+
+Conrad: two battery trays like the one of his speedrun car (`kleinnconrad/prototyping.rc.speedrun`,
+`cad/speedrun_parts/battery_tray`), one on each side, on the outer ends of the chassis plate, toward the rear.
+
+**Where they sit**
+- **On the outer ends of the chassis plate:** one tray at each outer edge of the wide part of the plate, the long
+  side of the battery along the car. The ears at the straps end 1 mm inside the edge of the plate; the tray spans
+  97–154 mm from the centre line.
+- **Toward the rear:** each tray ends 2 mm in front of the rear wheel arch of the plate. It reaches from 137.5 mm
+  behind the spool to 16.5 mm in front of it; the middle of the battery is 153 mm in front of the rear axle.
+  62 % of the weight of the two batteries (740 g) rests on the rear axle.
+- **Clearances:** tray 26.8 mm and battery 32.2 mm from the rear tyre, at ride height and at full bump; the left
+  tray 22.5 mm from the spool housing. No overlap with any part of the car, also at full steering lock.
+
+**The tray** – the speedrun tray, built by the principles of this car:
+- **The same battery:** LiPo Absima GreenHorn V2 3S 5000 mAh 50C hardcase, 138 × 46 × 35 mm, 370 g. It has
+  0.5 mm of play all round.
+- **Floor** 4 mm on the chassis plate, with three windows. **End stops** 8 mm high at both ends of the battery,
+  **side walls** 6 mm high, interrupted at the straps. The battery leads stay free above the end stops.
+- **Two velcro straps 20 mm**, 80 mm apart: over the battery, down through a slot beside it on each side
+  (24 × 4.5 mm), and through a channel under the floor (2.5 mm deep). Each strap wraps battery and floor, a loop
+  of about 170 mm. Lay the straps into the channels before the tray is screwed on.
+- **4 countersunk M3 × 8 from below** through the chassis plate into blind holes Ø2.5 × 4.5 mm in the end stops:
+  4 mm of thread, formed by the screw or tapped M3. The speedrun car uses M3 × 6 here, so × 8 is for the 4 mm
+  plate.
+- **Different from the speedrun tray:**
+  - the same part left and right (it is symmetric);
+  - built from chamfered blocks (0.6 mm edge break);
+  - a stabilising triangle of 0.5 mm in every inside corner of the pocket, as big as the play of the battery,
+    so the battery never touches it;
+  - triangles also where the walls end at the straps and beside the ears;
+  - the window corners cut at 45° instead of rounded (r 3);
+  - the strap channels chamfered at their mouths and ends, the slots at both ends.
+- **24 g** (23.8 cm³ MJF PA12), as the speedrun tray.
+- **Battery and straps are not part of the car** (Conrad): the car build places them only to check that they
+  fit. They are neither in the CAD files nor in the renders.
+
+**Parts** (`cad/car/`): battery tray, 2× (row in the table above). Bought per tray: the battery, 2 velcro straps
+20 mm, 4 × M3 × 8 countersunk.
+
+**What you should know**
+- **Weight:** the batteries put 62 % of their weight on the rear axle, and far out to the sides (125 mm from the
+  centre line). If the car should turn in more willingly, the trays can move forward along the plate, up to the
+  front wheel arches (`TRAY_BACK` in `scripts/params.py`; the car build checks the clearances).
+- **Battery size from the manufacturer** (as on the speedrun car). A different LiPo needs only `BATT` in
+  `scripts/params.py`; the tray follows.
+- **The straps run across the car** (left – right) as on the speedrun car.
+- **The batteries stand at the edge of the plate:** their outer side is 6.5 mm inside it, their top 43 mm above
+  the underside of the plate. Check the side skirts of the body against them.
 
 **What you should know**
 - **The chassis plate is heavy.** At full width, with its ends grown to meet the splitters, it weighs 658 g. A
@@ -91,12 +150,14 @@ both splitters the car is 730 mm long, as long as the Limitless.
   the plunge of a dogbone, but the diff (input cup, outdrives) is still a placeholder: check on the roller.
 - **The chassis plate no longer fits a 500 mm carbon sheet:** it is 528 mm long since its ends meet the
   splitters (486 mm before). The top brace (466 mm) still does.
-- **Nothing stands on the wide chassis plate yet** except motor and servo: battery, speed controller and receiver
-  are not placed.
+- **On the wide chassis plate** stand motor, servo and the two battery trays (below); speed controller and
+  receiver are not placed yet.
 - **The top brace is thin for its length.** With the chassis plate it forms a box; alone it is a 3 mm strip.
-- Not designed yet: battery and electronics, bumper, wing. Body posts: at the Infraction's positions (below).
+- Not designed yet: electronics (speed controller, receiver), bumper, wing. Body posts: at the Infraction's
+  positions (below).
 
-Checks run by `scripts/build_car.py`: both plates are valid solids; no overlap between any two of the 118 parts
+Checks run by `scripts/build_car.py`: both plates and the battery tray are valid solids; no overlap between any
+two of the 120 parts (and the two batteries with their straps, which are checked but are not part of the car)
 of the car, straight ahead and with the bell cranks at both ends of their travel. At full lock the front tyres
 stay 22 mm away from the chassis plate. It also prints the driveshaft lengths the car needs.
 

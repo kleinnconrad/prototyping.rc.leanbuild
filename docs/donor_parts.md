@@ -41,6 +41,7 @@ Donor: **ARRMA Limitless V2 roller** (wheelbase 406 mm). Additional ARRMA parts 
 | | 6S hinge pins lower 4 × 63.5 / upper 4 × 44.5 (fit not confirmed) | ARA330731 / ARA330732 |
 | body posts | Body Post Set (posts, oval platforms) - the Infraction's posts, used on the body post plates here / body clip retainers 1/8 | ARAC3476 / ARAC3447 |
 | body posts (reference only, not used) | Infraction body post mounts (32 mm offset, 20 mm offset, narrow) / rear body mount frame / centre brace body support post (positions measured from ARRMA's photos of the Infraction, see README) | ARA320517 / ARA320516 / ARA320500 |
+| battery trays (bought, not ARRMA) | LiPo Absima GreenHorn V2 3S 5000 mAh 50C hardcase, 138 × 46 × 35 mm, 370 g (×2, as on the speedrun car) / velcro straps 20 mm (×4, loop about 170 mm) / M3 × 8 countersunk (×8) | – |
 | splitters (reference only, not used) | front splitter (flat plate, 5 screws from below) / front bumper lower + splitter mount / rear diffuser set (moulded, with inserts). This car has its own: carbon splitter on an aluminium plate mount, the same front and rear | ARA320718 / ARA320515 / ARA320518 |
 
 Sources (Nov 2026): exploded view of the Limitless roller, ARA7116V2_Exploded_View_MULTI.pdf (horizonhobby.com),

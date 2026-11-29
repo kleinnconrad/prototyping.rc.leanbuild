@@ -35,7 +35,7 @@ dogbones = union(cyl("y", c, bd / 2, yf, df), cyl("y", c, bd / 2, dr, yr),
 def car(front_shapes=None):
     """every instance of the car in car coordinates; front_shapes = {name: shape} poses the front section"""
     inst = [("top_brace", "carbon", PARTS["top_brace"][0], True), ("chassis_plate", "carbon", PARTS["chassis_plate"][0], True),
-            ("centre_dogbones", "steel", solid(dogbones), False)]
+            ("centre_dogbones", "steel", solid(dogbones), False), *A.battery_instances(PARTS)]
     inst += [("front_" + n, g, (front_shapes or {}).get(n, s).moved(FRONT), d) for n, g, s, d in front]
     inst += [(n, g, s, d) for n, g, s, d in centre]
     inst += [("rear_" + n, g, s.moved(REAR), d) for n, g, s, d in rear]
@@ -43,17 +43,19 @@ def car(front_shapes=None):
 
 
 INST = car()
+CHECK = A.battery_check()                     # batteries and straps: in the checks only, not exported or rendered
 A.export_assembly(INST, f"{OUT}/step/car_assembly.step", "car", sections=True)
 RAKE = R("x", -P.RAKE, about=(0, P.FRONT_Y, -P.RIDE_H))       # the renders: the car on its four tyres (nose down)
 A.export_stl(None, INST, f"{OUT}/stl", RAKE)
-bad = A.overlaps(INST)
+bad = A.overlaps(INST + CHECK)
 for b in bad:
     print("  OVERLAP", *b)
 ok &= not bad
-print(f"interference, straight ahead: {len(bad)} overlapping pairs ({len(INST)} parts)")
+print(f"interference, straight ahead: {len(bad)} overlapping pairs ({len(INST)} parts, and the {len(CHECK)} batteries "
+      f"and straps as a check)")
 for theta in (P.STEER_BELL, -P.STEER_BELL):
     inst = car(A.front_both(front, theta))
-    bad = A.overlaps(inst)
+    bad = A.overlaps(inst + CHECK)
     d = {n: s for n, _g, s, _d in inst}
     gaps = {f"tyre {side} - chassis plate": round(d[f"front_tyre_{side}"].distance(d["chassis_plate"]), 1) for side in "RL"}
     print(f"bell cranks {theta:+.0f} deg: {len(bad)} overlapping pairs {bad or ''}; {gaps}")
@@ -66,7 +68,9 @@ gaps = {"servo - motor": round(d["front_servo"].distance(d["motor"]), 1),
         "steering bridge - centre driveshaft": round(d["front_steering_bridge"].distance(d["centre_dogbones"]), 1),
         "largest pinion - top brace": round(P.Z_TOP - (P.Z_AX + P.PINION_T[1] * P.SPUR_MOD / 2 + P.SPUR_MOD), 1),
         "motor - top brace": round(d["motor"].distance(d["top_brace"]), 1),
-        "motor - chassis plate": round(d["motor"].distance(d["chassis_plate"]), 1)}
+        "motor - chassis plate": round(d["motor"].distance(d["chassis_plate"]), 1),
+        "battery - rear tyre": round(min(b.distance(d[f"rear_tyre_{s}"]) for n, _g, b, _d in CHECK
+                                         for s in "RL" if n.startswith("battery_") and n[-1] == s), 1)}
 print("gaps:", gaps)
 bb = cq.Compound.makeCompound([s for _n, _g, s, _d in INST]).BoundingBox()
 designed = {}

@@ -8,7 +8,8 @@ top brace (3 mm): one strip from the front diff housing to the rear one, as wide
     spur gear. Between the modules it is closed.
 chassis plate (4 mm): as wide as the car over the tyres between the wheels; narrow at the axles, where wheels
     and lower wishbones move through its plane. A stabilising triangle in the inside corner of each wheel arch.
-    M3 countersunk screws from below into every module, the steering posts and the servo mounts. Each end meets
+    M3 countersunk screws from below into every module, the steering posts, the servo mounts and the two battery
+    trays (battery.py) on its outer ends. Each end meets
     a splitter (splitter.py), held by the aluminium mount on top of both.
 """
 from shapely.geometry import Polygon, box as sbox
@@ -16,7 +17,7 @@ from shapely.affinity import translate, rotate
 from shapely.ops import unary_union
 from cqkit import *
 import params as P
-import centre as M, steering as S
+import centre as M, steering as S, battery as BT
 
 YF, YR = P.FRONT_Y, P.REAR_Y
 
@@ -68,7 +69,8 @@ def plate_holes():
     h += list(P.MID_BASE_SCREWS)                                                             # spool housing
     x, y = P.MOUNT_SCREWS[0]
     h += [(sx * x, yc) for yc in (YF + y, YR - y) for sx in (1, -1)]                         # splitter mounts
-    return h + [(x, YF + y) for x, y in S.chassis_holes()]                                   # steering posts, servo mounts
+    h += [(x, YF + y) for x, y in S.chassis_holes()]                                         # steering posts, servo mounts
+    return h + BT.car_holes()                                                                # battery trays
 
 
 def chassis_plate():

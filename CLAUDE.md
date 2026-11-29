@@ -14,8 +14,8 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 Conrad wants to go step by step. Done so far: the front bulkhead with wishbones and steering knuckles; the centre
 section (spool housing + motor mount); the rear section (diff housing, wishbones, hub carriers, shocks); the
 three joined on one chassis plate and under one top brace; servo mount and steering in the front section;
-splitters front and rear; body posts at the Infraction's positions.
-Do not design the rest of the car (battery and electronics, body mounts, bumper, wing) until asked.
+splitters front and rear; body posts at the Infraction's positions; two battery trays.
+Do not design the rest of the car (electronics, body mounts, bumper, wing) until asked.
 
 ## Front bulkhead – Conrad's requirements
 - Rectangular shape throughout: rectangular diff housing, rectangular ears, rectangular openings.
@@ -193,6 +193,19 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   rear (holes for both pairs), held by the two outer cap screws (`CAP_SCREW_L_POST` M3 x 45); post through the
   plate, lug on it, clip below (`POST_D`, `POST_LUG`, `POST_BELOW`, `POST_PAD`, `POST_TOP`).
 
+## Battery trays – what applies
+- Conrad: two battery trays like the one of his speedrun car (`kleinnconrad/prototyping.rc.speedrun`,
+  `cad/speedrun_parts/battery_tray`), one on each side, on the outer ends of the chassis plate, oriented to the
+  rear: the long side of the battery along the car, the ears 1 mm inside the plate edge (`TRAY_OUT`), the tray
+  2 mm in front of the rear wheel arch (`TRAY_BACK`).
+- `scripts/battery.py`: the speedrun tray by the principles of this car (chamfered blocks, 0.5 mm triangles in
+  the pocket = the play of the battery `BATT_CLEAR`, windows with cut corners); the SAME part left and right. Battery
+  Absima GreenHorn V2 3S 5000 hardcase 138 x 46 x 35 (`BATT`), two 20 mm velcro straps through slots and channels
+  under the floor (`TRAY_STRAP`), 4 countersunk M3 x 8 from below through the chassis plate into blind holes
+  (`TRAY_HOLE`; holes in `chassis.plate_holes`). Part of `assembly.car_parts`, placed by
+  `assembly.battery_instances`; render view `battery`. Conrad: battery and straps are NOT part of the car - they
+  are only in the interference check of `build_car.py` (`assembly.battery_check`), never exported or rendered.
+
 ## Repository layout
 - `cad/` – CAD files only, one folder per module (`cad/front_bulkhead/`, `cad/centre_section/`, `cad/rear_section/`) and `cad/car/` for the
   two plates and the assembly of the whole car: `step/` (STEP per
@@ -210,6 +223,7 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   servo / horn / links / tie rods (context).
 - `scripts/splitter.py` – splitter (carbon) and splitter mount (aluminium plate), the same at both ends.
 - `scripts/bodypost.py` – body post plate (carbon) and the ARRMA body posts (context), the same at both ends.
+- `scripts/battery.py` – battery tray (PA12, the same left and right), battery and straps (context).
 - `scripts/wishbones.py` – lower and upper wishbone, front and rear. `scripts/knuckle.py` – steering knuckle and
   retainer cap. `scripts/hub_carrier.py` – rear hub carrier.
 - `scripts/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.
@@ -231,7 +245,7 @@ python3 scripts/render.py out_centre/stl out_centre/c.png centre    # views: cen
 python3 scripts/build_rear.py out_rear                              # rear section, ~1 min (travel checks, no steering)
 python3 scripts/render.py out_rear/stl out_rear/r.png rearhero      # views: rearhero rearfront reartop rearback rearwheels rearcarrier rearcarrierin rearexploded rearjoints rearsplitter
 python3 scripts/build_car.py out_car                                # whole car, ~1 min: plates, assembly, interference incl. full lock
-python3 scripts/render.py out_car/stl out_car/c.png car             # views: car carrear carchassis carside, cartop (portrait, e.g. 1070x1600)
+python3 scripts/render.py out_car/stl out_car/c.png car             # views: car carrear carchassis carside battery, cartop (portrait, e.g. 1070x1600)
 ```
 After a geometry change: rebuild (a change to a shared part or to a plate concerns several builds), check the
 output, look at a render, then copy STEP (`step/`), STL (`stl_parts/` -> `stl/`) and DXF to `cad/<module>/` and

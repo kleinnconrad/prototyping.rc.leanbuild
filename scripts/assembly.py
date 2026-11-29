@@ -11,7 +11,7 @@ import cadquery as cq
 from cqkit import solid, R, T, edge_kinds
 import params as P
 import bulkhead as B, wishbones as W, knuckle as K, hub_carrier as H, centre as M, steering as S, chassis as C
-import splitter as SP, bodypost as BP
+import splitter as SP, bodypost as BP, battery as BT
 import context as CX
 
 TURN = R("z", 180)
@@ -23,7 +23,25 @@ SAME = " - same part as on the front bulkhead"
 @functools.lru_cache(maxsize=None)
 def car_parts():
     return {"top_brace":     (solid(C.top_brace()), "carbon", 1, "3 mm carbon plate, 2D cut"),
-            "chassis_plate": (solid(C.chassis_plate()), "carbon", 1, "4 mm carbon plate, 2D cut")}
+            "chassis_plate": (solid(C.chassis_plate()), "carbon", 1, "4 mm carbon plate, 2D cut"),
+            "battery_tray":  (solid(BT.tray()), "pa12", 2, "MJF PA12, the same part left and right")}
+
+
+def _battery_at():
+    cx, cy = BT.place()
+    return [(side, T(x, cy, P.T_PLATE)) for side, x in (("R", cx), ("L", -cx))]
+
+
+def battery_instances(parts):
+    """the two battery trays on the outer ends of the chassis plate"""
+    return [(f"battery_tray_{side}", "pa12", parts["battery_tray"][0].moved(at), True) for side, at in _battery_at()]
+
+
+def battery_check():
+    """the two LiPos and their velcro straps: only for the interference check of the car (Conrad: not part of the
+    car, so they are neither exported nor rendered)"""
+    return [(f"{n}_{side}", "check", solid(f()).moved(at), False)
+            for side, at in _battery_at() for n, f in (("battery", BT.battery), ("battery_straps", BT.straps))]
 
 
 def plate_sections(module):

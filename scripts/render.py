@@ -90,6 +90,7 @@ VIEWS = {
     "carchassis": (NO_WHEELS, (-545, 650, 465), (0, 0, 35), 50),
     "cartop":     (None, (0, 0, 800), (0, 0, 0), 0),
     "carside":    (None, (-800, 0, 40), (0, 0, 40), 0),
+    "battery":    (None, (420, 160, 240), (112, -60, 4), 50),           # right battery tray
     # centre section (use the STLs of scripts/build_centre.py)
     "centre":         (None, (-250, 330, 250), (-25, 30, 40), 50),
     "centrerear":     (None, (250, -300, 240), (-20, 10, 40), 50),
@@ -169,7 +170,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.stl"))):
 
 # with wheels the car stands on its tyres: 10 mm under the plate at the front, 15 mm at the rear (the car STLs of
 # build_car.py are raked: their front and rear tyres both stand on z = -10)
-ground_z = {"wheels": -10.0, "splitter": -10.0, "rearwheels": -15.0, "rearsplitter": -15.0, "car": -10.0, "carrear": -10.0,
+ground_z = {"wheels": -10.0, "splitter": -10.0, "battery": -10.0, "rearwheels": -15.0, "rearsplitter": -15.0, "car": -10.0, "carrear": -10.0,
             "cartop": -10.0, "carside": -10.0}.get(VIEW, 0.0)
 bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, ground_z * S - 0.0005))
 bpy.context.object.data.materials.append(mat("ground", (0.80, 0.81, 0.82), rough=0.9))

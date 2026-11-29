@@ -497,6 +497,31 @@ PLATE_ARCH_R = (WHEEL_X + TYRE[1] / 2 - RJ_X) * math.sin(_t) + TYRE[0] / 2 * mat
                                        # in front of the front edge of the toed-in rear tyre
 PLATE_TRI = 26.0                       # stabilising triangle in the inside corner of each wheel arch
 
+# ---------------------------------------------------------------- battery trays
+# Conrad: two battery trays like the one of his speedrun car (github.com/kleinnconrad/prototyping.rc.speedrun,
+# cad/speedrun_parts/battery_tray: battery_tray_parameters.json, technical drawing RC-SR-BT), one on each side, on
+# the outer ends of the chassis plate, toward the rear. Each holds one LiPo Absima GreenHorn V2 3S 5000 mAh 50C
+# hardcase (370 g); the battery lies between two end stops and two low side walls, two 20 mm velcro straps run over
+# it, down through slots beside it and through channels under the floor (they wrap battery and floor).
+BATT = (138.0, 46.0, 35.0, 2.0)        # battery: length (along the car), width, height, radius of the vertical edges
+BATT_CLEAR = 0.5                       # gap between battery and walls / end stops, all round
+TRAY_FLOOR = 4.0                       # floor on the chassis plate (1.5 above the strap channels)
+TRAY_WALL = (2.0, 6.0)                 # side walls: thickness, height above the floor; interrupted at the straps
+TRAY_STOP = (7.5, 8.0, 4.0)            # end stops: length along the car, height above the floor, hole centre -> end
+                                       # (7.39 on the speedrun tray, where its length followed the holes of that plate)
+TRAY_STRAP = (20.0, 24.0, 4.5, 2.5, 80.0, 1.5)   # velcro strap width; slot length and channel width (along the car);
+                                       # slot width (across, from 0.5 inside the battery outline); channel depth under
+                                       # the floor; distance between the two straps; strap thickness (model)
+TRAY_EAR = 1.5                         # floor beyond the slots (the ears at the straps)
+TRAY_HOLE = (2.5, 4.5, 10.0)           # blind holes from below for M3 x 8 countersunk screws (through the 4 mm chassis
+                                       # plate, 4 mm of thread): diameter, depth, half spacing across the car
+TRAY_WIN = (6.0, 4.0, 3.0)             # windows in the floor (mass): to the side walls, to strap channels and end stops,
+                                       # corner cut (a triangle: the speedrun tray has radius 3)
+TRAY_TRI = 0.5                         # stabilising triangles in the inside corners of the pocket: as big as the room
+                                       # the battery has all round, so they never touch it
+TRAY_OUT = 1.0                         # the ears stay this far inside the outer edge of the chassis plate
+TRAY_BACK = 2.0                        # ... and the tray this far in front of the rear wheel arch (Conrad: toward the rear)
+
 # ---------------------------------------------------------------- body posts
 # Conrad: body posts where the ARRMA Infraction 6S has them, so its wide range of bodies fits (Infraction 6S V2:
 # the same 406 mm wheelbase, 310 mm wide, 15 mm ground clearance). ARRMA publishes no dimensions; measured in its
