@@ -5,6 +5,10 @@ bought parts it needs, and what to check before ordering. The overview is in the
 every dimension is in [`scripts/params.py`](../scripts/params.py), the ARRMA part numbers are in
 [`docs/donor_parts.md`](../docs/donor_parts.md).
 
+> **Work in progress:** no part has been built or tested yet, and every part may still change.
+> **© 2026 [@kleinnconrad](https://github.com/kleinnconrad). All rights reserved:** the designs may not be used
+> without permission ([LICENSE](../LICENSE)).
+
 **Contents**
 - [Files](#files)
 - [Whole car: chassis plate and top brace](#whole-car-chassis-plate-and-top-brace)

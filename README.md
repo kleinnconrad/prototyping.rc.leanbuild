@@ -3,6 +3,12 @@
 A 1:7 on-road RC speedrun car, designed from scratch in code-CAD. The driveline, shocks and wheel hexes come
 from an ARRMA Limitless V2 roller; everything else is designed here.
 
+> **Work in progress.** The whole project is unfinished: no part has been built or tested yet, and every part may
+> still change (see [Open points](#open-points)).
+>
+> **© 2026 [@kleinnconrad](https://github.com/kleinnconrad). All rights reserved.** The designs may not be used
+> without my permission (see [Copyright](#copyright)).
+
 ![the car](renders/car/1_car.png)
 
 ## At a glance
@@ -138,3 +144,11 @@ steering lock, and for the smallest and the largest pinion.
 
 Dependencies are declared in `pyproject.toml` and pinned in `uv.lock`; Dependabot proposes updates once a week.
 Working notes for the project are in [CLAUDE.md](CLAUDE.md).
+
+## Copyright
+
+© 2026 [@kleinnconrad](https://github.com/kleinnconrad). All rights reserved.
+
+The designs in this repository – CAD files, code, renders and documentation – may not be used, copied, modified,
+manufactured or distributed without my prior written permission. The full notice is in [LICENSE](LICENSE). To ask
+for permission, open an issue or contact me on GitHub.
