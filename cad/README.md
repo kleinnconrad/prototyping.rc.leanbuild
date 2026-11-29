@@ -6,7 +6,7 @@ every dimension is in [`scripts/params.py`](../scripts/params.py), the ARRMA par
 [`docs/donor_parts.md`](../docs/donor_parts.md).
 
 > **Work in progress:** no part has been built or tested yet, and every part may still change.
-> **© 2026 [@kleinnconrad](https://github.com/kleinnconrad). All rights reserved:** the designs may not be used
+> **© 2026 Conrad Kleinn ([@kleinnconrad](https://github.com/kleinnconrad)). All rights reserved:** the designs may not be used
 > without permission ([LICENSE](../LICENSE)).
 
 **Contents**

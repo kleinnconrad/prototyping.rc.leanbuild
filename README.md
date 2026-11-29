@@ -6,7 +6,7 @@ from an ARRMA Limitless V2 roller; everything else is designed here.
 > **Work in progress.** The whole project is unfinished: no part has been built or tested yet, and every part may
 > still change (see [Open points](#open-points)).
 >
-> **© 2026 [@kleinnconrad](https://github.com/kleinnconrad). All rights reserved.** The designs may not be used
+> **© 2026 Conrad Kleinn ([@kleinnconrad](https://github.com/kleinnconrad)). All rights reserved.** The designs may not be used
 > without my permission (see [Copyright](#copyright)).
 
 ![the car](renders/car/1_car.png)
@@ -147,7 +147,7 @@ Working notes for the project are in [CLAUDE.md](CLAUDE.md).
 
 ## Copyright
 
-© 2026 [@kleinnconrad](https://github.com/kleinnconrad). All rights reserved.
+© 2026 Conrad Kleinn ([@kleinnconrad](https://github.com/kleinnconrad)). All rights reserved.
 
 The designs in this repository – CAD files, code, renders and documentation – may not be used, copied, modified,
 manufactured or distributed without my prior written permission. The full notice is in [LICENSE](LICENSE). To ask
