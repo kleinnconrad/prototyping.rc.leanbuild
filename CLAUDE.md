@@ -218,7 +218,7 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   files, build commands; only what is relevant and important. All small details (how each part works, dimensions
   and sources, bought parts, notes, checks) go to `cad/README.md`. Both describe the CURRENT state only: no
   "nth sketch", no "before / no longer / now", no rejected variants. Conrad: each README has a table of contents
-  (`cad/README.md`: every section with its sub-sections) - keep it in step with the headings.
+  (top-level headings only) - keep it in step with the headings.
 - `LICENSE` – Conrad: all rights reserved, the designs cannot be used without his permission. Both READMEs carry
   the copyright line and say that the whole project is work in progress.
 - `pyproject.toml` + `uv.lock` – Python dependencies (Conrad: uv; after changing a dependency run `uv lock`).
