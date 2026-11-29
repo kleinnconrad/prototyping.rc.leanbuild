@@ -34,7 +34,7 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   carriers have their own `hub_carrier.pin_plate`). Only the upper pins of the housings keep an M3 end for the
   shock: its 4 mm shoulder sits behind the front pin plate.
 - Wishbones follow the same design idea: rectangular and triangular shapes. Their dimensions are estimated from
-  the ARRMA Limitless arms, track width and wheel size (derivation in `scripts/params.py` and the README).
+  the ARRMA Limitless arms, track width and wheel size (derivation in `scripts/params.py` and `cad/README.md`).
 - Diff dimensions: the Carten T410R diff measured in Conrad's repo `kleinnconrad/prototyping.rc.speedrun`
   (`cad/speedrun_parts/bulkhead/bulkhead_lower_parameters.json`), scaled by 1.25 (`DIFF_SCALE` in `scripts/params.py`).
   Exception (Conrad, "688 everywhere"): the diff bearings are ARA610037 = 688, as in the ARRMA exploded view.
@@ -212,6 +212,10 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   part + assembly), `stl/` (STL per part, Conrad), `dxf/` (cutting outlines of the flat carbon parts, Conrad: every
   2D part gets a DXF), `parts.json` (part list, masses, check results).
 - `scripts/` – all Python code (below). `renders/` – images. `docs/` – donor part list.
+- Documentation (Conrad): the root `README.md` is short - overview, key facts, wheels that fit, open points,
+  files, build commands; only what is relevant and important. All small details (how each part works, dimensions
+  and sources, bought parts, notes, checks) go to `cad/README.md`. Both describe the CURRENT state only: no
+  "nth sketch", no "before / no longer / now", no rejected variants.
 - `pyproject.toml` + `uv.lock` – Python dependencies (Conrad: uv; after changing a dependency run `uv lock`).
   `.github/dependabot.yml` – weekly Dependabot updates for them (ecosystem `uv`).
 
