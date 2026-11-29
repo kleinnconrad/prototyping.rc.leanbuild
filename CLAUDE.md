@@ -232,6 +232,15 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
 - `scripts/splitter.py` – splitter (carbon) and splitter mount (aluminium plate), the same at both ends.
 - `scripts/bodypost.py` – body post plate (carbon) and the ARRMA body posts (context), the same at both ends.
 - `scripts/battery.py` – battery tray (PA12, the same left and right), battery and straps (context).
+- `scripts/electronics.py` – Conrad's electronics for ONE picture (`renders/car/7_electronics.png`, render view
+  `electronics`; check views `elecleft`, `elecright`): Hobbywing combo HW38010607 (EzRun MAX8 G2S ESC 60 x 48 x 40.5
+  + 4278SD G2R 2250 kV motor, 42 x 78 mm, 5 mm shaft), Savöx SB-2292SG with the SH-82 horn, two Absima GreenHorn
+  3S 5000 LiPos with their straps, Konect RG209S receiver (36 x 22.8 x 12.6), SkyRC GC301 gyro (21 x 21 x 11),
+  cables. Conrad: they shall look photo realistic - detailed Blender models with lettering, built from the
+  manufacturers' sizes and photos. Picture only: no CAD part, no mount designed, not in the 15 pictures of
+  `render_all.sh`. ESC, receiver and gyro lie on the free front part of the chassis plate. The real motor is
+  4 mm longer than the 4274 the car is drawn for (`MOTOR_L` 74): it fits, 1.1 mm from the left bell crank at
+  full lock.
 - `scripts/wishbones.py` – lower and upper wishbone, front and rear. `scripts/knuckle.py` – steering knuckle and
   retainer cap. `scripts/hub_carrier.py` – rear hub carrier.
 - `scripts/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.
