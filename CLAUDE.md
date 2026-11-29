@@ -8,7 +8,9 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 - Screws and other generic parts are bought (Conrad's shops: tamico, berlinski, rcfox, monster hopups).
   Everything else is designed here.
 - **Design goal:** simplicity, clarity, as few modules and screws as possible.
-- **Manufacturing:** plates in carbon; 3D parts in MJF PA12 or metal 3D print; the splitter mounts are aluminium plates.
+- **Manufacturing:** plates in carbon; the splitter mounts are aluminium plates (7075, laser cut). 3D parts,
+  Conrad: the design allows both options - cheap (MJF 3D print in PA12 nylon) or high class and expensive (CNC
+  milled aluminium 7075). Part lists and masses are those of the PA12 version.
 
 ## Scope: one part at a time
 Conrad wants to go step by step. Done so far: the front bulkhead with wishbones and steering knuckles; the centre
@@ -34,7 +36,7 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   carriers have their own `hub_carrier.pin_plate`). Only the upper pins of the housings keep an M3 end for the
   shock: its 4 mm shoulder sits behind the front pin plate.
 - Wishbones follow the same design idea: rectangular and triangular shapes. Their dimensions are estimated from
-  the ARRMA Limitless arms, track width and wheel size (derivation in `scripts/params.py` and the README).
+  the ARRMA Limitless arms, track width and wheel size (derivation in `scripts/params.py` and `cad/README.md`).
 - Diff dimensions: the Carten T410R diff measured in Conrad's repo `kleinnconrad/prototyping.rc.speedrun`
   (`cad/speedrun_parts/bulkhead/bulkhead_lower_parameters.json`), scaled by 1.25 (`DIFF_SCALE` in `scripts/params.py`).
   Exception (Conrad, "688 everywhere"): the diff bearings are ARA610037 = 688, as in the ARRMA exploded view.
@@ -212,6 +214,12 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   part + assembly), `stl/` (STL per part, Conrad), `dxf/` (cutting outlines of the flat carbon parts, Conrad: every
   2D part gets a DXF), `parts.json` (part list, masses, check results).
 - `scripts/` – all Python code (below). `renders/` – images. `docs/` – donor part list.
+- Documentation (Conrad): the root `README.md` is short - overview, key facts, wheels that fit, open points,
+  files, build commands; only what is relevant and important. All small details (how each part works, dimensions
+  and sources, bought parts, notes, checks) go to `cad/README.md`. Both describe the CURRENT state only: no
+  "nth sketch", no "before / no longer / now", no rejected variants.
+- `LICENSE` – Conrad: all rights reserved, the designs cannot be used without his permission. Both READMEs carry
+  the copyright line and say that the whole project is work in progress.
 - `pyproject.toml` + `uv.lock` – Python dependencies (Conrad: uv; after changing a dependency run `uv lock`).
   `.github/dependabot.yml` – weekly Dependabot updates for them (ecosystem `uv`).
 
@@ -249,10 +257,15 @@ python3 scripts/build_rear.py out_rear                              # rear secti
 python3 scripts/render.py out_rear/stl out_rear/r.png rearhero      # views: rearhero rearfront reartop rearback rearwheels rearcarrier rearcarrierin rearexploded rearjoints rearsplitter
 python3 scripts/build_car.py out_car                                # whole car, ~1 min: plates, assembly, interference incl. full lock
 python3 scripts/render.py out_car/stl out_car/c.png car             # views: car carrear carchassis carside battery, cartop (portrait, e.g. 1070x1600)
+bash scripts/render_all.sh                                          # the 15 pictures of renders/, ~15 min (after the four builds)
 ```
 After a geometry change: rebuild (a change to a shared part or to a plate concerns several builds), check the
 output, look at a render, then copy STEP (`step/`), STL (`stl_parts/` -> `stl/`) and DXF to `cad/<module>/` and
-renders to `renders/<module>/`.
+re-render `renders/` with `scripts/render_all.sh`. Conrad: at most 15 pictures in `renders/` - the list is in
+`scripts/render_all.sh` (car: hero, top, side, full lock, rear, battery tray; front: assembly, exploded, knuckle,
+steering; centre: assembly, exploded; rear: assembly, exploded, hub carrier). Other views are for checking only.
+`build_car.py` also writes `car_assembly.stl` (Conrad: every designed part in place, one file) next to
+`car_assembly.step`.
 
 ## History
 Two earlier attempts were rejected and removed: the front-section designs v0.1–v0.3, and a whole-car concept.

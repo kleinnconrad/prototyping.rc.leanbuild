@@ -349,6 +349,13 @@ def export_assembly(inst, path, name, move=None, sections=False):
     assy.export(path)
 
 
+def export_assembly_stl(inst, path):
+    """one STL with every designed part in its place (plate coordinates, mm): the whole assembly as one mesh"""
+    parts = [s for _n, _g, s, designed in inst if designed]
+    cq.Compound.makeCompound(parts).exportStl(path, tolerance=0.02, angularTolerance=0.1)
+    return len(parts)
+
+
 def expected(a, b):
     """overlaps that are intended in this envelope model"""
     na, nb = a[0], b[0]
