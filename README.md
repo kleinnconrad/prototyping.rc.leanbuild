@@ -27,8 +27,13 @@ from an ARRMA Limitless V2 roller; everything else is designed here.
   housing is the same front and rear; one bearing cap serves both diffs and the spool; splitter, splitter mount,
   body post plate and battery tray are each one part used twice.
 - **Rectangles and triangles.** Every outer edge has a chamfer, every inside corner a stabilising triangle.
-- **Cheap to make.** Flat carbon plates (2D cut, a DXF for each), MJF PA12 prints, flat aluminium plates for the
-  splitter mounts.
+- **Cheap or high class: the design allows both.** The housings, wishbones, knuckles, hub carriers and steering
+  parts can be made in either of two ways:
+  - **cheap:** MJF 3D prints in PA12 nylon;
+  - **high class, expensive:** CNC milled from aluminium 7075.
+
+  The flat parts are the same in both versions: carbon plates (2D cut, a DXF for each) and laser cut aluminium
+  7075 plates for the splitter mounts.
 - **Standard parts.** All screws are M3, countersunk from below wherever they pass the chassis plate. The ball
   bearings in the designed parts are 688 and 6702.
 
@@ -70,8 +75,8 @@ aluminium **splitter mount** (245 g per end) and a carbon **body post plate** on
 |---|---|---|---|
 | ![](renders/front_bulkhead/3_knuckle.png) | ![](renders/front_bulkhead/4_steering.png) | ![](renders/rear_section/3_hub_carrier.png) | ![](renders/car/6_battery.png) |
 
-In the pictures the housings, wishbones, knuckles, hub carriers and steering parts are drawn in aluminium. That
-is the look of the renders only: these parts are designed for MJF PA12 (or a metal print).
+The pictures show the aluminium version: housings, wishbones, knuckles, hub carriers and steering parts in
+aluminium. The masses in this README and in the part lists are those of the PA12 version.
 
 ## Wheels that fit
 
@@ -101,7 +106,8 @@ happen before the parts are made, in this order:
 - **Look closer at the mounting of the wishbones and of the shocks.** Both need more investigation before
   they are final.
 - **Print the parts in FDM to verify them:** fit of the donor parts, assembly, suspension travel and steering.
-- **Order the parts** once the verification prints are fine: carbon plates, MJF PA12 prints, aluminium plates.
+- **Order the parts** once the verification prints are fine: carbon plates, aluminium plates, and the 3D parts
+  as MJF PA12 prints or CNC milled in aluminium 7075.
 
 ## Files
 

@@ -8,7 +8,9 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 - Screws and other generic parts are bought (Conrad's shops: tamico, berlinski, rcfox, monster hopups).
   Everything else is designed here.
 - **Design goal:** simplicity, clarity, as few modules and screws as possible.
-- **Manufacturing:** plates in carbon; 3D parts in MJF PA12 or metal 3D print; the splitter mounts are aluminium plates.
+- **Manufacturing:** plates in carbon; the splitter mounts are aluminium plates (7075, laser cut). 3D parts,
+  Conrad: the design allows both options - cheap (MJF 3D print in PA12 nylon) or high class and expensive (CNC
+  milled aluminium 7075). Part lists and masses are those of the PA12 version.
 
 ## Scope: one part at a time
 Conrad wants to go step by step. Done so far: the front bulkhead with wishbones and steering knuckles; the centre
