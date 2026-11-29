@@ -11,6 +11,8 @@ from an ARRMA Limitless V2 roller; everything else is designed here.
 
 ![the car](renders/car/1_car.png)
 
+![the car without tyres](renders/car/1_car_no_tyres.png)
+
 **Contents**
 - [At a glance](#at-a-glance)
 - [Design principles](#design-principles)
@@ -157,7 +159,7 @@ happen before the parts are made, in this order:
 | `cad/car/stl/car_assembly.stl` | the whole car assembled as one STL mesh |
 | [`docs/donor_parts.md`](docs/donor_parts.md) | the ARRMA parts of the roller with their part numbers |
 | `scripts/` | the Python code that generates everything; all dimensions are in `scripts/params.py` |
-| `renders/` | the pictures: the 15 of `scripts/render_all.sh` and the car with its electronics |
+| `renders/` | the pictures: the 16 of `scripts/render_all.sh` and the car with its electronics |
 
 ## Build it
 
@@ -167,7 +169,7 @@ python3 scripts/build.py out                # front section: STEP, STL, DXF and 
 python3 scripts/build_centre.py out_centre  # centre section
 python3 scripts/build_rear.py out_rear      # rear section
 python3 scripts/build_car.py out_car        # whole car: plates, battery tray, assembly, checks
-bash scripts/render_all.sh                  # the 15 pictures in renders/ (~15 min)
+bash scripts/render_all.sh                  # the 16 pictures in renders/ (~16 min)
 python3 scripts/render.py out_car/stl renders/car/7_electronics.png electronics 1920x1280 80   # with electronics
 ```
 

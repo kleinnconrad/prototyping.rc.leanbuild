@@ -4,7 +4,7 @@ usage: python3 scripts/render.py <stl_dir> <out.png> <view> [WxH] [samples]
 views: hero, rear, top, front, wheels, knuckle, knucklein, detail, exploded, steering; steer, steertop, steerlink (use
        out/stl_steer);
        electronics (the car with its electronics, built by electronics.py; elecbrace and elecright are close-ups);
-       car, carrear, carchassis, cartop, carside, battery (use the STLs of build_car.py; cartop is a portrait image, e.g.
+       car, carbare (the same without tyres and rims), carrear, carchassis, cartop, carside, battery (use the STLs of build_car.py; cartop is a portrait image, e.g.
        1070x1600; out_car/stl_steer holds the car at full lock);
        centre, centrerear, centretop, centrehousing, centreexploded (use the STLs of build_centre.py);
        rearhero, rearfront, reartop, rearback, rearwheels, rearcarrier, rearcarrierin, rearexploded
@@ -143,6 +143,7 @@ VIEWS = {
     "steerlink": (lambda g, n: n != "top_brace", (0, -40, 600), (0, -40, 0), 0),
     # whole car (use the STLs of scripts/build_car.py)
     "car":        (None, (650, 740, 500), (0, 0, 30), 50),
+    "carbare":    (NO_WHEELS, (650, 740, 500), (0, 0, 30), 50),        # the same picture without tyres and rims
     "carrear":    (None, (-650, -740, 500), (0, 0, 30), 50),
     "carchassis": (NO_WHEELS, (-545, 650, 465), (0, 0, 35), 50),
     "cartop":     (None, (0, 0, 800), (0, 0, 0), 0),
@@ -235,7 +236,7 @@ if VIEW in ("electronics", "elecbrace", "elecright"):
 
 # with wheels the car stands on its tyres: 10 mm under the plate at the front, 15 mm at the rear (the car STLs of
 # build_car.py are raked: their front and rear tyres both stand on z = -10)
-ground_z = {"wheels": -10.0, "splitter": -10.0, "battery": -10.0, "electronics": -10.0, "elecbrace": -10.0, "elecright": -10.0, "rearwheels": -15.0, "rearsplitter": -15.0, "car": -10.0, "carrear": -10.0,
+ground_z = {"wheels": -10.0, "splitter": -10.0, "battery": -10.0, "electronics": -10.0, "elecbrace": -10.0, "elecright": -10.0, "rearwheels": -15.0, "rearsplitter": -15.0, "car": -10.0, "carbare": -10.0, "carrear": -10.0,
             "cartop": -10.0, "carside": -10.0}.get(VIEW, 0.0)
 bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, ground_z * S - 0.0005))
 bpy.context.object.data.materials.append(mat("ground", (0.80, 0.81, 0.82), rough=0.9))
