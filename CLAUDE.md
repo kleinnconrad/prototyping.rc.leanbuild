@@ -232,7 +232,10 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   suspension and steering, export and interference helpers.
 - `scripts/cqkit.py` – small CadQuery helpers. `scripts/build.py` – front bulkhead: export + checks.
   `scripts/build_centre.py` – the same for the centre section, `scripts/build_rear.py` for the rear section,
-  `scripts/build_car.py` for the whole car. `scripts/render.py` – Cycles renders (bpy).
+  `scripts/build_car.py` for the whole car. `scripts/render.py` – Cycles renders (bpy). Conrad, the look of the
+  renders: every carbon plate as 2x2 twill carbon under a clear coat (`carbon`); housings, wishbones, servo mounts,
+  steering bridge, steering posts, bell cranks, knuckles and hub carriers in aluminium (`ALU_LOOK`, `aluminium`,
+  also the splitter mounts). The look only: part lists and masses keep the materials of the parts.
 - Coordinates: X right, Y forward, Z up. Origin = diff centre in X/Y (modules) or spool centre (car), z = 0 =
   underside of the chassis plate.
 

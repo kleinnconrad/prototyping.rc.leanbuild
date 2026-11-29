@@ -3,7 +3,7 @@
 usage: python3 scripts/render.py <stl_dir> <out.png> <view> [WxH] [samples]
 views: hero, rear, top, front, wheels, knuckle, knucklein, detail, exploded, steering; steer, steertop, steerlink (use
        out/stl_steer);
-       car, carrear, carchassis, cartop, carside (use the STLs of build_car.py; cartop is a portrait image, e.g.
+       car, carrear, carchassis, cartop, carside, battery (use the STLs of build_car.py; cartop is a portrait image, e.g.
        1070x1600; out_car/stl_steer holds the car at full lock);
        centre, centrerear, centretop, centrehousing, centreexploded (use the STLs of build_centre.py);
        rearhero, rearfront, reartop, rearback, rearwheels, rearcarrier, rearcarrierin, rearexploded
@@ -35,18 +35,71 @@ def mat(name, base, rough=0.5, metal=0.0, coat=0.0):
     return m
 
 
-def carbon():
-    m = mat("carbon", (0.02, 0.02, 0.022), rough=0.35, coat=0.8)
+def _math(nt):
+    """op(operation, a, b): a math node; a / b are sockets or numbers"""
+    def op(o, a, b=None):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation = o
+        for k, v in enumerate((a, b)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[k].default_value = v
+            else:
+                nt.links.new(v, n.inputs[k])
+        return n.outputs[0]
+    return op
+
+
+def carbon(tow=2.8):
+    """carbon plate: 2x2 twill of 3K tows (tow width in mm) under a glossy clear coat. The weave lies in the plane
+    of each face (object coordinates in mm); warp and weft catch the light differently (colour, roughness and the
+    direction of the anisotropic highlight)"""
+    m = mat("carbon", (0.02, 0.02, 0.022), rough=0.35, coat=1.0)
     nt = m.node_tree
     p = nt.nodes["Principled BSDF"]
-    tc, mp, ck = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeMapping"), nt.nodes.new("ShaderNodeTexChecker")
-    mp.inputs["Scale"].default_value = (55, 55, 55)
-    mp.inputs["Rotation"].default_value = (0, 0, math.radians(45))
-    ck.inputs["Color1"].default_value = (0.012, 0.012, 0.014, 1)
-    ck.inputs["Color2"].default_value = (0.05, 0.05, 0.055, 1)
-    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
-    nt.links.new(mp.outputs["Vector"], ck.inputs["Vector"])
-    nt.links.new(ck.outputs["Color"], p.inputs["Base Color"])
+    p.inputs["Coat Roughness"].default_value = 0.05
+    op = _math(nt)
+    lerp = lambda f, a, b: op("ADD", a, op("MULTIPLY", f, op("SUBTRACT", b, a)))   # noqa: E731  f = 0 -> a, 1 -> b
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    pos, nrm = nt.nodes.new("ShaderNodeSeparateXYZ"), nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Object"], pos.inputs[0])
+    nt.links.new(tc.outputs["Normal"], nrm.inputs[0])
+    x, y, z = pos.outputs
+    flat = op("GREATER_THAN", op("ABSOLUTE", nrm.outputs[2]), 0.5)          # face of the plate: weave in x-y
+    side_x = op("GREATER_THAN", op("ABSOLUTE", nrm.outputs[0]), 0.5)        # edge square to x: weave in y-z
+    u = lerp(flat, lerp(side_x, x, y), x)
+    v = lerp(flat, z, y)
+    iu, iv = op("FLOOR", op("DIVIDE", u, tow)), op("FLOOR", op("DIVIDE", v, tow))
+    fu, fv = op("FRACT", op("DIVIDE", u, tow)), op("FRACT", op("DIVIDE", v, tow))
+    k = op("FLOORED_MODULO", op("SUBTRACT", iv, iu), 4.0)                   # 2x2 twill: warp on top in 2 of 4 cells
+    warp = op("LESS_THAN", k, 1.5)                                          # warp runs along v, weft along u
+    across = lerp(warp, fv, fu)                                             # position across the tow on top
+    along = lerp(warp, op("MULTIPLY", op("ADD", op("SUBTRACT", 3.0, k), fu), 0.5), op("MULTIPLY", op("ADD", k, fv), 0.5))
+    bulge = op("MULTIPLY", op("POWER", op("SINE", op("MULTIPLY", across, math.pi)), 0.5),
+               op("POWER", op("SINE", op("MULTIPLY", along, math.pi)), 0.3))
+    shade = op("MULTIPLY", bulge, lerp(warp, 0.55, 1.0))
+    nt.links.new(op("ADD", 0.005, op("MULTIPLY", shade, 0.038)), p.inputs["Base Color"])
+    nt.links.new(op("SUBTRACT", 0.5, op("MULTIPLY", shade, 0.25)), p.inputs["Roughness"])
+    tan = nt.nodes.new("ShaderNodeCombineXYZ")                              # fibre direction (on the faces)
+    nt.links.new(op("SUBTRACT", 1.0, warp), tan.inputs[0])
+    nt.links.new(warp, tan.inputs[1])
+    nt.links.new(tan.outputs[0], p.inputs["Tangent"])
+    nt.links.new(op("MULTIPLY", flat, 0.8), p.inputs["Anisotropic"])
+    return m
+
+
+def aluminium():
+    """machined aluminium: bright metal, the roughness varies a little over the part"""
+    m = mat("alu", (0.91, 0.92, 0.925), rough=0.3, metal=1.0)
+    nt = m.node_tree
+    p = nt.nodes["Principled BSDF"]
+    op = _math(nt)
+    tc, nz = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 0.06
+    nz.inputs["Detail"].default_value = 4.0
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    nt.links.new(op("ADD", 0.2, op("MULTIPLY", nz.outputs["Fac"], 0.16)), p.inputs["Roughness"])
     return m
 
 
@@ -59,7 +112,7 @@ MATS = {
     "pin": mat("pin", (0.80, 0.80, 0.82), rough=0.2, metal=1.0),
     "hardware": mat("hardware", (0.10, 0.10, 0.11), rough=0.35, metal=1.0),
     "rodend": mat("rodend", (0.012, 0.012, 0.013), rough=0.45),
-    "alu": mat("alu", (0.78, 0.79, 0.81), rough=0.28, metal=1.0),
+    "alu": aluminium(),
     "shock": mat("shock", (0.10, 0.10, 0.11), rough=0.3, metal=1.0),
     "spring": mat("spring", (0.9, 0.28, 0.04), rough=0.4, metal=0.6),
     "arm": mat("pa12arm", (0.33, 0.34, 0.36), rough=0.7),
@@ -69,6 +122,9 @@ MATS = {
     "rim": mat("rim", (0.08, 0.08, 0.09), rough=0.4, metal=0.8),
 }
 DESIGNED = ("carbon", "pa12", "cap", "arm", "knuckle", "alu")
+# Conrad: drawn in aluminium (the look of the renders only; part lists and masses stay as designed)
+ALU_LOOK = ("diff_housing", "centre_housing", "wishbone", "servo_mount", "steering_bridge", "steering_post", "bell_crank",
+            "hub_carrier", "knuckle")
 NO_WHEELS = lambda g, n: g not in ("tyre", "rim")                      # noqa: E731
 # view: (filter, camera, target, lens)
 VIEWS = {
@@ -161,7 +217,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.stl"))):
         ob.location.z = lift(group, name) * S
         ob.location.x = shift(group, name) * S
         ob.location.y = {"motor": 70, "motor_pinion": -45, "motor_bolts": -75}.get(name, 0) * S
-    ob.data.materials.append(MATS[group])
+    ob.data.materials.append(MATS["alu"] if any(k in name for k in ALU_LOOK) else MATS[group])
     bpy.context.view_layer.objects.active = ob
     try:
         bpy.ops.object.shade_auto_smooth(angle=math.radians(30))

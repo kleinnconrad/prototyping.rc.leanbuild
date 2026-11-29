@@ -929,6 +929,11 @@ python3 scripts/build_rear.py out_rear                              # rear secti
 python3 scripts/build_car.py out_car                                # whole car: the two plates, assembly, checks
 python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
 ```
+**The look of the renders:** every carbon plate is drawn as 2×2 twill carbon under a clear coat; the housings,
+wishbones, servo mounts, steering bridge, steering posts, bell cranks, knuckles and hub carriers are drawn in
+aluminium (`ALU_LOOK` in `scripts/render.py`), like the splitter mounts. This is only the look of the pictures:
+the part lists and masses keep the materials of the parts (MJF PA12).
+
 The Python dependencies are declared in `pyproject.toml` and pinned in `uv.lock` (cadquery, shapely, ezdxf, bpy);
 Dependabot (`.github/dependabot.yml`) proposes updates once a week.
 
