@@ -4,13 +4,16 @@ standing on the carbon chassis plate (both plates: chassis.py). Same principles 
 - rectangular walls, open at the top and at the bottom; chassis plate and top brace close the housing,
 - the spool bearings sit in the front and rear wall, each under a bearing cap in a pocket of the wall. The caps
   are the SAME part as on the front bulkhead and the top brace clamps them (same height Z_TOP),
-- the front wall continues sideways as the motor plate, with a stabilising rectangle at its foot on both sides
-  of the motor. The motor slides sideways in three long slots to set the gear mesh (pinion range PINION_T),
+- the wall at the spur gear continues sideways as the motor plate, with a stabilising rectangle at its foot on
+  both sides of the motor. The motor slides sideways in three long slots to set the gear mesh (pinion range
+  PINION_T),
 - the side toward the motor is open: the pinion reaches the spur gear there,
 - M3 countersunk screws from below, M3 screws from the top through brace and caps,
 - every outer edge chamfered, a stabilising triangle in every inside corner.
 
-Coordinates: spool axis = y axis at height Z_AX, origin = spool centre, +y = front of the car, motor at x < 0.
+Coordinates: spool axis = y axis at height Z_AX, origin = spool centre, motor at x < 0. Everything is built in spool
+coordinates (+y = the spur side, P.SPOOL) and mirrored into the car by `car` (Conrad: the spool turned end for end,
+SPOOL_FLIP: the spur side and the motor plate at the rear, the motor behind the rear wall, its shaft forward).
 """
 import math
 from cqkit import *
@@ -24,6 +27,11 @@ O0 = C0 + P.WALL_X                      # outer face; the walls are as thick as 
 DC = C0 - P.CAV_X                       # the shared seat, cap pocket and cap sit this much further out than in
                                         # the diff housing
 XL, XR, XC = P.MOTOR_PLATE_X, P.MID_OUT_X, P.MID_CAV_X
+
+
+def car(w):
+    """a shape in spool coordinates -> car coordinates (mirrored in y when the spool is turned)"""
+    return w.mirror("XZ") if P.SF < 0 else w
 
 
 def rot(w, deg=90):
@@ -76,7 +84,7 @@ def housing():
     ]
     cuts += [chole("z", p, P.INSERT_D / 2, Z0, Z0 + P.INSERT_L, cb=0) for p in P.MID_BASE_SCREWS]
     cuts += [chole("z", p, P.INSERT_D / 2, zt - P.INSERT_L, zt, ca=0) for p in P.MID_BRACE_SCREWS]
-    return s.cut(union(*cuts))
+    return car(s.cut(union(*cuts)))
 
 
 def cap_screws():
@@ -90,9 +98,9 @@ def spool():
     front outdrive (sections from P.SPOOL)"""
     c = (0, P.Z_AX)
     spur = spur_gear("y", c, P.SPUR_T, P.SPUR_MOD, *P.SPUR_Y, phase=math.pi - math.pi / P.SPUR_T)   # a gap faces the pinion
-    (yr, yf), b = P.SPOOL_JOINT, P.BONE_C[2]
+    (yr, yf), b = P.SPOOL_JOINT_S, P.BONE_C[2]
     cups = CX.cup_cut("y", c, yr, P.SPOOL[0][0], b).union(CX.cup_cut("y", c, yf, P.SPOOL[-1][1], b))   # slotted cups
-    return union(*[cyl("y", c, d / 2, s0, s1) for s0, s1, d in P.SPOOL], spur).cut(cups)
+    return car(union(*[cyl("y", c, d / 2, s0, s1) for s0, s1, d in P.SPOOL], spur).cut(cups))
 
 
 def spool_bearings():
@@ -104,10 +112,10 @@ def spool_bearings():
 
 def dogbones():
     """ends of the two centre dogbones (ARAC4032) in the cups of the spool"""
-    c, (yr, yf) = (0, P.Z_AX), P.SPOOL_JOINT
+    c, (yr, yf) = (0, P.Z_AX), P.SPOOL_JOINT_S
     _l, d, b = P.BONE_C
-    return union(cyl("y", c, d / 2, yf, yf + 45), cyl("y", c, d / 2, yr - 45, yr),
-                 CX.ball((0, yf, P.Z_AX), (0, 1, 0), b), CX.ball((0, yr, P.Z_AX), (0, 1, 0), b))
+    return car(union(cyl("y", c, d / 2, yf, yf + 45), cyl("y", c, d / 2, yr - 45, yr),
+                     CX.ball((0, yf, P.Z_AX), (0, 1, 0), b), CX.ball((0, yr, P.Z_AX), (0, 1, 0), b)))
 
 
 def motor(teeth=P.PINION_NOM, can_d=P.MOTOR_D, can_l=P.MOTOR_L):
@@ -121,7 +129,7 @@ def motor(teeth=P.PINION_NOM, can_d=P.MOTOR_D, can_l=P.MOTOR_L):
     rs = P.MOTOR_BOLT_D / 2 - 0.2
     bolts = union(*[cyl("y", (x, P.Z_AX + s * hp), rs, C0 + 0.3, O0 + 6).union(
         cyl("y", (x, P.Z_AX + s * hp), P.MOTOR_HEAD_D / 2 - 0.25, C0 + 0.3, C0 + P.MOTOR_HEAD_SINK)) for s in (1, -1)])
-    return can, drive, bolts
+    return car(can), car(drive), car(bolts)
 
 
 def screws():
@@ -129,4 +137,4 @@ def screws():
     out = [cyl("z", p, 1.5, 0.2, P.T_PLATE + P.INSERT_L - 0.5) for p in P.MID_BASE_SCREWS]
     out += [cyl("z", p, 1.5, zt - P.CAP_SCREW_L, zt).union(cyl("z", p, 2.7, zt, zt + 3.0)) for p in cap_screws()]
     out += [cyl("z", p, 1.5, zt - 9.0, zt).union(cyl("z", p, 2.7, zt, zt + 3.0)) for p in P.MID_BRACE_SCREWS]
-    return union(*out)
+    return car(union(*out))

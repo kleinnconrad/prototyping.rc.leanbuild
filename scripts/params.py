@@ -388,13 +388,21 @@ RHO = {"carbon": 1.55, "pa12": 1.01, "alu": 2.81}     # alu: 7075
 # ================================================================ centre section: spool housing + motor mount
 # Own origin: spool centre in X/Y, z = 0 = underside of the chassis plate. The spool axis runs along Y at the
 # driveline height Z_AX, in line with the pinions of the front and rear diff.
+# Conrad: the spool is turned end for end in the car (SPOOL_FLIP): its long outdrive points forward, the spur gear
+# sits at the rear bearing, the rear wall carries the motor and the motor's shaft points forward. Longer motors fit
+# that way: behind the spool housing there is room up to the rear diff housing.
+# The section below is given in SPOOL coordinates, +y = the end of the spool with the spur gear and the motor plate
+# (the front of the car when SPOOL_FLIP is False). centre.py builds the section that way and mirrors it into the
+# car (SF = -1: y -> -y); the motor stays on the left.
+SPOOL_FLIP = True
+SF = -1 if SPOOL_FLIP else 1           # where the spur side of the spool points in the car: +1 front, -1 rear
 # Spool: ARRMA spool set ARA311070 (exploded view): the long rear outdrive ARA311069 is the shaft. From the rear
 # it carries a bearing (ARA610037 = 688), a spacer 8 x 12 x 9 (ARA714000), the spur gear, a spacer 8 x 12 x 2,
 # the second bearing and the short front outdrive ARA311068; gear and front outdrive are fixed with M4 screw pins
 # (ARA727415). Conrad: 34 teeth -> ARRMA spool gear ARA310944, 34T Mod 1, 8 mm bore (the roller has the 39T
 # ARA310951 with the same bore). Lengths and diameters: photo of ARA311070 (scaled by the 41 mm gear, the 16 mm
 # bearing and the 8 mm journal), +-1 mm.
-# Along the spool, s = 0 in the middle between the two bearings, + = front: (s0, s1, diameter) of each section
+# Along the spool, s = 0 in the middle between the two bearings, + = the spur side: (s0, s1, diameter)
 SPOOL_BRG = 15.8                       # inner faces of the two bearings at +-SPOOL_BRG (9 + 20.6 + 2 mm between them)
 SPOOL = [(-73.8, -52.8, 13.0),         # rear cup
          (-52.8, -24.8, 7.0),          # shaft
@@ -406,14 +414,16 @@ SPOOL = [(-73.8, -52.8, 13.0),         # rear cup
          (20.8, 25.2, 10.3),           # front outdrive: collar against the bearing,
          (25.2, 34.2, 14.3),           # its head (screw pin),
          (34.2, 53.2, 13.0)]           # its cup
-SPOOL_JOINT = (-66.8, 46.2)            # dogbone joints in the two cups: 7 mm inside the cup ends
+SPOOL_JOINT_S = (-66.8, 46.2)          # dogbone joints in the two cups: 7 mm inside the cup ends (spool coordinates)
+SPOOL_JOINT = tuple(sorted(SF * j for j in SPOOL_JOINT_S))   # ... in the car: (rear, front)
 SPUR_T, SPUR_MOD, SPUR_W = 34, 1.0, 6.0
 SPUR_R = SPUR_T * SPUR_MOD / 2                   # pitch radius 17
-SPUR_Y = (SPOOL_BRG - 2.0 - SPUR_W, SPOOL_BRG - 2.0)    # the gear, 2 mm behind the front bearing (the 2 mm spacer)
-# Motor (Conrad): 4274 = 42 mm diameter, 74 mm long. Assumed as usual for this size: 5 mm shaft, threads M3
-# and M4 on 25 mm, bearing boss up to 13 mm. The mount uses the M3 threads, one above and one below the shaft:
-# with M4 only 1.8 mm of plate would stay between the sunk screw heads and the shaft slot.
-MOTOR_D, MOTOR_L, MOTOR_SHAFT_D = 42.0, 74.0, 5.0
+SPUR_Y = (SPOOL_BRG - 2.0 - SPUR_W, SPOOL_BRG - 2.0)    # the gear, 2 mm inside the bearing on its side (2 mm spacer)
+# Motor (Conrad): Hobbywing EzRun 4278SD G2R 2250 kV (combo HW38010607) = 42 mm diameter, 78 mm long, 5 mm shaft
+# (hobbywing.com). Assumed as usual for this size: threads M3 and M4 on 25 mm, bearing boss up to 13 mm. The
+# mount uses the M3 threads, one above and one below the shaft: with M4 only 1.8 mm of plate would stay between
+# the sunk screw heads and the shaft slot.
+MOTOR_D, MOTOR_L, MOTOR_SHAFT_D = 42.0, 78.0, 5.0
 MOTOR_BOLT_PITCH = 25.0
 MOTOR_BOLT_D = 3.4
 MOTOR_HEAD_D, MOTOR_HEAD_SINK = 6.0, 3.5   # the heads of the motor screws are sunk into the motor plate
@@ -439,26 +449,28 @@ MID_CAV_X = max(math.ceil(SPUR_R + SPUR_MOD + 2.0), CAP_Y + 4.0)   # half width 
                                        # gear, and 4 mm of wall beside the pockets of the bearing caps
 MID_WALL_X = 8.0                       # side wall (it carries no bearing)
 MID_OUT_X = MID_CAV_X + MID_WALL_X
-MOTOR_PLATE_X = MOTOR_X[0] - MOTOR_D / 2 - 9.5   # outer end of the motor plate = front wall continued sideways
+MOTOR_PLATE_X = MOTOR_X[0] - MOTOR_D / 2 - 9.5   # outer end of the motor plate = spur-side wall continued sideways
 FOOT = (8.0, 16.0, 10.0)               # stabilising rectangles at the foot of the motor plate: width, depth, height
 _w = SPOOL_BRG + WALL_X / 2            # middle of the front and rear wall of the spool housing
 MID_BASE_SCREWS = [(MID_CAV_X + MID_WALL_X / 2, _w), (MID_CAV_X + MID_WALL_X / 2, -_w),
                    (-MID_CAV_X + 6.0, -_w), (-30.0, _w),
                    (MOTOR_PLATE_X + 4.0, SPOOL_BRG + WALL_X + 9.0), (MID_OUT_X - 5.0, SPOOL_BRG + WALL_X + 9.0)]
-                                       # M3 countersunk from below
-MID_BRACE_SCREWS = [(-50.0, _w), (MOTOR_PLATE_X + 4.0, _w)]   # brace -> motor plate
+                                       # M3 countersunk from below (spool coordinates)
+MID_BRACE_SCREWS = [(-50.0, _w), (MOTOR_PLATE_X + 4.0, _w)]   # brace -> motor plate (spool coordinates)
+car_xy = lambda pts: [(x, SF * y) for x, y in pts]             # noqa: E731  spool coordinates -> car
 
 # ---------------------------------------------------------------- the whole car
 # Car coordinates: origin = centre of the spool, y forward. The three modules stand on one chassis plate and
 # under one top brace.
-# The spool is not symmetric (long rear outdrive): it sits off the middle of the wheelbase by half the difference
-# of its two joints, so that both centre dogbones have the same length.
+# The spool is not symmetric (one long outdrive): it sits off the middle of the wheelbase by half the difference
+# of its two joints, so that both centre dogbones have the same length. Turned (SPOOL_FLIP) it sits behind the
+# middle.
 _d = (SPOOL_JOINT[1] + SPOOL_JOINT[0]) / 2
-FRONT_Y, REAR_Y = WHEELBASE / 2 + _d, -WHEELBASE / 2 + _d      # front / rear axle                     192.7 / -213.3
+FRONT_Y, REAR_Y = WHEELBASE / 2 + _d, -WHEELBASE / 2 + _d      # front / rear axle                     213.3 / -192.7
 DIFF_IN_Y = PIN_END_Y - 0.5 - CUP_L * 0.75     # joint centre in the input cup of a diff, from the diff centre
 BONE_C_JOINTS = FRONT_Y + DIFF_IN_Y - SPOOL_JOINT[1]    # centre dogbones, between the joint centres
-SPLIT_Y = 105.0                        # centre and rear section meet here (-y); the front section reaches back to
-FRONT_SPLIT_Y = 30.0                   # this y. Used only for the checks and renders of one module.
+MODULE_SPLIT_Y = 125.0                 # centre and rear section meet here (-y; behind the motor); the front section
+FRONT_SPLIT_Y = 30.0                   # reaches back to this y. Used only for the checks and renders of one module.
 BRACE_WIN = (CAV_X - 2.0, CAV_Y - 4.0) # half size of the opening over each diff
 BRACE_X = OUT_X + 3.5                  # half width of the top brace between the modules = over the diff housings
 BRACE_RIM = 8.0                        # frame of the top brace around the opening over the spur gear
@@ -520,7 +532,7 @@ TRAY_WIN = (6.0, 4.0, 3.0)             # windows in the floor (mass): to the sid
 TRAY_TRI = 0.5                         # stabilising triangles in the inside corners of the pocket: as big as the room
                                        # the battery has all round, so they never touch it
 TRAY_OUT = 1.0                         # the ears stay this far inside the outer edge of the chassis plate
-TRAY_BACK = 2.0                        # ... and the tray this far in front of the rear wheel arch (Conrad: toward the rear)
+TRAY_FRONT = 2.0                       # ... and the tray this far behind the front wheel arch (Conrad: toward the front)
 
 # ---------------------------------------------------------------- body posts
 # Conrad: body posts where the ARRMA Infraction 6S has them, so its wide range of bodies fits (Infraction 6S V2:

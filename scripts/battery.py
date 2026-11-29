@@ -1,6 +1,6 @@
 """Battery trays (MJF PA12): Conrad's speedrun battery tray (prototyping.rc.speedrun, RC-SR-BT), built here by the
-principles of this car. Two of them, one on each side, on the outer ends of the wide chassis plate, pushed back to
-the rear wheel arches; the same part left and right (it is symmetric).
+principles of this car. Two of them, one on each side, on the outer ends of the wide chassis plate, pushed forward
+to the front wheel arches; the same part left and right (it is symmetric).
 
 - a floor on the chassis plate, with an end stop at each end of the battery and a low side wall along each side,
 - two velcro straps: over the battery, down through a slot beside it on each side and through a channel under the
@@ -121,8 +121,8 @@ def straps():
 
 def place():
     """(x, y) of the right tray in car coordinates: its ears 1 mm inside the outer edge of the chassis plate, its
-    rear end 2 mm in front of the rear wheel arch (Conrad: toward the rear)"""
-    return P.PLATE_MID_X - P.TRAY_OUT - EX, P.REAR_Y + P.PLATE_ARCH_R + P.TRAY_BACK + OY
+    front end 2 mm behind the front wheel arch (Conrad: toward the front)"""
+    return P.PLATE_MID_X - P.TRAY_OUT - EX, P.FRONT_Y - P.PLATE_ARCH_F - P.TRAY_FRONT - OY
 
 
 def car_holes():

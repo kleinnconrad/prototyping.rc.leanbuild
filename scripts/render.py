@@ -148,11 +148,11 @@ VIEWS = {
     "carchassis": (NO_WHEELS, (-545, 650, 465), (0, 0, 35), 50),
     "cartop":     (None, (0, 0, 800), (0, 0, 0), 0),
     "carside":    (None, (-800, 0, 40), (0, 0, 40), 0),
-    "battery":    (None, (420, 160, 240), (112, -60, 4), 50),           # right battery tray
+    "battery":    (None, (420, 282, 240), (112, 62, 4), 50),           # right battery tray
     # the car with its electronics (electronics.py): the detailed motor and servo replace the envelopes
     "electronics": (lambda g, n: n not in ("motor", "front_servo"), (360, 790, 880), (0, 22, 0), 50),
-    "elecbrace":   (lambda g, n: n not in ("motor", "front_servo"), (-230, 400, 330), (0, 95, 50), 50),   # checks
-    "elecright":   (lambda g, n: n not in ("motor", "front_servo"), (360, 330, 320), (85, 60, 15), 50),
+    "elecbrace":   (lambda g, n: n not in ("motor", "front_servo"), (-300, 180, 340), (0, -20, 55), 50),   # checks
+    "elecright":   (lambda g, n: n not in ("motor", "front_servo"), (380, 20, 300), (80, -70, 15), 50),
     # centre section (use the STLs of scripts/build_centre.py)
     "centre":         (None, (-250, 330, 250), (-25, 30, 40), 50),
     "centrerear":     (None, (250, -300, 240), (-20, 10, 40), 50),
@@ -211,6 +211,10 @@ def shift(group, name):
 
 
 flt, cam_pos, target, lens = VIEWS[VIEW]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from params import SF                                                   # noqa: E402  the spool turned end for end
+if VIEW.startswith("centre"):                                           # the centre views look at the motor side
+    cam_pos, target = (cam_pos[0], SF * cam_pos[1], cam_pos[2]), (target[0], SF * target[1], target[2])
 for path in sorted(glob.glob(os.path.join(SRC, "*.stl"))):
     group, name = os.path.basename(path)[:-4].split("__")
     if flt and not flt(group, name):
@@ -222,7 +226,7 @@ for path in sorted(glob.glob(os.path.join(SRC, "*.stl"))):
     if VIEW in ("exploded", "centreexploded", "rearexploded"):
         ob.location.z = lift(group, name) * S
         ob.location.x = shift(group, name) * S
-        ob.location.y = {"motor": 70, "motor_pinion": -45, "motor_bolts": -75}.get(name, 0) * S
+        ob.location.y = {"motor": 70, "motor_pinion": -45, "motor_bolts": -75}.get(name, 0) * S * SF
     ob.data.materials.append(MATS["alu"] if any(k in name for k in ALU_LOOK) else MATS[group])
     bpy.context.view_layer.objects.active = ob
     try:

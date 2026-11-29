@@ -106,7 +106,7 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   prints wheel angles, Ackermann, servo angles and toe change; checks run by bell crank angle (`STEER_BELL`).
   With the knuckle inside the rim, the rim swings in behind the knuckle at full lock: steering arm short
   (`STEER_ARM` -17.25), its ball 1.75 mm inboard of the kingpin (`STEER_BALL_X`), `TIE_RUN` 21, bell crank arms 19.5
-  (`BELL_ARM`, clear of the motor can), `STEER_BELL` 21.5 -> 30.1 deg at the inner wheel, Ackermann 101-118 %.
+  (`BELL_ARM`), `STEER_BELL` 21.5 -> 30.1 deg at the inner wheel, Ackermann 101-118 %.
   At full lock the long rod end at the knuckle passes between the rim (70 mm inside) and the tip of the upper
   wishbone: 1.5 mm to each - moving the ball trades one for the other; less `TIE_RUN` moves the bell cranks onto
   the pin plates.
@@ -128,12 +128,17 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   `bulkhead.cap_pocket`). The housing therefore has the same height `Z_TOP`. The ARRMA spool has its bearings
   further apart (`SPOOL_BRG`): the walls, seats, pockets and caps sit `centre.DC` further out than in the diff
   housing, the cap is the same part.
-- Spool: ARRMA ARA311070 (long rear outdrive ARA311069 as the shaft, short front outdrive ARA311068, 688 bearings,
+- Spool: ARRMA ARA311070 (long outdrive ARA311069 as the shaft, short outdrive ARA311068, 688 bearings,
   spacers ARA714000) with the 34T spool gear ARA310944 (Conrad: 34T). It is not symmetric, so the spool sits
   10.3 mm off the middle of the wheelbase (`FRONT_Y`, `REAR_Y`) and both centre dogbones have the same length.
-- The front wall continues sideways as the motor plate; the side toward the motor is open for the pinion.
-- Motor: 4274 (Ø42 × 74 mm). Spool spur: 34 teeth. Both given by Conrad; everything else about the motor is
-  an assumption (see `scripts/params.py`, section "centre section").
+- Conrad: the spool is turned end for end (`SPOOL_FLIP`, `SF` = -1): long outdrive forward, spur gear at the rear
+  bearing, the spool 10.3 mm BEHIND the middle (`FRONT_Y` 213.3, `REAR_Y` -192.7). The rear wall continues
+  sideways as the motor plate, the motor sits behind it with its shaft forward (room for long motors up to the
+  rear diff housing). `centre.py` builds the section in spool coordinates (+y = spur side, `SPOOL`,
+  `SPOOL_JOINT_S`, `MID_BASE_SCREWS`, `MID_BRACE_SCREWS`) and mirrors it into the car (`centre.car`,
+  `P.car_xy`); the motor stays on the left. `SPOOL_JOINT` is in car coordinates. The ESC must reverse the motor.
+- Motor (Conrad): Hobbywing EzRun 4278SD G2R 2250 kV, Ø42 × 78 mm, 5 mm shaft (`MOTOR_L` 78). Spool spur: 34
+  teeth. Everything else about the motor is an assumption (see `scripts/params.py`, section "centre section").
 - The motor must slide as far as possible, for as many gearing options as possible: the slot length is derived
   from the housing (`PINION_T`, currently 20T–60T), never set by hand. Motor screws are M3, heads sunk into the plate.
 
@@ -169,7 +174,8 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   bearing barrel); housing, pins, wishbones and shock layout are the front's. Rear bump travel `REAR_TRAVEL_BUMP`
   15. `build_car.py` exports the render STLs raked (both axles on the ground); STEP stays in plate coordinates.
 - The module builds check and render against the piece of the two plates that lies over them
-  (`chassis.section`, split at `SPLIT_Y`); `build_car.py` checks the whole car.
+  (`chassis.section`, split at `MODULE_SPLIT_Y` 125 behind the motor and `FRONT_SPLIT_Y`); `build_car.py` checks
+  the whole car.
 - Driveshaft lengths (between joint centres): centre 104.1 mm needed vs about 107 for the 116 mm dogbone, rear
   85.9 vs about 82.5 for the 91 mm dogbone - inside the plunge of a dogbone in its cups if the lengths are
   overall; to be checked on the roller together with the diff outdrive and input cup (diff still a placeholder).
@@ -197,9 +203,9 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
 
 ## Battery trays – what applies
 - Conrad: two battery trays like the one of his speedrun car (`kleinnconrad/prototyping.rc.speedrun`,
-  `cad/speedrun_parts/battery_tray`), one on each side, on the outer ends of the chassis plate, oriented to the
-  rear: the long side of the battery along the car, the ears 1 mm inside the plate edge (`TRAY_OUT`), the tray
-  2 mm in front of the rear wheel arch (`TRAY_BACK`).
+  `cad/speedrun_parts/battery_tray`), one on each side, on the outer ends of the chassis plate, the long side of
+  the battery along the car, the ears 1 mm inside the plate edge (`TRAY_OUT`). Conrad: toward the FRONT - the
+  tray 2 mm behind the front wheel arch (`TRAY_FRONT`); front tyre at full lock 19.1 mm from the tray.
 - `scripts/battery.py`: the speedrun tray by the principles of this car (chamfered blocks, 0.5 mm triangles in
   the pocket = the play of the battery `BATT_CLEAR`, windows with cut corners); the SAME part left and right. Battery
   Absima GreenHorn V2 3S 5000 hardcase 138 x 46 x 35 (`BATT`), two 20 mm velcro straps through slots and channels
@@ -234,16 +240,18 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
 - `scripts/bodypost.py` – body post plate (carbon) and the ARRMA body posts (context), the same at both ends.
 - `scripts/battery.py` – battery tray (PA12, the same left and right), battery and straps (context).
 - `scripts/electronics.py` – Conrad's electronics for ONE picture (`renders/car/7_electronics.png`, render view
-  `electronics`; check views `elecbrace`, `elecright`; shown in the root README, section "With the electronics"): Hobbywing combo HW38010607 (EzRun MAX8 G2S ESC 60 x 48 x 40.5
-  + 4278SD G2R 2250 kV motor, 42 x 78 mm, 5 mm shaft), Savöx SB-2292SG with the SH-82 horn, two Absima GreenHorn
-  3S 5000 LiPos with their straps, Konect RG209S receiver (36 x 22.8 x 12.6), SkyRC GC301 gyro (21 x 21 x 11),
-  cables. Conrad: they shall look photo realistic - detailed Blender models with lettering, built from the
-  manufacturers' sizes and photos. Picture only: no CAD part, no mount designed, not in the 15 pictures of
-  `render_all.sh`. Places (Conrad): the ESC on the right side of the chassis plate in front of the battery;
-  receiver, gyro and the on/off switch of the ESC on the top brace. The motor wires cross the car as a bundle on
-  the plate in front of the servo horn, the two battery wires in front of them. The real motor is
-  4 mm longer than the 4274 the car is drawn for (`MOTOR_L` 74): it fits, 1.1 mm from the left bell crank at
-  full lock.
+  `electronics`; check views `elecbrace`, `elecright`; shown in the root README, section "With the electronics";
+  list with sizes, places and sources: `docs/electronics.md`): Hobbywing combo HW38010607 (EzRun MAX8 G2S ESC
+  60 x 48 x 40.5 + 4278SD G2R 2250 kV motor), Savöx SB-2292SG with the SH-82 horn, two Absima GreenHorn 3S 5000
+  LiPos in series (6S) with their straps, Konect RG209S receiver (36 x 22.8 x 12.6), SkyRC GC301 gyro
+  (21 x 21 x 11), cables. Conrad: they shall look photo realistic - detailed Blender models with lettering, built
+  from the manufacturers' sizes and photos. Picture only: no CAD part, no mount designed, not in `render_all.sh`.
+  Places: receiver, gyro and the on/off switch of the ESC on the top brace (Conrad) - gyro in front of the spool
+  housing, receiver and switch behind it; the ESC on the right side of the chassis plate (Conrad), behind the
+  right battery (the batteries moved to the front); XT90 behind each pack; series cables and motor wires cross
+  the car on the plate behind the spool housing.
+- Root README, "Gearing and top speed" (Conrad): every pinion that fits (24T-60T) on the 34T spool, diff 42/15,
+  2250 kV, 6S (22.2 / 25.2 V), tyre 100 mm - theoretical no-load top speed. Recompute it when one of them changes.
 - `scripts/wishbones.py` – lower and upper wishbone, front and rear. `scripts/knuckle.py` – steering knuckle and
   retainer cap. `scripts/hub_carrier.py` – rear hub carrier.
 - `scripts/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.

@@ -13,7 +13,7 @@ chassis plate (4 mm): as wide as the car over the tyres between the wheels; narr
     a splitter (splitter.py), held by the aluminium mount on top of both.
 """
 from shapely.geometry import Polygon, box as sbox
-from shapely.affinity import translate, rotate
+from shapely.affinity import translate, rotate, scale
 from shapely.ops import unary_union
 from cqkit import *
 import params as P
@@ -28,6 +28,7 @@ def brace_2d():
     ox, oy = P.BRACE_X, P.OUT_Y
     yo, yi = M.O0 + 3.5, M.C0 - 2.0
     centre = unary_union([sbox(M.XL, yi, M.XR, yo), sbox(M.XC - 4.0, -yo, M.XR, yo), sbox(-M.XC, -yo, M.XR, -yi)])
+    centre = scale(centre, 1, P.SF, origin=(0, 0))                             # spool coordinates -> car
     # one strip from the front face of the front diff housing to the rear face of the rear one. It covers the
     # housings, not their ears (Conrad): every screw of the brace sits inside the strip.
     outline = unary_union([centre, sbox(-ox, YR - oy, ox, YF + oy)])
@@ -43,7 +44,7 @@ def brace_holes():
     """every screw through the top brace (M3)"""
     x, y = P.CAP_SCREWS[0]
     h = [(sx * x, yc + sy * y) for yc in (YF, YR) for sx in (1, -1) for sy in (1, -1)]      # diff bearing caps
-    return h + M.cap_screws() + list(P.MID_BRACE_SCREWS)                                     # spool caps, motor plate
+    return h + M.cap_screws() + P.car_xy(P.MID_BRACE_SCREWS)                                 # spool caps, motor plate
 
 
 def top_brace():
@@ -66,7 +67,7 @@ def plate_holes():
     """every countersunk screw from below (M3)"""
     x, y = P.BASE_SCREWS[0]
     h = [(sx * x, yc + sy * y) for yc in (YF, YR) for sx in (1, -1) for sy in (1, -1)]      # diff housings
-    h += list(P.MID_BASE_SCREWS)                                                             # spool housing
+    h += P.car_xy(P.MID_BASE_SCREWS)                                                         # spool housing
     x, y = P.MOUNT_SCREWS[0]
     h += [(sx * x, yc) for yc in (YF + y, YR - y) for sx in (1, -1)]                         # splitter mounts
     h += [(x, YF + y) for x, y in S.chassis_holes()]                                         # steering posts, servo mounts
@@ -81,7 +82,8 @@ def chassis_plate():
 def section(shape, module):
     """the part of a plate (a Shape in car coordinates) that belongs to one module, in the coordinates the
     module is built in. Only for the checks and the renders of a single module."""
-    y0, y1 = {"front": (P.FRONT_SPLIT_Y, 400), "centre": (-P.SPLIT_Y, P.SPLIT_Y), "rear": (-400, -P.SPLIT_Y)}[module]
+    y0, y1 = {"front": (P.FRONT_SPLIT_Y, 400), "centre": (-P.MODULE_SPLIT_Y, P.MODULE_SPLIT_Y),
+              "rear": (-400, -P.MODULE_SPLIT_Y)}[module]
     piece = shape.intersect(solid(box(-200, 200, y0, y1, -1, 100)))
     if module == "front":
         return piece.moved(T(0, -YF, 0))
