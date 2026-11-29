@@ -284,9 +284,9 @@ def shocks(lower=None):
 def wheel(rear=False):
     """tyre and rim (x > 0 side), straight ahead. The hub of the rim sits on the flats of the hex: its disc ends at
     HUB_X, where the wheel nut clamps it"""
-    d, w = P.DONOR_TYRE
+    d, w = P.TYRE
     x0, c = P.WHEEL_IN_X, (0, P.AXLE_Z_R if rear else P.AXLE_Z)
-    r_rim = P.DONOR_RIM_OD / 2
+    r_rim = P.RIM_OD / 2
     xd = P.HUB_X - 4.0
     tyre = cyl("x", c, d / 2, x0, x0 + w).edges().fillet(5).cut(cyl("x", c, r_rim, x0 - 1, x0 + w + 1))
     rim = ring("x", c, 2 * r_rim, P.RIM_ID, x0, x0 + w).union(ring("x", c, P.RIM_ID + 1, P.HEX_AF, xd, xd + 4))

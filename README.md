@@ -7,12 +7,14 @@ from them, as on the Limitless. Three modules: **the front section** (diff
 housing, wishbones, steering knuckles, steering), **the centre section** (spool housing and motor mount) and
 **the rear section** (diff housing, wishbones, hub carriers). They stand on one chassis plate and under one
 top brace. A carbon splitter on an aluminium plate closes each end of the floor; body posts stand where the
-ARRMA Infraction 6S has them, so its bodies fit.
+ARRMA Infraction 6S has them, so its bodies fit. Two battery trays on the outer ends of the chassis plate carry
+the two LiPos, toward the rear.
 
 ![the car](renders/car/1_car.png)
 
 **Files:** every part is in `cad/<module>/step/` as STEP and in `cad/<module>/stl/` as STL, under the same name.
-The two flat carbon parts, chassis plate and top brace, are also in `cad/car/dxf/` as DXF cutting outlines.
+The two flat carbon parts, chassis plate and top brace, are also in `cad/car/dxf/` as DXF cutting outlines; the
+battery tray (MJF PA12) is in `cad/car/` with them.
 The modules are `front_bulkhead`, `centre_section`, `rear_section` and `car`.
 
 ## The whole car: one chassis plate, one top brace
@@ -31,8 +33,9 @@ The modules are `front_bulkhead`, `centre_section`, `rear_section` and `car`.
   corner. The front arches reach 72 mm behind the axle, the rear ones 74 mm in front of the axle. Both leave the
   same clearance: 22 mm between tyre and plate seen from above with the wheels straight. The plate ends 61 mm
   beyond each axle, where the splitters begin (it ended at 40 mm before the splitters).
-- **Bores in the chassis plate:** 22 countersunk M3 from below. 4 for each diff housing, 6 for the spool
-  housing, 2 for the steering posts, 2 for the servo mounts, 2 at each end for the splitter mount.
+- **Bores in the chassis plate:** 30 countersunk M3 from below. 4 for each diff housing, 6 for the spool
+  housing, 2 for the steering posts, 2 for the servo mounts, 2 at each end for the splitter mount, 4 for each
+  battery tray.
 - **Top brace** (3 mm carbon, 466 × 109 mm): one strip from the front diff housing to the rear one, 54.5 mm
   wide. It covers the housings, not their ears; over the motor plate it has one arm to the side. It is fixed
   on each module with the screws that also clamp the bearing caps: 4 on the front housing, 4 on the spool
@@ -58,14 +61,14 @@ All three housings are 67 mm tall (top at 71 mm above the underside of the chass
 | what | needs | note |
 |---|---|---|
 | largest pinion of the centre section (60T) | 69 mm | the top brace lies 2 mm above its tips |
-| upper ears (upper hinge pin at 62.2 mm) | 69.2 mm | the hinge heights now follow from the knuckle inside the rim |
+| upper ears (upper hinge pin at 61.0 mm) | 68.0 mm | the hinge heights follow from the knuckle inside the rim |
 | ring gears of the diffs | 58 mm | no limit at the moment |
 
 **The shock** (ARRMA 87 mm) no longer sets the height. It sits between the two hinge heights and the lug on the
-lower wishbone: 63.2 mm long at ride height, 59.3 mm at full compression, 68.8 mm at full droop.
-- **The donor shock has to compress to 59.3 mm,** 27.7 mm shorter than extended. ARRMA publishes the length but
+lower wishbone: 63.0 mm long at ride height, 59.1 mm at full compression, 68.5 mm at full droop.
+- **The donor shock has to compress to 59.1 mm,** 27.9 mm shorter than extended. ARRMA publishes the length but
   no stroke: measure it on the roller.
-- **The droop is limited to 15 mm inside the shock** (a spacer on the shaft, 18.2 mm long at the front).
+- **The droop is limited to 15 mm inside the shock** (a spacer on the shaft, 18.5 mm long at the front).
 
 **Parts** (`cad/car/`)
 
@@ -73,14 +76,70 @@ lower wishbone: 63.2 mm long at ride height, 59.3 mm at full compression, 68.8 m
 |---|---|---|---|---|
 | step/top_brace.step, dxf/top_brace.dxf | top brace | 3 mm carbon | 466 × 107 | 109 g |
 | step/chassis_plate.step, dxf/chassis_plate.dxf | chassis plate | 4 mm carbon | 528 × 310 | 658 g |
+| step/battery_tray.step, stl/battery_tray.stl | battery tray (2×, the same part left and right) | MJF PA12 | 57 × 154 × 12 | 24 g each |
 
 The DXF files hold the outline, the openings and every bore as a 3.3 mm circle. The countersinks on the underside
 of the chassis plate are not in the DXF; they are in the STEP and STL files.
 
 `step/car_assembly.step` holds every designed part in its place. All designed parts together weigh about 2.1 kg
-(front 593 g and rear 603 g, each with 245 g of splitter and mount and 22 g of body post plate; centre 114 g; the
-two plates 767 g). Over
-both splitters the car is 730 mm long, as long as the Limitless.
+(front 587 g and rear 600 g, each with 245 g of splitter and mount and 22 g of body post plate; centre 114 g; the
+two plates 767 g, the two battery trays 48 g). Over both splitters the car is 730 mm long, as long as the
+Limitless.
+
+## Battery trays: two LiPos toward the rear – first sketch
+
+| | |
+|---|---|
+| ![](renders/car/7_battery.png) | ![](renders/car/2_top.png) |
+
+Conrad: two battery trays like the one of his speedrun car (`kleinnconrad/prototyping.rc.speedrun`,
+`cad/speedrun_parts/battery_tray`), one on each side, on the outer ends of the chassis plate, toward the rear.
+
+**Where they sit**
+- **On the outer ends of the chassis plate:** one tray at each outer edge of the wide part of the plate, the long
+  side of the battery along the car. The ears at the straps end 1 mm inside the edge of the plate; the tray spans
+  97–154 mm from the centre line.
+- **Toward the rear:** each tray ends 2 mm in front of the rear wheel arch of the plate. It reaches from 137.5 mm
+  behind the spool to 16.5 mm in front of it; the middle of the battery is 153 mm in front of the rear axle.
+  62 % of the weight of the two batteries (740 g) rests on the rear axle.
+- **Clearances:** tray 26.8 mm and battery 32.2 mm from the rear tyre, at ride height and at full bump; the left
+  tray 22.5 mm from the spool housing. No overlap with any part of the car, also at full steering lock.
+
+**The tray** – the speedrun tray, built by the principles of this car:
+- **The same battery:** LiPo Absima GreenHorn V2 3S 5000 mAh 50C hardcase, 138 × 46 × 35 mm, 370 g. It has
+  0.5 mm of play all round.
+- **Floor** 4 mm on the chassis plate, with three windows. **End stops** 8 mm high at both ends of the battery,
+  **side walls** 6 mm high, interrupted at the straps. The battery leads stay free above the end stops.
+- **Two velcro straps 20 mm**, 80 mm apart: over the battery, down through a slot beside it on each side
+  (24 × 4.5 mm), and through a channel under the floor (2.5 mm deep). Each strap wraps battery and floor, a loop
+  of about 170 mm. Lay the straps into the channels before the tray is screwed on.
+- **4 countersunk M3 × 8 from below** through the chassis plate into blind holes Ø2.5 × 4.5 mm in the end stops:
+  4 mm of thread, formed by the screw or tapped M3. The speedrun car uses M3 × 6 here, so × 8 is for the 4 mm
+  plate.
+- **Different from the speedrun tray:**
+  - the same part left and right (it is symmetric);
+  - built from chamfered blocks (0.6 mm edge break);
+  - a stabilising triangle of 0.5 mm in every inside corner of the pocket, as big as the play of the battery,
+    so the battery never touches it;
+  - triangles also where the walls end at the straps and beside the ears;
+  - the window corners cut at 45° instead of rounded (r 3);
+  - the strap channels chamfered at their mouths and ends, the slots at both ends.
+- **24 g** (23.8 cm³ MJF PA12), as the speedrun tray.
+- **Battery and straps are not part of the car** (Conrad): the car build places them only to check that they
+  fit. They are neither in the CAD files nor in the renders.
+
+**Parts** (`cad/car/`): battery tray, 2× (row in the table above). Bought per tray: the battery, 2 velcro straps
+20 mm, 4 × M3 × 8 countersunk.
+
+**What you should know**
+- **Weight:** the batteries put 62 % of their weight on the rear axle, and far out to the sides (125 mm from the
+  centre line). If the car should turn in more willingly, the trays can move forward along the plate, up to the
+  front wheel arches (`TRAY_BACK` in `scripts/params.py`; the car build checks the clearances).
+- **Battery size from the manufacturer** (as on the speedrun car). A different LiPo needs only `BATT` in
+  `scripts/params.py`; the tray follows.
+- **The straps run across the car** (left – right) as on the speedrun car.
+- **The batteries stand at the edge of the plate:** their outer side is 6.5 mm inside it, their top 43 mm above
+  the underside of the plate. Check the side skirts of the body against them.
 
 **What you should know**
 - **The chassis plate is heavy.** At full width, with its ends grown to meet the splitters, it weighs 658 g. A
@@ -91,12 +150,14 @@ both splitters the car is 730 mm long, as long as the Limitless.
   the plunge of a dogbone, but the diff (input cup, outdrives) is still a placeholder: check on the roller.
 - **The chassis plate no longer fits a 500 mm carbon sheet:** it is 528 mm long since its ends meet the
   splitters (486 mm before). The top brace (466 mm) still does.
-- **Nothing stands on the wide chassis plate yet** except motor and servo: battery, speed controller and receiver
-  are not placed.
+- **On the wide chassis plate** stand motor, servo and the two battery trays (below); speed controller and
+  receiver are not placed yet.
 - **The top brace is thin for its length.** With the chassis plate it forms a box; alone it is a 3 mm strip.
-- Not designed yet: battery and electronics, bumper, wing. Body posts: at the Infraction's positions (below).
+- Not designed yet: electronics (speed controller, receiver), bumper, wing. Body posts: at the Infraction's
+  positions (below).
 
-Checks run by `scripts/build_car.py`: both plates are valid solids; no overlap between any two of the 118 parts
+Checks run by `scripts/build_car.py`: both plates and the battery tray are valid solids; no overlap between any
+two of the 120 parts (and the two batteries with their straps, which are checked but are not part of the car)
 of the car, straight ahead and with the bell cranks at both ends of their travel. At full lock the front tyres
 stay 22 mm away from the chassis plate. It also prints the driveshaft lengths the car needs.
 
@@ -217,6 +278,44 @@ Bought per end: 2 ARRMA body posts with platforms (ARAC3476), 2 body clips (or t
   overall (data sheet), so the splitters stick out under an Infraction body.
 - Not done: the centre body support post of the Infraction (ARA320500).
 
+## Wheels: what a wheel must have to fit – second sketch
+
+| | |
+|---|---|
+| ![](renders/front_bulkhead/2_with_wheels.png) | ![](renders/front_bulkhead/7_knuckle.png) |
+
+Conrad: the driveshafts and hexes are the roller's, nothing is prolonged, and the car is as wide as the roller.
+That fixes where a wheel sits: on the ARRMA hex, 139.9 mm from the centre of the car. A wheel fits if it has
+
+| | needed | why |
+|---|---|---|
+| hex | 17 mm, for the ARRMA wheel nut | the hexes of the roller (ARA311035 front, ARAC9416 rear) |
+| tyre | about 100 mm diameter, about 42 mm wide | ground clearance 10 / 15 mm; the Limitless tyre is 42/100 |
+| hub seat | about 15 mm inside the outer face of the tyre (27 mm from its inner face) | then the car is 310 mm wide. Every millimetre less makes the car 2 mm narrower |
+| rim | at least 70 mm inside over the first 20 mm from its inner edge | the knuckle sits in there: at most 33.4 mm from the axle, 1.6 mm of room in a 70 mm rim |
+
+**The wheels of the roller are like that.** ARRMA's photo of the roller from above shows arms and hub carriers
+ending at the inner edge of the tyres, front and rear; from there the axle reaches 20 to 28 mm further out to the
+hex. The hub seat of ARRMA's wheel lies about in the middle of the wheel.
+
+**The HRC60806B37 foam wheels do not fit** (1/8 "Rally Game", tyre 100 × 42, rim 75 mm outside). Their hub seat is
+close to their outer face, so on the ARRMA hexes each wheel sits 12 mm further in: the car would be 286 mm wide
+and the front tyres would run into the front shocks at full lock. A hex with 12 mm more offset would cure that;
+Conrad rejected it (the wheel would hang 6 mm beyond the end of the axle).
+
+**What stays from the HRC wheel:** the car is drawn for a rim of only 70 mm inside (the HRC rim; the Limitless rim
+is about 76 mm). So the knuckle is smaller than before - pivot balls 21.75 mm from the axle, retainer caps 21 mm
+with cut corners and button head screws - and the hinge pins sit at 19.0 and 61.0 mm. Any wheel from the table
+fits, also one with a bigger rim.
+
+**What you should know**
+- **Measure the hub seat of a wheel before buying four:** from the outer face of the tyre to the face the wheel
+  nut clamps. 15 mm gives 310 mm; 10 mm gives 300 mm.
+- **Wheels sold for the Limitless or the Infraction 6S** should have this mount. Foam tyres for them exist; I have
+  not checked a specific one.
+- **With a narrower car the front tyres come closer to the front shocks at full lock.** The build is checked for
+  the 310 mm position only.
+
 ## Front section: bulkhead, wishbones, steering knuckle, steering – eleventh sketch
 
 ![front section](renders/front_bulkhead/1_assembly.png)
@@ -270,12 +369,13 @@ cup joints are drawn as ARRMA builds them (below).
   thread; the pivot ball is screwed in horizontally, as on the ARRMA arms. Each is the same part left and right.
   Both narrow toward the tip (rectangle + triangle): at full lock the rim swings in beside the tips.
 - **Limitless layout: the knuckle sits inside the wheel.** The ARRMA CVD is 94 mm between its joints; its outer
-  joint is the kingpin, so the kingpin sits 120.2 mm from the centre, 8 mm inside the inner face of the tyre.
-  The ARRMA axle and hex then put the hex seat of the rim 6.4 mm outboard of the middle of the tyre. Scrub radius
-  13.3 mm (33 mm before).
-- **Hinge heights follow from the rim:** the knuckle has to fit in the rim (Ø76 inside, assumed), so the pivot
-  balls sit 23 mm from the axle along the kingpin. The wishbones stay level: lower hinge pin 17.8 mm, upper one
-  62.2 mm above the plate underside. The wishbones are 81.9 mm from hinge pin to ball (63 mm before).
+  joint is the kingpin, so the kingpin sits 120.2 mm from the centre, 7 mm inside the inner face of the tyre.
+  The ARRMA axle and hex then put the hub seat of the wheel 5.9 mm outboard of the middle of the tyre. Scrub
+  radius 13.8 mm.
+- **Hinge heights follow from the rim:** the knuckle has to fit in a rim of 70 mm inside (see Wheels), so
+  the pivot balls sit 21.75 mm from the axle along the kingpin (23 mm before, for a 76 mm rim). The wishbones
+  stay level: lower hinge pin 19.0 mm, upper one 61.0 mm above the plate underside. The wishbones are 81.9 mm
+  from hinge pin to ball.
 - **Caster: 15°.** The hinge pins stay level. The pivot ball of the lower wishbone sits 6 mm in front of the
   axle, the one of the upper wishbone 6 mm behind it, so the line through the two balls leans back by 15° and
   passes through the centre of the axle. On the ground it meets the road 11 mm in front of the tyre contact.
@@ -305,8 +405,8 @@ cup joints are drawn as ARRMA builds them (below).
   at the inboard face of the plate, 6.5 mm further in. And the plate is a wedge in plan: 11 mm wide at
   its inboard face, 23.5 mm at the ball plane, so its corners stay clear of the wishbone tips.
 - **Driveshafts: ARRMA CVD ARAC3983** (94 mm between the joints), with the CVD axle ARAC3980 (8 × 33.5 mm) and
-  the 17 mm hex ARA311035 (14.6 mm, with an outer thread for the wheel nut). The inner end is a ball with a cross
-  pin in the outdrive cup of the diff.
+  the 17 mm hex ARA311035 (14.6 mm, with an outer thread for the wheel nut). The inner end is a ball with a
+  cross pin in the outdrive cup of the diff.
 - **Cup joints, as ARRMA builds them.** Every ball (inner end of the CVD, both ends of the dogbones) carries a
   cross pin 2.5 × 12 mm square to its shaft. Every cup (outdrives of the diffs, input cups, the two cups of the
   spool, the cup of the rear axle) has a bore with a round bottom for the ball and two opposite slots, 3 mm wide
@@ -364,11 +464,11 @@ adjusted to this build.
   2.4 mm above the plate; the 35 mm hole would touch the plate, each hole further in lifts the servo by 3 mm.
   The link (48 mm between the balls, as before: 10 mm of turnbuckle stay between the rod ends, its hex and 2 mm
   of thread on each side) runs straight across the car.
-- **The steering links** (84.8 mm between the balls) run from the bell cranks to the ball screws on top of the
+- **The steering links** (84.6 mm between the balls) run from the bell cranks to the ball screws on top of the
   steering arms of the knuckles, 11 mm above the axle. **The steering arm is short:** its ball sits 21 mm behind
-  the axle and 0.5 mm inboard of the kingpin. At full lock the rim swings in behind the knuckle; with a longer
-  arm, or the ball further out, it would hit the steering link. With the long rod ends it passes 1.8 mm from the
-  rim at full lock and full droop.
+  the axle and 1.75 mm inboard of the kingpin. At full lock the rim swings in behind the knuckle, and the long
+  rod end at the knuckle passes between the inner edge of the rim and the tip of the upper wishbone: 1.5 mm to
+  each. For that the tips of the wishbones are slimmer than before (14 mm wide, their four long edges cut off).
 - The top brace is not involved: the highest point of the steering is 17 mm below it.
 - **Ackermann:** the steering links run outward and forward from the bell cranks to the steering arms, so the
   inner wheel turns more than the outer one.
@@ -403,9 +503,9 @@ adjusted to this build.
 
 | bell cranks | bridge travel | inner wheel | outer wheel | ideal outer wheel | Ackermann | servo, left / right turn |
 |---|---|---|---|---|---|---|
-| 8° | 2.7 mm | 9.5° | 8.8° | 8.7° | 92 % | 4.9° / 4.9° |
-| 16° | 5.4 mm | 20.2° | 16.8° | 16.8° | 100 % | 9.7° / 9.7° |
-| 22.5° (full lock) | 7.5 mm | 30.4° | 22.8° | 23.5° | 110 % | 13.5° / 13.4° |
+| 8° | 2.7 mm | 9.8° | 8.9° | 8.9° | 101 % | 4.9° / 4.9° |
+| 16° | 5.4 mm | 20.9° | 17.0° | 17.3° | 109 % | 9.7° / 9.7° |
+| 21.5° (full lock) | 7.1 mm | 30.1° | 22.1° | 23.4° | 118 % | 13.0° / 12.9° |
 
 100 % means both front wheels roll around the same point on the line of the rear axle.
 
@@ -433,13 +533,13 @@ adjusted to this build.
 | step/bearing_cap.step (×2) | bearing cap | MJF PA12 | 7 × 35 × 33 | 7 g |
 | step/lower_wishbone.step (×2) | lower wishbone with shock lug | MJF PA12 | 76 × 61 × 12 | 19 g |
 | step/upper_wishbone.step (×2) | upper wishbone | MJF PA12 | 76 × 44 × 12 | 13 g |
-| step/steering_knuckle_R.step, _L.step | steering knuckle, right and mirrored left | MJF PA12 | 19 × 44 × 70 | 14 g |
-| step/retainer_cap.step (×4) | retainer cap for a pivot ball | MJF PA12 | 4 × 22 × 22 | 2 g |
+| step/steering_knuckle_R.step, _L.step | steering knuckle, right and mirrored left | MJF PA12 | 19 × 44 × 67 | 13 g |
+| step/retainer_cap.step (×4) | retainer cap for a pivot ball (corners cut off) | MJF PA12 | 4 × 21 × 21 | 2 g |
 | step/steering_post.step (×2) | steering post | MJF PA12 or metal print | 15 × 15 × 41 | 7 g |
 | step/bell_crank.step (×2) | bell crank | MJF PA12 | 23 × 49 × 11 | 10 g |
-| step/steering_bridge.step | steering bridge | MJF PA12 | 88 × 14 × 4.5 | 3 g |
-| step/post_bridge.step, dxf/post_bridge.dxf | post bridge | 3 mm carbon | 88 × 12 | 5 g |
-| step/pin_plate.step, dxf/pin_plate.dxf (×4) | pin plate: holds both hinge pins of one ear | 2 mm carbon | 15 × 56 | 2.5 g |
+| step/steering_bridge.step | steering bridge | MJF PA12 | 85 × 14 × 4.5 | 3 g |
+| step/post_bridge.step, dxf/post_bridge.dxf | post bridge | 3 mm carbon | 85 × 12 | 5 g |
+| step/pin_plate.step, dxf/pin_plate.dxf (×4) | pin plate: holds both hinge pins of one ear | 2 mm carbon | 15 × 54 | 2.5 g |
 | step/servo_mount.step (×2) | servo mount | MJF PA12 | 7 × 16 × 23 | 2 g |
 | step/splitter.step, dxf/splitter.dxf | splitter (see Splitters) | 4 mm carbon | 310 × 101 | 175 g |
 | step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount (see Splitters) | 4 mm aluminium 7075 | 180 × 56 | 70 g |
@@ -461,9 +561,10 @@ Top brace and chassis plate: see the whole car.
 | hex | ARA311035, 17 mm, 14.6 mm long, flats 6.5 mm, outer thread Ø12 | Horizon Hobby; flats and thread from the photo |
 | wheel bearings | 6702 (15 × 21 × 4, ARA610038) on the cup, 688 (ARA610037) on the stub | ARRMA exploded view of the roller |
 | caster | 15° | Conrad |
-| shock | 16 mm bore, 87 mm long (ARA330628); 63.2 mm at ride height | ARRMA; the ride length follows from the hinge heights and the lug |
-| car | width 310 mm, wheelbase 406 mm, tyre 100 × 43 mm, rim 83 mm | ARRMA Limitless V2 data sheet (listings give 310–312 mm; other 1:7 cars are 324–343 mm wide) |
-| inside of the rim | Ø76 | assumed (3.5 mm wall): the knuckle has to fit in it - measure the rim |
+| shock | 16 mm bore, 87 mm long (ARA330628); 63.0 mm at ride height | ARRMA; the ride length follows from the hinge heights and the lug |
+| car | width 310 mm, wheelbase 406 mm | ARRMA Limitless V2 data sheet (listings give 310–312 mm; other 1:7 cars are 324–343 mm wide) |
+| wheels | 17 mm hex, tyre 100 × 42 mm, hub seat 15 mm inside the outer face (see Wheels) | what the ARRMA hexes and the 310 mm ask for |
+| inside of the rim | Ø70 or more | the smallest rim the knuckle is made for (drawn: 75 mm outside, 2.5 mm wall) |
 | servo | Savöx SB-2292SG: 40.3 × 20.2 × 38.7, 25T spline (Conrad) | savox-servo.com |
 | servo ears | underside 11.7 mm behind the output face, 25.9 mm above the bottom; 54 mm over the ears | dealer data sheets |
 | servo holes, shaft | holes 48 × 10 mm (open slots 4.6 mm wide), ears 2 mm thick, shaft 10 mm from the case end | measured in the manufacturer's photos; to be checked on the servo |
@@ -476,12 +577,12 @@ Derived from that (Conrad: 10 mm ground clearance at the front):
 | | value |
 |---|---|
 | diff housing | 47.5 mm wide, 60 mm long, 67 mm tall |
-| hinge pins | 38 mm from the centre; lower pin 17.8 mm, upper pin 62.2 mm above the plate underside |
+| hinge pins | 38 mm from the centre; lower pin 19.0 mm, upper pin 61.0 mm above the plate underside |
 | both wishbones, hinge pin to pivot ball | 81.9 mm (70.4 mm to the tip face) |
-| pivot balls | 14 mm as ARRMA AR330197, 6 mm neck and M6 thread assumed; both 120.2 mm from the centre, 23 mm from the axle along the kingpin |
-| caster / kingpin inclination / scrub radius | 15° / 0° / 13.3 mm |
-| steering knuckle | plate 12 mm thick, 23.5 mm wide, 67 mm long, tilted back by 15°; inside the rim, at most 35.3 mm from the axle |
-| hex seat of the rim | 139.9 mm from the centre, 6.4 mm outboard of the middle of the tyre |
+| pivot balls | 14 mm as ARRMA AR330197, 6 mm neck and M6 thread assumed; both 120.2 mm from the centre, 21.75 mm from the axle along the kingpin |
+| caster / kingpin inclination / scrub radius | 15° / 0° / 13.8 mm |
+| steering knuckle | plate 12 mm thick, 23.5 mm wide, 63 mm long, tilted back by 15°; inside the rim, at most 33.4 mm from the axle |
+| hub seat of the wheel | 139.9 mm from the centre, 15 mm inside the outer face of the tyre |
 | wheel axle | 40 mm above the plate underside; the diff axis is at 38 mm, so the driveshaft is almost level |
 | steering links and servo link | 51 and 48.5 mm above the plate underside, level |
 
@@ -493,7 +594,7 @@ Derived from that (Conrad: 10 mm ground clearance at the front):
 | M3 × 40 / M3 × 45 | 2 / 2 | top brace + bearing cap → side wall; the two outer ones also through the body post plate |
 | M3 heat-set insert | 28 | 4 bottom, 4 under the bearing caps, 4 in the ears for the pin plates, 2 in the shock lugs, 8 in the knuckles, 6 in the servo mounts |
 | ARRMA CVD ARAC3983 (94 mm), CVD axle ARAC3980, CVD rebuild set ARAC3990, hex ARA311035, wheel nut ARAC9763 | 2 each | from the roller |
-| M3 × 10 countersunk | 8 | retainer caps → knuckles |
+| M3 × 10 button head | 8 | retainer caps → knuckles (button heads: the caps are too small for a sunk head) |
 | hinge pin Ø4 × 60, plain | 2 | lower pins (4 mm silver steel or hardened pin stock, cut to length) |
 | hinge pin Ø4 × 60 with an M3 × 22 end | 2 | upper pins: turned part; the ball of the shock sits on the M3 end |
 | M3 × 8 countersunk | 4 | pin plates → ears |
@@ -511,20 +612,16 @@ Derived from that (Conrad: 10 mm ground clearance at the front):
 | M3 × 25 with washer and locknut | 2 | joints of the steering bridge |
 | M3 × 10 countersunk | 2 | chassis plate → servo mounts |
 | M3 × 8 with washer | 4 | servo → servo mounts (the ears have open slots 4.6 mm wide) |
-| turnbuckle M3 × 65 with 2 long rod ends (5.8 mm ball, 19 mm ball to end) | 2 | steering links, 84.8 mm between the balls |
+| turnbuckle M3 × 65 with 2 long rod ends (5.8 mm ball, 19 mm ball to end) | 2 | steering links, 84.6 mm between the balls |
 | turnbuckle M3 × 25–30 with 2 long rod ends (5.8 mm ball) | 1 | servo link, 48 mm between the balls |
 | ball screw M3, 5.8 mm ball | 6 | 2 on the steering arms, 2 on the bell cranks (with a 2 mm spacer), 1 on the bridge, 1 on the servo horn (with an M3 locknut behind the horn) |
 
 The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are a simple turned part.
 
 **What you should know about this sketch**
-- **The knuckle now sits inside the wheel, as on the Limitless.** That is what the ARRMA CVD (94 mm between its
-  joints) and the ARRMA axle ask for. It has to fit in the rim: the build checks it against a rim of Ø76 inside
-  (assumed) with 1.5 mm room. **Measure the inside of the Limitless rim** and where its hex seat sits: the model
-  puts the outer end of the hex flats 6.4 mm outboard of the middle of the tyre.
-- **What it cost:** the hinge pins moved (lower 11 → 17.8 mm, upper 64 → 62.2 mm), the wishbones are 19 mm
-  longer, the retainer caps are 22 mm instead of 24 mm, the steering arm is short and the bell cranks shorter.
-  The scrub radius went down from 33 to 13 mm, which is a gain.
+- **The knuckle sits inside the wheel, as on the Limitless.** That is what the ARRMA CVD (94 mm between its
+  joints) and the ARRMA axle ask for. It has to fit in the rim: the build checks it against a rim of 70 mm
+  inside with 1.5 mm room and finds 1.6 mm (see Wheels).
 - **What is still sharp:** bearing seats, the bottoms of blind holes and the mouths of the ball sockets, on purpose.
   The build also counts short edges under 3 mm where chamfers meet (44 on the housing, 28 on each knuckle, 16
   on each wishbone, 8 on each bearing cap), and a few longer ones: 4 on the housing and 2 on each bearing cap at
@@ -548,14 +645,14 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
   the lower one forward, the upper one back. Each wishbone is still the same part left and right.
 - **With caster the wheels lean when they are steered:** the outer wheel leans into the corner, the inner one
   out of it.
-- **Tightest spots at 30° steering:** knuckle to wishbone tips 2.7 mm, CVD shaft to knuckle 3.5 mm.
-- **The compression limit is the ground, not the shock.** At +10 mm the shock is 59.3 mm long, 27.7 mm shorter
+- **Tightest spots at 30° steering:** knuckle to wishbone tips 3.1 mm, CVD shaft to knuckle 3.5 mm.
+- **The compression limit is the ground, not the shock.** At +10 mm the shock is 59.1 mm long, 27.9 mm shorter
   than extended; whether the ARRMA shock can go that short has to be measured. The wishbones are then at 7°
   (10.5° at full droop) and the bores for the studs allow 20°.
-- **The shock lug moved in** to 45 mm from the hinge pin: at full lock the tyre swings in to the shock.
-- **What limits the steering now:** at ride height the wheel can turn 42.5° one way and 37.5° the other way
-  before something touches.
-- **Full lock needs 13.5° of servo travel to the left and 13.4° to the right.** The small difference comes from
+- **The shock lug sits 47 mm from the hinge pin** (45 mm before): the hinge pins are 2.4 mm closer together with
+  the smaller knuckle, and 2 mm more run keep the shock as long as it was.
+- **What limits the steering now:** at ride height the wheel can turn 40° both ways before something touches.
+- **Full lock needs 13.0° of servo travel to the left and 12.9° to the right.** The small difference comes from
   the bridge, which moves on an arc. Set the end points in the transmitter. The steering is fast now: the servo
   uses a third of its travel. For finer steering use the 26 or 23 mm hole of the horn; the servo then sits 8.4 or
   11.4 mm above the plate (`SERVO_HORN` in `scripts/params.py`, the mounts follow).
@@ -568,9 +665,9 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
 - **The Savöx page shows the servo with an aluminium double-arm clamp horn** of the same kind (SH-81). If it is
   in the box, you can use it instead of buying the SH-82: one arm has to be cut off, because it would point
   down into the chassis plate.
-- **Ackermann rises toward full lock:** 92 % at small angles, 100 % at 20° of the inner wheel, 110 % at full lock.
-  More is possible only with less room between steering link and rim at full lock (`TIE_RUN`); less moves the
-  bell cranks forward onto the pin plates (3.3 mm left at full lock).
+- **Ackermann rises toward full lock:** 101 % at small angles, 109 % at 21° of the inner wheel, 118 % at full
+  lock - more than before (92–110 %), because the ball of the steering arm moved inboard for the smaller rim.
+  Less is possible only by moving the bell cranks forward onto the pin plates (2.3 mm left at full lock, `TIE_RUN`).
 - **How the ball is held:** toward the wishbone the socket is closed all round the bore. The bore is 9 mm wide
   and 8 mm tall at the ball centre, the ball is 14 mm. Above and below the bore the socket overlaps the ball by
   about 1.5 mm, at the sides by 0.5 mm. That needs a test print or a metal knuckle.
@@ -586,10 +683,10 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
 - **Force of the servo:** 31 kg·cm at 7.4 V (45 kg·cm at 8.4 V) on a 32 mm horn gives about 10 kg (14 kg) at
   the steering bridge.
 - **Tight spots of the steering:** the rod end of the servo link passes 3.0 mm above the centre dogbone, the
-  steering bridge 5.5 mm. At full lock a corner of a bell crank comes within 2.5 mm of the rod end of the servo link. The
-  steering link passes 1.8 mm from the rim at full lock and full droop, and **0.7 mm from the upper wishbone at
-  full lock and full compression** - the tightest spot now, from the long rod end at the knuckle. Its rod end
-  stays 4.3 mm from the retainer cap.
+  steering bridge 5.5 mm. At full lock a corner of a bell crank comes within 2.7 mm of the rod end of the servo link. The
+  steering link passes **1.5 mm from the rim** at full lock and full droop and **1.5 mm from the upper wishbone**
+  at full lock and full compression - the tightest spots, both at the long rod end at the knuckle. It stays
+  2.8 mm from the pin plates.
 - **The rod ends are drawn black,** so they stand out from the turnbuckles in the renders.
 - **Measure the servo before printing the mounts.** Case size and ear height are published. The hole pattern
   (48 × 10 mm), the ear thickness (2 mm) and the shaft position (10 mm from the case end) are measured in the
@@ -732,7 +829,7 @@ rear axle.
   stands the other way round: the pinion points forward to the centre section, the shocks sit on the rear face.
   That also puts the ring gear on the other side, which is what a rear diff on the same centre shaft needs.
 - **Hub carrier** (MJF PA12 or metal print): a rectangular plate inboard of the wheel, as wide as the diff
-  housing, with a square barrel on the wheel side that reaches 22 mm into the rim for the bearings of the ARRMA
+  housing, with a square barrel on the wheel side that reaches 18 mm into the rim for the bearings of the ARRMA
   rear axle: a 6702 (15 × 21 × 4) on its cup, pressed in from the inboard side through the plate, and a 688 on
   its stub, pressed in from the wheel side; each against a lip 1 mm high. On its inboard side it has four
   rectangular ears like the ears of the housing, two at the bottom and two at the top, each with a stabilising
@@ -750,7 +847,7 @@ rear axle.
   windows. The lower one has the shock lug of the front wishbone, at the same distance from the housing (45 mm),
   so the shock works as at the front. Each is the same part left and right.
 - **Driveline: the roller's rear parts.** Dogbone ARAC4031 (91 mm), wheel axle ARAC9420 (8 × 39 mm) with a
-  slotted cup, hex ARAC9416 (17 mm, 16.5 mm). The wheel sits on the same hex seat as at the front.
+  slotted cup, hex ARAC9416 (17 mm, 16.5 mm). The wheel sits on the same hub plane as at the front.
 - **Shocks:** as at the front. The upper ball of the shock on the M3 end of the upper hinge pin, the lower one on
   an M3 screw into the lug of the lower wishbone.
 - **Track and wheels** as at the front: 310 mm over the tyres, same tyre, the rim on the same hex seat.
@@ -763,9 +860,9 @@ rear axle.
 | step/bearing_cap.step (×2) | bearing cap – same part as at the front | MJF PA12 | 7 × 35 × 33 | 7 g |
 | step/rear_lower_wishbone.step (×2) | rear lower wishbone with shock lug | MJF PA12 | 69 × 61 × 11 | 19 g |
 | step/rear_upper_wishbone.step (×2) | rear upper wishbone | MJF PA12 | 69 × 44 × 11 | 17 g |
-| step/hub_carrier_L.step, _R.step | hub carrier, left and mirrored right | MJF PA12 or metal print | 41 × 60 × 57 | 35 g |
-| step/pin_plate.step, dxf/pin_plate.dxf (×4) | pin plate of the housing – same part as at the front | 2 mm carbon | 15 × 56 | 2.5 g |
-| step/carrier_pin_plate.step, dxf/carrier_pin_plate.dxf (×4) | pin plate of the hub carrier | 2 mm carbon | 19 × 57 | 3 g |
+| step/hub_carrier_L.step, _R.step | hub carrier, left and mirrored right | MJF PA12 or metal print | 40 × 60 × 55 | 34 g |
+| step/pin_plate.step, dxf/pin_plate.dxf (×4) | pin plate of the housing – same part as at the front | 2 mm carbon | 15 × 54 | 2.5 g |
+| step/carrier_pin_plate.step, dxf/carrier_pin_plate.dxf (×4) | pin plate of the hub carrier | 2 mm carbon | 19 × 55 | 3 g |
 | step/splitter.step, dxf/splitter.dxf | splitter – same part as at the front | 4 mm carbon | 310 × 101 | 175 g |
 | step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount – same part as at the front | 4 mm aluminium 7075 | 180 × 56 | 70 g |
 | step/body_post_plate.step, dxf/body_post_plate.dxf | body post plate – same part as at the front | 3 mm carbon | 164 × 57 | 22 g |
@@ -779,31 +876,31 @@ in the car (pinion forward).
 |---|---|---|
 | toe-in / camber | 2.5° / 0° | Conrad |
 | ride height | 15 mm under the chassis plate (front: 10 mm); rear axle 35 mm above the plate underside | Conrad |
-| outer hinge pins | 96.7 mm from the centre, at the heights of the inner pins (17.8 and 62.2 mm) | the carrier plate ends 1.5 mm before the toed-in tyre |
-| rear wishbones | 58.4 mm from hinge pin to hinge pin | from the two pin positions |
-| hub carrier plate | 6 mm thick, 60 mm wide, 57 mm tall; barrel 27 mm square, to 131 mm from the centre, its axis 35 mm above the plate underside (5 mm below the middle between the pins) | as wide as the housing: the same pin fits |
+| outer hinge pins | 97.7 mm from the centre, at the heights of the inner pins (19.0 and 61.0 mm) | the carrier plate ends 1.5 mm before the toed-in tyre |
+| rear wishbones | 59.4 mm from hinge pin to hinge pin | from the two pin positions |
+| hub carrier plate | 6 mm thick, 60 mm wide, 55 mm tall; barrel 27 mm square, to 131 mm from the centre, its axis 35 mm above the plate underside (5 mm below the middle between the pins) | as wide as the housing: the same pin fits |
 | wheel bearings | 6702 at 116.4–120.4 mm, 688 at 126.5–131.5 mm from the centre | the ARRMA rear axle (photo, ±1 mm) |
 | dogbone | 85.9 mm between the joints at ride height | from the outdrive cup of the diff to the cup of the ARRMA axle |
-| wheel travel | +15 mm compression, −10.7 mm droop | chassis plate on the ground / droop limited inside the shock |
-| shock length | 87 mm extended, 63.2 mm at ride height, 54.5 mm at full compression | the shock is 32.5 mm shorter than extended when the plate touches the ground |
+| wheel travel | +15 mm compression, −10.9 mm droop | chassis plate on the ground / droop limited inside the shock |
+| shock length | 87 mm extended, 63.0 mm at ride height, 54.6 mm at full compression | the shock is 32.4 mm shorter than extended when the plate touches the ground |
 | reserve | no contact up to +20 mm of wheel travel (shocks left out: they would have bottomed out) | more than the ground allows |
-| dogbone | changes its length by −1.2 / +0.1 mm over the travel | taken up by the cups |
+| dogbone | changes its length by −1.1 / +0.1 mm over the travel | taken up by the cups |
 
 **What you should know about this sketch**
 - **What the toe-in changes:** the front of each rear tyre comes 2.2 mm closer to the hub carrier, so the
   carrier plate and the outer hinge pins moved 1.3 mm inboard and the rear wishbones are 1.3 mm shorter. The
   wheel centres sit 1.4 mm further forward. The rear edges of the rear tyres stand 2.2 mm further out: the car
-  is 314 mm wide there, the chassis plate 310 mm.
+  is 314 mm wide over the tyres there, the chassis plate 310 mm.
 - **The toe-in is fixed.** Another angle needs other hub carriers (one number in `scripts/params.py`).
 - **Camber is fixed at 0°** as well: nothing on the rear axle is adjustable.
-- **The hub carrier is a solid plate** and weighs 35 g, more than the front knuckle (14 g). Windows above and below
+- **The hub carrier is a solid plate** and weighs 34 g, more than the front knuckle (13 g). Windows above and below
   the barrel would save some of that.
-- **The rear axle has the same hex seat as the front one:** both rims sit on the same plane. With the ARRMA axle
+- **The rear axle has the same hub plane as the front one:** both rims sit on the same plane. With the ARRMA axle
   and hex that needs 85.9 mm between the joints of the rear dogbone; the ARRMA 91 mm dogbone has about 82.5 mm if
   91 is its overall length - its balls then sit 1.7 mm further out of the cups. Check on the roller.
 - **The rear shock has the most to do:** with 15 mm of ground clearance the rear wheel can go 15 mm up before
-  the plate touches the ground, and on the shorter rear wishbone that takes the shock from 63.2 down to 54.5 mm,
-  32.5 mm shorter than extended (front: 27.7 mm). If the donor shock has less stroke, it stops the wheel before
+  the plate touches the ground, and on the shorter rear wishbone that takes the shock from 63.0 down to 54.6 mm,
+  32.4 mm shorter than extended (front: 27.9 mm). If the donor shock has less stroke, it stops the wheel before
   the plate touches the ground - the shock is then the bump stop. Measure the stroke on the roller.
 - **The rear axle is 5 mm lower against the plate than the front one** (ground clearance 15 mm instead of 10).
   Only the hub carrier changes for it: its bearing barrel sits 5 mm below the middle between its hinge pins.
@@ -824,11 +921,15 @@ Layout: `cad/` holds the CAD files (STEP, DXF, part list), `scripts/` the Python
 `renders/` the images, `docs/` the donor part list.
 
 ```bash
-pip install -r requirements.txt
+uv sync                                                             # Python 3.13 and the packages from uv.lock
+source .venv/bin/activate                                           # or put "uv run" in front of each command
 python3 scripts/build.py out                                        # front bulkhead: STEP, DXF, STL + checks
 python3 scripts/build_centre.py out_centre                          # centre section
 python3 scripts/build_rear.py out_rear                              # rear section
 python3 scripts/build_car.py out_car                                # whole car: the two plates, assembly, checks
 python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle detail exploded
 ```
+The Python dependencies are declared in `pyproject.toml` and pinned in `uv.lock` (cadquery, shapely, ezdxf, bpy);
+Dependabot (`.github/dependabot.yml`) proposes updates once a week.
+
 All dimensions are in `scripts/params.py`. See [CLAUDE.md](CLAUDE.md) and [docs/donor_parts.md](docs/donor_parts.md).

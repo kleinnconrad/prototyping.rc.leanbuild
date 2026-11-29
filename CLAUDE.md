@@ -14,8 +14,8 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 Conrad wants to go step by step. Done so far: the front bulkhead with wishbones and steering knuckles; the centre
 section (spool housing + motor mount); the rear section (diff housing, wishbones, hub carriers, shocks); the
 three joined on one chassis plate and under one top brace; servo mount and steering in the front section;
-splitters front and rear; body posts at the Infraction's positions.
-Do not design the rest of the car (battery and electronics, body mounts, bumper, wing) until asked.
+splitters front and rear; body posts at the Infraction's positions; two battery trays.
+Do not design the rest of the car (electronics, body mounts, bumper, wing) until asked.
 
 ## Front bulkhead – Conrad's requirements
 - Rectangular shape throughout: rectangular diff housing, rectangular ears, rectangular openings.
@@ -44,12 +44,19 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   `CVD_L`, `BONE_R`, `BONE_C`, `SPOOL` in `scripts/params.py`; list in `docs/donor_parts.md`). Photo values are
   +-1 mm, to be checked on the roller. CVD 94 mm is between the joint centres; dogbone lengths are taken as overall.
 - Limitless layout (Conrad chose it): the tyres stay at 310 mm; the kingpin is the outer CVD joint, 94 mm from the
-  joint in the diff outdrive (`KP_X` 120.2); the knuckle sits inside the rim (`KN_FIT`, rim inside Ø76 assumed).
-  The ARRMA axle and hex then set where the rim sits on the hex (`HUB_X`, to be checked on the Limitless rim).
-  Consequences: pivot balls 23 mm from the axle along the kingpin (`KN_BALL`) -> hinge pins at `Z_LO` 17.8 /
-  `Z_UP` 62.2; wishbones 70.4 mm; lower wishbone tapered to its tip; shock lug at 45 mm (`SHOCK_RUN`, clear of the
-  tyre at full lock) -> shock 63.2 mm at ride height, it must compress to 59.3 mm (27.7 mm from 87) - to be
-  checked on the donor shock.
+  joint in the diff outdrive (`KP_X` 120.2); the knuckle sits inside the rim (`KN_FIT`).
+- Wheels (Conrad, "Option A"): wheels mounted like ARRMA's, on the ARRMA hexes of the roller. He needs the
+  roller's CVDs ("there is no other way") and rejected a prolonged hex ("you cannot just prolong the hex hub").
+  Do NOT bring back a wheel hex with offset, longer driveshafts or a narrower track. The ARRMA axle and hex put
+  the hub seat at `HUB_X` 139.9: a wheel fits if its hub seat is about 15 mm inside the outer face of the tyre
+  (`RIM_HUB`, derived), 17 mm hex, tyre about 100 x 42 (`TYRE`), rim at least 70 mm inside (`RIM_ID`). The HRC
+  wheels HRC60806B37 he looked at do NOT fit (hub seat at the outer face -> 286 mm wide, front tyres in the shocks).
+  The car stays drawn for a 70 mm rim (the HRC rim: `RIM_OD` 75, `RIM_WALL` 2.5), so any such wheel fits:
+  knuckle inside the 70 mm rim: pivot balls 21.75 mm from the axle (`KN_BALL`), caps 21 mm with cut
+  corners and button head screws (`KN_CAP`, `KN_CAP_CUT`) -> hinge pins at `Z_LO` 19.0 / `Z_UP` 61.0; wishbones
+  70.4 mm, lower wishbone tapered to its tip, tips slim with cut edges (`TIP_Y`, `TIP_CUT`); shock lug at 47 mm
+  (`SHOCK_RUN`) -> shock 63.0 mm at ride height, it must compress to 59.1 mm (27.9 mm from 87) - to be checked on
+  the donor shock. `build.py` checks knuckle-rim >= `RIM_CLEAR`.
 - Steering knuckle like the ARRMA pivot ball upright (Conrad's reference photo): a tall plate with the axle in the
   middle and a socket at each end; the pivot balls are screwed horizontally into the wishbone tips and held in the
   sockets by retainer caps. Built from rectangles and triangles.
@@ -96,9 +103,11 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   `scripts/steering.py`: the ball on each bell crank sits where a wishbone would hinge (no bump steer). The build
   prints wheel angles, Ackermann, servo angles and toe change; checks run by bell crank angle (`STEER_BELL`).
   With the knuckle inside the rim, the rim swings in behind the knuckle at full lock: steering arm short
-  (`STEER_ARM` -17.25), its ball just inboard of the kingpin (`STEER_BALL_X`), `TIE_RUN` 22, bell crank arms 19.5
-  (`BELL_ARM`, clear of the motor can), `STEER_BELL` 22.5 -> 30.3 deg at the inner wheel, Ackermann 94-110 %,
-  steering link 1.8 mm from the rim. More Ackermann costs that room, less moves the bell cranks onto the pin plates.
+  (`STEER_ARM` -17.25), its ball 1.75 mm inboard of the kingpin (`STEER_BALL_X`), `TIE_RUN` 21, bell crank arms 19.5
+  (`BELL_ARM`, clear of the motor can), `STEER_BELL` 21.5 -> 30.1 deg at the inner wheel, Ackermann 101-118 %.
+  At full lock the long rod end at the knuckle passes between the rim (70 mm inside) and the tip of the upper
+  wishbone: 1.5 mm to each - moving the ball trades one for the other; less `TIE_RUN` moves the bell cranks onto
+  the pin plates.
   Conrad: the rod ends of the links are drawn black (render group `rodend`), so they stand out from the turnbuckles.
   Conrad: long rod ends for more adjustment, but the links keep their length - only the share of the rod ends
   grows (`ROD_END`: 19 mm ball -> end, 12 mm thread; servo link 48 mm, `SERVO_LINK`).
@@ -184,12 +193,27 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   rear (holes for both pairs), held by the two outer cap screws (`CAP_SCREW_L_POST` M3 x 45); post through the
   plate, lug on it, clip below (`POST_D`, `POST_LUG`, `POST_BELOW`, `POST_PAD`, `POST_TOP`).
 
+## Battery trays – what applies
+- Conrad: two battery trays like the one of his speedrun car (`kleinnconrad/prototyping.rc.speedrun`,
+  `cad/speedrun_parts/battery_tray`), one on each side, on the outer ends of the chassis plate, oriented to the
+  rear: the long side of the battery along the car, the ears 1 mm inside the plate edge (`TRAY_OUT`), the tray
+  2 mm in front of the rear wheel arch (`TRAY_BACK`).
+- `scripts/battery.py`: the speedrun tray by the principles of this car (chamfered blocks, 0.5 mm triangles in
+  the pocket = the play of the battery `BATT_CLEAR`, windows with cut corners); the SAME part left and right. Battery
+  Absima GreenHorn V2 3S 5000 hardcase 138 x 46 x 35 (`BATT`), two 20 mm velcro straps through slots and channels
+  under the floor (`TRAY_STRAP`), 4 countersunk M3 x 8 from below through the chassis plate into blind holes
+  (`TRAY_HOLE`; holes in `chassis.plate_holes`). Part of `assembly.car_parts`, placed by
+  `assembly.battery_instances`; render view `battery`. Conrad: battery and straps are NOT part of the car - they
+  are only in the interference check of `build_car.py` (`assembly.battery_check`), never exported or rendered.
+
 ## Repository layout
 - `cad/` – CAD files only, one folder per module (`cad/front_bulkhead/`, `cad/centre_section/`, `cad/rear_section/`) and `cad/car/` for the
   two plates and the assembly of the whole car: `step/` (STEP per
   part + assembly), `stl/` (STL per part, Conrad), `dxf/` (cutting outlines of the flat carbon parts, Conrad: every
   2D part gets a DXF), `parts.json` (part list, masses, check results).
 - `scripts/` – all Python code (below). `renders/` – images. `docs/` – donor part list.
+- `pyproject.toml` + `uv.lock` – Python dependencies (Conrad: uv; after changing a dependency run `uv lock`).
+  `.github/dependabot.yml` – weekly Dependabot updates for them (ecosystem `uv`).
 
 ## Code (`scripts/`)
 - `scripts/params.py` – every dimension, with its source. ARRMA values are placeholders until the roller is measured.
@@ -199,6 +223,7 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   servo / horn / links / tie rods (context).
 - `scripts/splitter.py` – splitter (carbon) and splitter mount (aluminium plate), the same at both ends.
 - `scripts/bodypost.py` – body post plate (carbon) and the ARRMA body posts (context), the same at both ends.
+- `scripts/battery.py` – battery tray (PA12, the same left and right), battery and straps (context).
 - `scripts/wishbones.py` – lower and upper wishbone, front and rear. `scripts/knuckle.py` – steering knuckle and
   retainer cap. `scripts/hub_carrier.py` – rear hub carrier.
 - `scripts/context.py` – diff, driveshafts, axles, pivot balls, pins, bolts, shocks, wheels. Context only.
@@ -212,7 +237,7 @@ Do not design the rest of the car (battery and electronics, body mounts, bumper,
   underside of the chassis plate.
 
 ```bash
-pip install -r requirements.txt
+uv sync && source .venv/bin/activate                                # dependencies: pyproject.toml + uv.lock (Python 3.13, bpy)
 python3 scripts/build.py out                                        # ~3 min; must end with ALL CHECKS PASSED (incl. steering lock + linkage)
 python3 scripts/render.py out/stl out/hero.png hero 1600x1070 56    # views: hero rear top front wheels knuckle knucklein detail exploded steering jointout jointin splitter
 python3 scripts/build_centre.py out_centre                          # centre section, ~1 min
@@ -220,7 +245,7 @@ python3 scripts/render.py out_centre/stl out_centre/c.png centre    # views: cen
 python3 scripts/build_rear.py out_rear                              # rear section, ~1 min (travel checks, no steering)
 python3 scripts/render.py out_rear/stl out_rear/r.png rearhero      # views: rearhero rearfront reartop rearback rearwheels rearcarrier rearcarrierin rearexploded rearjoints rearsplitter
 python3 scripts/build_car.py out_car                                # whole car, ~1 min: plates, assembly, interference incl. full lock
-python3 scripts/render.py out_car/stl out_car/c.png car             # views: car carrear carchassis carside, cartop (portrait, e.g. 1070x1600)
+python3 scripts/render.py out_car/stl out_car/c.png car             # views: car carrear carchassis carside battery, cartop (portrait, e.g. 1070x1600)
 ```
 After a geometry change: rebuild (a change to a shared part or to a plate concerns several builds), check the
 output, look at a render, then copy STEP (`step/`), STL (`stl_parts/` -> `stl/`) and DXF to `cad/<module>/` and

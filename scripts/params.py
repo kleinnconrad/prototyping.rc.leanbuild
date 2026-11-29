@@ -45,8 +45,15 @@ DONOR_SHOCK_BODY_R, DONOR_SHOCK_SPRING_R = 9.5, 11.0
 # ---------------------------------------------------------------- donor: car and wheels (ARRMA Limitless V2 data sheet)
 CAR_WIDTH = 310.0                      # over the front tyres
 WHEELBASE = 406.0
-DONOR_TYRE = (100.0, 43.0)             # diameter, width
-DONOR_RIM_OD = 83.0                    # "inner tyre / outer wheel diameter 3.27 in"
+# Wheels (Conrad): wheels mounted like ARRMA's - on the ARRMA hexes of the roller, nothing prolonged. What a wheel
+# must have to fit this car: 17 mm hex, tyre about 100 x 42 (the Limitless tyre: dBoots Hoons 42/100), its hub seat
+# about 15 mm inside the outer face of the tyre (RIM_HUB below, as on the wheels of the roller: ARRMA's photo of
+# the roller from above shows arms and hub carriers ending at the inner edge of the tyres), rim at least 70 mm inside.
+# The HRC60806B37 foam wheels (100 x 42, rim 75 outside) do NOT fit: their hub seat is at the outer face, so on the
+# ARRMA hexes they sit 12 mm further in (car 286 mm wide, front tyres in the shocks at full lock).
+TYRE = (100.0, 42.0)                   # diameter, width
+RIM_OD = 75.0                          # outside of the rim barrel: the smallest rim the car is drawn for (the HRC rim;
+RIM_WALL = 2.5                         # ... with this wall it is 70 mm inside). The Limitless rim is 83 mm outside
 RIDE_H = 10.0                          # Conrad: ground clearance under the chassis plate at the front axle
 RIDE_H_R = 15.0                        # Conrad: ... at the rear axle. The plate is flat, so the car rakes nose down
 DONOR_HUB_BRG = (8.0, 16.0, 5.0)       # wheel bearings: 688 (8 x 16 x 5), a standard size; ARRMA ARA610037. Their
@@ -126,25 +133,28 @@ PIN_THREAD = 3.0                       # pins of the housings go on with an M3 e
 PIN_PLATE = (7.5, 2.0, 6.0)            # half width around the pins (= the ear beside the pin), thickness, beyond the pins
 
 # ---------------------------------------------------------------- wheel position (from track width and tyre size)
-WHEEL_X = CAR_WIDTH / 2 - DONOR_TYRE[1] / 2      # wheel centre plane            133.5
-WHEEL_IN_X = CAR_WIDTH / 2 - DONOR_TYRE[1]       # inner face of the tyre        112
-AXLE_Z = DONOR_TYRE[0] / 2 - RIDE_H              # wheel axle above plate underside 40
-AXLE_Z_R = DONOR_TYRE[0] / 2 - RIDE_H_R          # rear axle: 5 mm lower against the plate (same tyres) 35
+WHEEL_X = CAR_WIDTH / 2 - TYRE[1] / 2      # wheel centre plane            133.5
+WHEEL_IN_X = CAR_WIDTH / 2 - TYRE[1]       # inner face of the tyre        112
+AXLE_Z = TYRE[0] / 2 - RIDE_H              # wheel axle above plate underside 40
+AXLE_Z_R = TYRE[0] / 2 - RIDE_H_R          # rear axle: 5 mm lower against the plate (same tyres) 35
 RAKE = math.degrees(math.atan2(RIDE_H_R - RIDE_H, WHEELBASE))      # nose down, deg            0.71
                                        # (the 0.71 deg are ignored where heights are measured square to the plate)
 
 # Limitless layout (Conrad): the tyres stay where they are (CAR_WIDTH); the ARRMA CVD sets the kingpin: its outer
-# joint lies on the kingpin axis, CVD_L from the joint in the outdrive cup of the diff. The ARRMA axle and hex then
-# set where the wheel sits on the hex: HUB_X, the outer end of the hex flats (the rim of the Limitless must have its
-# hex seat there - to be checked on the roller). The knuckle sits inside the rim.
+# joint lies on the kingpin axis, CVD_L from the joint in the outdrive cup of the diff. The knuckle sits inside
+# the rim. The ARRMA axle and hex then set where the wheel sits on the hex: HUB_X, the outer end of the hex flats.
 KP_X = CVD_IN_X + math.sqrt(CVD_L ** 2 - (AXLE_Z - Z_AX) ** 2)    # kingpin axis = outer CVD joint       120.2
 AXLE_END_F = KP_X + AXLE_F["joint"]    # outer end of the front axle stub
-HUB_X = AXLE_END_F - (AXLE_F["pin"] - HEX_F[1] / 2)               # outer end of the hex flats            139.9
+HUB_X = AXLE_END_F - (AXLE_F["pin"] - HEX_F[1] / 2)               # outer end of the hex flats = hub seat   139.9
 AXLE_END_R = HUB_X + AXLE_R["pin"] - HEX_R[1] / 2                 # rear: the same wheel on the same hub plane
 RJ_X = AXLE_END_R - AXLE_R["joint"]    # rear: centre of the dogbone joint in the axle                112.1
-RIM_ID = DONOR_RIM_OD - 7.0            # inside of the rim barrel (assumed 3.5 mm wall): the knuckle has to fit in it
+HEX_IN_F = AXLE_END_F - (AXLE_F["pin"] + HEX_F[1] / 2 + HEX_F[2])  # inboard face of the front hex: the outer wheel
+HEX_IN_R = AXLE_END_R - (AXLE_R["pin"] + HEX_R[1] / 2 + HEX_R[2])  # bearing sits against it; ... of the rear hex
+RIM_HUB = CAR_WIDTH / 2 - HUB_X        # what the wheel must have: its hub seat this far inside the outer face of the
+                                       # tyre, for the car to be CAR_WIDTH wide                              15.05
+RIM_ID = RIM_OD - 2 * RIM_WALL         # inside of the rim barrel: the knuckle has to fit in it               70
 RIM_CLEAR = 1.5                        # ... with this much room
-KN_FIT = RIM_ID / 2 - RIM_CLEAR        # radius around the axle that the knuckle may fill inside the rim   36.5
+KN_FIT = RIM_ID / 2 - RIM_CLEAR        # radius around the axle that the knuckle may fill inside the rim   33.5
 
 # ---------------------------------------------------------------- steering knuckle: ARRMA-style pivot ball upright
 # A vertical plate inside the rim. The two pivot balls are screwed horizontally into the wishbone tips and
@@ -157,20 +167,22 @@ KN_CAP_WIN = (3.0, 1.0)                # opening in the middle of each cap (Conr
                                        # half size of the square, triangle in each of its corners. The ball is 14 mm,
                                        # so the cap still holds it all round the opening
 KN_Y = 11.75                           # half width of the plate (the cap screws keep 2.25 mm of wall to its sides)
-KN_BARREL = HUB_BRG_OUT[1] / 2 + 2.5   # half height of the block around the outer wheel bearing (2.5 mm around it)
+KN_BARREL = HUB_BRG_OUT[1] / 2 + 2.25  # half height of the block around the outer wheel bearing (2.25 mm around it)
 KN_BLOCK = (HUB_BRG_IN[1] / 2 + 3.0, HUB_BRG_IN[1] / 2 + 3.0 - KN_BARREL)   # block around the inner wheel bearing
                                        # in the plate: half size (3 mm around the bore) and corner cuts, so that it just
                                        # holds the block of the outer bearing; the rod end of the steering link
                                        # passes 1.5 mm above its corner
-KN_CAP = 11.0                          # half size of the square caps: the cap screws just fit beside the ball
-KN_CAP_SCREW = 7.5                     # the two M3 cap screws sit diagonally at (+-7.5, +-7.5) from the ball centre
-KN_BALL = 23.0                         # ball centres from the axle, along the kingpin: the caps clear the block of the
-                                       # outer bearing, the plate and the caps stay inside the rim (KN_FIT)
-KN_END = 10.5                          # plate beyond the ball centres, top and bottom
+KN_CAP = 10.5                          # half size of the square caps: the cap screws just fit beside the ball
+KN_CAP_CUT = 1.5                       # ... their four corners cut off, to stay inside the rim
+KN_CAP_SCREW = 7.5                     # the two M3 cap screws sit diagonally at (+-7.5, +-7.5) from the ball centre.
+                                       # Button heads (5.7 mm), not countersunk: a sunk head needs a cap of 11 mm
+KN_BALL = 21.75                        # ball centres from the axle, along the kingpin: as far out as the rim of the
+                                       # HRC wheel allows (plate and caps inside KN_FIT), the caps 1 mm from the
+                                       # block of the outer bearing. It was 23 for the 76 mm rim
+KN_END = 9.75                          # plate beyond the ball centres, top and bottom
 # wheel bearings in the knuckle (and in the rear hub carrier), set by the ARRMA axle: the 6702 sits on the cup
 # against the flange, the 688 on the stub against the hex. Each is pressed in against a lip 1 mm high (BRG_LIP)
 KN_BRG_IN = (AXLE_END_F - AXLE_F["seat"][1], AXLE_END_F - AXLE_F["seat"][1] + HUB_BRG_IN[2])    # x: inner bearing
-HEX_IN_F = AXLE_END_F - (AXLE_F["pin"] + HEX_F[1] / 2 + HEX_F[2])  # inboard face of the front hex
 KN_BRG_OUT = (HEX_IN_F - HUB_BRG_OUT[2], HEX_IN_F)                # x: outer bearing
 BRG_PROUD = 0.5                        # the outer bearing stands this far out of its block: the hex clears the block
 
@@ -196,15 +208,18 @@ BOSS_R = 5.5
 ARM_Y = CAV_Y                          # half width of the wishbones at the hinge (they fill the gap between the ears)
 TIP_GAP = 11.5                         # ball centre -> tip face of the wishbone (neck and collar of the pivot ball)
 ARM_L = KP_X - TIP_GAP - HINGE_X       # hinge pin -> tip face; the same for both wishbones
-TIP_Y, TIP_Z, TIP_L = 8.0, 6.0, BALL_THREAD_L + 2.0      # block for the M6 thread: half width, half height, length
+TIP_Y, TIP_Z, TIP_L = 7.0, 6.0, BALL_THREAD_L + 2.0      # block for the M6 thread: half width (4 mm around the thread; it was 8), half height, length
+TIP_CUT = 3.0                          # its four long edges cut off (a triangle each): with the smaller rim of the HRC
+                                       # wheels the rod end of the steering link passes close under the upper tip
 ARM_UP_RECT = 16.0                     # length of the rectangular part of the upper wishbone
 ARM_LO_RECT = 51.0                     # ... of the lower wishbone: it carries the shock lug; beyond it the wishbone
                                        # narrows to the tip, out of the way of the rim at full lock
 
 # ---------------------------------------------------------------- shocks: on the front face, on ball heads
 LUG_W = 6.0                            # half width of the seat of the shock lug
-SHOCK_RUN = 45.0                       # hinge pin -> lower shock mount: at full lock the front tyre swings in to about
-                                       # 6 mm from the shock here (the knuckle sits inside the wheel)
+SHOCK_RUN = 47.0                       # hinge pin -> lower shock mount. It was 45 with the hinge pins 44.4 mm apart;
+                                       # with the smaller knuckle they are 42 mm apart, and 47 keeps the shock as
+                                       # long as before (the tyre must still clear the shock at full lock: checked)
 SHOCK_L_RIDE = math.hypot(SHOCK_RUN, Z_UP - Z_LO)   # length of the shock at ride height                 63.2
                                        # (the builds print the shortest and longest length it needs - to be checked
                                        # on the donor shock)
@@ -244,7 +259,6 @@ HC_EAR = 6.5                           # the ears reach this far around the hing
 REAR_TOE = 2.5                         # Conrad: toe-in of the rear wheels (deg). The axle bore of the hub carrier is
                                        # set at this angle, about the vertical through the dogbone joint (RJ_X); camber 0
 HC_BRG_IN = (AXLE_END_R - AXLE_R["seat"][1], AXLE_END_R - AXLE_R["seat"][1] + HUB_BRG_IN[2])     # x: inner bearing
-HEX_IN_R = AXLE_END_R - (AXLE_R["pin"] + HEX_R[1] / 2 + HEX_R[2])
 HC_BRG_OUT = (HEX_IN_R - HUB_BRG_OUT[2], HEX_IN_R)                # x: outer bearing
 HC_X1 = WHEEL_IN_X - 1.5 - OUT_Y * math.sin(math.radians(REAR_TOE))    # wheel side of the plate: 1.5 mm to the tyre
                                        # where the toed-in wheel comes closest (the front edge of the plate)
@@ -340,8 +354,9 @@ TIE_Z = BELL_Z + BELL_H + BELL_BALL_H  # plane of the steering links: horizontal
 # ball stud on the steering arm of the knuckle, on top of the arm: at the height of the tie rods. In the
 # coordinates of the upright knuckle (it is tilted about the axle by the caster afterwards): x, y, z
 _c = math.radians(CASTER)
-STEER_BALL_X = -0.5                    # the ball sits this far inboard of the kingpin: with the long rod ends the
-                                       # steering link then still clears the rim at full lock (1.8 mm)
+STEER_BALL_X = -1.75                   # the ball sits this far inboard of the kingpin. At full lock the long rod end
+                                       # at the knuckle passes between the inner edge of the rim (HRC: 70 mm inside)
+                                       # and the tip of the upper wishbone: 1.5 mm to each with this value
 STEER_BALL = (KP_X + STEER_BALL_X, STEER_ARM[0],
               AXLE_Z + (TIE_Z - AXLE_Z - STEER_ARM[0] * math.sin(_c)) / math.cos(_c))
 STEER_ARM_Z = STEER_BALL[2] - TIE_BALL_H - STEER_ARM[1] / 2          # middle of the steering arm, upright knuckle
@@ -350,10 +365,9 @@ TIE_OUT = (STEER_BALL[0], STEER_BALL[1] * math.cos(_c) - (STEER_BALL[2] - AXLE_Z
 # hinge: KP_X - HINGE_X inboard of the outer ball. The tie rod then moves exactly like the wishbones and the wheel
 # does not steer when the suspension moves (no bump steer).
 POST_X = TIE_OUT[0] - (KP_X - HINGE_X) # steering posts, x
-TIE_RUN = 22.0                         # the tie rods run this far forward from the bell cranks to the steering arms:
-                                       # about 94 % Ackermann at small angles, 110 % at full lock. More Ackermann costs
-                                       # room between tie rod and rim at full lock; less brings the bell cranks closer
-                                       # to the pin plates of the housing (3.3 mm at full lock)
+TIE_RUN = 21.0                         # the tie rods run this far forward from the bell cranks to the steering arms:
+                                       # about 101 % Ackermann at small angles, 118 % at full lock. Less brings the bell
+                                       # cranks closer to the pin plates of the housing (2.3 mm at full lock)
 POST_Y = TIE_OUT[1] - TIE_RUN - BELL_ARM          # steering posts, y
 POST_W = 7.5                           # half size of the square posts
 POST_PROUD = 0.2                       # the pin of a post ends this far above the upper bearing: what is clamped on top
@@ -362,7 +376,7 @@ POST_BRIDGE = (6.0, 3.0, 6.0)          # post bridge (Conrad): a carbon strip ac
                                        # width, thickness, how far it reaches beyond the posts
 SERVO_LINK = 48.0                      # servo link, ball centre to ball centre (Conrad: not longer): 10 mm of turnbuckle
                                        # stay between the rod ends, its hex and 2 mm of thread on each side
-STEER_BELL = 22.5                      # the bell cranks turn this far, both ways (deg): 30.3 deg at the inner wheel
+STEER_BELL = 21.5                      # the bell cranks turn this far, both ways (deg): 30.1 deg at the inner wheel
                                        # (the short steering arm turns the wheel more). The servo needs a different
                                        # angle for each side (inclined servo link): end points in the transmitter
 SERVO_MOUNT = (2 * (SERVO_HOLE[0] - 0.25), 16.0)      # servo mount blocks: width (across the car; centred on the
@@ -476,12 +490,37 @@ MOUNT_SCREWS = [(OUT_X / 2, (OUT_Y + 1.0 + SPLIT_Y) / 2),             # through 
                 (MOUNT_BAR[0] - 15.0, SPLIT_Y + MOUNT_BAR[1] / 2)]    # through the splitter (x2, mirrored)
 PLATE_END = SPLIT_Y                    # the chassis plate ends where the splitter begins (it was 40 mm beyond the axles)
 PLATE_ARCH_F = 72.0                    # front wheel arches: from the axle back to here (tyre at full lock and full droop + 5)
-PLATE_ARCH_CLEAR = PLATE_ARCH_F - DONOR_TYRE[0] / 2    # what that leaves between a front tyre and the plate, seen from
+PLATE_ARCH_CLEAR = PLATE_ARCH_F - TYRE[0] / 2    # what that leaves between a front tyre and the plate, seen from
                                        # above with the wheels straight: 22 mm
 _t = math.radians(REAR_TOE)            # rear wheel arches (Conrad: as much clearance as at the front): the same 22 mm
-PLATE_ARCH_R = (WHEEL_X + DONOR_TYRE[1] / 2 - RJ_X) * math.sin(_t) + DONOR_TYRE[0] / 2 * math.cos(_t) + PLATE_ARCH_CLEAR
+PLATE_ARCH_R = (WHEEL_X + TYRE[1] / 2 - RJ_X) * math.sin(_t) + TYRE[0] / 2 * math.cos(_t) + PLATE_ARCH_CLEAR
                                        # in front of the front edge of the toed-in rear tyre
 PLATE_TRI = 26.0                       # stabilising triangle in the inside corner of each wheel arch
+
+# ---------------------------------------------------------------- battery trays
+# Conrad: two battery trays like the one of his speedrun car (github.com/kleinnconrad/prototyping.rc.speedrun,
+# cad/speedrun_parts/battery_tray: battery_tray_parameters.json, technical drawing RC-SR-BT), one on each side, on
+# the outer ends of the chassis plate, toward the rear. Each holds one LiPo Absima GreenHorn V2 3S 5000 mAh 50C
+# hardcase (370 g); the battery lies between two end stops and two low side walls, two 20 mm velcro straps run over
+# it, down through slots beside it and through channels under the floor (they wrap battery and floor).
+BATT = (138.0, 46.0, 35.0, 2.0)        # battery: length (along the car), width, height, radius of the vertical edges
+BATT_CLEAR = 0.5                       # gap between battery and walls / end stops, all round
+TRAY_FLOOR = 4.0                       # floor on the chassis plate (1.5 above the strap channels)
+TRAY_WALL = (2.0, 6.0)                 # side walls: thickness, height above the floor; interrupted at the straps
+TRAY_STOP = (7.5, 8.0, 4.0)            # end stops: length along the car, height above the floor, hole centre -> end
+                                       # (7.39 on the speedrun tray, where its length followed the holes of that plate)
+TRAY_STRAP = (20.0, 24.0, 4.5, 2.5, 80.0, 1.5)   # velcro strap width; slot length and channel width (along the car);
+                                       # slot width (across, from 0.5 inside the battery outline); channel depth under
+                                       # the floor; distance between the two straps; strap thickness (model)
+TRAY_EAR = 1.5                         # floor beyond the slots (the ears at the straps)
+TRAY_HOLE = (2.5, 4.5, 10.0)           # blind holes from below for M3 x 8 countersunk screws (through the 4 mm chassis
+                                       # plate, 4 mm of thread): diameter, depth, half spacing across the car
+TRAY_WIN = (6.0, 4.0, 3.0)             # windows in the floor (mass): to the side walls, to strap channels and end stops,
+                                       # corner cut (a triangle: the speedrun tray has radius 3)
+TRAY_TRI = 0.5                         # stabilising triangles in the inside corners of the pocket: as big as the room
+                                       # the battery has all round, so they never touch it
+TRAY_OUT = 1.0                         # the ears stay this far inside the outer edge of the chassis plate
+TRAY_BACK = 2.0                        # ... and the tray this far in front of the rear wheel arch (Conrad: toward the rear)
 
 # ---------------------------------------------------------------- body posts
 # Conrad: body posts where the ARRMA Infraction 6S has them, so its wide range of bodies fits (Infraction 6S V2:

@@ -22,7 +22,7 @@
    "part": "chassis_plate",
    "qty": 1,
    "process": "4 mm carbon plate, 2D cut",
-   "volume_cm3": 424.8,
+   "volume_cm3": 424.4,
    "mass_g": 658,
    "size_mm": [
     310,
@@ -35,6 +35,24 @@
     "straight_short": 0,
     "round": 0
    }
+  },
+  {
+   "part": "battery_tray",
+   "qty": 2,
+   "process": "MJF PA12, the same part left and right",
+   "volume_cm3": 23.8,
+   "mass_g": 24,
+   "size_mm": [
+    57,
+    154,
+    12
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 292,
+    "round": 20
+   }
   }
  ],
  "wheelbase": 406.0,
@@ -44,21 +62,22 @@
   138
  ],
  "mass_designed_parts_g": {
-  "front": 593,
+  "front": 587,
   "centre": 114,
-  "rear": 603,
-  "car": 767
+  "rear": 600,
+  "car": 815
  },
  "gaps_mm": {
   "servo - motor": 25.3,
   "steering bridge - centre driveshaft": 5.5,
   "largest pinion - top brace": 2.0,
   "motor - top brace": 12.0,
-  "motor - chassis plate": 13.0
+  "motor - chassis plate": 13.0,
+  "battery - rear tyre": 32.2
  },
  "centre_driveshaft_joint_to_joint_mm": 104.1,
  "rear_driveshaft_joint_to_joint_mm": 85.9,
  "top_z": 71.0,
  "screws_top_brace": 14,
- "screws_chassis_plate": 22
+ "screws_chassis_plate": 30
 }

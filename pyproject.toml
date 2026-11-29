@@ -1,0 +1,15 @@
+[project]
+name = "prototyping-rc-leanbuild"
+version = "0.1.0"
+description = "A 1:7 on-road RC speedrun car, designed from scratch in code-CAD (CadQuery)"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"   # bpy (Blender as a Python module) is built for one Python version
+dependencies = [
+    "cadquery>=2.8",    # the solids: scripts/*.py
+    "shapely>=2.2",     # 2D outlines of the flat parts
+    "ezdxf>=1.4",       # DXF export of the flat parts
+    "bpy>=5.3",         # Cycles renders: scripts/render.py only
+]
+
+[tool.uv]
+package = false         # scripts, not an installable package: `uv sync`, then `uv run python scripts/build.py out`

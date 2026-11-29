@@ -49,6 +49,13 @@ split_gap = min(round({n: s for n, _g, s, _d in A.front_posed(INST, a, b)}["tyre
 print(f"splitter: at least {split_gap} mm from the tyre (steering +-{P.STEER_LOCK + 1:.0f} deg, over the whole travel)")
 ok &= split_gap >= 5.0
 SUMMARY.update(splitter_to_tyre_mm=split_gap)
+# the knuckle inside the rim of the wheel (it turns with the wheel: one check at rest covers every pose)
+d0 = {n: s for n, _g, s, _d in INST}
+rim_gap = round(min(d0[n].distance(d0["rim_R"]) for n in ("knuckle_R", "retainer_caps_R")), 1)
+print(f"knuckle: {rim_gap} mm inside the rim of the wheel (rim {P.RIM_ID:.0f} mm inside = {P.RIM_OD:.0f} outside - 2 x "
+      f"{P.RIM_WALL} wall; at least {P.RIM_CLEAR})")
+ok &= rim_gap >= P.RIM_CLEAR
+SUMMARY.update(knuckle_to_rim_mm=rim_gap, rim_inside_mm=P.RIM_ID)
 free = {}
 for sgn in (1, -1):                                         # how far could it turn before something touches?
     a = P.STEER_LOCK
