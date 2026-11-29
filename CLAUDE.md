@@ -217,7 +217,8 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
 - Documentation (Conrad): the root `README.md` is short - overview, key facts, wheels that fit, open points,
   files, build commands; only what is relevant and important. All small details (how each part works, dimensions
   and sources, bought parts, notes, checks) go to `cad/README.md`. Both describe the CURRENT state only: no
-  "nth sketch", no "before / no longer / now", no rejected variants.
+  "nth sketch", no "before / no longer / now", no rejected variants. Conrad: each README has a table of contents
+  (`cad/README.md`: every section with its sub-sections) - keep it in step with the headings.
 - `LICENSE` – Conrad: all rights reserved, the designs cannot be used without his permission. Both READMEs carry
   the copyright line and say that the whole project is work in progress.
 - `pyproject.toml` + `uv.lock` – Python dependencies (Conrad: uv; after changing a dependency run `uv lock`).
@@ -233,7 +234,7 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
 - `scripts/bodypost.py` – body post plate (carbon) and the ARRMA body posts (context), the same at both ends.
 - `scripts/battery.py` – battery tray (PA12, the same left and right), battery and straps (context).
 - `scripts/electronics.py` – Conrad's electronics for ONE picture (`renders/car/7_electronics.png`, render view
-  `electronics`; check views `elecleft`, `elecright`): Hobbywing combo HW38010607 (EzRun MAX8 G2S ESC 60 x 48 x 40.5
+  `electronics`; check views `elecbrace`, `elecright`; shown in the root README, section "With the electronics"): Hobbywing combo HW38010607 (EzRun MAX8 G2S ESC 60 x 48 x 40.5
   + 4278SD G2R 2250 kV motor, 42 x 78 mm, 5 mm shaft), Savöx SB-2292SG with the SH-82 horn, two Absima GreenHorn
   3S 5000 LiPos with their straps, Konect RG209S receiver (36 x 22.8 x 12.6), SkyRC GC301 gyro (21 x 21 x 11),
   cables. Conrad: they shall look photo realistic - detailed Blender models with lettering, built from the
