@@ -88,11 +88,12 @@ All three housings are 67 mm tall (top at 71 mm above the underside of the chass
 | upper ears (upper hinge pin at 61.0 mm) | 68.0 mm | the hinge heights follow from the knuckle inside the rim |
 | ring gears of the diffs | 58 mm | no limit at the moment |
 
-**The shock** (ARRMA 87 mm) does not set the height. It sits between the two hinge heights and the lug on the
-lower wishbone: 63.0 mm long at ride height, 59.1 mm at full compression, 68.5 mm at full droop.
-- **The donor shock has to compress to 59.1 mm,** 27.9 mm shorter than extended. ARRMA publishes the length but
-  no stroke: measure it on the roller.
-- **The droop is limited to 15 mm inside the shock** (a spacer on the shaft, 18.5 mm long at the front).
+**The shocks** do not set the height. The roller has two sets: 77 mm at the front (ARA330627) and 87 mm at the
+rear (ARA330628). Each shock sits between the two hinge heights and the lug on the lower wishbone: 63.0 mm long at
+ride height, at the front 59.1 mm at full compression and 68.5 mm at full droop.
+- **The front shock has to compress to 59.1 mm,** 17.9 mm shorter than extended; the rear one to 54.6 mm, 32.4 mm
+  shorter than its 87 mm. ARRMA publishes the lengths but no stroke: measure it on the roller.
+- **The droop is limited to 15 mm inside the shock** (a spacer on the shaft, 8.5 mm long at the front).
 
 ### Parts (`cad/car/`)
 
@@ -248,7 +249,8 @@ adjusted to this build.
   bridge is not clamped and turns freely between the two flanges.
 - **The ball screw for the servo link** sits in the middle of the rear face of the bridge, on a boss with a
   stabilising triangle on each side.
-- **The servo is the Savöx SB-2292SG** (standard size, aluminium case, 40.3 × 20.2 × 38.7 mm, 81 g, 25T spline).
+- **The servo is the Savöx SB-2292SG** (standard size, 40.3 × 20.2 × 38.7 mm, 79 g, 25T spline, 50 kg·cm and
+  0.055 s/60° at 8.4 V).
   It lies across the car behind the bridge, right of the centre, output shaft forward, horn pointing up.
 - **The servo hangs on two servo mounts, 2.4 mm above the chassis plate.** It touches the car only at its ears.
   The mounts are rectangular PA12 blocks behind the ears, beside the two ends of the case, each fixed with one M3
@@ -365,7 +367,7 @@ Top brace and chassis plate: see the whole car.
 | hex | ARA311035, 17 mm, 14.6 mm long, flats 6.5 mm, outer thread Ø12 | Horizon Hobby; flats and thread from the photo |
 | wheel bearings | 6702 (15 × 21 × 4, ARA610038) on the cup, 688 (ARA610037) on the stub | ARRMA exploded view of the roller |
 | caster | 15° | Conrad |
-| shock | 16 mm bore, 87 mm long (ARA330628); 63.0 mm at ride height | ARRMA; the ride length follows from the hinge heights and the lug |
+| shock | front: 16 mm bore, 77 mm long (ARA330627: body 16 × 36, shaft 4 × 43, springs 35 mm); 63.0 mm at ride height | the roller's parts list (hobbydex.com) and ARRMA's exploded view; the ride length follows from the hinge heights and the lug |
 | car | width 310 mm, wheelbase 406 mm | ARRMA Limitless V2 data sheet (listings give 310–312 mm; other 1:7 cars are 324–343 mm wide) |
 | wheels | 17 mm hex, tyre 100 × 42 mm, hub seat 15 mm inside the outer face (see Wheels) | what the ARRMA hexes and the 310 mm ask for |
 | inside of the rim | Ø70 or more | the smallest rim the knuckle is made for (drawn: 75 mm outside, 2.5 mm wall) |
@@ -383,7 +385,7 @@ Derived from that (Conrad: 10 mm ground clearance at the front):
 | diff housing | 47.5 mm wide, 60 mm long, 67 mm tall |
 | hinge pins | 38 mm from the centre; lower pin 19.0 mm, upper pin 61.0 mm above the plate underside |
 | both wishbones, hinge pin to pivot ball | 81.9 mm (70.4 mm to the tip face) |
-| pivot balls | 14 mm as ARRMA AR330197, 6 mm neck and M6 thread assumed; both 120.2 mm from the centre, 21.75 mm from the axle along the kingpin |
+| pivot balls | ARRMA ARA330657: 14 mm ball, M6 fine thread, 37 mm overall (6 mm neck assumed); both 120.2 mm from the centre, 21.75 mm from the axle along the kingpin |
 | caster / kingpin inclination / scrub radius | 15° / 0° / 13.8 mm |
 | steering knuckle | plate 12 mm thick, 23.5 mm wide, 63 mm long, tilted back by 15°; inside the rim, at most 33.4 mm from the axle |
 | hub seat of the wheel | 139.9 mm from the centre, 15 mm inside the outer face of the tyre |
@@ -406,7 +408,7 @@ Derived from that (Conrad: 10 mm ground clearance at the front):
 | ARRMA body posts with platforms (ARAC3476), body clips | 2 | front body posts, on the body post plate |
 | sleeve Ø6 × 9.5 for M3 (steel spacer) + washer + M3 locknut | 2 each | upper shock mounts |
 | M3 × 14 button head + washer + sleeve Ø6 × 2 | 2 each | lower shock mounts, into the insert of the lug |
-| pivot ball Ø14 (ARRMA AR330197) | 4 | screwed into the wishbone tips |
+| pivot ball Ø14, M6 fine thread, 37 mm (ARRMA ARA330657, from the roller) | 4 | screwed into the wishbone tips |
 | servo Savöx SB-2292SG | 1 | standard size, 25T spline |
 | servo horn Savöx SH-82 (SX-H-SH-82), aluminium, 25T | 1 | single clamp horn; ball screw in the 32 mm hole |
 | ball bearing 688 (8 × 16 × 5) | 8 | 2 in the knuckles, 4 in the bell cranks, 2 in the diff |
@@ -442,16 +444,17 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
   The M3 end carries the shock load over that distance; the clamped steel sleeve takes most of the bending. Use a
   steel sleeve, not an aluminium one.
 - **The pin plates are clamped by the shock nut on the front face.** On the rear face they only cover the pins.
-- **The pivot ball dimensions are assumed** from the ARRMA part name (14 mm ball; a 6 mm neck and an M6 thread
-  are assumed). A thicker neck needs a wider bore, which leaves less socket to hold the ball. The M6 thread is cut
-  directly into the PA12 wishbone tip, as ARRMA does.
+- **The pivot balls are ARRMA ARA330657** (M6 fine thread, 14 mm ball, 37 mm overall). How the 37 mm divide into
+  thread and neck is assumed (6 mm neck, 16 mm of thread; drawn 35 mm overall): measure it. A thicker neck needs a
+  wider bore, which leaves less socket to hold the ball. The fine thread is tapped directly into the wishbone tip,
+  as ARRMA does in its composite arms; use a tap with the pitch of the ball.
 - **With caster the pivot balls do not sit in the middle of the wishbone tips.** The tip blocks are shifted,
   the lower one forward, the upper one back. Each wishbone is still the same part left and right.
 - **With caster the wheels lean when they are steered:** the outer wheel leans into the corner, the inner one
   out of it.
 - **Tightest spots at 30° steering:** knuckle to wishbone tips 3.1 mm, CVD shaft to knuckle 3.5 mm.
-- **The compression limit is the ground, not the shock.** At +10 mm the shock is 59.1 mm long, 27.9 mm shorter
-  than extended; whether the ARRMA shock can go that short has to be measured. The wishbones are then at 7°
+- **The compression limit is the ground, not the shock.** At +10 mm the front shock is 59.1 mm long, 17.9 mm
+  shorter than its 77 mm; whether it can go that short has to be measured. The wishbones are then at 7°
   (10.5° at full droop) and the bores for the studs allow 20°.
 - **The shock lug sits 47 mm from the hinge pin** on the lower wishbone.
 - **Room for more steering:** at ride height the wheel can turn 40° both ways before something touches.
@@ -483,8 +486,7 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
   the open end, 12 mm of thread). Match the turnbuckle lengths to the rod ends you buy.
 - **The ball screw of the servo link is screwed into a thread in the PA12 bridge,** as in the speedrun car. The bar
   is too slim for an insert.
-- **Force of the servo:** 31 kg·cm at 7.4 V (45 kg·cm at 8.4 V) on a 32 mm horn gives about 10 kg (14 kg) at
-  the steering bridge.
+- **Force of the servo:** 50 kg·cm at 8.4 V on a 32 mm horn gives about 15.6 kg at the steering bridge.
 - **Tight spots of the steering:** the rod end of the servo link passes 3.0 mm above the centre dogbone, the
   steering bridge 5.5 mm. At full lock a corner of a bell crank comes within 2.7 mm of the rod end of the servo link. The
   steering link passes **1.5 mm from the rim** at full lock and full droop and **1.5 mm from the upper wishbone**
@@ -593,10 +595,10 @@ Top brace and chassis plate: see the whole car.
 | driveline height | 38 mm, the same as the pinions of the diffs | this design |
 
 ### Notes
-- **The motor screws are M3.** Motors of this size usually have M3 and M4 threads on the same 25 mm circle. With
-  M4 only 1.8 mm of plate would stay between the sunk screw heads and the shaft slot; with M3 it is 3.0 mm there
-  and 4.3 mm in the rest of the plate. If your motor has M4 threads only, the plate has to change.
-- **Long slots weaken the plate.** Three parallel slots of 18.5 mm leave two webs of 4.3 mm that carry the
+- **The motor screws are M3.** The 4278 has 4 × M3 and 4 × M4 threads on a 25.4 mm bolt circle (Hobbywing). The
+  plate uses two M3, one above and one below the shaft. With M4 only about 2 mm of plate would stay between the
+  sunk screw heads and the shaft slot; with M3 it is 3.2 mm there and 4.5 mm in the rest of the plate.
+- **Long slots weaken the plate.** Three parallel slots of 18.5 mm leave two webs of 4.5 mm that carry the
   motor. That is the price of the range, and one more reason to print this part in metal.
 - **Motor heat.** The motor is bolted straight to the housing. PA12 softens at about 95 °C under load, which a
   speedrun motor can reach. This is the part to print in metal, or to give a separate aluminium motor plate.
@@ -689,7 +691,7 @@ in the car (pinion forward).
 | wheel bearings | 6702 at 116.4–120.4 mm, 688 at 126.5–131.5 mm from the centre | the ARRMA rear axle (photo, ±1 mm) |
 | dogbone | 85.9 mm between the joints at ride height | from the outdrive cup of the diff to the cup of the ARRMA axle |
 | wheel travel | +15 mm compression, −10.9 mm droop | chassis plate on the ground / droop limited inside the shock |
-| shock length | 87 mm extended, 63.0 mm at ride height, 54.6 mm at full compression | the shock is 32.4 mm shorter than extended when the plate touches the ground |
+| shock length | 87 mm extended (rear shock ARA330628: body 16 × 41, shaft 4 × 48, springs 40 mm), 63.0 mm at ride height, 54.6 mm at full compression | the shock is 32.4 mm shorter than extended when the plate touches the ground |
 | reserve | no contact up to +20 mm of wheel travel (shocks left out: they would have bottomed out) | more than the ground allows |
 | dogbone | changes its length by −1.1 / +0.1 mm over the travel | taken up by the cups |
 
@@ -706,7 +708,7 @@ in the car (pinion forward).
   91 is its overall length - its balls then sit 1.7 mm further out of the cups. Check on the roller.
 - **The rear shock has the most to do:** with 15 mm of ground clearance the rear wheel can go 15 mm up before
   the plate touches the ground, and on the shorter rear wishbone that takes the shock from 63.0 down to 54.6 mm,
-  32.4 mm shorter than extended (front: 27.9 mm). If the donor shock has less stroke, it stops the wheel before
+  32.4 mm shorter than its 87 mm (front: 17.9 mm of 77 mm). If the donor shock has less stroke, it stops the wheel before
   the plate touches the ground - the shock is then the bump stop. Measure the stroke on the roller.
 - **The rear axle is 5 mm lower against the plate than the front one** (ground clearance 15 mm instead of 10).
   Only the hub carrier changes for it: its bearing barrel sits 5 mm below the middle between its hinge pins.

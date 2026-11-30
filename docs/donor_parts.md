@@ -31,15 +31,19 @@ Donor: **ARRMA Limitless V2 roller** (wheelbase 406 mm). Additional ARRMA parts 
 | | ARRMA sliding motor mount + 56-series plate (not used: the mount is designed here) | ARA320664 + ARA320722 |
 | bearings | 8 × 16 × 5 (688-2RS): diffs, spool, outer wheel bearings | ARA610037 |
 | | 15 × 21 × 4 (6702-2RS): inner wheel bearings | ARA610038 |
-| shocks | shock set 16 mm bore, 87 mm length | ARA330628 |
+| shocks | front: shock set 16 mm bore, 77 mm length (body 16 × 36 ARA330595, shaft 4 × 43 ARA330596, springs 35 mm ARA330631) / rear: 87 mm length (body 16 × 41 ARA330597, shaft 4 × 48 ARA330598, springs 40 mm ARA330599) | ARA330627 / ARA330628 |
 | | composite balls of the shock ends (upper and lower shock ball, 3 mm bore; exploded view AR330483) | ARAC3029 |
 | | shock rod ends / shock caps (exploded view AR330338 / AR330337) | ARAC8971 / ARAC8970 |
 | | shock mount pin 3 × 21.5 / shock standoff (ARRMA's own mounts, not used here: the balls sit on the M3 end of the upper hinge pin and on an M3 screw) | ARAC8908 / ARAC8966 |
 | hinge pins (reference) | ARRMA plain 4 mm pins: lower 4 × 67.5, front upper 4 × 46, outer 4 × 45 (exploded view AR330381 / AR330380 / AR330194). This car uses plain 4 × 60 pins held by pin plates | ARAC5032 / ARAC5030 / ARAC5034 |
 | arms (reference only, not used) | front lower / front upper "M" arms | AR330503 / AR330215 |
-| | pivot ball 6 × 14 × 35 | AR330197 |
+| pivot balls | pivot ball, M6 fine thread, 14 mm ball, 37 mm (in the V2 roller box; used here, screwed into the wishbone tips) | ARA330657 |
+| | older pivot ball 6 × 14 × 35 (V1 exploded view) | AR330197 |
 | | 6S hinge pins lower 4 × 63.5 / upper 4 × 44.5 (fit not confirmed) | ARA330731 / ARA330732 |
 | body posts | Body Post Set (posts, oval platforms) - the Infraction's posts, used on the body post plates here / body clip retainers 1/8 | ARAC3476 / ARAC3447 |
+| wheels | dBoots Hoons 42/100 2.9" belted tyres, pre-mounted on wheels with 17 mm hex (in the V2 roller box: the wheels the car is laid out for) | ARA550063 |
+| spool gear | 39T Mod 1, 8 mm bore (in the V2 roller box; not used: the car runs the 34T ARA310944) | ARA310951 |
+| pinions (Safe-D5, 5 mm bore) | 24T / 25T / 26T / 27T / 28T Mod 1 - the realistic range with the 4278 on 6S (root README) | ARA310971 / ARA310972 / ARA311056 / ARA311057 / ARA311058 |
 | body posts (reference only, not used) | Infraction body post mounts (32 mm offset, 20 mm offset, narrow) / rear body mount frame / centre brace body support post (positions measured from ARRMA's photos of the Infraction, see README) | ARA320517 / ARA320516 / ARA320500 |
 | battery trays (bought, not ARRMA) | LiPo Absima GreenHorn V2 3S 5000 mAh 50C hardcase, 138 × 46 × 35 mm, 370 g (×2, as on the speedrun car) / velcro straps 20 mm (×4, loop about 170 mm) / M3 × 8 countersunk (×8) | – |
 | splitters (reference only, not used) | front splitter (flat plate, 5 screws from below) / front bumper lower + splitter mount / rear diffuser set (moulded, with inserts). This car has its own: carbon splitter on an aluminium plate mount, the same front and rear | ARA320718 / ARA320515 / ARA320518 |
@@ -47,6 +51,8 @@ Donor: **ARRMA Limitless V2 roller** (wheelbase 406 mm). Additional ARRMA parts 
 Sources (Nov 2026): exploded view of the Limitless roller, ARA7116V2_Exploded_View_MULTI.pdf (horizonhobby.com),
 for which part sits where; the current part numbers, names and published sizes from the Horizon Hobby product
 pages. The exploded view uses the older AR… numbers; Horizon resolves them to the ARAC… numbers above.
+The full parts list of the Limitless V2 roller (ARA7116V2: shock sets front and rear, pivot balls, wheels, spool
+gear, pinions) is checked against the open parts database Hobbydex. Data: Hobbydex (https://hobbydex.com), CC BY 4.0.
 
 **Measured in the product photos** (scaled by a published size of the same part; about ±1 mm, to be checked on
 the roller). u = distance from the outer end of the axle stub:

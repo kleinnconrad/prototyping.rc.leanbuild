@@ -43,7 +43,8 @@ def posed(bump):
     rad = math.asin(bump / P.REAR_ARM_L)
     th = math.degrees(rad)
     dx = -P.REAR_ARM_L * (1 - math.cos(rad))
-    body_, spring_, rod_ = CX.shocks((P.HINGE_X + P.SHOCK_RUN * math.cos(rad), P.SHOCK_Y, P.Z_LO + P.SHOCK_RUN * math.sin(rad)))
+    body_, spring_, rod_ = CX.shocks((P.HINGE_X + P.SHOCK_RUN * math.cos(rad), P.SHOCK_Y, P.Z_LO + P.SHOCK_RUN * math.sin(rad)),
+                                     rear=True)
     new = {"shock_body_L": solid(body_), "shock_spring_L": solid(spring_), "shock_rod_L": solid(rod_),
            "driveshaft_L": solid(CX.rear_dogbone((P.RJ_X + dx, 0, P.AXLE_Z_R + bump)))}
     out = []
@@ -93,13 +94,13 @@ inst, dx = posed(RESERVE)
 bad = overlaps([i for i in inst if not i[0].startswith("shock_")])   # the shock would have bottomed out long before
 rad = math.asin(RESERVE / P.REAR_ARM_L)
 shock = math.hypot(P.SHOCK_RUN * math.cos(rad), P.Z_UP - P.Z_LO - P.SHOCK_RUN * math.sin(rad))
-print(f"reserve: wheel +{RESERVE:.0f} mm, shocks left out (they would be {P.DONOR_SHOCK_L - shock:.1f} mm shorter than "
+print(f"reserve: wheel +{RESERVE:.0f} mm, shocks left out (they would be {P.DONOR_SHOCK_L_R - shock:.1f} mm shorter than "
       f"extended): {len(bad)} overlapping pairs {bad or ''}")
 ok &= not bad
 SUMMARY["reserve_checked_mm"] = RESERVE
-SUMMARY["shock_compression_mm"] = {"at full compression": round(P.DONOR_SHOCK_L - math.hypot(
+SUMMARY["shock_compression_mm"] = {"at full compression": round(P.DONOR_SHOCK_L_R - math.hypot(
     P.SHOCK_RUN * math.cos(math.asin(P.REAR_TRAVEL_BUMP / P.REAR_ARM_L)),
     P.Z_UP - P.Z_LO - P.SHOCK_RUN * math.sin(math.asin(P.REAR_TRAVEL_BUMP / P.REAR_ARM_L))), 1),
-    "at the reserve": round(P.DONOR_SHOCK_L - shock, 1)}
+    "at the reserve": round(P.DONOR_SHOCK_L_R - shock, 1)}
 json.dump(SUMMARY, open(f"{OUT}/parts.json", "w"), indent=1)
 print("ALL CHECKS PASSED" if ok else "CHECKS FAILED")

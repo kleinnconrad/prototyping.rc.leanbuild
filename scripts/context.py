@@ -260,16 +260,16 @@ def shock_points():
     return Vector(P.HINGE_X, y, P.Z_UP), Vector(P.HINGE_X + P.SHOCK_RUN, y, P.Z_LO)
 
 
-def shocks(lower=None):
+def shocks(lower=None, rear=False):
     """body, spring, rod + ball cups (x > 0 side): both ends snap onto ball heads in front of the housing.
-    lower = position of the lower ball head when the wishbone is not at ride height"""
+    lower = position of the lower ball head when the wishbone is not at ride height; rear: the longer rear shock"""
     y = P.SHOCK_Y
     a, b = shock_points()
     b = Vector(*lower) if lower is not None else b
     d = (b - a).normalized()
     bd, bw, bore = P.SHOCK_BALL
     eo, et = P.SHOCK_EYE
-    body = cyl2((a + d * 8).toTuple(), (a + d * 48).toTuple(), P.DONOR_SHOCK_BODY_R)
+    body = cyl2((a + d * 8).toTuple(), (a + d * (7 + P.DONOR_SHOCK_BODY_L[rear])).toTuple(), P.DONOR_SHOCK_BODY_R)
     spring = cyl2((a + d * 18).toTuple(), (b - d * 11).toTuple(), P.DONOR_SHOCK_SPRING_R).cut(
         cyl2((a + d * 17).toTuple(), (b - d * 10).toTuple(), P.DONOR_SHOCK_SPRING_R - 2.2))
     ends = []
