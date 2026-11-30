@@ -37,8 +37,13 @@ CUP_D, CUP_L = 10.0 * _k, 7.5 * _k     # joint cups: outer diameter, length
 CVD_IN_X = DIFF_LIP_X + CUP_L * 0.75   # inner joint centre of the front CVD / rear dogbone, in the outdrive cup of
                                        # the diff (placeholder until the donor diff is measured)
 
-# ---------------------------------------------------------------- donor: shock (ARRMA ARA330628: 16 mm bore, 87 mm long)
-DONOR_SHOCK_L = 87.0                   # eye to eye, fully extended
+# ---------------------------------------------------------------- donor: shocks (16 mm bore)
+# The roller has two shock sets (Limitless V2 parts list on hobbydex.com, ARRMA exploded view ARA7116V2, "Shocks"):
+#   front ARA330627: 77 mm, body 16 x 36 (ARA330595), shaft 4 x 43 (ARA330596), springs 35 mm (ARA330631)
+#   rear  ARA330628: 87 mm, body 16 x 41 (ARA330597), shaft 4 x 48 (ARA330598), springs 40 mm (ARA330599)
+DONOR_SHOCK_L = 77.0                   # front shock, eye to eye, fully extended
+DONOR_SHOCK_L_R = 87.0                 # rear shock
+DONOR_SHOCK_BODY_L = (36.0, 41.0)      # aluminium body, front / rear
 DROOP_LIMIT = 15.0                     # droop of the wheel, limited inside the shock (spacer on the shaft)
 DONOR_SHOCK_BODY_R, DONOR_SHOCK_SPRING_R = 9.5, 11.0
 
@@ -159,8 +164,10 @@ KN_FIT = RIM_ID / 2 - RIM_CLEAR        # radius around the axle that the knuckle
 # ---------------------------------------------------------------- steering knuckle: ARRMA-style pivot ball upright
 # A vertical plate inside the rim. The two pivot balls are screwed horizontally into the wishbone tips and
 # sit in sockets of the plate; a retainer cap with two screws closes each socket from the wheel side.
-BALL_D = 14.0                          # pivot ball as ARRMA AR330197 (6 x 14 x 35)
-BALL_NECK_D, BALL_THREAD_D, BALL_THREAD_L = 6.0, 6.0, 16.0     # neck, M6 thread into the wishbone (assumed)
+BALL_D = 14.0                          # pivot ball ARRMA ARA330657 "Pivot Ball - Fine Thread M6x14x37mm" (Limitless V2
+                                       # parts list, hobbydex.com): 14 mm ball, M6 fine thread, 37 mm overall
+BALL_NECK_D, BALL_THREAD_D, BALL_THREAD_L = 6.0, 6.0, 16.0     # neck, M6 thread into the wishbone; the split of the
+                                       # 37 mm between thread and neck is assumed (drawn: 35 mm) - measure it
 KN_IN, KN_OUT = 6.5, 5.5               # plate thickness inboard / outboard of the ball centres
 KN_CAP_T = 4.0                         # retainer caps
 KN_CAP_WIN = (3.0, 1.0)                # opening in the middle of each cap (Conrad: the pivot ball screw is visible):
@@ -424,7 +431,8 @@ SPUR_Y = (SPOOL_BRG - 2.0 - SPUR_W, SPOOL_BRG - 2.0)    # the gear, 2 mm inside 
 # mount uses the M3 threads, one above and one below the shaft: with M4 only 1.8 mm of plate would stay between
 # the sunk screw heads and the shaft slot.
 MOTOR_D, MOTOR_L, MOTOR_SHAFT_D = 42.0, 78.0, 5.0
-MOTOR_BOLT_PITCH = 25.0
+MOTOR_BOLT_PITCH = 25.4               # Hobbywing 4278SD G2R: 4 x M3 and 4 x M4 on a 25.4 mm bolt circle (manual, via
+                                       # hobbydex.com); the mount uses two M3, one above and one below the shaft
 MOTOR_BOLT_D = 3.4
 MOTOR_HEAD_D, MOTOR_HEAD_SINK = 6.0, 3.5   # the heads of the motor screws are sunk into the motor plate
 MOTOR_BOSS_D = 13.0                    # slot for the shaft and the bearing boss of the motor

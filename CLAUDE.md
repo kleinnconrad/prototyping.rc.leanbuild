@@ -57,8 +57,10 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   knuckle inside the 70 mm rim: pivot balls 21.75 mm from the axle (`KN_BALL`), caps 21 mm with cut
   corners and button head screws (`KN_CAP`, `KN_CAP_CUT`) -> hinge pins at `Z_LO` 19.0 / `Z_UP` 61.0; wishbones
   70.4 mm, lower wishbone tapered to its tip, tips slim with cut edges (`TIP_Y`, `TIP_CUT`); shock lug at 47 mm
-  (`SHOCK_RUN`) -> shock 63.0 mm at ride height, it must compress to 59.1 mm (27.9 mm from 87) - to be checked on
-  the donor shock. `build.py` checks knuckle-rim >= `RIM_CLEAR`.
+  (`SHOCK_RUN`) -> shock 63.0 mm at ride height, it must compress to 59.1 mm (17.9 mm from 77) - to be checked on
+  the donor shock. The roller has two shock sets (hobbydex.com parts list + ARRMA exploded view): front ARA330627
+  77 mm (`DONOR_SHOCK_L`), rear ARA330628 87 mm (`DONOR_SHOCK_L_R`); `context.shocks(rear=True)` draws the rear
+  body (`DONOR_SHOCK_BODY_L` 36 / 41). Pivot balls: ARA330657 M6 fine thread x 14 x 37. `build.py` checks knuckle-rim >= `RIM_CLEAR`.
 - Steering knuckle like the ARRMA pivot ball upright (Conrad's reference photo): a tall plate with the axle in the
   middle and a socket at each end; the pivot balls are screwed horizontally into the wishbone tips and held in the
   sockets by retainer caps. Built from rectangles and triangles.
@@ -291,6 +293,12 @@ without tyres and rims (view `carbare`, `renders/car/1_car_no_tyres.png`, in the
 picture of the root README) and the electronics picture (not in the script). Other views are for checking only.
 `build_car.py` also writes `car_assembly.stl` (Conrad: every designed part in place, one file) next to
 `car_assembly.step`.
+
+## Sources
+- Conrad: the open parts database Hobbydex (https://hobbydex.com, data on GitHub hobbydex/hobbydex-rc, CC BY 4.0)
+  holds the full parts lists with sizes (Limitless V2 roller ARA7116V2, Hobbywing, Savöx, ARRMA pinions). Check
+  donor and bought parts there; credit it where its data is used: "Data: Hobbydex (https://hobbydex.com), CC BY 4.0".
+  The environment allows hobbydex.com and www.hobbydex.com.
 
 ## History
 Two earlier attempts were rejected and removed: the front-section designs v0.1–v0.3, and a whole-car concept.

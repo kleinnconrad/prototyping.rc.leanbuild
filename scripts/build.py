@@ -93,7 +93,7 @@ for bump, label in ((0.0, "ride height"), (P.TRAVEL_BUMP, "full compression"), (
         print(f"  {label}, bell cranks {theta:+.0f} deg (wheel {steer:+.1f}): {len(bad)} overlapping pairs {bad or ''}; "
               f"tie rod nearest {gap}; servo link nearest {link}")
         ok &= not bad
-# shock: the length it needs over the travel (the donor shock is DONOR_SHOCK_L long, extended)
+# shock: the length it needs over the travel (the front donor shock is DONOR_SHOCK_L long, extended)
 def shock_len(bump):
     rad = math.asin(bump / (P.KP_X - P.HINGE_X))
     return math.hypot(P.SHOCK_RUN * math.cos(rad), P.Z_UP - P.Z_LO - P.SHOCK_RUN * math.sin(rad))

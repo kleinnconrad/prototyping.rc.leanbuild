@@ -260,7 +260,7 @@ def rear_instances(parts, plates=True):
     """sides are named as they end up in the car: x > 0 here is the LEFT side after turning"""
     cap, lo, up = (parts[n][0] for n in ("bearing_cap", "rear_lower_wishbone", "rear_upper_wishbone"))
     toe = lambda w: w.rotate((P.RJ_X, 0, 0), (P.RJ_X, 0, 1), -P.REAR_TOE)     # noqa: E731  as the bearings of the carrier
-    body, spring, rod = CX.shocks()
+    body, spring, rod = CX.shocks(rear=True)
     tyre, rim = CX.wheel(rear=True)
     inst = [
         ("diff_housing", "pa12", parts["diff_housing"][0], True),

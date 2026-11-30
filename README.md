@@ -40,7 +40,7 @@ All details of every part are in [`cad/README.md`](cad/README.md).
 | front geometry | caster 15°, toe 0°, camber 0° (both adjustable) |
 | rear geometry | toe-in 2.5°, camber 0° (both fixed) |
 | batteries | two 3S LiPos (138 × 46 × 35 mm) in series, in trays on the outer edges of the chassis plate, toward the front |
-| body | body posts at the positions of the ARRMA Infraction 6S, so its bodies fit |
+| body | body posts at the positions of the ARRMA Infraction 6S, so its bodies fit, e.g. PROTOform Corvette C8 (PRM157700) or Dodge Challenger SRT Demon (PRM158600) |
 | designed parts | 45 parts, about 2.1 kg |
 
 ## Design principles
@@ -130,13 +130,31 @@ would run, not to their real lengths.
 The pinions that are realistic with this setup – Hobbywing 4278SD G2R with 2250 kV and the EzRun MAX8 G2S on two
 3S packs in series (6S), 34T spool gear, diff ratio 42/15 = 2.8, tyre 100 mm – with their theoretical top speed:
 
-| pinion | overall ratio | km/h at 22.2 V | km/h at 25.2 V | use |
-|---|---|---|---|---|
-| 24T | 3.97 : 1 | 237 | 269 | start here |
-| 25T | 3.81 : 1 | 247 | 281 | one step up – watch the temperatures |
-| 26T | 3.66 : 1 | 257 | 292 | one step up – watch the temperatures |
-| 27T | 3.53 : 1 | 267 | 303 | one step up – watch the temperatures |
-| 28T | 3.40 : 1 | 277 | 314 | the limit |
+| pinion | ARRMA part (5 mm bore) | overall ratio | km/h at 22.2 V | km/h at 25.2 V | use |
+|---|---|---|---|---|---|
+| 24T | ARA310971 | 3.97 : 1 | 237 | 269 | start here |
+| 25T | ARA310972 | 3.81 : 1 | 247 | 281 | one step up – watch the temperatures |
+| 26T | ARA311056 | 3.66 : 1 | 257 | 292 | one step up – watch the temperatures |
+| 27T | ARA311057 | 3.53 : 1 | 267 | 303 | one step up – watch the temperatures |
+| 28T | ARA311058 | 3.40 : 1 | 277 | 314 | the limit |
+
+- **ARRMA's Safe-D5 pinions** fit the 5 mm shaft of the 4278: they clamp on a flat of the shaft, so check that the
+  motor shaft has one. Part numbers from Hobbydex (data: Hobbydex, https://hobbydex.com, CC BY 4.0).
+- **24T is the smallest pinion that fits** next to the spool with a 42 mm motor; the slots take pinions up to 60T,
+  but above 28T the car gets no faster, only hotter.
+- **Why 28T is the limit:** the MAX8 delivers 160 A continuous, about 3.4 kW at 6S under load; with losses in
+  motor, ESC and driveline about 2.6 kW reach the tyres. That pushes a 1:7 car to about 235 km/h (estimate: air
+  drag of a 1:7 body, CdA about 0.015 m²). A motor delivering that much power runs at about 85 % of its no-load
+  speed, so a theoretical top speed above about 275 km/h only adds current and heat.
+- **The combination is already close to its limit:** Limitless owners report a MAX8 combo overheating on the
+  Limitless stock gearing (27T on the same 34T spool and 2.8 diffs). Start with 24T, go up one tooth at a time and
+  log the temperatures (the MAX8 records them). If 24T runs hot, more reduction needs a bigger spool gear, e.g.
+  the roller's own 39T (ARA310951), which the spool housing would have to be checked for.
+- **Theoretical top speed** = 2250 kV × voltage / overall ratio × π × 0.1 m: the motor at no load, the tyre at its
+  nominal size; 22.2 V is the nominal voltage of the two packs, 25.2 V full. The real top speed is lower: under
+  load the motor turns slower and the voltage drops. Overall ratio = 34 / pinion × 42 / 15.
+- The motor itself is not the limit in rpm: Hobbywing rates the 4278SD G2R up to 60,000 rpm, 2250 kV × 25.2 V
+  is 56,700 rpm.
 
 ## Wheels that fit
 
@@ -149,8 +167,10 @@ The wheels sit on the ARRMA hexes of the roller. A wheel fits if it has
 | hub seat | about 15 mm inside the outer face of the tyre (then the car is 310 mm wide) |
 | rim | at least 70 mm inside, so that the steering knuckle fits in it |
 
-Wheels made for the Limitless or the Infraction 6S should fit. The HRC60806B37 foam wheels do not: their hub seat
-is at the outer face, so the car would be 286 mm wide and the front tyres would touch the shocks at full lock.
+**The roller comes with its own wheels:** dBoots Hoons 42/100 belted tyres, pre-mounted on 2.9" wheels with a
+17 mm hex (ARA550063). They are the wheels the car is laid out for. Other wheels made for the Limitless or the
+Infraction 6S should fit too. The HRC60806B37 foam wheels do not: their hub seat is at the outer face, so the car
+would be 286 mm wide and the front tyres would touch the shocks at full lock.
 
 ## Open points
 

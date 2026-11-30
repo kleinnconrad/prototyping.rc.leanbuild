@@ -18,9 +18,9 @@ The electronics Conrad chose for the car. They are drawn in one picture, the car
 
 | part | product | number | size | mass | qty |
 |---|---|---|---|---|---|
-| motor | Hobbywing EzRun 4278SD G2R, sensored brushless, 2250 kV, 3–6S, 5 mm shaft, 6.5 mm bullets | combo HW38010607 (motor alone 30402141) | Ø42 × 78 mm | 465 g | 1 |
+| motor | Hobbywing EzRun 4278SD G2R, sensored brushless, 2250 kV, 3–6S, 5 mm shaft, 6.5 mm bullets, 4 × M3 and 4 × M4 on a 25.4 mm bolt circle, up to 60,000 rpm | combo HW38010607 (motor alone 30402141) | Ø42 × 78 mm | 465 g | 1 |
 | ESC | Hobbywing EzRun MAX8 G2S, 160 A, 3–6S, BEC 6 / 7.4 / 8.4 V (6 A), XT90 input, 6.5 mm bullet sockets, fan 30 × 30 × 10, on/off switch | combo HW38010607 | 60 × 48 × 40.5 mm | 192 g with wires | 1 |
-| servo | Savöx SB-2292SG, brushless, high voltage, steel gears, 25T spline | SB-2292SG | 40.3 × 20.2 × 38.7 mm | 81 g | 1 |
+| servo | Savöx SB-2292SG, brushless, high voltage, steel gears, 25T spline, 50 kg·cm and 0.055 s/60° at 8.4 V | SB-2292SG | 40.3 × 20.2 × 38.7 mm | 79 g | 1 |
 | servo horn | Savöx SH-82, aluminium clamp horn for the 25T spline, ball in the 32 mm hole | SX-H-SH-82 | 53 mm long | – | 1 |
 | batteries | Absima GreenHorn V2 LiPo 3S 5000 mAh 50C, hardcase | – | 138 × 46 × 35 mm | 370 g | 2 |
 | receiver | Konect RG209S, 9 channels, 2.4 GHz, for the Konect X9S transmitter, 3.5–9 V | KN-XR-RG209S | 36 × 22.8 × 12.6 mm | 8.3 g | 1 |
@@ -29,7 +29,7 @@ The electronics Conrad chose for the car. They are drawn in one picture, the car
 Also needed: a series adapter for the two packs (two XT90 → one XT90), 4 velcro straps 20 mm for the battery
 trays, double-sided tape for ESC, receiver, gyro and switch.
 
-Total about 1.67 kg (motor 465 g, ESC 192 g, servo 81 g, batteries 740 g, receiver and gyro 12 g; without horn,
+Total about 1.49 kg (motor 465 g, ESC 192 g, servo 79 g, batteries 740 g, receiver and gyro 12 g; without horn,
 adapter and straps).
 
 ## Where they sit
@@ -80,3 +80,5 @@ are designed.
 - Servo and horn: [savox-servo.com](https://www.savox-servo.com) (SB-2292SG, SH-82)
 - Batteries: Absima GreenHorn V2 3S 5000 mAh hardcase, the battery of the battery trays (size from the
   manufacturer, as on Conrad's speedrun car)
+- Bolt circle of the motor, servo torque and mass, pinion part numbers: the open parts database Hobbydex.
+  Data: Hobbydex (https://hobbydex.com), CC BY 4.0
