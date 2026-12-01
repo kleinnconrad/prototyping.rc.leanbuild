@@ -11,12 +11,16 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 - **Manufacturing:** plates in carbon, the splitter mounts included (Conrad: carbon for cost). 3D parts,
   Conrad: the design allows both options - cheap (MJF 3D print in PA12 nylon) or high class and expensive (CNC
   milled aluminium 7075). Part lists and masses are those of the PA12 version. Conrad's recommendation (root
-  README, "How to make the parts"): plates 2D milled carbon (splitter mounts included); spool housing with motor mount CNC milled 7075 (the
-  expensive bottle neck); everything else MJF PA12 (diff housings, wishbones, knuckles, hub carriers, battery
+  README, "How to make the parts"): plates 2D milled carbon (splitter mounts included); spool housing with motor mount CNC milled 6061 (the
+  expensive bottle neck; Conrad chose 6061 over 7075: cheaper to mill, conducts heat better); everything else MJF PA12 (diff housings, wishbones, knuckles, hub carriers, battery
   trays, steering parts, caps). Conrad: cheaper alternative to the custom motor mount - the Scorched RC Roto-Lok
   motor mount (scorchedparts.co.uk; 7075, for Limitless / Typhon, motors with 25 / 25.4 / 30 mm bolt circle, 64-97
   total teeth for 1/8 motors, i.e. pinions from 30T on the 34T spool, from 25T on the 39T); the car needs small
   adaptations for it (not designed).
+  Root README, "What the parts cost" (Conrad: say that it is only a very vague estimate, explain briefly how it
+  was made): volumes, plate areas and cut lengths from `cad/*/parts.json` and the DXFs times published rates of
+  online services in China and in Europe (MJF $/g and EUR/cm3, carbon EUR/cm2 of sheet, one-off CNC part); net,
+  without bought parts. Recompute it when parts or the manufacturing table change.
 
 ## Scope: one part at a time
 Conrad wants to go step by step. Done so far: the front bulkhead with wishbones and steering knuckles; the centre
@@ -80,6 +84,9 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   Do not widen the inboard face of the plate or narrow the bores without re-checking.
 - Every sharp edge gets a chamfer, every sharp (inside) corner gets a stabilising triangle. Build parts from
   chamfered blocks (`chbox`) and add `tri_prism` gussets (`scripts/cqkit.py`); the build prints the sharp edges left.
+  Exception (Conrad): the spool housing is CNC milled from 6061 and milling-friendly - its inside corners are
+  rounded (`cqkit.fillet_prism`; `MILL_R` 3 = a 6 mm end mill, `MILL_FLOOR_R` 1 at the floors of the cap pockets,
+  `bulkhead.cap_pocket(rs, rf)`); the shared bearing cap has chamfers that clear them (`CAP_CUT`).
 - Top brace and chassis plate in carbon, everything else MJF PA12.
 - Conrad: front toe 0 deg, camber 0 deg (set with tie rods and pivot balls).
 - Caster (Conrad): 15 deg at the front (`CASTER`). The hinge pins stay level; the pivot balls are shifted along
@@ -131,7 +138,8 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
 
 ## Centre section – what applies
 - Follows the bulkhead's principles: rectangular walls, carbon chassis plate below and carbon top brace above,
-  M3 countersunk screws from below, chamfer on every edge, stabilising triangle in every inside corner.
+  M3 countersunk screws from below, chamfer on every edge. Inside corners rounded for milling (Conrad: 6061),
+  no triangles.
 - The spool bearings use the SAME bearing cap as the front bulkhead (`bulkhead.bearing_cap`, pocket code shared via
   `bulkhead.cap_pocket`). The housing therefore has the same height `Z_TOP`. The ARRMA spool has its bearings
   further apart (`SPOOL_BRG`): the walls, seats, pockets and caps sit `centre.DC` further out than in the diff
@@ -147,6 +155,11 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   `P.car_xy`); the motor stays on the left. `SPOOL_JOINT` is in car coordinates. The ESC must reverse the motor.
 - Motor (Conrad): Hobbywing EzRun 4278SD G2R 2250 kV, Ø42 × 78 mm, 5 mm shaft (`MOTOR_L` 78). Spool spur: 34
   teeth. Everything else about the motor is an assumption (see `scripts/params.py`, section "centre section").
+- Bearing lips of the spool (Conrad: do NOT change before the roller is measured with a caliper - open point in
+  the root README): one outer lip per seat is enough (closed spool stack); now 0.9 mm end play (lips from the
+  diff housing code, 0.44 mm beyond each bearing), 0.5 mm shoulder. After measuring: lips 0.1 mm from the
+  bearings, smaller opening on the front wall (only the 7 mm shaft / 9.7 mm collar pass). Same end play in the
+  diff housings (sets the bevel mesh there).
 - The motor must slide as far as possible, for as many gearing options as possible: the slot length is derived
   from the housing (`PINION_T`, currently 20T–60T), never set by hand. Motor screws are M3, heads sunk into the plate.
 

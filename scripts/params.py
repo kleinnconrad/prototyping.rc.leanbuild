@@ -456,6 +456,11 @@ MOTOR_X = (-(SPUR_R + PINION_T[1] * SPUR_MOD / 2), -(SPUR_R + PINION_T[0] * SPUR
 MID_CAV_X = max(math.ceil(SPUR_R + SPUR_MOD + 2.0), CAP_Y + 4.0)   # half width of the cavity: room for the spur
                                        # gear, and 4 mm of wall beside the pockets of the bearing caps
 MID_WALL_X = 8.0                       # side wall (it carries no bearing)
+# Conrad: the spool housing is CNC milled from 6061, so it is milling-friendly: rounded inside corners instead of
+# the stabilising triangles. Vertical corners and the corners at the feet of the motor plate: the radius of a
+# 6 mm end mill; the floors of the cap pockets: a 1 mm corner radius of the tool (the shared bearing cap has
+# chamfers that clear both, bulkhead.CAP_CUT).
+MILL_R, MILL_FLOOR_R = 3.0, 1.0
 MID_OUT_X = MID_CAV_X + MID_WALL_X
 MOTOR_PLATE_X = MOTOR_X[0] - MOTOR_D / 2 - 9.5   # outer end of the motor plate = spur-side wall continued sideways
 FOOT = (8.0, 16.0, 10.0)               # stabilising rectangles at the foot of the motor plate: width, depth, height

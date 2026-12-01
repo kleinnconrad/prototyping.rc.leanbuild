@@ -49,21 +49,31 @@ def bearing_bores():
 
 CAP_TRI = 1.4       # triangles floor <-> sides of the cap pockets; the caps have a matching chamfer
 CAP_TRI2 = 0.5      # triangles against the outer strip; they fit under the normal edge break of the caps
+CAP_CUT = P.MILL_R - 0.5   # chamfer on the two outer vertical edges of the caps: clears the rounded corners of the
+                           # milled pockets of the spool housing (R3, 0.1 mm play on each side); the bottom edge on
+                           # the outer face gets the chamfer of the long bottom edges (clears the R1 floor)
 
 
-def cap_pocket():
+def cap_pocket(rs=0.0, rf=0.0):
     """cutter for the pocket of one bearing cap in the wall on the +x side (open to the cavity and to the top)
     and the U-slot for the outdrive through the outer strip of the wall; every rim broken.
-    Shared with the centre section (there turned by 90 deg: the spool axis runs along y)."""
+    Shared with the centre section (there turned by 90 deg: the spool axis runs along y). For the milled spool
+    housing the inside corners are rounded: rs = vertical corners at the outer strip, rf = all round the floor."""
     cx, ox, zt = P.CAV_X, P.OUT_X, P.Z_TOP
     cy1, c2, xp, ru, za = P.CAP_Y, 0.4, cx + P.CAP_X, P.DIFF_LIP_D / 2, P.Z_AX
-    return union(box(cx - 4, xp, -cy1, cy1, za, zt + 1),
-                 edge_cut("x", (cy1, zt), (1, -1), CH, cx - 4, xp),                  # lead-in at the top
-                 edge_cut("x", (-cy1, zt), (-1, -1), CH, cx - 4, xp),
-                 edge_cut("y", (xp, zt), (1, -1), CH, -cy1, cy1),
-                 edge_cut("z", (cx, cy1), (1, 1), c2, za, zt + 1),                   # rims on the cavity side
-                 edge_cut("z", (cx, -cy1), (1, -1), c2, za, zt + 1),
-                 edge_cut("y", (cx, za), (1, -1), c2, -cy1, cy1),
+    pocket = box(cx - 4, xp, -cy1, cy1, za, zt + 1)
+    if rs or rf:                                                   # milled: rounded corners, the rims follow them
+        pocket = pocket.edges("|Z").edges(">X").fillet(rs).faces("<Z").edges().fillet(rf)
+        rims = [rim_chamfer("z", zt, 1, cx - 4, xp, -cy1, cy1, ((1, -1), (1, 1)), rs, CH),        # lead-in at the top
+                rim_chamfer("x", cx, -1, -cy1, cy1, za, zt + 1, ((-1, -1), (1, -1)), rf, c2)]     # cavity side
+    else:
+        rims = [edge_cut("x", (cy1, zt), (1, -1), CH, cx - 4, xp),                  # lead-in at the top
+                edge_cut("x", (-cy1, zt), (-1, -1), CH, cx - 4, xp),
+                edge_cut("y", (xp, zt), (1, -1), CH, -cy1, cy1),
+                edge_cut("z", (cx, cy1), (1, 1), c2, za, zt + 1),                   # rims on the cavity side
+                edge_cut("z", (cx, -cy1), (1, -1), c2, za, zt + 1),
+                edge_cut("y", (cx, za), (1, -1), c2, -cy1, cy1)]
+    return union(pocket, *rims,
                  box(xp - 0.01, ox + 1, -ru, ru, za, zt + 1),                        # U-slot
                  edge_cut("z", (ox, ru), (-1, 1), c2, za, zt + 1), edge_cut("z", (ox, -ru), (-1, -1), c2, za, zt + 1),
                  edge_cut("z", (xp, ru), (1, 1), c2, za, zt + 1), edge_cut("z", (xp, -ru), (1, -1), c2, za, zt + 1),
@@ -141,7 +151,10 @@ def bearing_cap():
     x0, x1 = P.CAV_X, P.CAV_X + P.CAP_X - 0.1
     s = chbox(x0, x1, -y, y, P.Z_AX, zt)
     s = s.cut(union(edge_cut("x", (y, P.Z_AX), (-1, 1), CAP_TRI + 0.2, x0 - 1, x1 + 1),
-                    edge_cut("x", (-y, P.Z_AX), (1, 1), CAP_TRI + 0.2, x0 - 1, x1 + 1)))
+                    edge_cut("x", (-y, P.Z_AX), (1, 1), CAP_TRI + 0.2, x0 - 1, x1 + 1),
+                    edge_cut("y", (x1, P.Z_AX), (-1, 1), CAP_TRI + 0.2, -y - 1, y + 1),     # bottom, outer face
+                    edge_cut("z", (x1, y), (-1, -1), CAP_CUT, P.Z_AX - 1, zt + 1),          # outer vertical edges
+                    edge_cut("z", (x1, -y), (-1, 1), CAP_CUT, P.Z_AX - 1, zt + 1)))
     x, ys = P.CAP_SCREWS[0]
     holes = union(*[chole("z", (x, sy * ys), P.SCREW_D / 2, P.Z_AX, zt) for sy in (1, -1)])
     return s.cut(bearing_bores()).cut(holes)
