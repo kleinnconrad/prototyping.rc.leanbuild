@@ -615,6 +615,16 @@ Top brace and chassis plate: see the whole car.
 - **The spool is the ARRMA one, measured in photos.** Bearings, gear and spacers are ARRMA part numbers; the
   lengths are from the product photo (±1 mm). Check the distance between the two bearings on the roller: it sets
   where the walls stand.
+- **The bearing lips are set after measuring (open point).** One lip on the outer side of each seat holds the
+  spool in both directions: the spool is a closed stack (the collar of the long outdrive and the pinned short
+  outdrive clamp both inner rings), the spur gear is straight-cut and the dogbones run in line, so the only push
+  along the axis is the friction of the dogbones in their cups. The lips sit where the shared code of the diff
+  housing puts them, 0.44 mm beyond each bearing: 0.9 mm of end play. They overlap the 16 mm outer rings by
+  0.5 mm (opening 15 mm); on the spur side the 14.3 mm head of the short outdrive turns 0.6 mm deep inside the
+  lip, on the front wall only the 7 mm shaft and its 9.7 mm collar pass (an opening of about 11.5 mm would give a
+  2 mm shoulder). With the roller measured: lips 0.1 mm from the bearings (seats, pockets and caps about 0.34 mm
+  further in), the front lip smaller. The diff housings have the same 0.9 mm; there the axial position also
+  sets the mesh of the bevel gears.
 - **The spool sits 10.3 mm behind the middle of the wheelbase,** so that both centre dogbones have the same
   length (104.1 mm between the joints).
 - **Turn the motor the other way in the ESC.** With the motor behind the spur gear, the spool turns the other way

@@ -155,6 +155,11 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   `P.car_xy`); the motor stays on the left. `SPOOL_JOINT` is in car coordinates. The ESC must reverse the motor.
 - Motor (Conrad): Hobbywing EzRun 4278SD G2R 2250 kV, Ø42 × 78 mm, 5 mm shaft (`MOTOR_L` 78). Spool spur: 34
   teeth. Everything else about the motor is an assumption (see `scripts/params.py`, section "centre section").
+- Bearing lips of the spool (Conrad: do NOT change before the roller is measured with a caliper - open point in
+  the root README): one outer lip per seat is enough (closed spool stack); now 0.9 mm end play (lips from the
+  diff housing code, 0.44 mm beyond each bearing), 0.5 mm shoulder. After measuring: lips 0.1 mm from the
+  bearings, smaller opening on the front wall (only the 7 mm shaft / 9.7 mm collar pass). Same end play in the
+  diff housings (sets the bevel mesh there).
 - The motor must slide as far as possible, for as many gearing options as possible: the slot length is derived
   from the housing (`PINION_T`, currently 20T–60T), never set by hand. Motor screws are M3, heads sunk into the plate.
 

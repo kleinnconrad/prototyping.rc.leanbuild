@@ -198,6 +198,10 @@ happen before the parts are made, in this order:
   replace the estimates in `scripts/params.py`.
 - **Redo the parts where the measurements differ.** Any designed part may have to change to fit the real donor
   parts.
+- **Set the bearing lips to the measured parts.** The lips that hold the bearings of the spool and of the diffs
+  leave about 0.9 mm of end play. Measure the distance over the outer faces of the two bearings and the
+  diameters of the outdrive parts that turn next to them, then put the lips 0.1 mm from the bearings. On the
+  front wall of the spool housing a smaller opening can give a 2 mm shoulder instead of 0.5 mm.
 - **Look closer at the mounting of the wishbones and of the shocks.** Both need more investigation before
   they are final.
 - **Print the parts in FDM to verify them:** fit of the donor parts, assembly, suspension travel and steering.
