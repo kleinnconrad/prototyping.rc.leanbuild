@@ -8,12 +8,15 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 - Screws and other generic parts are bought (Conrad's shops: tamico, berlinski, rcfox, monster hopups).
   Everything else is designed here.
 - **Design goal:** simplicity, clarity, as few modules and screws as possible.
-- **Manufacturing:** plates in carbon; the splitter mounts are aluminium plates (7075, laser cut). 3D parts,
+- **Manufacturing:** plates in carbon, the splitter mounts included (Conrad: carbon for cost). 3D parts,
   Conrad: the design allows both options - cheap (MJF 3D print in PA12 nylon) or high class and expensive (CNC
   milled aluminium 7075). Part lists and masses are those of the PA12 version. Conrad's recommendation (root
-  README, "How to make the parts"): plates 2D milled carbon; spool housing with motor mount CNC milled 7075 (the
+  README, "How to make the parts"): plates 2D milled carbon (splitter mounts included); spool housing with motor mount CNC milled 7075 (the
   expensive bottle neck); everything else MJF PA12 (diff housings, wishbones, knuckles, hub carriers, battery
-  trays, steering parts, caps).
+  trays, steering parts, caps). Conrad: cheaper alternative to the custom motor mount - the Scorched RC Roto-Lok
+  motor mount (scorchedparts.co.uk; 7075, for Limitless / Typhon, motors with 25 / 25.4 / 30 mm bolt circle, 64-97
+  total teeth for 1/8 motors, i.e. pinions from 30T on the 34T spool, from 25T on the 39T); the car needs small
+  adaptations for it (not designed).
 
 ## Scope: one part at a time
 Conrad wants to go step by step. Done so far: the front bulkhead with wishbones and steering knuckles; the centre
@@ -187,15 +190,17 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
 
 ## Splitters – what applies
 - Conrad: a front splitter like the ARRMA Limitless (ARA320718 on the splitter mount of ARA320515), and the same
-  for the rear, by the principles of this car. Splitter: carbon plate. Mount: aluminium, a flat plate (cheap).
+  for the rear, by the principles of this car. Splitter: carbon plate. Mount: a flat carbon plate (Conrad: carbon
+  for cost).
 - `scripts/splitter.py`: the SAME two parts at both ends (the rear section turns them with everything else).
   Splitter = 4 mm carbon (the sheet of the chassis plate) in the plane of the chassis plate, flush underside;
   rectangle as wide as the car (`SPLIT_X`), outer front corners cut at an angle (`SPLIT_CUT`). Conrad: the car
   as long as the Limitless, 730 mm over both splitters (`LIMITLESS_L` -> front edge `SPLIT_FRONT` 162). Its rear edge `SPLIT_Y` = 5 mm in front of the tyre at full lock (31 deg) and full droop
   (`TYRE_REACH`, the rule of the wheel arches); the chassis plate ends there (`PLATE_END = SPLIT_Y`).
-  Mount = 4 mm aluminium 7075 T on top of both plates across the joint (`MOUNT_STEM` as wide as the housing,
-  `MOUNT_BAR`, `MOUNT_TRI`), threads M3 (`TAP_D`); 4 countersunk M3 from below per end (`MOUNT_SCREWS`: 2 through
-  the chassis plate, 2 through the splitter). Render group `alu`. `build.py` checks splitter-tyre >= 5 mm.
+  Mount = 4 mm carbon T on top of both plates across the joint (`MOUNT_STEM` as wide as the housing,
+  `MOUNT_BAR`, `MOUNT_TRI`), 3.3 mm holes; 4 countersunk M3 x 12 from below per end (`MOUNT_SCREWS`: 2 through
+  the chassis plate, 2 through the splitter) into M3 locknuts on top (`MOUNT_NUT`, `MOUNT_SCREW_L`; carbon takes
+  no thread). Render group `carbon`. `build.py` checks splitter-tyre >= 5 mm.
 
 ## Body posts – what applies
 - Conrad: body posts at the positions of the ARRMA Infraction 6S (wide range of bodies; same 406 mm wheelbase).
@@ -241,7 +246,7 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
 - `scripts/chassis.py` – the one top brace and the one chassis plate, their DXF export.
 - `scripts/steering.py` – steering posts, bell cranks, steering bridge, servo mounts, steering kinematics,
   servo / horn / links / tie rods (context).
-- `scripts/splitter.py` – splitter (carbon) and splitter mount (aluminium plate), the same at both ends.
+- `scripts/splitter.py` – splitter and splitter mount (both carbon plates), the same at both ends.
 - `scripts/bodypost.py` – body post plate (carbon) and the ARRMA body posts (context), the same at both ends.
 - `scripts/battery.py` – battery tray (PA12, the same left and right), battery and straps (context).
 - `scripts/electronics.py` – Conrad's electronics for ONE picture (`renders/car/7_electronics.png`, render view
@@ -270,8 +275,8 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   `scripts/build_centre.py` – the same for the centre section, `scripts/build_rear.py` for the rear section,
   `scripts/build_car.py` for the whole car. `scripts/render.py` – Cycles renders (bpy). Conrad, the look of the
   renders: every carbon plate as 2x2 twill carbon under a clear coat (`carbon`); housings, wishbones, servo mounts,
-  steering bridge, steering posts, bell cranks, knuckles and hub carriers in aluminium (`ALU_LOOK`, `aluminium`,
-  also the splitter mounts). The look only: part lists and masses keep the materials of the parts.
+  steering bridge, steering posts, bell cranks, knuckles and hub carriers in aluminium (`ALU_LOOK`, `aluminium`).
+  The look only: part lists and masses keep the materials of the parts.
 - Coordinates: X right, Y forward, Z up. Origin = diff centre in X/Y (modules) or spool centre (car), z = 0 =
   underside of the chassis plate.
 

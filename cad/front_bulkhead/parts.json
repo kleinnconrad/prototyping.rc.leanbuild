@@ -255,9 +255,9 @@
   {
    "part": "splitter_mount",
    "qty": 1,
-   "process": "4 mm aluminium plate (7075), 2D cut, 4 threads M3",
-   "volume_cm3": 25.1,
-   "mass_g": 70,
+   "process": "4 mm carbon plate, 2D cut",
+   "volume_cm3": 25.0,
+   "mass_g": 39,
    "size_mm": [
     180,
     56,

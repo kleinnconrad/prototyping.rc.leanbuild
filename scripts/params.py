@@ -500,12 +500,14 @@ SPLIT_FRONT = (LIMITLESS_L - WHEELBASE) / 2     # front edge, from the axle. Con
 SPLIT_X = CAR_WIDTH / 2                # as wide as the car over the tyres, like the chassis plate between the wheels
 SPLIT_T = T_PLATE                      # 4 mm carbon, the sheet of the chassis plate: in its plane, the floor goes on
 SPLIT_CUT = (60.0, 50.0)               # the outer front corners cut off at an angle, as on the Limitless splitter
-MOUNT_T = 4.0                          # mount: aluminium plate (7075), on top of chassis plate and splitter
+MOUNT_T = 4.0                          # mount: carbon plate (Conrad: for cost; the sheet of the chassis plate), on top of
+                                       # chassis plate and splitter
 MOUNT_STEM = (OUT_X, OUT_Y + 1.0)      # its stem on the end of the chassis plate: as wide as the diff housing, from
                                        # 1 mm in front of the housing
 MOUNT_BAR = (90.0, 26.0)               # its bar across the splitter: half width, depth
 MOUNT_TRI = 15.0                       # stabilising triangles in the two inside corners of the T
-TAP_D = 2.5                            # M3 thread in the mount: tap drill
+MOUNT_NUT = (5.5, 4.0)                 # M3 locknut on top of the mount (carbon takes no thread): across the flats, height
+MOUNT_SCREW_L = 12.0                   # M3 x 12 countersunk from below: 4 mm plate + 4 mm mount + the locknut
 MOUNT_SCREWS = [(OUT_X / 2, (OUT_Y + 1.0 + SPLIT_Y) / 2),             # through the chassis plate (x2, mirrored)
                 (MOUNT_BAR[0] - 15.0, SPLIT_Y + MOUNT_BAR[1] / 2)]    # through the splitter (x2, mirrored)
 PLATE_END = SPLIT_Y                    # the chassis plate ends where the splitter begins (it was 40 mm beyond the axles)

@@ -67,14 +67,14 @@ def front_parts():
         "servo_mount":        (solid(S.servo_mount()), "pa12", 2, "MJF PA12"),
         "pin_plate":          (solid(B.pin_plate()), "carbon", 4, "2 mm carbon plate, 2D cut"),
         "splitter":           (solid(SP.splitter()), "carbon", 1, "4 mm carbon plate (the sheet of the chassis plate), 2D cut"),
-        "splitter_mount":     (solid(SP.mount()), "alu", 1, "4 mm aluminium plate (7075), 2D cut, 4 threads M3"),
+        "splitter_mount":     (solid(SP.mount()), "carbon", 1, "4 mm carbon plate, 2D cut"),
         "body_post_plate":    (solid(BP.plate()), "carbon", 1, "3 mm carbon plate, 2D cut"),
     }
 
 
 def splitter_instances(parts):
     """splitter, its mount and their four screws: the same at the front and (turned) at the rear"""
-    return [("splitter", "carbon", parts["splitter"][0], True), ("splitter_mount", "alu", parts["splitter_mount"][0], True),
+    return [("splitter", "carbon", parts["splitter"][0], True), ("splitter_mount", "carbon", parts["splitter_mount"][0], True),
             ("splitter_screws", "hardware", solid(SP.screws()), False)]
 
 
@@ -251,7 +251,7 @@ def rear_parts():
         "pin_plate":           (solid(B.pin_plate()), "carbon", 4, "2 mm carbon plate, 2D cut" + SAME),
         "carrier_pin_plate":   (solid(H.pin_plate()), "carbon", 4, "2 mm carbon plate, 2D cut"),
         "splitter":            (solid(SP.splitter()), "carbon", 1, "4 mm carbon plate, 2D cut" + SAME),
-        "splitter_mount":      (solid(SP.mount()), "alu", 1, "4 mm aluminium plate (7075), 2D cut" + SAME),
+        "splitter_mount":      (solid(SP.mount()), "carbon", 1, "4 mm carbon plate, 2D cut" + SAME),
         "body_post_plate":     (solid(BP.plate()), "carbon", 1, "3 mm carbon plate, 2D cut" + SAME),
     }
 
