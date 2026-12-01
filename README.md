@@ -17,6 +17,7 @@ from an ARRMA Limitless V2 roller; everything else is designed here.
 - [At a glance](#at-a-glance)
 - [Design principles](#design-principles)
 - [How to make the parts](#how-to-make-the-parts)
+- [What the parts cost](#what-the-parts-cost)
 - [How the car is built](#how-the-car-is-built)
 - [With the electronics](#with-the-electronics)
 - [Gearing and top speed](#gearing-and-top-speed)
@@ -65,9 +66,27 @@ All details of every part are in [`cad/README.md`](cad/README.md).
 | parts | material | process | why |
 |---|---|---|---|
 | chassis plate, top brace, splitters, splitter mounts, pin plates, body post plates, post bridge | carbon plate | 2D milled | cheap |
-| spool housing with motor mount | aluminium 7075 | CNC milled | carries the hot motor; the most expensive part |
+| spool housing with motor mount | aluminium 6061 | CNC milled | carries the hot motor; 6061 conducts heat well and is cheaper to mill than 7075; the most expensive part |
 | motor mount, cheaper alternative | [Scorched RC Roto-Lok](https://scorchedparts.co.uk/products/roto-lok-motormount-30mm-arrma-1-8th-and-1-7th-trucks-for-1-5th-scale-motors) (7075, made for the Limitless, about £99) | bought | needs small adaptations of the car; takes 64–97 teeth pinion + spool gear: from 30T on the 34T spool, from 25T on the roller's 39T |
 | all other parts: diff housings, wishbones, steering knuckles, hub carriers, battery trays, steering parts, caps | PA12 nylon | MJF 3D print | keeps the cost of the car reasonable |
+
+## What the parts cost
+
+**Only a very vague estimate** for one car made as in the table above. The prices are net: shipping, VAT and
+customs are not included (from China they add about €150–250). No quotes were asked for, so real prices can differ
+a lot.
+
+| parts | online service in China | service in Europe |
+|---|---|---|
+| 21 carbon plates (4, 3 and 2 mm) | €220–380 | €600–1,000 |
+| spool housing with motor mount (CNC 6061) | €150–300 | €350–700 |
+| 33 MJF PA12 parts (670 cm³, half of it the two diff housings) | €170–250 | €550–900 |
+| **total** | **≈ €550–950** | **≈ €1,500–2,600** |
+
+How it was estimated: the volumes, plate areas and cut lengths of the parts (part lists and DXFs in `cad/`) times
+the rates services published in 2026: MJF PA12 about $0.28 per gram in China and €0.8–1.3 per cm³ in Europe; carbon
+plate cut to shape €0.15–0.19 per cm² of sheet; a one-off milled aluminium part of medium complexity $180–420.
+Bought parts (roller, screws, bearings, inserts, rod ends, electronics) are not included.
 
 ## How the car is built
 

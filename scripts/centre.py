@@ -1,4 +1,4 @@
-"""Centre section: spool housing with motor mount (MJF PA12 or metal print), closed by the carbon top brace,
+"""Centre section: spool housing with motor mount (MJF PA12 or CNC milled 6061), closed by the carbon top brace,
 standing on the carbon chassis plate (both plates: chassis.py). Same principles as the front bulkhead:
 
 - rectangular walls, open at the top and at the bottom; chassis plate and top brace close the housing,

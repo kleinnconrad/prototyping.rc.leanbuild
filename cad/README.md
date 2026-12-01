@@ -531,8 +531,8 @@ mesh), the ring gear (42T) and input gear (15T) of the diffs as bevel gears.
 ### How it works
 
 The same principles as the front bulkhead.
-- **Housing** (MJF PA12 or metal print): rectangular walls, open at the top and at the bottom. The carbon chassis
-  plate closes it below, a carbon **top brace** above.
+- **Housing** (MJF PA12, or CNC milled from aluminium 6061 as recommended in the root README): rectangular
+  walls, open at the top and at the bottom. The carbon chassis plate closes it below, a carbon **top brace** above.
 - **The spool is the ARRMA spool set ARA311070** with the 34T spool gear ARA310944 (34T Mod 1, 8 mm bore; the
   roller has the 39T ARA310951). Its long outdrive is the shaft; it carries a 688, a 9 mm spacer, the spur gear,
   a 2 mm spacer, the second 688 and the short outdrive; gear and short outdrive are pinned with M4 screw pins.
@@ -575,7 +575,7 @@ small pinions: 46 mm starts at 28T, 50 mm at 32T, 56 mm at 38T.
 
 | file | part | material | size | mass |
 |---|---|---|---|---|
-| step/centre_housing.step | spool housing with motor plate | MJF PA12 or metal print | 107 × 68 × 67 | 101 g in PA12 |
+| step/centre_housing.step | spool housing with motor plate | MJF PA12 or CNC 6061 | 107 × 68 × 67 | 101 g in PA12, 270 g in 6061 |
 | step/bearing_cap.step (×2) | bearing cap, same part as on the front bulkhead | MJF PA12 | 7 × 35 × 33 | 7 g |
 
 Top brace and chassis plate: see the whole car.

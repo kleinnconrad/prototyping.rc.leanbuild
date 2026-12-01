@@ -11,12 +11,16 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 - **Manufacturing:** plates in carbon, the splitter mounts included (Conrad: carbon for cost). 3D parts,
   Conrad: the design allows both options - cheap (MJF 3D print in PA12 nylon) or high class and expensive (CNC
   milled aluminium 7075). Part lists and masses are those of the PA12 version. Conrad's recommendation (root
-  README, "How to make the parts"): plates 2D milled carbon (splitter mounts included); spool housing with motor mount CNC milled 7075 (the
-  expensive bottle neck); everything else MJF PA12 (diff housings, wishbones, knuckles, hub carriers, battery
+  README, "How to make the parts"): plates 2D milled carbon (splitter mounts included); spool housing with motor mount CNC milled 6061 (the
+  expensive bottle neck; Conrad chose 6061 over 7075: cheaper to mill, conducts heat better); everything else MJF PA12 (diff housings, wishbones, knuckles, hub carriers, battery
   trays, steering parts, caps). Conrad: cheaper alternative to the custom motor mount - the Scorched RC Roto-Lok
   motor mount (scorchedparts.co.uk; 7075, for Limitless / Typhon, motors with 25 / 25.4 / 30 mm bolt circle, 64-97
   total teeth for 1/8 motors, i.e. pinions from 30T on the 34T spool, from 25T on the 39T); the car needs small
   adaptations for it (not designed).
+  Root README, "What the parts cost" (Conrad: say that it is only a very vague estimate, explain briefly how it
+  was made): volumes, plate areas and cut lengths from `cad/*/parts.json` and the DXFs times published rates of
+  online services in China and in Europe (MJF $/g and EUR/cm3, carbon EUR/cm2 of sheet, one-off CNC part); net,
+  without bought parts. Recompute it when parts or the manufacturing table change.
 
 ## Scope: one part at a time
 Conrad wants to go step by step. Done so far: the front bulkhead with wishbones and steering knuckles; the centre

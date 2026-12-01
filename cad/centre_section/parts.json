@@ -3,7 +3,7 @@
   {
    "part": "centre_housing",
    "qty": 1,
-   "process": "MJF PA12 or metal print (motor heat)",
+   "process": "MJF PA12 or CNC 6061 (motor heat)",
    "volume_cm3": 100.1,
    "mass_g": 101,
    "size_mm": [

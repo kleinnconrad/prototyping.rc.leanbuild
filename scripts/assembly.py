@@ -214,7 +214,7 @@ def front_both(inst, theta):
 
 # ---------------------------------------------------------------- centre
 def centre_parts():
-    return {"centre_housing": (solid(M.housing()), "pa12", 1, "MJF PA12 or metal print (motor heat)"),
+    return {"centre_housing": (solid(M.housing()), "pa12", 1, "MJF PA12 or CNC 6061 (motor heat)"),
             "bearing_cap":    (solid(B.bearing_cap()), "pa12", 2, "MJF PA12" + SAME)}
 
 
