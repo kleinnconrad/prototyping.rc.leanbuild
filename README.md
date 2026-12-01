@@ -16,6 +16,7 @@ from an ARRMA Limitless V2 roller; everything else is designed here.
 **Contents**
 - [At a glance](#at-a-glance)
 - [Design principles](#design-principles)
+- [How to make the parts](#how-to-make-the-parts)
 - [How the car is built](#how-the-car-is-built)
 - [With the electronics](#with-the-electronics)
 - [Gearing and top speed](#gearing-and-top-speed)
@@ -58,6 +59,15 @@ All details of every part are in [`cad/README.md`](cad/README.md).
   7075 plates for the splitter mounts.
 - **Standard parts.** All screws are M3, countersunk from below wherever they pass the chassis plate. The ball
   bearings in the designed parts are 688 and 6702.
+
+## How to make the parts
+
+| parts | material | process | why |
+|---|---|---|---|
+| chassis plate, top brace, splitters, pin plates, body post plates, post bridge | carbon plate | 2D milled | cheap |
+| splitter mounts | aluminium 7075 plate | laser cut | cheap |
+| spool housing with motor mount | aluminium 7075 | CNC milled | carries the hot motor; the most expensive part |
+| all other parts: diff housings, wishbones, steering knuckles, hub carriers, battery trays, steering parts, caps | PA12 nylon | MJF 3D print | keeps the cost of the car reasonable |
 
 ## How the car is built
 

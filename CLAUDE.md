@@ -10,7 +10,10 @@ Conrad's engineering project: a 1:7 on-road RC speedrun car, designed from scrat
 - **Design goal:** simplicity, clarity, as few modules and screws as possible.
 - **Manufacturing:** plates in carbon; the splitter mounts are aluminium plates (7075, laser cut). 3D parts,
   Conrad: the design allows both options - cheap (MJF 3D print in PA12 nylon) or high class and expensive (CNC
-  milled aluminium 7075). Part lists and masses are those of the PA12 version.
+  milled aluminium 7075). Part lists and masses are those of the PA12 version. Conrad's recommendation (root
+  README, "How to make the parts"): plates 2D milled carbon; spool housing with motor mount CNC milled 7075 (the
+  expensive bottle neck); everything else MJF PA12 (diff housings, wishbones, knuckles, hub carriers, battery
+  trays, steering parts, caps).
 
 ## Scope: one part at a time
 Conrad wants to go step by step. Done so far: the front bulkhead with wishbones and steering knuckles; the centre
