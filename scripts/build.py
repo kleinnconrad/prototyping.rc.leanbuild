@@ -16,7 +16,7 @@ ok, rows = A.export_parts(PARTS, OUT)
 C.write_dxf(f"{OUT}/dxf/post_bridge.dxf", S.post_bridge_2d(), S.post_bridge_holes())      # the flat carbon parts
 C.write_dxf(f"{OUT}/dxf/pin_plate.dxf", B.pin_plate_2d(), B.pin_plate_holes())
 C.write_dxf(f"{OUT}/dxf/splitter.dxf", SP.splitter_2d(), [(x, y, P.SCREW_D) for x, y in SP.splitter_holes()])
-C.write_dxf(f"{OUT}/dxf/splitter_mount.dxf", SP.mount_2d(), [(x, y, P.TAP_D) for x, y in SP.mount_holes()])   # aluminium
+C.write_dxf(f"{OUT}/dxf/splitter_mount.dxf", SP.mount_2d(), [(x, y, P.SCREW_D) for x, y in SP.mount_holes()])
 C.write_dxf(f"{OUT}/dxf/body_post_plate.dxf", BP.plate_2d(), BP.holes_dxf())
 A.export_assembly(INST, f"{OUT}/step/front_bulkhead_assembly.step", "front_section")
 A.export_stl(None, INST, f"{OUT}/stl")

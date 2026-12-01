@@ -16,6 +16,7 @@ from an ARRMA Limitless V2 roller; everything else is designed here.
 **Contents**
 - [At a glance](#at-a-glance)
 - [Design principles](#design-principles)
+- [How to make the parts](#how-to-make-the-parts)
 - [How the car is built](#how-the-car-is-built)
 - [With the electronics](#with-the-electronics)
 - [Gearing and top speed](#gearing-and-top-speed)
@@ -54,10 +55,19 @@ All details of every part are in [`cad/README.md`](cad/README.md).
   - **cheap:** MJF 3D prints in PA12 nylon;
   - **high class, expensive:** CNC milled from aluminium 7075.
 
-  The flat parts are the same in both versions: carbon plates (2D cut, a DXF for each) and laser cut aluminium
-  7075 plates for the splitter mounts.
+  The flat parts are the same in both versions: carbon plates (2D cut, a DXF for each), the splitter mounts
+  included.
 - **Standard parts.** All screws are M3, countersunk from below wherever they pass the chassis plate. The ball
   bearings in the designed parts are 688 and 6702.
+
+## How to make the parts
+
+| parts | material | process | why |
+|---|---|---|---|
+| chassis plate, top brace, splitters, splitter mounts, pin plates, body post plates, post bridge | carbon plate | 2D milled | cheap |
+| spool housing with motor mount | aluminium 7075 | CNC milled | carries the hot motor; the most expensive part |
+| motor mount, cheaper alternative | [Scorched RC Roto-Lok](https://scorchedparts.co.uk/products/roto-lok-motormount-30mm-arrma-1-8th-and-1-7th-trucks-for-1-5th-scale-motors) (7075, made for the Limitless, about £99) | bought | needs small adaptations of the car; takes 64–97 teeth pinion + spool gear: from 30T on the 34T spool, from 25T on the roller's 39T |
+| all other parts: diff housings, wishbones, steering knuckles, hub carriers, battery trays, steering parts, caps | PA12 nylon | MJF 3D print | keeps the cost of the car reasonable |
 
 ## How the car is built
 
@@ -68,14 +78,14 @@ All details of every part are in [`cad/README.md`](cad/README.md).
 
 | module | what it holds | mass of the designed parts |
 |---|---|---|
-| **Front section** | diff housing, upper and lower wishbones, steering knuckles on pivot balls inside the rims, shocks on the front face of the housing (no shock tower), steering | 587 g |
+| **Front section** | diff housing, upper and lower wishbones, steering knuckles on pivot balls inside the rims, shocks on the front face of the housing (no shock tower), steering | 555 g |
 | **Centre section** | spool housing with the ARRMA spool turned end for end; its rear wall continues sideways as the motor plate, with slots for the sliding motor | 114 g |
-| **Rear section** | the front diff housing turned by 180°, wishbones, hub carriers on hinge pins, shocks on the rear face | 600 g |
+| **Rear section** | the front diff housing turned by 180°, wishbones, hub carriers on hinge pins, shocks on the rear face | 568 g |
 | **Chassis plate and top brace** | 4 mm and 3 mm carbon. With the three housings they form a closed box from axle to axle | 767 g |
 | **Battery trays** | one on each outer edge of the chassis plate, behind the front wheel arches | 48 g |
 
-Front and rear section each include a **splitter** (4 mm carbon, in the plane of the chassis plate) on an
-aluminium **splitter mount** (245 g per end) and a carbon **body post plate** on the top brace (22 g).
+Front and rear section each include a **splitter** (4 mm carbon, in the plane of the chassis plate) on a carbon
+**splitter mount** (214 g per end) and a carbon **body post plate** on the top brace (22 g).
 
 | front section | centre section | rear section |
 |---|---|---|
@@ -140,21 +150,6 @@ The pinions that are realistic with this setup – Hobbywing 4278SD G2R with 225
 
 - **ARRMA's Safe-D5 pinions** fit the 5 mm shaft of the 4278: they clamp on a flat of the shaft, so check that the
   motor shaft has one. Part numbers from Hobbydex (data: Hobbydex, https://hobbydex.com, CC BY 4.0).
-- **24T is the smallest pinion that fits** next to the spool with a 42 mm motor; the slots take pinions up to 60T,
-  but above 28T the car gets no faster, only hotter.
-- **Why 28T is the limit:** the MAX8 delivers 160 A continuous, about 3.4 kW at 6S under load; with losses in
-  motor, ESC and driveline about 2.6 kW reach the tyres. That pushes a 1:7 car to about 235 km/h (estimate: air
-  drag of a 1:7 body, CdA about 0.015 m²). A motor delivering that much power runs at about 85 % of its no-load
-  speed, so a theoretical top speed above about 275 km/h only adds current and heat.
-- **The combination is already close to its limit:** Limitless owners report a MAX8 combo overheating on the
-  Limitless stock gearing (27T on the same 34T spool and 2.8 diffs). Start with 24T, go up one tooth at a time and
-  log the temperatures (the MAX8 records them). If 24T runs hot, more reduction needs a bigger spool gear, e.g.
-  the roller's own 39T (ARA310951), which the spool housing would have to be checked for.
-- **Theoretical top speed** = 2250 kV × voltage / overall ratio × π × 0.1 m: the motor at no load, the tyre at its
-  nominal size; 22.2 V is the nominal voltage of the two packs, 25.2 V full. The real top speed is lower: under
-  load the motor turns slower and the voltage drops. Overall ratio = 34 / pinion × 42 / 15.
-- The motor itself is not the limit in rpm: Hobbywing rates the 4278SD G2R up to 60,000 rpm, 2250 kV × 25.2 V
-  is 56,700 rpm.
 
 ## Wheels that fit
 
@@ -186,8 +181,8 @@ happen before the parts are made, in this order:
 - **Look closer at the mounting of the wishbones and of the shocks.** Both need more investigation before
   they are final.
 - **Print the parts in FDM to verify them:** fit of the donor parts, assembly, suspension travel and steering.
-- **Order the parts** once the verification prints are fine: carbon plates, aluminium plates, and the 3D parts
-  as MJF PA12 prints or CNC milled in aluminium 7075.
+- **Order the parts** once the verification prints are fine: carbon plates, the CNC milled spool housing and the
+  MJF PA12 prints (see [How to make the parts](#how-to-make-the-parts)).
 
 ## Files
 

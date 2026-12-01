@@ -107,7 +107,7 @@ The DXF files hold the outline, the openings and every bore as a 3.3 mm circle. 
 of the chassis plate are not in the DXF; they are in the STEP and STL files.
 
 All designed parts together weigh about 2.1 kg
-(front 587 g and rear 600 g, each with 245 g of splitter and mount and 22 g of body post plate; centre 114 g; the
+(front 555 g and rear 568 g, each with 214 g of splitter and mount and 22 g of body post plate; centre 114 g; the
 two plates 767 g, the two battery trays 48 g). Over both splitters the car is 730 mm long, as long as the
 Limitless.
 
@@ -348,7 +348,7 @@ adjusted to this build.
 | step/pin_plate.step, dxf/pin_plate.dxf (×4) | pin plate: holds both hinge pins of one ear | 2 mm carbon | 15 × 54 | 2.5 g |
 | step/servo_mount.step (×2) | servo mount | MJF PA12 | 7 × 16 × 23 | 2 g |
 | step/splitter.step, dxf/splitter.dxf | splitter (see Splitters) | 4 mm carbon | 310 × 101 | 175 g |
-| step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount (see Splitters) | 4 mm aluminium 7075 | 180 × 56 | 70 g |
+| step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount (see Splitters) | 4 mm carbon | 180 × 56 | 39 g |
 | step/body_post_plate.step, dxf/body_post_plate.dxf | body post plate (see Body posts) | 3 mm carbon | 164 × 57 | 22 g |
 
 Every part is also in `stl/` under the same name.
@@ -404,7 +404,7 @@ Derived from that (Conrad: 10 mm ground clearance at the front):
 | hinge pin Ø4 × 60, plain | 2 | lower pins (4 mm silver steel or hardened pin stock, cut to length) |
 | hinge pin Ø4 × 60 with an M3 × 22 end | 2 | upper pins: turned part; the ball of the shock sits on the M3 end |
 | M3 × 8 countersunk | 4 | pin plates → ears |
-| M3 × 8 countersunk | 4 | chassis plate (2) and splitter (2) → threads in the splitter mount |
+| M3 × 12 countersunk + M3 locknut | 4 | chassis plate (2) and splitter (2) → through the splitter mount |
 | ARRMA body posts with platforms (ARAC3476), body clips | 2 | front body posts, on the body post plate |
 | sleeve Ø6 × 9.5 for M3 (steel spacer) + washer + M3 locknut | 2 each | upper shock mounts |
 | M3 × 14 button head + washer + sleeve Ø6 × 2 | 2 each | lower shock mounts, into the insert of the lug |
@@ -673,7 +673,7 @@ The front bulkhead turned by 180°, with a hub carrier instead of the steering k
 | step/pin_plate.step, dxf/pin_plate.dxf (×4) | pin plate of the housing – same part as at the front | 2 mm carbon | 15 × 54 | 2.5 g |
 | step/carrier_pin_plate.step, dxf/carrier_pin_plate.dxf (×4) | pin plate of the hub carrier | 2 mm carbon | 19 × 55 | 3 g |
 | step/splitter.step, dxf/splitter.dxf | splitter – same part as at the front | 4 mm carbon | 310 × 101 | 175 g |
-| step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount – same part as at the front | 4 mm aluminium 7075 | 180 × 56 | 70 g |
+| step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount – same part as at the front | 4 mm carbon | 180 × 56 | 39 g |
 | step/body_post_plate.step, dxf/body_post_plate.dxf | body post plate – same part as at the front | 3 mm carbon | 164 × 57 | 22 g |
 
 Top brace and chassis plate: see the whole car. `step/rear_section_assembly.step` holds the assembly as it sits
@@ -730,7 +730,7 @@ hub carrier.
 | ![](../renders/car/1_car.png) | ![](../renders/car/5_rear.png) |
 
 Conrad: a splitter like the one of the ARRMA Limitless, by the principles of this car; the splitter a carbon plate,
-the mount an aluminium plate (a flat plate keeps it cheap). The same two parts at the front and at the rear.
+the mount a carbon plate too (flat plates keep it cheap). The same two parts at the front and at the rear.
 
 ### How it works
 - **Splitter** (4 mm carbon, 310 × 101 mm): a rectangle as wide as the car, lying in the plane of the chassis
@@ -741,12 +741,13 @@ the mount an aluminium plate (a flat plate keeps it cheap). The same two parts a
 - **Where it begins:** 61 mm ahead of the axle, 5 mm in front of the tyre at full lock (31°) and full droop -
   the same rule as for the wheel arches of the chassis plate. The chassis plate ends there as well; the splitter
   butts against it.
-- **Mount** (4 mm aluminium 7075, 180 × 56 mm): a flat T lying on top of both plates, across the joint. The stem
+- **Mount** (4 mm carbon, 180 × 56 mm): a flat T lying on top of both plates, across the joint. The stem
   lies on the end of the chassis plate, as wide as the diff housing and 1 mm in front of it; the bar lies across
   the splitter (180 × 26 mm). A stabilising triangle of 15 mm in each inside corner. Chassis plate and splitter
   are both 4 mm thick, so the flat mount lies on both.
-- **Four M3 × 8 countersunk screws from below** at each end, as everywhere on this car: two through the chassis
-  plate, two through the splitter, each into a thread in the mount (4 mm of thread). The underside stays flat.
+- **Four M3 × 12 countersunk screws from below** at each end, as everywhere on this car: two through the chassis
+  plate, two through the splitter, each through the mount into an M3 locknut on top (carbon takes no thread). The
+  underside stays flat.
 - As on the Limitless, where the splitter is screwed from below to a splitter mount at the front of the chassis
   (ARA320515), but here the mount is one flat plate and the splitter one flat rectangle.
 - **The rear has the same two parts,** turned with the rear section. There it is a flat floor behind the wheels,
@@ -757,19 +758,19 @@ the mount an aluminium plate (a flat plate keeps it cheap). The same two parts a
 | file | part | material | size | mass |
 |---|---|---|---|---|
 | step/splitter.step, dxf/splitter.dxf | splitter | 4 mm carbon | 310 × 101 | 175 g |
-| step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount | 4 mm aluminium 7075 | 180 × 56 | 70 g |
+| step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount | 4 mm carbon | 180 × 56 | 39 g |
 
 In `dxf/splitter.dxf` the two bores are 3.3 mm (countersunk on the underside: in the STEP file); in
-`dxf/splitter_mount.dxf` the four bores are 2.5 mm, the tap drill for M3. Bought per end: 4 × M3 × 8 countersunk.
+`dxf/splitter_mount.dxf` the four bores are 3.3 mm. Bought per end: 4 × M3 × 12 countersunk, 4 M3 locknuts.
 
 **Checks:** the front build checks that the splitter stays at least 5 mm from the tyre with the wheel steered by
 ±31° over the whole travel: 6.3 mm at the tightest. At the rear the tyre stays 16.4 mm away (full droop). No
 overlap with any other part, in any of the poses the builds check.
 
 ### Notes
-- **245 g per end** (splitter 175 g, mount 70 g), 490 g for the car. Splitters reaching only 115 mm beyond the
+- **214 g per end** (splitter 175 g, mount 39 g), 428 g for the car. Splitters reaching only 115 mm beyond the
   axle would save 154 g. A 3 mm splitter would save 44 g each, but then the flat mount would no longer lie on
-  both plates. A 3 mm mount would save 18 g but leave only 3 mm of thread.
+  both plates. A 3 mm mount would save about 10 g.
 - **Ground clearance:** the splitters lie in the plane of the chassis plate, which stands 10 mm above the ground
   at the front axle and 15 mm at the rear one. Nose down by 0.7°, the front splitter's leading edge is 8 mm
   above the ground, the rear one's 17 mm. The front edge touches the ground before the plate at the axle does.
