@@ -107,7 +107,7 @@ The DXF files hold the outline, the openings and every bore as a 3.3 mm circle. 
 of the chassis plate are not in the DXF; they are in the STEP and STL files.
 
 All designed parts together weigh about 2.1 kg
-(front 555 g and rear 568 g, each with 214 g of splitter and mount and 22 g of body post plate; centre 114 g; the
+(front 555 g and rear 568 g, each with 214 g of splitter and mount and 22 g of body post plate; centre 112 g; the
 two plates 767 g, the two battery trays 48 g). Over both splitters the car is 730 mm long, as long as the
 Limitless.
 
@@ -149,7 +149,9 @@ cup joints are drawn as ARRMA builds them (below).
 - **Diff bearings** (688, 8 × 16 × 5, as ARRMA uses in the Limitless diff) sit in the side walls, held by a lip
   on the outside as in the T410R bulkhead. The upper half of
   each seat is a rectangular **bearing cap** in a pocket of the side wall, clamped by the top brace. The outer 3 mm
-  of the wall stay in one piece; a U-slot in them lets the outdrive pass when the diff is lifted out.
+  of the wall stay in one piece; a U-slot in them lets the outdrive pass when the diff is lifted out. The cap has
+  a 1.6 mm chamfer on the three bottom edges that sit on the floor of the pocket and 2.5 mm on its two outer
+  vertical edges, so the same cap also fits the rounded pockets of the milled spool housing.
 - **Edges and corners:** every outer edge of the printed parts has a 0.6 mm chamfer. Every inside corner has a
   stabilising triangle: 3 mm at the ears and their stabilising rectangles and around the pinion block, 2.5 mm in
   the corners of the cavity and on the knuckle. The carbon plates have their outer corners cut flat, a triangle
@@ -336,7 +338,7 @@ adjusted to this build.
 | file | part | material | size | mass |
 |---|---|---|---|---|
 | step/diff_housing.step | diff housing (body 47.5 × 60 × 67) with ears and pinion block | MJF PA12 | 92 × 65 × 67 | 157 g |
-| step/bearing_cap.step (×2) | bearing cap | MJF PA12 | 7 × 35 × 33 | 7 g |
+| step/bearing_cap.step (×2) | bearing cap | MJF PA12 | 7 × 35 × 33 | 6 g |
 | step/lower_wishbone.step (×2) | lower wishbone with shock lug | MJF PA12 | 76 × 61 × 12 | 18 g |
 | step/upper_wishbone.step (×2) | upper wishbone | MJF PA12 | 76 × 44 × 12 | 13 g |
 | step/steering_knuckle_R.step, _L.step | steering knuckle, right and mirrored left | MJF PA12 | 19 × 44 × 67 | 13 g |
@@ -430,7 +432,7 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
   inside with 1.5 mm room and finds 1.6 mm (see Wheels).
 - **What is still sharp:** bearing seats, the bottoms of blind holes and the mouths of the ball sockets, on purpose.
   The build also counts short edges up to 2 mm where chamfers meet (44 on the housing, 28 on each wishbone, 26
-  on each knuckle, 32 on the steering bridge, 8 on each bearing cap), and a few longer ones: 4 on the housing and
+  on each knuckle, 32 on the steering bridge, 6 on each bearing cap), and a few longer ones: 4 on the housing and
   2 on each bearing cap at the split line of the bearing seats, and 4 inside corners of 4 mm on each knuckle
   where the block of the inner bearing meets the wedge-shaped nose of the plate. The counts are in `parts.json`.
 - **The wishbones have cut inboard corners:** a 45° cut on each end of the hinge barrel makes room for the
@@ -552,13 +554,16 @@ The same principles as the front bulkhead.
   pocket of the bearing cap, outward they stop where the pinion would come closer than 3 mm to the chassis plate.
   That is every pinion from **20T to 60T** on the 34T spur. The screw heads are sunk into the plate, because the
   pinion runs 2 mm in front of it.
-- **Stabilising rectangles** stand at the foot of the motor plate, one on each side of the motor, each with a
-  triangle on top and one in the corner beside it.
+- **Stabilising rectangles** stand at the foot of the motor plate, one on each side of the motor, each rounded
+  into the plate above and beside it.
 - **The side toward the motor is open,** so the pinion can reach the spur gear. The top brace has a rectangular
   opening over the spur gear.
 - **Screws, all M3:** six countersunk from below into inserts, four M3 × 40 from the top through brace and caps,
   two from the top into the motor plate.
-- Every outer edge is chamfered, every inside corner has a stabilising triangle, the slots have chamfered mouths.
+- **Milling-friendly (Conrad: CNC milled from aluminium 6061):** every outer edge is chamfered, and every inside
+  corner is rounded instead of a stabilising triangle: R3 (a 6 mm end mill) in the corners of the cavity, of the
+  cap pockets and at the feet of the motor plate, R1 at the floors of the cap pockets (the corner radius of the
+  tool). The slots have chamfered mouths. In 6061 the holes for the inserts become M3 threads (core hole 2.5 mm).
 
 ### Gearing options with the 4278 motor and the 34T spur
 
@@ -575,8 +580,8 @@ small pinions: 46 mm starts at 28T, 50 mm at 32T, 56 mm at 38T.
 
 | file | part | material | size | mass |
 |---|---|---|---|---|
-| step/centre_housing.step | spool housing with motor plate | MJF PA12 or CNC 6061 | 107 × 68 × 67 | 101 g in PA12, 270 g in 6061 |
-| step/bearing_cap.step (×2) | bearing cap, same part as on the front bulkhead | MJF PA12 | 7 × 35 × 33 | 7 g |
+| step/centre_housing.step | spool housing with motor plate | MJF PA12 or CNC 6061 | 107 × 68 × 67 | 99 g in PA12, 266 g in 6061 |
+| step/bearing_cap.step (×2) | bearing cap, same part as on the front bulkhead | MJF PA12 | 7 × 35 × 33 | 6 g |
 
 Top brace and chassis plate: see the whole car.
 
@@ -666,7 +671,7 @@ The front bulkhead turned by 180°, with a hub carrier instead of the steering k
 | file | part | material | size | mass |
 |---|---|---|---|---|
 | step/diff_housing.step | diff housing – same part as at the front | MJF PA12 | 92 × 65 × 67 | 157 g |
-| step/bearing_cap.step (×2) | bearing cap – same part as at the front | MJF PA12 | 7 × 35 × 33 | 7 g |
+| step/bearing_cap.step (×2) | bearing cap – same part as at the front | MJF PA12 | 7 × 35 × 33 | 6 g |
 | step/rear_lower_wishbone.step (×2) | rear lower wishbone with shock lug | MJF PA12 | 70 × 61 × 11 | 19 g |
 | step/rear_upper_wishbone.step (×2) | rear upper wishbone | MJF PA12 | 70 × 44 × 11 | 18 g |
 | step/hub_carrier_L.step, _R.step | hub carrier, left and mirrored right | MJF PA12 or metal print | 40 × 60 × 55 | 34 g |

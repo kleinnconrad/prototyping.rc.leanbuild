@@ -50,7 +50,8 @@ All details of every part are in [`cad/README.md`](cad/README.md).
 - **Few parts, few screws.** Three modules on one chassis plate under one top brace. Parts are reused: the diff
   housing is the same front and rear; one bearing cap serves both diffs and the spool; splitter, splitter mount,
   body post plate and battery tray are each one part used twice.
-- **Rectangles and triangles.** Every outer edge has a chamfer, every inside corner a stabilising triangle.
+- **Rectangles and triangles.** Every outer edge has a chamfer, every inside corner a stabilising triangle. The
+  spool housing is milled, so its inside corners are rounded instead.
 - **Cheap or high class: the design allows both.** The housings, wishbones, knuckles, hub carriers and steering
   parts can be made in either of two ways:
   - **cheap:** MJF 3D prints in PA12 nylon;
@@ -66,7 +67,7 @@ All details of every part are in [`cad/README.md`](cad/README.md).
 | parts | material | process | why |
 |---|---|---|---|
 | chassis plate, top brace, splitters, splitter mounts, pin plates, body post plates, post bridge | carbon plate | 2D milled | cheap |
-| spool housing with motor mount | aluminium 6061 | CNC milled | carries the hot motor; 6061 conducts heat well and is cheaper to mill than 7075; the most expensive part |
+| spool housing with motor mount | aluminium 6061 | CNC milled (rounded inside corners for the end mill) | carries the hot motor; 6061 conducts heat well and is cheaper to mill than 7075; the most expensive part |
 | motor mount, cheaper alternative | [Scorched RC Roto-Lok](https://scorchedparts.co.uk/products/roto-lok-motormount-30mm-arrma-1-8th-and-1-7th-trucks-for-1-5th-scale-motors) (7075, made for the Limitless, about £99) | bought | needs small adaptations of the car; takes 64–97 teeth pinion + spool gear: from 30T on the 34T spool, from 25T on the roller's 39T |
 | all other parts: diff housings, wishbones, steering knuckles, hub carriers, battery trays, steering parts, caps | PA12 nylon | MJF 3D print | keeps the cost of the car reasonable |
 
@@ -98,7 +99,7 @@ Bought parts (roller, screws, bearings, inserts, rod ends, electronics) are not 
 | module | what it holds | mass of the designed parts |
 |---|---|---|
 | **Front section** | diff housing, upper and lower wishbones, steering knuckles on pivot balls inside the rims, shocks on the front face of the housing (no shock tower), steering | 555 g |
-| **Centre section** | spool housing with the ARRMA spool turned end for end; its rear wall continues sideways as the motor plate, with slots for the sliding motor | 114 g |
+| **Centre section** | spool housing with the ARRMA spool turned end for end; its rear wall continues sideways as the motor plate, with slots for the sliding motor | 112 g |
 | **Rear section** | the front diff housing turned by 180°, wishbones, hub carriers on hinge pins, shocks on the rear face | 568 g |
 | **Chassis plate and top brace** | 4 mm and 3 mm carbon. With the three housings they form a closed box from axle to axle | 767 g |
 | **Battery trays** | one on each outer edge of the chassis plate, behind the front wheel arches | 48 g |

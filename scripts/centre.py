@@ -9,7 +9,9 @@ standing on the carbon chassis plate (both plates: chassis.py). Same principles 
   PINION_T),
 - the side toward the motor is open: the pinion reaches the spur gear there,
 - M3 countersunk screws from below, M3 screws from the top through brace and caps,
-- every outer edge chamfered, a stabilising triangle in every inside corner.
+- every outer edge chamfered. Conrad: the housing is CNC milled from 6061, so it is milling-friendly - every
+  inside corner is rounded instead of a stabilising triangle (P.MILL_R for the end mill, P.MILL_FLOOR_R at the
+  floors of the cap pockets).
 
 Coordinates: spool axis = y axis at height Z_AX, origin = spool centre, motor at x < 0. Everything is built in spool
 coordinates (+y = the spur side, P.SPOOL) and mirrored into the car by `car` (Conrad: the spool turned end for end,
@@ -53,22 +55,19 @@ def foot_blocks():
 def housing():
     zt, e = P.Z_TOP, 2.0
     feet, fy, fz = foot_blocks()
+    r = P.MILL_R
     s = union(
         chbox(XL, XR, C0, O0, Z0, zt),                                         # front wall + motor plate
         chbox(-XC, XR, -O0, -C0, Z0, zt),                                      # rear wall
         chbox(XC, XR, -C0 - e, C0 + e, Z0, zt),                                # side wall
-        tri_prism("z", (XC, C0), (-1, -1), TRI - 0.5, Z0, zt),                 # triangles in the cavity corners
-        tri_prism("z", (XC, -C0), (-1, 1), TRI - 0.5, Z0, zt),
+        fillet_prism("z", (XC, C0), (-1, -1), r, Z0, zt),                      # rounded cavity corners
+        fillet_prism("z", (XC, -C0), (-1, 1), r, Z0, zt),
     )
-    tt = P.FOOT[1] - 4.0
-    above = lambda x0, x1: prism("yz", [(O0 - 3, fz + tt + 3), (O0 + tt + 3, fz - 3), (O0 + tt + 3, fz + tt + 9),   # noqa: E731
-                                        (O0 - 3, fz + tt + 9)], x0, x1)
     for (x0, x1), xi, sx in zip(feet, (feet[0][1], feet[1][0]), (1, -1)):      # stabilising rectangles at the foot
-        s = s.union(chbox(x0, x1, O0 - e, fy, Z0, fz))                         # of the motor plate ...
-        s = s.union(tri_prism("x", (O0, fz), (1, 1), tt, x0, x1))              # ... each with its triangle
-        side = tri_prism("z", (xi, O0), (sx, 1), TRI, Z0, fz + tt, ends="a")   # ... and one in the corner beside it
-        s = s.union(side.cut(above(xi - 5, xi + 5)))
-    s = s.cut(both_walls(B.cap_pocket())).union(both_walls(B.cap_pocket_triangles()))
+        s = s.union(chbox(x0, x1, O0 - e, fy, Z0, fz))                         # of the motor plate, rounded into
+        s = s.union(fillet_prism("x", (O0, fz), (1, 1), r, x0, x1))            # the plate above ...
+        s = s.union(fillet_prism("z", (xi, O0), (sx, 1), r, Z0, fz))           # ... and beside them
+    s = s.cut(both_walls(B.cap_pocket(r, P.MILL_FLOOR_R)))                     # rounded pockets, no triangles
     hp = P.MOTOR_BOLT_PITCH / 2
     (xa, xb), za = P.MOTOR_X, P.Z_AX
     cuts = [

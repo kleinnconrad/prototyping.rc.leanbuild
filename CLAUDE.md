@@ -84,6 +84,9 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   Do not widen the inboard face of the plate or narrow the bores without re-checking.
 - Every sharp edge gets a chamfer, every sharp (inside) corner gets a stabilising triangle. Build parts from
   chamfered blocks (`chbox`) and add `tri_prism` gussets (`scripts/cqkit.py`); the build prints the sharp edges left.
+  Exception (Conrad): the spool housing is CNC milled from 6061 and milling-friendly - its inside corners are
+  rounded (`cqkit.fillet_prism`; `MILL_R` 3 = a 6 mm end mill, `MILL_FLOOR_R` 1 at the floors of the cap pockets,
+  `bulkhead.cap_pocket(rs, rf)`); the shared bearing cap has chamfers that clear them (`CAP_CUT`).
 - Top brace and chassis plate in carbon, everything else MJF PA12.
 - Conrad: front toe 0 deg, camber 0 deg (set with tie rods and pivot balls).
 - Caster (Conrad): 15 deg at the front (`CASTER`). The hinge pins stay level; the pivot balls are shifted along
@@ -135,7 +138,8 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
 
 ## Centre section – what applies
 - Follows the bulkhead's principles: rectangular walls, carbon chassis plate below and carbon top brace above,
-  M3 countersunk screws from below, chamfer on every edge, stabilising triangle in every inside corner.
+  M3 countersunk screws from below, chamfer on every edge. Inside corners rounded for milling (Conrad: 6061),
+  no triangles.
 - The spool bearings use the SAME bearing cap as the front bulkhead (`bulkhead.bearing_cap`, pocket code shared via
   `bulkhead.cap_pocket`). The housing therefore has the same height `Z_TOP`. The ARRMA spool has its bearings
   further apart (`SPOOL_BRG`): the walls, seats, pockets and caps sit `centre.DC` further out than in the diff

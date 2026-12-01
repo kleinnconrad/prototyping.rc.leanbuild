@@ -4,8 +4,8 @@
    "part": "centre_housing",
    "qty": 1,
    "process": "MJF PA12 or CNC 6061 (motor heat)",
-   "volume_cm3": 100.1,
-   "mass_g": 101,
+   "volume_cm3": 98.4,
+   "mass_g": 99,
    "size_mm": [
     107,
     68,
@@ -14,7 +14,7 @@
    "valid_single_solid": true,
    "sharp_edges": {
     "straight_over_2mm": 12,
-    "straight_short": 40,
+    "straight_short": 18,
     "round": 30
    }
   },
@@ -22,8 +22,8 @@
    "part": "bearing_cap",
    "qty": 2,
    "process": "MJF PA12 - same part as on the front bulkhead",
-   "volume_cm3": 6.6,
-   "mass_g": 7,
+   "volume_cm3": 6.4,
+   "mass_g": 6,
    "size_mm": [
     7,
     35,
@@ -32,8 +32,8 @@
    "valid_single_solid": true,
    "sharp_edges": {
     "straight_over_2mm": 2,
-    "straight_short": 8,
-    "round": 8
+    "straight_short": 6,
+    "round": 14
    }
   }
  ],

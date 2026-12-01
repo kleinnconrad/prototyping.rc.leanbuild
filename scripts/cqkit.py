@@ -49,6 +49,11 @@ def prism(plane, pts, lo, hi, r=0.0):
     s = cq.Workplane("XY").polyline(pts).close().extrude(hi - lo)
     if r:
         s = s.edges("|Z").fillet(r)
+    return _place(s, plane, lo, hi)
+
+
+def _place(s, plane, lo, hi):
+    """a solid extruded along local z (0 .. hi - lo) -> along the third axis of a main plane, from lo to hi"""
     if plane == "xy":
         return s.translate((0, 0, lo))
     if plane == "xz":                               # local (x, y, z) -> (x, -z, y)
@@ -161,6 +166,45 @@ def tri_prism(axis, corner, dirs, t, a, b, c=CH, ends="ab"):
             if ("a" in ends and abs(m - a) < 1e-6) or ("b" in ends and abs(m - b) < 1e-6):
                 sel.append(ed)
     return wp(s.val().chamfer(c, None, sel)) if sel and c else s
+
+
+def fillet_prism(axis, corner, dirs, r, a, b, c=CH, ends="ab"):
+    """rounded inside corner (for milled parts, r = radius of the end mill): like tri_prism, but the free face is
+    a quarter round of radius r, tangent to both walls. Free ends ('a', 'b') get an edge break on the round."""
+    (u, v), (su, sv), e = corner, dirs, 2.0
+    k = r * (1 - math.sqrt(0.5))
+    s = (cq.Workplane("XY").moveTo(u + su * r, v - sv * e).lineTo(u + su * r, v)
+         .threePointArc((u + su * k, v + sv * k), (u, v + sv * r))
+         .lineTo(u - su * e, v + sv * r).lineTo(u - su * e, v - sv * e).close().extrude(b - a))
+    s = _place(s, _PLANE[axis], a, b)
+    i = "xyz".index(axis)
+    sel = [ed for ed in s.edges().vals() if ed.geomType() == "CIRCLE"
+           and any(x in ends and abs(ed.positionAt(0.5).toTuple()[i] - w) < 1e-6 for x, w in (("a", a), ("b", b)))]
+    return wp(s.val().chamfer(c, None, sel)) if sel and c else s
+
+
+def _uvw(axis, u, v, w):
+    """point from the two coordinates across a main axis (x-y-z order) and the one along it"""
+    return {"z": Vector(u, v, w), "x": Vector(w, u, v), "y": Vector(u, w, v)}[axis]
+
+
+def rrect_wire(axis, u0, u1, v0, v1, w, corners=(), r=0.0):
+    """rectangle across a main axis at w; the corners listed as (su, sv) (+1 = the u1 / v1 side) rounded with r"""
+    pts = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+    wire = cq.Wire.makePolygon([_uvw(axis, u, v, w) for u, v in pts], close=True)
+    if r and corners:
+        at = [_uvw(axis, u1 if su > 0 else u0, v1 if sv > 0 else v0, w) for su, sv in corners]
+        wire = wire.fillet2D(r, [vx for vx in wire.Vertices() if any((vx.Center() - p).Length < 1e-6 for p in at)])
+    return wire
+
+
+def rim_chamfer(axis, w, d, u0, u1, v0, v1, corners, r, c, ext=1.0):
+    """cutter that chamfers (c) the rim of a rectangular opening with rounded corners: the face of the part lies at
+    w across `axis`, d = +1 / -1 points out of the material. Follows the rounded corners (r) around."""
+    inner = rrect_wire(axis, u0, u1, v0, v1, w - d * c, corners, r)
+    outer = rrect_wire(axis, u0 - c, u1 + c, v0 - c, v1 + c, w, corners, r + c)
+    top = rrect_wire(axis, u0 - c, u1 + c, v0 - c, v1 + c, w + d * ext, corners, r + c)
+    return wp(cq.Solid.makeLoft([inner, outer], True)).union(wp(cq.Solid.makeLoft([outer, top], True)))
 
 
 def edge_cut(axis, corner, dirs, c, a, b):
