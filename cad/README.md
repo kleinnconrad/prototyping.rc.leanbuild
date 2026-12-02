@@ -35,7 +35,7 @@ In each folder: `step/` (one STEP per part, and the assembly of the module), `st
 the checks). A part that is used in two modules is in both folders under the same name.
 
 - **The whole car assembled:** `car/step/car_assembly.step` holds every designed part in its place, each as its
-  own named solid; `car/stl/car_assembly.stl` is the same as one mesh (no part names or colours).
+  own named solid.
 - **DXF files** hold the outline, the openings and every bore as a circle. Countersinks are not in the DXF; they
   are in the STEP and STL files.
 - **Coordinates:** x to the right, y forward, z up; z = 0 is the underside of the chassis plate. The origin is

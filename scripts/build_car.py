@@ -45,8 +45,7 @@ def car(front_shapes=None):
 INST = car()
 CHECK = A.battery_check()                     # batteries and straps: in the checks only, not exported or rendered
 A.export_assembly(INST, f"{OUT}/step/car_assembly.step", "car", sections=True)
-n = A.export_assembly_stl(INST, f"{OUT}/stl_parts/car_assembly.stl")
-print(f"assembly: car_assembly.step and car_assembly.stl, {n} designed parts in place")
+print(f"assembly: car_assembly.step, {sum(1 for i in INST if i[3])} designed parts in place")
 RAKE = R("x", -P.RAKE, about=(0, P.FRONT_Y, -P.RIDE_H))       # the renders: the car on its four tyres (nose down)
 A.export_stl(None, INST, f"{OUT}/stl", RAKE)
 bad = A.overlaps(INST + CHECK)
