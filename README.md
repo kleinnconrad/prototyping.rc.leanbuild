@@ -215,7 +215,6 @@ happen before the parts are made, in this order:
 | [`cad/`](cad/) | every designed part as STEP and STL, every flat part as DXF, a part list per module |
 | [`cad/README.md`](cad/README.md) | **all details:** how each part works, dimensions and their sources, bought parts, checks |
 | `cad/car/step/car_assembly.step` | the whole car assembled, every part as its own named solid |
-| `cad/car/stl/car_assembly.stl` | the whole car assembled as one STL mesh |
 | [`docs/donor_parts.md`](docs/donor_parts.md) | the ARRMA parts of the roller with their part numbers |
 | [`docs/electronics.md`](docs/electronics.md) | the electronics: motor, ESC, servo, batteries, receiver, gyro; where they sit, wiring, sources |
 | `scripts/` | the Python code that generates everything; all dimensions are in `scripts/params.py` |

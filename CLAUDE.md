@@ -312,8 +312,8 @@ re-render `renders/` with `scripts/render_all.sh`. Conrad: at most 15 pictures i
 steering; centre: assembly, exploded; rear: assembly, exploded, hub carrier). Conrad added two: the hero view
 without tyres and rims (view `carbare`, `renders/car/1_car_no_tyres.png`, in the script, right below the first
 picture of the root README) and the electronics picture (not in the script). Other views are for checking only.
-`build_car.py` also writes `car_assembly.stl` (Conrad: every designed part in place, one file) next to
-`car_assembly.step`.
+`build_car.py` writes `car_assembly.step` (every designed part in place, each a named solid). Conrad: no assembly
+STL (removed - it duplicated the STEP and the part STLs).
 
 ## Sources
 - Conrad: the open parts database Hobbydex (https://hobbydex.com, data on GitHub hobbydex/hobbydex-rc, CC BY 4.0)
