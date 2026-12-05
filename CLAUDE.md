@@ -324,3 +324,16 @@ STL (removed - it duplicated the STEP and the part STLs).
 ## History
 Two earlier attempts were rejected and removed: the front-section designs v0.1–v0.3, and a whole-car concept.
 Do not revive them.
+
+<!-- tkit:start utilities.toolkit.token: managed block, change .claude/tkit.toml instead -->
+## Working lean in this repo (tkit)
+`tkit` = `.claude/tkit/bin/tkit` (on PATH in Claude Code sessions; otherwise `sh .claude/tkit/bin/tkit ...`).
+- The session starts with a project map: files and their purpose, docs, targets, recent commits. Don't explore the tree again; `tkit map` reprints it.
+- Locate, then read narrowly: `tkit find NAME` (definition + uses), `tkit outline FILE` (symbols, sections, line ranges), then Read with offset/limit. `tkit show FILE SYMBOL` prints one function, constant or section.
+- Guards: a whole-file Read over the size limit is refused once and the file's outline is shown; re-reading an unchanged file is refused once. Repeat the call if you really need it.
+- Builds and tests run as targets: `tkit run NAME` or `tkit run affected` (skips targets whose inputs are unchanged; prints a summary and the metrics changes; full log: `tkit log NAME --grep=RE`). `tkit status`: what is stale. `tkit impact FILE`: what a file feeds.
+- Delegate, and ask for short answers: running targets -> `task-runner` (Haiku); docs after a change -> `doc-sync` (Sonnet); review of a finished change -> `change-reviewer` (Sonnet). Design decisions and code edits stay in the main conversation.
+- Searches: locating (where a name is defined or used, which files do X) -> `Explore` (Haiku). A hard search, one that needs judgment (how or why something works, the cause of a bug, a behaviour without a known name, data flow across modules, whether two places agree) -> `deep-search` (main model), or do it yourself with the look-ups above. When Explore ends with `Needs deep-search`, pass the question on.
+- CAD: never open exported geometry (STEP, STL, DXF, 3MF, ...): `tkit info FILE` gives solids, parts, extent, volume and bores. Part data comes from the build's metrics JSON.
+- A geometry change: `tkit impact FILE` -> edit -> task-runner: `tkit run affected` -> read the metrics changes -> only if the question is visual, `cad-visual-check` with a preview-size render -> `tkit publish NAME` (copies only files whose geometry changed; export timestamps are ignored).
+<!-- tkit:end -->
