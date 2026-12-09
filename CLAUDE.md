@@ -169,15 +169,19 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
 - It is the front bulkhead turned by 180 deg: the SAME diff housing, bearing caps, hinge pins and shock
   layout (`build_rear.py` builds in front coordinates and turns everything at the end). Pinion forward, shocks on
   the rear face. Do not fork these parts for the rear.
-- Hub carrier (`scripts/hub_carrier.py`; Conrad: the plate with four ears and a square barrel was too big and
-  bulky - lean design with the same function): a flat H in the plane of the outer hinge pins (`RP_X`, `HC_T`) -
-  two posts where the ears of the housing are (square pin eyes `HC_EAR`, a slim web between
-  them), so the outer hinge pins are the same pin as the lower pin of the housing and the pin plates are the
-  housing's (8 per rear section); a crossbar above the axle that arches over the driveshaft; on it an octagonal
-  barrel (`HC_WALL`) that reaches into the rim for the bearings of the ARRMA rear axle (6702 on the cup, 688 on
-  the stub), its underside mitred at 45 deg. Do not bring back the solid plate. Rear driveline:
+- Hub carrier (`scripts/hub_carrier.py`; Conrad: the plate with four ears was too big and bulky, a 60 mm wide
+  frame still was - "make the rear hub carrier smaller", the rear wishbones may change for it): a slim upright,
+  40 mm wide (`HC_Y`). Two posts in the plane of the outer hinge pins (`RP_X`: the pin plates 3 mm from the tyre,
+  `HC_TYRE`), each with a square pin eye at the bottom and at the top (`HC_EAR`) and a slim web (`HC_T`); a short
+  crossbar between the webs; an octagonal barrel (`HC_WALL`) through them into the rim for the bearings of the
+  ARRMA rear axle (6702 on the cup, 688 on the stub), its underside mitred at 45 deg between the posts. The tip
+  of a wishbone sits between the two eyes of one height; outer hinge pins: plain 4 x 40. The pin plates are the
+  housing's (8 per rear section). Do not bring back the wide carrier. Rear driveline:
   dogbone ARAC4031 91 mm, wheel axle ARAC9420, hex 16.5 mm.
-- Rear wishbones: rectangles with a hinge barrel at each end; the lower one keeps the shock lug at `SHOCK_RUN`.
+- Rear wishbones (Conrad: the front wishbones are the inspiration): the same full-width rectangles as at the front
+  (`ARM_LO_RECT`, `ARM_UP_RECT`), then they narrow to a slim tip - a short hinge barrel, 23.6 mm wide
+  (`REAR_TIP_Y`, `REAR_TIP_L`) - instead of the block for the pivot ball. 63.3 mm from pin to pin (`REAR_ARM_L`);
+  the lower one keeps the shock lug at `SHOCK_RUN`.
 - Conrad: rear toe-in 2.5 deg, camber 0 deg. All hinge axes parallel, equal wishbones, no toe link: the toe-in is
   built into the hub carrier (`REAR_TOE`: bearing barrel and bores turned about the vertical through the dogbone
   joint `RJ_X`). Left and right carriers are therefore mirrored parts.

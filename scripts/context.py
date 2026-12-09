@@ -178,9 +178,9 @@ def _nut(y, x, z, af=5.5, h=2.4):
     return wp(cq.Workplane("XZ").polygon(6, af / math.cos(math.pi / 6)).extrude(-h).val()).translate((x, y, z))
 
 
-def hinge_pin(x, z):
+def hinge_pin(x, z, half=P.PIN_L / 2):
     """plain hinge pin 4 x 60 (x > 0 side): from the outer face of one ear to the other; the pin plates hold it"""
-    return cyl("y", (x, z), P.PIN_D / 2 - 0.02, -P.PIN_L / 2, P.PIN_L / 2)
+    return cyl("y", (x, z), P.PIN_D / 2 - 0.02, -half, half)
 
 
 def _sleeve(x, z, y0, y1):
@@ -214,10 +214,11 @@ def pins():
 
 
 def outer_pins():
-    """rear section: the two hinge pins of the hub carrier (x > 0 side) - the same plain pin as the lower one in
-    the housing - and the screws of its two pin plates"""
-    plates = union(*[_plate_screw(P.RP_X, (P.Z_LO + P.Z_UP) / 2, sy * (P.OUT_Y + P.PIN_PLATE[1]), sy) for sy in (1, -1)])
-    return union(hinge_pin(P.RP_X, P.Z_LO), hinge_pin(P.RP_X, P.Z_UP), plates)
+    """rear section: the two hinge pins of the hub carrier (x > 0 side) - plain 4 x 40 pins - and the screws of its
+    two pin plates"""
+    hy = P.HC_Y
+    plates = union(*[_plate_screw(P.RP_X, (P.Z_LO + P.Z_UP) / 2, sy * (hy + P.PIN_PLATE[1]), sy) for sy in (1, -1)])
+    return union(hinge_pin(P.RP_X, P.Z_LO, hy), hinge_pin(P.RP_X, P.Z_UP, hy), plates)
 
 
 def shock_ball_screw():

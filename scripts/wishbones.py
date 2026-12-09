@@ -6,9 +6,9 @@ front, upper: short rectangle + triangle.
 Both narrow toward the tip: the knuckle sits inside the wheel, and at full lock the rim swings in beside the tips.
 Both end in a block with an M6 thread: the pivot ball is screwed in horizontally, as on the ARRMA arms.
 
-rear: the wheel does not steer, so the outer end is a second hinge, the same as the inner one. Both rear
-      wishbones are a plain rectangle with a hinge barrel at each end and two triangular windows; the lower one
-      has the same shock lug as at the front.
+rear: the wheel does not steer, so the outer end is a second hinge. The rear wishbones follow the front ones:
+      the same full-width rectangles, then they narrow to a slim tip. The tip is a short hinge barrel that sits
+      between the two pin eyes of the hub carrier. The lower one has the same shock lug as at the front.
 
 All are symmetric about their mid plane, so the same part fits left and right (turned over).
 
@@ -81,30 +81,31 @@ def upper_wishbone():
     return _wishbone(P.ARM_UP_RECT, lug=False, tip_y=P.BALL_Y_UP)
 
 
-def _rear_wishbone(lug):
-    """rectangle with a hinge barrel at each end (x = 0: housing, x = REAR_ARM_L: hub carrier)"""
-    ln, br = P.REAR_ARM_L, P.BOSS_R
-    raw = Polygon([(0, W), (ln, W), (ln, -W), (0, -W)])
+def _rear_wishbone(rect, lug):
+    """rect = length of the full-width rectangle (x = 0: hinge barrel in the housing); from there the wishbone
+    narrows to its tip, a hinge barrel between the pin eyes of the hub carrier (x = REAR_ARM_L)"""
+    ln, br, wt, tl = P.REAR_ARM_L, P.BOSS_R, P.REAR_TIP_Y, P.REAR_TIP_L
+    raw = Polygon([(0, W), (rect, W), (ln - tl, wt), (ln, wt), (ln, -wt), (ln - tl, -wt), (rect, -W), (0, -W)])
     outline = raw
     if lug:                                         # the lug of the front wishbone, at the same place (same shock
-        r, lw, ly = P.SHOCK_RUN, P.LUG_W, P.LUG_Y   # geometry); its outboard foot stays clear of the ear of the carrier
-        xo = min(r + lw, ln - P.HC_EAR - 1.5 - TRI)
-        outline = raw.union(Polygon([(r - lw - 9, W - 1), (xo, W - 1), (r + lw - 3, ly), (r - lw + 3, ly)]))
-    plate = bevel2d(outline, 1.5, TRI).difference(_windows(raw, br + 3.5, ln - br - 3.5, diagonal=True))
+        r, lw, ly = P.SHOCK_RUN, P.LUG_W, P.LUG_Y   # geometry); its outboard foot ends where the tip begins
+        outline = raw.union(Polygon([(r - lw - 9, W - 1), (min(r + lw, ln - tl), W - 1), (r + lw - 3, ly), (r - lw + 3, ly)]))
+    # the windows end a frame member before the tip
+    plate = bevel2d(outline, 1.5, TRI).difference(_windows(raw, br + 3.5, ln - tl - RIM - 0.5, diagonal=lug))
     s = union(extrude2d(plate, -T2, T2, CH),
-              chcyl("y", (0, 0), br, -W, W), chcyl("y", (ln, 0), br, -W, W))   # hinge barrels
-    cuts = [chole("y", (0, 0), P.PIN_D / 2, -W, W), chole("y", (ln, 0), P.PIN_D / 2, -W, W)]
-    for x, sx in ((-br, 1), (ln + br, -1)):         # the corners make room for the triangles at the ears
-        cuts += [edge_cut("z", (x, W), (sx, -1), EAR_RELIEF, -br - 1, br + 1),
-                 edge_cut("z", (x, -W), (sx, 1), EAR_RELIEF, -br - 1, br + 1)]
+              chcyl("y", (0, 0), br, -W, W), chcyl("y", (ln, 0), br, -wt, wt))   # hinge barrels
+    cuts = [chole("y", (0, 0), P.PIN_D / 2, -W, W), chole("y", (ln, 0), P.PIN_D / 2, -wt, wt),
+            # the inboard corners make room for the stabilising triangles at the ears of the housing
+            edge_cut("z", (-br, W), (1, -1), EAR_RELIEF, -br - 1, br + 1),
+            edge_cut("z", (-br, -W), (1, 1), EAR_RELIEF, -br - 1, br + 1)]
     if lug:
         cuts.append(chole("y", (P.SHOCK_RUN, 0), P.INSERT_D / 2, P.LUG_Y - P.INSERT_L - 1, P.LUG_Y, ca=0))   # M3 insert
     return s.cut(union(*cuts))
 
 
 def rear_lower_wishbone():
-    return _rear_wishbone(lug=True)
+    return _rear_wishbone(P.ARM_LO_RECT, lug=True)
 
 
 def rear_upper_wishbone():
-    return _rear_wishbone(lug=False)
+    return _rear_wishbone(P.ARM_UP_RECT, lug=False)
