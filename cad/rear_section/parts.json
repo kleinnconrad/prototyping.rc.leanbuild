@@ -40,29 +40,11 @@
    "part": "rear_lower_wishbone",
    "qty": 2,
    "process": "MJF PA12",
-   "volume_cm3": 18.8,
+   "volume_cm3": 18.9,
    "mass_g": 19,
    "size_mm": [
-    70,
+    74,
     61,
-    11
-   ],
-   "valid_single_solid": true,
-   "sharp_edges": {
-    "straight_over_2mm": 0,
-    "straight_short": 0,
-    "round": 8
-   }
-  },
-  {
-   "part": "rear_upper_wishbone",
-   "qty": 2,
-   "process": "MJF PA12",
-   "volume_cm3": 17.3,
-   "mass_g": 18,
-   "size_mm": [
-    70,
-    44,
     11
    ],
    "valid_single_solid": true,
@@ -73,44 +55,62 @@
    }
   },
   {
+   "part": "rear_upper_wishbone",
+   "qty": 2,
+   "process": "MJF PA12",
+   "volume_cm3": 13.6,
+   "mass_g": 14,
+   "size_mm": [
+    74,
+    44,
+    11
+   ],
+   "valid_single_solid": true,
+   "sharp_edges": {
+    "straight_over_2mm": 0,
+    "straight_short": 0,
+    "round": 2
+   }
+  },
+  {
    "part": "hub_carrier_L",
    "qty": 1,
    "process": "MJF PA12 (or metal print)",
-   "volume_cm3": 33.5,
-   "mass_g": 34,
+   "volume_cm3": 16.7,
+   "mass_g": 17,
    "size_mm": [
+    36,
     40,
-    60,
     55
    ],
    "valid_single_solid": true,
    "sharp_edges": {
     "straight_over_2mm": 0,
-    "straight_short": 4,
-    "round": 11
+    "straight_short": 18,
+    "round": 22
    }
   },
   {
    "part": "hub_carrier_R",
    "qty": 1,
    "process": "MJF PA12 (or metal print), mirrored",
-   "volume_cm3": 33.5,
-   "mass_g": 34,
+   "volume_cm3": 16.7,
+   "mass_g": 17,
    "size_mm": [
+    36,
     40,
-    60,
     55
    ],
    "valid_single_solid": true,
    "sharp_edges": {
     "straight_over_2mm": 0,
-    "straight_short": 4,
-    "round": 11
+    "straight_short": 18,
+    "round": 22
    }
   },
   {
    "part": "pin_plate",
-   "qty": 4,
+   "qty": 8,
    "process": "2 mm carbon plate, 2D cut - same part as on the front bulkhead",
    "volume_cm3": 1.5,
    "mass_g": 2,
@@ -124,24 +124,6 @@
     "straight_over_2mm": 0,
     "straight_short": 0,
     "round": 0
-   }
-  },
-  {
-   "part": "carrier_pin_plate",
-   "qty": 4,
-   "process": "2 mm carbon plate, 2D cut",
-   "volume_cm3": 2.0,
-   "mass_g": 3,
-   "size_mm": [
-    19,
-    2,
-    55
-   ],
-   "valid_single_solid": true,
-   "sharp_edges": {
-    "straight_over_2mm": 0,
-    "straight_short": 0,
-    "round": 2
    }
   },
   {
@@ -201,54 +183,57 @@
  ],
  "upper_pin_z": 61.008886721787235,
  "top_z": 71.0,
- "outer_pin_x": 97.69141837903992,
- "arm_hinge_to_hinge": 59.441418379039916,
+ "outer_pin_x": 101.5403734779626,
+ "arm_hinge_to_hinge": 63.2903734779626,
  "gaps_mm": {
   "ride height": {
    "hub_carrier - lower_wishbone": 0.2,
    "hub_carrier - upper_wishbone": 0.2,
-   "hub_carrier - tyre": 1.5,
-   "hub_carrier - shock_spring": 12.9,
+   "hub_carrier - tyre": 4.1,
+   "hub_carrier - shock_spring": 21.4,
    "hub_carrier - driveshaft": 4.4,
-   "outer_pins - shock_rod": 12.7,
-   "tyre - lower_wishbone": 13.8,
-   "tyre - upper_wishbone": 10.0,
+   "outer_pins - shock_rod": 23.4,
+   "carrier_pin_plates - lower_wishbone": 3.8,
+   "tyre - lower_wishbone": 16.0,
+   "tyre - upper_wishbone": 8.9,
    "tyre - splitter": 18.9
   },
   "full compression": {
    "hub_carrier - lower_wishbone": 0.2,
    "hub_carrier - upper_wishbone": 0.2,
-   "hub_carrier - tyre": 1.5,
-   "hub_carrier - shock_spring": 12.7,
+   "hub_carrier - tyre": 4.1,
+   "hub_carrier - shock_spring": 21.5,
    "hub_carrier - driveshaft": 4.4,
-   "outer_pins - shock_rod": 12.7,
-   "tyre - lower_wishbone": 13.3,
-   "tyre - upper_wishbone": 10.1,
+   "outer_pins - shock_rod": 23.4,
+   "carrier_pin_plates - lower_wishbone": 3.0,
+   "tyre - lower_wishbone": 16.0,
+   "tyre - upper_wishbone": 8.9,
    "tyre - splitter": 26.9
   },
   "full droop": {
    "hub_carrier - lower_wishbone": 0.2,
    "hub_carrier - upper_wishbone": 0.2,
-   "hub_carrier - tyre": 1.5,
-   "hub_carrier - shock_spring": 13.2,
+   "hub_carrier - tyre": 4.1,
+   "hub_carrier - shock_spring": 21.5,
    "hub_carrier - driveshaft": 4.4,
-   "outer_pins - shock_rod": 12.7,
-   "tyre - lower_wishbone": 14.1,
-   "tyre - upper_wishbone": 9.9,
-   "tyre - splitter": 14.6
+   "outer_pins - shock_rod": 23.4,
+   "carrier_pin_plates - lower_wishbone": 3.0,
+   "tyre - lower_wishbone": 16.0,
+   "tyre - upper_wishbone": 8.9,
+   "tyre - splitter": 14.4
   }
  },
  "travel_checked_mm": [
   15.0,
-  -10.9
+  -11.6
  ],
  "driveshaft_length_change_mm": {
-  "full compression": -1.12,
-  "full droop": 0.07
+  "full compression": -1.0,
+  "full droop": 0.12
  },
  "reserve_checked_mm": 20.0,
  "shock_compression_mm": {
-  "at full compression": 32.4,
-  "at the reserve": 35.6
+  "at full compression": 31.9,
+  "at the reserve": 34.8
  }
 }
