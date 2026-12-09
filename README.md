@@ -43,7 +43,7 @@ All details of every part are in [`cad/README.md`](cad/README.md).
 | rear geometry | toe-in 2.5°, camber 0° (both fixed) |
 | batteries | two 3S LiPos (138 × 46 × 35 mm) in series, in trays on the outer edges of the chassis plate, toward the front |
 | body | body posts at the positions of the ARRMA Infraction 6S, so its bodies fit, e.g. PROTOform Corvette C8 (PRM157700) or Dodge Challenger SRT Demon (PRM158600) |
-| designed parts | 45 parts, about 2.1 kg |
+| designed parts | 45 parts, about 2.0 kg |
 
 ## Design principles
 
@@ -81,8 +81,8 @@ a lot.
 |---|---|---|
 | 21 carbon plates (4, 3 and 2 mm) | €220–380 | €600–1,000 |
 | spool housing with motor mount (CNC 6061) | €150–300 | €350–700 |
-| 33 MJF PA12 parts (670 cm³, half of it the two diff housings) | €170–250 | €550–900 |
-| **total** | **≈ €550–950** | **≈ €1,500–2,600** |
+| 33 MJF PA12 parts (630 cm³, half of it the two diff housings) | €160–240 | €500–800 |
+| **total** | **≈ €550–900** | **≈ €1,450–2,500** |
 
 How it was estimated: the volumes, plate areas and cut lengths of the parts (part lists and DXFs in `cad/`) times
 the rates services published in 2026: MJF PA12 about $0.28 per gram in China and €0.8–1.3 per cm³ in Europe; carbon
@@ -100,7 +100,7 @@ Bought parts (roller, screws, bearings, inserts, rod ends, electronics) are not 
 |---|---|---|
 | **Front section** | diff housing, upper and lower wishbones, steering knuckles on pivot balls inside the rims, shocks on the front face of the housing (no shock tower), steering | 555 g |
 | **Centre section** | spool housing with the ARRMA spool turned end for end; its rear wall continues sideways as the motor plate, with slots for the sliding motor | 112 g |
-| **Rear section** | the front diff housing turned by 180°, wishbones, hub carriers on hinge pins, shocks on the rear face | 568 g |
+| **Rear section** | the front diff housing turned by 180°, wishbones, hub carriers on hinge pins, shocks on the rear face | 524 g |
 | **Chassis plate and top brace** | 4 mm and 3 mm carbon. With the three housings they form a closed box from axle to axle | 767 g |
 | **Battery trays** | one on each outer edge of the chassis plate, behind the front wheel arches | 48 g |
 
@@ -113,7 +113,7 @@ Front and rear section each include a **splitter** (4 mm carbon, in the plane of
 | ![](renders/front_bulkhead/2_exploded.png) | ![](renders/centre_section/2_exploded.png) | ![](renders/rear_section/2_exploded.png) |
 
 **What is special**
-- **The hinge pins are plain 4 × 60 mm pins,** held by small carbon pin plates on the ears. The upper pins of the
+- **The hinge pins are plain 4 × 60 mm pins** (4 × 40 mm at the hub carriers), held by small carbon pin plates on the ears. The upper pins of the
   housings end in an M3 thread that carries the upper end of the shock.
 - **The steering knuckle sits inside the rim,** as on the Limitless: the outer joint of the ARRMA CVD is the
   kingpin. The retainer caps of the pivot balls have a window, so the camber can be set with the caps in place.
