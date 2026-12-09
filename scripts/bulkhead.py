@@ -190,9 +190,9 @@ def flat_plate(outline, holes, t, y0, sink=(0,)):
     return s.rotate((0, 0, 0), (1, 0, 0), 90).mirror("XZ").translate((0, y0, 0))      # (u, v, w) -> (u, w, v)
 
 
-def pin_plate():
-    """pin plate, in place on the front face of the +x ear: covers both pin ends"""
-    return flat_plate(pin_plate_2d(), pin_plate_holes(), P.PIN_PLATE[1], P.OUT_Y)
+def pin_plate(px=P.HINGE_X, oy=P.OUT_Y):
+    """pin plate, in place on the front face (y = oy) of the +x ear (px = x of its pins): covers both pin ends"""
+    return flat_plate(pin_plate_2d(px), pin_plate_holes(px), P.PIN_PLATE[1], oy)
 
 
 def pin_plate_inserts():

@@ -260,20 +260,29 @@ CAP_SCREW_L = 40.0                     # M3 screws through top brace and bearing
 # The rear section is the front one turned by 180 deg: the same diff housing, bearing caps, top brace and hinge
 # pins, pinion toward the centre of the car, shocks on the rear face. Same track width and wheels as at the front
 # (the Limitless runs the same 100 x 43 tyre on all four corners). The rear wheels do not steer: the hub carrier
-# hangs on two more hinge pins instead of pivot balls, between ears like the ones of the housing.
-HC_T = 6.0                             # plate of the hub carrier
-HC_EAR = 6.5                           # the ears reach this far around the hinge pin (4.5 mm of material)
+# hangs on two more hinge pins instead of pivot balls. It is a slim upright: the rear wishbones narrow to a tip
+# like the front ones, and the carrier holds each tip between two pin eyes.
+HC_Y = 20.0                            # hub carrier: half its width over the two posts. The outer hinge pins are plain
+                                       # 4 x 40 pins (a standard length)
+HC_T = 8.0                             # ... its posts: webs 8 x 8, they take the insert of a pin plate (hole 4 + 2 mm
+                                       # each side). The tip of a wishbone sits between the posts: 24 mm, enough for
+                                       # the 6702 (21 mm) to be pressed in between them
+HC_EAR = 6.5                           # ... its pin eyes reach this far around the hinge pin (4.5 mm of material); the
+                                       # pin plate is 1 mm wider on each side
+HC_WALL = (3.0, 2.5)                   # ... its bearing barrel (an octagon): around the 6702; around the bore of its nose
 REAR_TOE = 2.5                         # Conrad: toe-in of the rear wheels (deg). The axle bore of the hub carrier is
                                        # set at this angle, about the vertical through the dogbone joint (RJ_X); camber 0
 HC_BRG_IN = (AXLE_END_R - AXLE_R["seat"][1], AXLE_END_R - AXLE_R["seat"][1] + HUB_BRG_IN[2])     # x: inner bearing
 HC_BRG_OUT = (HEX_IN_R - HUB_BRG_OUT[2], HEX_IN_R)                # x: outer bearing
-HC_X1 = WHEEL_IN_X - 1.5 - OUT_Y * math.sin(math.radians(REAR_TOE))    # wheel side of the plate: 1.5 mm to the tyre
-                                       # where the toed-in wheel comes closest (the front edge of the plate)
-HC_X0 = HC_X1 - HC_T                   # inboard face of the plate
-RP_X = HC_X0 - 1.0 - BOSS_R            # outer hinge pins: the barrel of the wishbone clears the plate by 1 mm
-REAR_ARM_L = RP_X - HINGE_X            # rear wishbones, hinge pin -> hinge pin                    59.75
-HC_TRI = 8.0                           # stabilising triangle at the foot of each ear
-REAR_TRAVEL_DROOP = TRAVEL_DROOP * REAR_ARM_L / (KP_X - HINGE_X)     # same shock, slightly shorter arm
+HC_TYRE = 3.0                          # the pin plates of the carrier keep this distance to the tyre, where the toed-in
+                                       # wheel comes closest: that sets the outer hinge pins
+RP_X = WHEEL_IN_X - (HC_Y + PIN_PLATE[1]) * math.sin(math.radians(REAR_TOE)) - HC_TYRE - PIN_PLATE[0]
+REAR_ARM_L = RP_X - HINGE_X            # rear wishbones, hinge pin -> hinge pin                    63.29
+REAR_TIP_Y = HC_Y - HC_T - 0.2         # ... half width of their tip (0.2 mm play to the pin eyes)
+REAR_TIP_L = HC_EAR + 4.5              # ... the tip is straight this far from the outer pin: the wishbone clears the
+                                       # pin eyes over the whole travel. From there it widens like the front
+                                       # wishbones, to the same rectangles (ARM_LO_RECT, ARM_UP_RECT)
+REAR_TRAVEL_DROOP = TRAVEL_DROOP * REAR_ARM_L / (KP_X - HINGE_X)     # same shock, shorter arm
 REAR_TRAVEL_BUMP = RIDE_H_R            # compression: until the chassis plate touches the ground at the rear axle
 # The rear axle sits AXLE_Z_R above the plate: the hub carrier holds its bearings 5 mm lower than the knuckle,
 # housing, hinge pins and wishbones stay the parts of the front; at ride height the wishbones are level.

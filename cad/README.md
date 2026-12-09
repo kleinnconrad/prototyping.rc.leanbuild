@@ -91,7 +91,7 @@ All three housings are 67 mm tall (top at 71 mm above the underside of the chass
 **The shocks** do not set the height. The roller has two sets: 77 mm at the front (ARA330627) and 87 mm at the
 rear (ARA330628). Each shock sits between the two hinge heights and the lug on the lower wishbone: 63.0 mm long at
 ride height, at the front 59.1 mm at full compression and 68.5 mm at full droop.
-- **The front shock has to compress to 59.1 mm,** 17.9 mm shorter than extended; the rear one to 54.6 mm, 32.4 mm
+- **The front shock has to compress to 59.1 mm,** 17.9 mm shorter than extended; the rear one to 55.1 mm, 31.9 mm
   shorter than its 87 mm. ARRMA publishes the lengths but no stroke: measure it on the roller.
 - **The droop is limited to 15 mm inside the shock** (a spacer on the shaft, 8.5 mm long at the front).
 
@@ -106,8 +106,8 @@ ride height, at the front 59.1 mm at full compression and 68.5 mm at full droop.
 The DXF files hold the outline, the openings and every bore as a 3.3 mm circle. The countersinks on the underside
 of the chassis plate are not in the DXF; they are in the STEP and STL files.
 
-All designed parts together weigh about 2.1 kg
-(front 555 g and rear 568 g, each with 214 g of splitter and mount and 22 g of body post plate; centre 112 g; the
+All designed parts together weigh about 2.0 kg
+(front 555 g and rear 524 g, each with 214 g of splitter and mount and 22 g of body post plate; centre 112 g; the
 two plates 767 g, the two battery trays 48 g). Over both splitters the car is 730 mm long, as long as the
 Limitless.
 
@@ -652,24 +652,32 @@ The front bulkhead turned by 180°, with a hub carrier instead of the steering k
 - **Same parts as at the front:** diff housing, bearing caps, hinge pins and shocks. The housing
   stands the other way round: the pinion points forward to the centre section, the shocks sit on the rear face.
   That also puts the ring gear on the other side, which is what a rear diff on the same centre shaft needs.
-- **Hub carrier** (MJF PA12 or metal print): a rectangular plate inboard of the wheel, as wide as the diff
-  housing, with a square barrel on the wheel side that reaches 18 mm into the rim for the bearings of the ARRMA
-  rear axle: a 6702 (15 × 21 × 4) on its cup, pressed in from the inboard side through the plate, and a 688 on
-  its stub, pressed in from the wheel side; each against a lip 1 mm high. On its inboard side it has four
-  rectangular ears like the ears of the housing, two at the bottom and two at the top, each with a stabilising
-  triangle at its foot. Because of the toe-in, left and right are mirrored parts.
-- **Hinge pins instead of pivot balls:** the outer end of each wishbone is a second hinge barrel that sits between
-  two ears of the carrier. The pin is the same plain 4 × 60 mm pin as the lower one in the housing. **Two pin
-  plates per carrier** (2 mm carbon, DXF), one on the front and one on the rear face, cover the ends of both outer
-  pins; one M3 countersunk screw each, into an insert in the plate of the carrier.
+- **Hub carrier** (MJF PA12 or metal print): a slim upright, 40 mm wide, 36 × 40 × 55 mm. Two posts stand in the
+  plane of the two outer hinge pins, one in front of the wishbone tips and one behind them, 40 mm over their outer
+  faces. Each post has a square pin eye at the bottom and at the top (13 × 13 mm, 8 mm wide, 4.5 mm of material
+  around the pin) and a slim web (8 × 8 mm) between them, with triangles where the eyes run into the web. A short
+  crossbar joins the webs above the wheel axle, with a triangle in each corner. Along the wheel axle runs an
+  octagonal barrel, 27 mm across the flats (3 mm around the 6702), tapering behind the 6702 to a nose of 24 mm. It
+  leaves the webs on the wheel side (triangles around it), ends 131 mm from the centre and reaches 18 mm into the
+  rim. Between the posts its underside rises at 45° to the inboard face, like a mitred tube (a triangle along each
+  post): the carrier is open there for the tip of the lower wishbone and the driveshaft. The bearings of the ARRMA
+  rear axle: a 6702 (15 × 21 × 4) on its cup, pressed in from the inboard side between the posts (24 mm between
+  them, the 6702 is 21 mm), and a 688 on its stub, pressed in from the wheel side; each against a lip 1 mm high.
+  Because of the toe-in, left and right are mirrored parts.
+- **Hinge pins instead of pivot balls:** the tip of each wishbone sits between the two pin eyes of one height. The
+  outer pins are plain 4 × 40 mm pins (a standard length). The pin plate of the housing (`pin_plate`) is used
+  here too: one on the outer face of each post, covering both pins; one M3 countersunk screw each, into an insert
+  in the web of the post, between the pins. The plate is 1 mm wider than the pin eyes on each side.
 - **No toe link:** all four hinge axes of one side are parallel. The wishbones are equally long and parallel, so
   the carrier moves up and down without tilting or turning.
-- **Toe-in 2.5°, camber 0°.** The toe-in is built into the hub carrier: the bearing block and its bores are
-  turned by 2.5° about the vertical through the centre of the dogbone joint. Plate and ears stay square to
-  the car. Toe and camber do not change over the suspension travel.
-- **Rear wishbones** (MJF PA12): plain rectangles of 8 mm with a hinge barrel at each end and two triangular
-  windows. The lower one has the shock lug of the front wishbone, at the same distance from the hinge pin (47 mm),
-  so the shock works as at the front. Each is the same part left and right.
+- **Toe-in 2.5°, camber 0°.** The toe-in is built into the hub carrier: the barrel and its bores are turned by
+  2.5° about the vertical through the centre of the dogbone joint. The posts stay square to the car. Toe and
+  camber do not change over the suspension travel.
+- **Rear wishbones** (MJF PA12): like the front ones. The same full-width rectangles (lower 51 mm long, upper
+  16 mm), then they narrow to a slim tip: a short hinge barrel, 23.6 mm wide (0.2 mm play to the pin eyes on each
+  side), straight for 11 mm from the outer pin, between the two pin eyes of the carrier. Plate 8 mm. The lower
+  one has the shock lug of the front wishbone, at the same distance from the inner hinge pin (47 mm), so the
+  shock works as at the front. Each is the same part left and right.
 - **Driveline: the roller's rear parts.** Dogbone ARAC4031 (91 mm), wheel axle ARAC9420 (8 × 39 mm) with a
   slotted cup, hex ARAC9416 (17 mm, 16.5 mm). The wheel sits on the same hub plane as at the front.
 - **Shocks:** as at the front. The upper ball of the shock on the M3 end of the upper hinge pin, the lower one on
@@ -682,11 +690,10 @@ The front bulkhead turned by 180°, with a hub carrier instead of the steering k
 |---|---|---|---|---|
 | step/diff_housing.step | diff housing – same part as at the front | MJF PA12 | 92 × 65 × 67 | 157 g |
 | step/bearing_cap.step (×2) | bearing cap – same part as at the front | MJF PA12 | 7 × 35 × 33 | 6 g |
-| step/rear_lower_wishbone.step (×2) | rear lower wishbone with shock lug | MJF PA12 | 70 × 61 × 11 | 19 g |
-| step/rear_upper_wishbone.step (×2) | rear upper wishbone | MJF PA12 | 70 × 44 × 11 | 18 g |
-| step/hub_carrier_L.step, _R.step | hub carrier, left and mirrored right | MJF PA12 or metal print | 40 × 60 × 55 | 34 g |
-| step/pin_plate.step, dxf/pin_plate.dxf (×4) | pin plate of the housing – same part as at the front | 2 mm carbon | 15 × 54 | 2.5 g |
-| step/carrier_pin_plate.step, dxf/carrier_pin_plate.dxf (×4) | pin plate of the hub carrier | 2 mm carbon | 19 × 55 | 3 g |
+| step/rear_lower_wishbone.step (×2) | rear lower wishbone with shock lug | MJF PA12 | 74 × 61 × 11 | 19 g |
+| step/rear_upper_wishbone.step (×2) | rear upper wishbone | MJF PA12 | 74 × 44 × 11 | 14 g |
+| step/hub_carrier_L.step, _R.step | hub carrier, left and mirrored right | MJF PA12 or metal print | 36 × 40 × 55 | 17 g |
+| step/pin_plate.step, dxf/pin_plate.dxf (×8) | pin plate of the housing and of the hub carriers – same part as at the front | 2 mm carbon | 15 × 54 | 2.5 g |
 | step/splitter.step, dxf/splitter.dxf | splitter – same part as at the front | 4 mm carbon | 310 × 101 | 175 g |
 | step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount – same part as at the front | 4 mm carbon | 180 × 56 | 39 g |
 | step/body_post_plate.step, dxf/body_post_plate.dxf | body post plate – same part as at the front | 3 mm carbon | 164 × 57 | 22 g |
@@ -700,43 +707,43 @@ in the car (pinion forward).
 |---|---|---|
 | toe-in / camber | 2.5° / 0° | Conrad |
 | ride height | 15 mm under the chassis plate (front: 10 mm); rear axle 35 mm above the plate underside | Conrad |
-| outer hinge pins | 97.7 mm from the centre, at the heights of the inner pins (19.0 and 61.0 mm) | the carrier plate ends 1.5 mm before the toed-in tyre |
-| rear wishbones | 59.4 mm from hinge pin to hinge pin | from the two pin positions |
-| hub carrier plate | 6 mm thick, 60 mm wide, 55 mm tall; barrel 27 mm square, to 131 mm from the centre, its axis 35 mm above the plate underside (5 mm below the middle between the pins) | as wide as the housing: the same pin fits |
+| outer hinge pins | plain 4 × 40 mm pins, 101.5 mm from the centre, at the heights of the inner pins (19.0 and 61.0 mm) | the pin plates of the carrier keep 3 mm to the toed-in tyre |
+| rear wishbones | 63.3 mm from hinge pin to hinge pin | from the two pin positions |
+| hub carrier | 36 × 40 × 55 mm; octagonal barrel 27 mm across the flats, to 131 mm from the centre, its axis 35 mm above the plate underside (5 mm below the middle between the pins) | posts 40 mm over their outer faces |
 | wheel bearings | 6702 at 116.4–120.4 mm, 688 at 126.5–131.5 mm from the centre | the ARRMA rear axle (photo, ±1 mm) |
 | dogbone | 85.9 mm between the joints at ride height | from the outdrive cup of the diff to the cup of the ARRMA axle |
-| wheel travel | +15 mm compression, −10.9 mm droop | chassis plate on the ground / droop limited inside the shock |
-| shock length | 87 mm extended (rear shock ARA330628: body 16 × 41, shaft 4 × 48, springs 40 mm), 63.0 mm at ride height, 54.6 mm at full compression | the shock is 32.4 mm shorter than extended when the plate touches the ground |
-| reserve | no contact up to +20 mm of wheel travel (shocks left out: they would have bottomed out) | more than the ground allows |
-| dogbone | changes its length by −1.1 / +0.1 mm over the travel | taken up by the cups |
+| wheel travel | +15 mm compression, −11.6 mm droop | chassis plate on the ground / droop limited inside the shock |
+| shock length | 87 mm extended (rear shock ARA330628: body 16 × 41, shaft 4 × 48, springs 40 mm), 63.0 mm at ride height, 55.1 mm at full compression | the shock is 31.9 mm shorter than extended when the plate touches the ground |
+| reserve | no contact up to +20 mm of wheel travel (shocks left out: they would have bottomed out; 34.8 mm shorter than extended) | more than the ground allows |
+| dogbone | changes its length by −1.0 / +0.1 mm over the travel | taken up by the cups |
 
 ### Notes
 - **What the toe-in does:** the front of each rear tyre stands 2.2 mm closer to the hub carrier than a straight
-  wheel would; the carrier plate ends 1.5 mm before it. The rear edges of the rear tyres stand 2.2 mm further
+  wheel would; the pin plates of the carrier end 3 mm before it. The rear edges of the rear tyres stand 2.2 mm further
   out: the car is 314 mm wide over the tyres there, the chassis plate 310 mm.
 - **The toe-in is fixed.** Another angle needs other hub carriers (one number in `scripts/params.py`).
 - **Camber is fixed at 0°** as well: nothing on the rear axle is adjustable.
-- **The hub carrier is a solid plate** and weighs 34 g, more than the front knuckle (13 g). Windows above and below
-  the barrel would save some of that.
+- **The hub carrier weighs 17 g,** the front knuckle 13 g.
 - **The rear axle has the same hub plane as the front one:** both rims sit on the same plane. With the ARRMA axle
   and hex that needs 85.9 mm between the joints of the rear dogbone; the ARRMA 91 mm dogbone has about 82.5 mm if
   91 is its overall length - its balls then sit 1.7 mm further out of the cups. Check on the roller.
 - **The rear shock has the most to do:** with 15 mm of ground clearance the rear wheel can go 15 mm up before
-  the plate touches the ground, and on the shorter rear wishbone that takes the shock from 63.0 down to 54.6 mm,
-  32.4 mm shorter than its 87 mm (front: 17.9 mm of 77 mm). If the donor shock has less stroke, it stops the wheel before
+  the plate touches the ground, and on the shorter rear wishbone that takes the shock from 63.0 down to 55.1 mm,
+  31.9 mm shorter than its 87 mm (front: 17.9 mm of 77 mm). If the donor shock has less stroke, it stops the wheel before
   the plate touches the ground - the shock is then the bump stop. Measure the stroke on the roller.
 - **The rear axle is 5 mm lower against the plate than the front one** (ground clearance 15 mm instead of 10).
   Only the hub carrier changes for it: its bearing barrel sits 5 mm below the middle between its hinge pins.
   The dogbone runs 3 mm down from the diff to the wheel at ride height.
-- **Small play:** the wishbones have 0.2 mm of play between the ears, at both ends.
-- **Sharp edges left on the hub carriers and rear wishbones:** the shoulders of the bearing seats, four 0.9 mm edges where the
-  triangles around the bearing block meet, and the mouths of the pin holes at the cut corners of the barrels.
+- **Small play:** the wishbones have 0.2 mm of play between the ears of the housing and between the pin eyes of the carrier.
+- **Sharp edges left on the hub carrier:** 0 straight ones over 2 mm; 18 short ones (under 2 mm) where the
+  triangles around the barrel and along its mitre end; 22 round ones (shoulders of the bearing seats, the mouth of
+  the mitre, mouths of holes). Rear wishbones: 0 straight, 4 / 2 round ones (mouths of the pin holes).
 - Not designed yet: a wing mount.
 
 Checks run by `scripts/build_rear.py`: every part is one valid solid; the sharp edges left are counted; no overlap
 between any two parts at ride height, at full compression, at full droop and with the wheel 20 mm up (more than
 the ground allows), with shock and driveshaft following the wheel. It also prints the smallest gaps around the
-hub carrier.
+hub carrier: tyre 4.1 mm (its pin plates 3.0 mm), shock spring 21.4 mm, driveshaft 4.4 mm; pin plate of the carrier to the shock lug 3.8 mm at ride height, 3.0 mm at full travel; tyre to lower wishbone 16.0 mm, to upper wishbone 8.9 mm.
 
 ## Splitters: front and rear
 
