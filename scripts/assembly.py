@@ -248,8 +248,7 @@ def rear_parts():
         "rear_upper_wishbone": (solid(W.rear_upper_wishbone()), "pa12", 2, "MJF PA12"),
         "hub_carrier_L":       (solid(H.hub_carrier()), "pa12", 1, "MJF PA12 (or metal print)"),
         "hub_carrier_R":       (solid(H.hub_carrier().mirror("YZ")), "pa12", 1, "MJF PA12 (or metal print), mirrored"),
-        "pin_plate":           (solid(B.pin_plate()), "carbon", 4, "2 mm carbon plate, 2D cut" + SAME),
-        "carrier_pin_plate":   (solid(H.pin_plate()), "carbon", 4, "2 mm carbon plate, 2D cut"),
+        "pin_plate":           (solid(B.pin_plate()), "carbon", 8, "2 mm carbon plate, 2D cut" + SAME),
         "splitter":            (solid(SP.splitter()), "carbon", 1, "4 mm carbon plate, 2D cut" + SAME),
         "splitter_mount":      (solid(SP.mount()), "carbon", 1, "4 mm carbon plate, 2D cut" + SAME),
         "body_post_plate":     (solid(BP.plate()), "carbon", 1, "3 mm carbon plate, 2D cut" + SAME),
@@ -262,6 +261,7 @@ def rear_instances(parts, plates=True):
     toe = lambda w: w.rotate((P.RJ_X, 0, 0), (P.RJ_X, 0, 1), -P.REAR_TOE)     # noqa: E731  as the bearings of the carrier
     body, spring, rod = CX.shocks(rear=True)
     tyre, rim = CX.wheel(rear=True)
+    cpl = solid(H.pin_plate())
     inst = [
         ("diff_housing", "pa12", parts["diff_housing"][0], True),
         ("bearing_cap_L", "cap", cap, True),
@@ -273,10 +273,8 @@ def rear_instances(parts, plates=True):
         ("hub_carrier_L", "knuckle", parts["hub_carrier_L"][0], True),
         ("hub_carrier_R", "knuckle", parts["hub_carrier_R"][0], True),                            # mirrored part
         ("pin_plates", "carbon", pin_plates(parts["pin_plate"][0]), True),
-        ("carrier_pin_plates_L", "carbon", cq.Compound.makeCompound(
-            [parts["carrier_pin_plate"][0], parts["carrier_pin_plate"][0].mirror("XZ")]), True),
-        ("carrier_pin_plates_R", "carbon", cq.Compound.makeCompound(
-            [parts["carrier_pin_plate"][0].mirror("YZ"), parts["carrier_pin_plate"][0].mirror("YZ").mirror("XZ")]), True),
+        ("carrier_pin_plates_L", "carbon", cq.Compound.makeCompound([cpl, cpl.mirror("XZ")]), True),   # the same pin plate
+        ("carrier_pin_plates_R", "carbon", cq.Compound.makeCompound([cpl.mirror("YZ"), cpl.mirror("YZ").mirror("XZ")]), True),
         *splitter_instances(parts), *body_post_instances(parts, rear=True),
         ("diff", "steel", solid(CX.diff_unit()), False),
         ("bearings", "bearing", solid(CX.bearings()), False),

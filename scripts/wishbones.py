@@ -87,8 +87,8 @@ def _rear_wishbone(lug):
     raw = Polygon([(0, W), (ln, W), (ln, -W), (0, -W)])
     outline = raw
     if lug:                                         # the lug of the front wishbone, at the same place (same shock
-        r, lw, ly = P.SHOCK_RUN, P.LUG_W, P.LUG_Y   # geometry); its outboard foot stays clear of the ear of the carrier
-        xo = min(r + lw, ln - P.HC_EAR - 1.5 - TRI)
+        r, lw, ly = P.SHOCK_RUN, P.LUG_W, P.LUG_Y   # geometry); its outboard foot stays clear of the post of the carrier
+        xo = min(r + lw, ln - P.PIN_PLATE[0] - 0.5 - TRI)
         outline = raw.union(Polygon([(r - lw - 9, W - 1), (xo, W - 1), (r + lw - 3, ly), (r - lw + 3, ly)]))
     plate = bevel2d(outline, 1.5, TRI).difference(_windows(raw, br + 3.5, ln - br - 3.5, diagonal=True))
     s = union(extrude2d(plate, -T2, T2, CH),

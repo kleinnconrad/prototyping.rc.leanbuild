@@ -216,8 +216,7 @@ def pins():
 def outer_pins():
     """rear section: the two hinge pins of the hub carrier (x > 0 side) - the same plain pin as the lower one in
     the housing - and the screws of its two pin plates"""
-    x = (P.HC_X0 + P.HC_X1) / 2
-    plates = union(*[_plate_screw(x, (P.Z_LO + P.Z_UP) / 2, sy * (P.OUT_Y + P.PIN_PLATE[1]), sy) for sy in (1, -1)])
+    plates = union(*[_plate_screw(P.RP_X, (P.Z_LO + P.Z_UP) / 2, sy * (P.OUT_Y + P.PIN_PLATE[1]), sy) for sy in (1, -1)])
     return union(hinge_pin(P.RP_X, P.Z_LO), hinge_pin(P.RP_X, P.Z_UP), plates)
 
 
