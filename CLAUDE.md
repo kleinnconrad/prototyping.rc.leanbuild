@@ -171,7 +171,7 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   the rear face. Do not fork these parts for the rear.
 - Hub carrier (`scripts/hub_carrier.py`; Conrad: the plate with four ears and a square barrel was too big and
   bulky - lean design with the same function): a flat H in the plane of the outer hinge pins (`RP_X`, `HC_T`) -
-  two posts where the ears of the housing are (pin eyes with the outline of the pin plate, a slim web between
+  two posts where the ears of the housing are (square pin eyes `HC_EAR`, a slim web between
   them), so the outer hinge pins are the same pin as the lower pin of the housing and the pin plates are the
   housing's (8 per rear section); a crossbar above the axle that arches over the driveshaft; on it an octagonal
   barrel (`HC_WALL`) that reaches into the rim for the bearings of the ARRMA rear axle (6702 on the cup, 688 on

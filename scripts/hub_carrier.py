@@ -2,9 +2,9 @@
 
 A flat H in the plane of the two outer hinge pins, with the bearing barrel standing on its crossbar:
 - two posts, one in front of the wishbones and one behind them, where the ears of the housing are (same width,
-  same pin length: the outer hinge pin is the same pin as the lower one in the housing). Each post has a pin eye
-  at the bottom and at the top, as large as the pin plate that covers it, and a slim web between them (triangles
-  where the eyes run into it). The outer hinge barrel of a wishbone sits between the two eyes of one height,
+  same pin length: the outer hinge pin is the same pin as the lower one in the housing). Each post has a square
+  pin eye at the bottom and at the top and a slim web between them (triangles where the eyes run into it). The
+  outer hinge barrel of a wishbone sits between the two eyes of one height,
 - a crossbar between the webs, above the wheel axle (a triangle in each corner): it arches over the driveshaft,
 - an octagonal barrel on the wheel side of the crossbar for the wheel bearings of the ARRMA rear axle (it reaches
   into the rim): a 6702 (15 x 21 x 4) on the cup of the axle, pressed in from the inboard side through the
@@ -12,7 +12,8 @@ A flat H in the plane of the two outer hinge pins, with the bearing barrel stand
   Beyond the 6702 the barrel tapers to a slimmer nose. Its underside rises to the crossbar at 45 deg, like a
   mitred tube: below the axle the H is open, for the hinge barrel of the lower wishbone and the driveshaft,
 - the pin plates are the ones of the housing (bulkhead.pin_plate): one on the outer face of each post, its screw
-  in an insert in the web, between the pins.
+  in an insert in the web, between the pins. The plate is 1 mm wider than the eyes on each side: the eyes stay
+  clear of the shock lug of the lower wishbone when it swings.
 Both hinge axes are parallel to the ones in the housing, so the carrier moves up and down without turning:
 no toe link is needed. Toe-in: the barrel and its bores are turned by REAR_TOE about the vertical through the
 centre of the dogbone joint (RJ_X); the H stays square to the car. Camber is 0.
@@ -42,9 +43,10 @@ def _break(s, on):
 
 
 def _post(sy):
-    """post on the side sy: two pin eyes with the outline of the pin plate, a web between them"""
-    (hx, _t, hz), w = P.PIN_PLATE, P.HC_T / 2
-    s, zl, zu = hx - w, P.Z_LO, P.Z_UP
+    """post on the side sy: two square pin eyes, a web between them"""
+    hx = hz = P.HC_EAR
+    w, zl, zu = P.HC_T / 2, P.Z_LO, P.Z_UP
+    s = hx - w
     pts = [(-hx, zl - hz), (hx, zl - hz), (hx, zl + hz), (w, zl + hz + s), (w, zu - hz - s), (hx, zu - hz),
            (hx, zu + hz), (-hx, zu + hz), (-hx, zu - hz), (-w, zu - hz - s), (-w, zl + hz + s), (-hx, zl + hz)]
     return prism("xz", [(PX + x, z) for x, z in pts], *sorted((sy * P.CAV_Y, sy * P.OUT_Y))).edges().chamfer(CH)

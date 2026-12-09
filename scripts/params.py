@@ -264,14 +264,16 @@ CAP_SCREW_L = 40.0                     # M3 screws through top brace and bearing
 HC_T = 8.0                             # hub carrier: thickness of its H (two posts and a crossbar, in the plane of the
                                        # hinge pins): the web of a post takes the insert of a pin plate (hole 4 + 2 mm
                                        # each side)
+HC_EAR = 6.5                           # ... its pin eyes reach this far around the hinge pin (4.5 mm of material); the
+                                       # pin plate is 1 mm wider on each side
 HC_WALL = (3.0, 2.5)                   # ... its bearing barrel (an octagon): around the 6702; around the bore of its nose
 REAR_TOE = 2.5                         # Conrad: toe-in of the rear wheels (deg). The axle bore of the hub carrier is
                                        # set at this angle, about the vertical through the dogbone joint (RJ_X); camber 0
 HC_BRG_IN = (AXLE_END_R - AXLE_R["seat"][1], AXLE_END_R - AXLE_R["seat"][1] + HUB_BRG_IN[2])     # x: inner bearing
 HC_BRG_OUT = (HEX_IN_R - HUB_BRG_OUT[2], HEX_IN_R)                # x: outer bearing
 HC_TYRE = 14.0                         # outer hinge pins: this far inboard of the tyre, where the toed-in wheel comes
-RP_X = WHEEL_IN_X - OUT_Y * math.sin(math.radians(REAR_TOE)) - HC_TYRE     # closest. The posts and their pin plates
-                                       # (PIN_PLATE[0] beside the pin) keep 6.5 mm to the tyre
+RP_X = WHEEL_IN_X - OUT_Y * math.sin(math.radians(REAR_TOE)) - HC_TYRE     # closest. The posts keep 7.5 mm to the
+                                       # tyre, their pin plates 6.4 mm
 REAR_ARM_L = RP_X - HINGE_X            # rear wishbones, hinge pin -> hinge pin                    59.44
 REAR_TRAVEL_DROOP = TRAVEL_DROOP * REAR_ARM_L / (KP_X - HINGE_X)     # same shock, slightly shorter arm
 REAR_TRAVEL_BUMP = RIDE_H_R            # compression: until the chassis plate touches the ground at the rear axle
