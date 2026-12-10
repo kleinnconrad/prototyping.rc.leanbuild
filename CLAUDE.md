@@ -245,9 +245,27 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   `assembly.battery_instances`; render view `battery`. Conrad: battery and straps are NOT part of the car - they
   are only in the interference check of `build_car.py` (`assembly.battery_check`), never exported or rendered.
 
+## Technical drawing – what applies
+- Conrad: a technical drawing like the one of his speedrun car (`kleinnconrad/prototyping.rc.speedrun`,
+  `scripts/cad/generate_assembly_drawing.py`, `technical_drawing.py`), displayed in the root README (below the two
+  pictures at the top, linked to the PDF).
+- `scripts/build_drawing.py` (helpers: `scripts/techdraw.py`, the speedrun sheet): one sheet A3, 1:3, first angle -
+  side view from the left, top view below, view from the front right of it; main dimensions, notes, title block
+  (drawing number RC-LB-AS). Projected with hidden line removal from `assembly.car_instances()` (the model of
+  `build_car.py`: designed parts and context parts; no batteries, no electronics picture), in plate coordinates;
+  the ground line shows the rake. Every value is read from the model and checked against `params.py`.
+  Wheelbase and overhangs: from the axle axes at the outer driveshaft joints (`KP_X`, `RJ_X`) - the rear tyre
+  centres are 1 mm further forward (toe-in). Overall width 313.9 over the toed rear tyres.
+- The layout is tight at 1:3 (730 mm car + 310 mm front view on 390 mm of sheet): one dimension column left of
+  the side view, two right of it, none beside the view from the front; the overall height is dimensioned above
+  the front splitter. Look at the PNG after any change to the sheet.
+- Output `out_car/drawing/car_drawing.{pdf,png,json}` -> `cad/car/drawing/` (tkit target `drawing`). Rebuild it
+  after every geometry change of the car. Title block date: last commit to `scripts/` (today if it has
+  uncommitted changes) - an unchanged model gives the same files.
+
 ## Repository layout
 - `cad/` – CAD files only, one folder per module (`cad/front_bulkhead/`, `cad/centre_section/`, `cad/rear_section/`) and `cad/car/` for the
-  two plates and the assembly of the whole car: `step/` (STEP per
+  two plates, the assembly of the whole car and its technical drawing (`cad/car/drawing/`): `step/` (STEP per
   part + assembly), `stl/` (STL per part, Conrad), `dxf/` (cutting outlines of the flat carbon parts, Conrad: every
   2D part gets a DXF), `parts.json` (part list, masses, check results).
 - `scripts/` – all Python code (below). `renders/` – images. `docs/` – donor part list.
@@ -294,7 +312,9 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   suspension and steering, export and interference helpers.
 - `scripts/cqkit.py` – small CadQuery helpers. `scripts/build.py` – front bulkhead: export + checks.
   `scripts/build_centre.py` – the same for the centre section, `scripts/build_rear.py` for the rear section,
-  `scripts/build_car.py` for the whole car. `scripts/render.py` – Cycles renders (bpy). Conrad, the look of the
+  `scripts/build_car.py` for the whole car (the instances of the car: `assembly.car_instances`).
+  `scripts/build_drawing.py` – technical drawing of the car, `scripts/techdraw.py` – its helpers (sheet, views with
+  hidden line removal, dimensions, title block; matplotlib). `scripts/render.py` – Cycles renders (bpy). Conrad, the look of the
   renders: every carbon plate as 2x2 twill carbon under a clear coat (`carbon`); housings, wishbones, servo mounts,
   steering bridge, steering posts, bell cranks, knuckles and hub carriers in aluminium (`ALU_LOOK`, `aluminium`).
   The look only: part lists and masses keep the materials of the parts.
@@ -311,11 +331,12 @@ python3 scripts/build_rear.py out_rear                              # rear secti
 python3 scripts/render.py out_rear/stl out_rear/r.png rearhero      # views: rearhero rearfront reartop rearback rearwheels rearcarrier rearcarrierin rearexploded rearjoints rearsplitter
 python3 scripts/build_car.py out_car                                # whole car, ~1 min: plates, assembly, interference incl. full lock
 python3 scripts/render.py out_car/stl out_car/c.png car             # views: car carrear carchassis carside battery, cartop (portrait, e.g. 1070x1600)
+python3 scripts/build_drawing.py out_car                            # technical drawing, ~2 min: out_car/drawing/car_drawing.pdf, .png, .json
 bash scripts/render_all.sh                                          # the 16 pictures of renders/, ~16 min (after the four builds)
 ```
 After a geometry change: rebuild (a change to a shared part or to a plate concerns several builds), check the
-output, look at a render, then copy STEP (`step/`), STL (`stl_parts/` -> `stl/`) and DXF to `cad/<module>/` and
-re-render `renders/` with `scripts/render_all.sh`. Conrad: at most 15 pictures in `renders/` - the list is in
+output, look at a render, then copy STEP (`step/`), STL (`stl_parts/` -> `stl/`) and DXF to `cad/<module>/`,
+rebuild the technical drawing (`cad/car/drawing/`) and re-render `renders/` with `scripts/render_all.sh`. Conrad: at most 15 pictures in `renders/` - the list is in
 `scripts/render_all.sh` (car: hero, top, side, full lock, rear, battery tray; front: assembly, exploded, knuckle,
 steering; centre: assembly, exploded; rear: assembly, exploded, hub carrier). Conrad added two: the hero view
 without tyres and rims (view `carbare`, `renders/car/1_car_no_tyres.png`, in the script, right below the first

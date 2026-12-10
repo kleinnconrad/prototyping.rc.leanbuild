@@ -9,6 +9,8 @@ dependencies = [
     "shapely>=2.2",     # 2D outlines of the flat parts
     "ezdxf>=1.4",       # DXF export of the flat parts
     "bpy>=5.3",         # Cycles renders: scripts/render.py only
+    "matplotlib>=3.10", # the technical drawing: scripts/build_drawing.py, scripts/techdraw.py
+    "pillow>=11",       # ... its PNG with a small palette
 ]
 
 [tool.uv]

@@ -619,6 +619,8 @@ dependencies = [
     { name = "bpy" },
     { name = "cadquery" },
     { name = "ezdxf" },
+    { name = "matplotlib" },
+    { name = "pillow" },
     { name = "shapely" },
 ]
 
@@ -627,6 +629,8 @@ requires-dist = [
     { name = "bpy", specifier = ">=5.3" },
     { name = "cadquery", specifier = ">=2.8" },
     { name = "ezdxf", specifier = ">=1.4" },
+    { name = "matplotlib", specifier = ">=3.10" },
+    { name = "pillow", specifier = ">=11" },
     { name = "shapely", specifier = ">=2.2" },
 ]
 

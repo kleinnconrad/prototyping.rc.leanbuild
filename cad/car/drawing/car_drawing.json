@@ -1,0 +1,71 @@
+{
+ "scale": "1:3",
+ "sheet": "A3",
+ "designed_parts": 55,
+ "main_dimensions_mm_deg": {
+  "length": 730.0,
+  "width": 313.85,
+  "height": 123.0,
+  "wheelbase": 406.0,
+  "plate_x": 310.0,
+  "brace_z": 74.0,
+  "housing_z": 71.0,
+  "caster": 15.0,
+  "kingpins": 240.39,
+  "rake": 0.71,
+  "overhang": {
+   "front": 162.0,
+   "rear": 162.0
+  },
+  "axle_z": {
+   "front": 40.0,
+   "rear": 35.0
+  },
+  "ride": {
+   "front": 10.0,
+   "rear": 15.0
+  },
+  "track": {
+   "front": 268.0,
+   "rear": 267.96
+  },
+  "tyres_x": {
+   "front": 310.0,
+   "rear": 313.85
+  },
+  "toe": {
+   "front": -0.0,
+   "rear": 2.5
+  },
+  "camber": {
+   "front": -0.0,
+   "rear": 0.0
+  },
+  "post_x": {
+   "front": 150.0,
+   "rear": 120.0
+  },
+  "post_y": {
+   "front": 49.0,
+   "rear": 54.0
+  }
+ },
+ "extremes": {
+  "ymin": [
+   "rear_splitter"
+  ],
+  "ymax": [
+   "front_splitter"
+  ],
+  "x": [
+   "rear_tyre_R"
+  ],
+  "zmax": [
+   "front_body_posts"
+  ],
+  "zmin": [
+   "rear_tyre_L",
+   "rear_tyre_R"
+  ]
+ }
+}
