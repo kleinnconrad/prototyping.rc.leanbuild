@@ -289,7 +289,7 @@ def main():
     TD.save(fig, f"{OUT}/drawing/car_drawing.pdf", f"{OUT}/drawing/car_drawing.png")
     keys = ("length", "width", "height", "wheelbase", "plate_x", "brace_z", "housing_z", "caster", "kingpins", "rake")
     data = {k: round(float(v[k]), 2) for k in keys}
-    data.update({k: {e: round(float(x), 2) for e, x in v[k].items()}
+    data.update({k: {e: round(float(x), 2) + 0.0 for e, x in v[k].items()}                    # + 0.0: no "-0.0"
                  for k in ("overhang", "axle_z", "ride", "track", "tyres_x", "toe", "camber", "post_x", "post_y")})
     json.dump(dict(scale="1:3", sheet="A3", designed_parts=n_parts, main_dimensions_mm_deg=data, extremes=v["ext"]),
               open(f"{OUT}/drawing/car_drawing.json", "w"), indent=1)

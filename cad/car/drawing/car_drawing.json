@@ -34,11 +34,11 @@
    "rear": 313.85
   },
   "toe": {
-   "front": -0.0,
+   "front": 0.0,
    "rear": 2.5
   },
   "camber": {
-   "front": -0.0,
+   "front": 0.0,
    "rear": 0.0
   },
   "post_x": {
