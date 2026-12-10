@@ -13,6 +13,10 @@ from an ARRMA Limitless V2 roller; everything else is designed here.
 
 ![the car without tyres](renders/car/1_car_no_tyres.png)
 
+[![technical drawing of the car: side view, top view and view from the front with the main dimensions](cad/car/drawing/car_drawing.png)](cad/car/drawing/car_drawing.pdf)
+
+The technical drawing (A3, 1:3; click it for the PDF) is generated from the CAD model, like everything else.
+
 **Contents**
 - [At a glance](#at-a-glance)
 - [Design principles](#design-principles)
@@ -43,7 +47,7 @@ All details of every part are in [`cad/README.md`](cad/README.md).
 | rear geometry | toe-in 2.5°, camber 0° (both fixed) |
 | batteries | two 3S LiPos (138 × 46 × 35 mm) in series, in trays on the outer edges of the chassis plate, toward the front |
 | body | body posts at the positions of the ARRMA Infraction 6S, so its bodies fit, e.g. PROTOform Corvette C8 (PRM157700) or Dodge Challenger SRT Demon (PRM158600) |
-| designed parts | 45 parts, about 2.0 kg |
+| designed parts | 55 parts, about 2.0 kg |
 
 ## Design principles
 
@@ -215,6 +219,7 @@ happen before the parts are made, in this order:
 | [`cad/`](cad/) | every designed part as STEP and STL, every flat part as DXF, a part list per module |
 | [`cad/README.md`](cad/README.md) | **all details:** how each part works, dimensions and their sources, bought parts, checks |
 | `cad/car/step/car_assembly.step` | the whole car assembled, every part as its own named solid |
+| `cad/car/drawing/` | the technical drawing of the car as PDF and PNG, its main dimensions as JSON |
 | [`docs/donor_parts.md`](docs/donor_parts.md) | the ARRMA parts of the roller with their part numbers |
 | [`docs/electronics.md`](docs/electronics.md) | the electronics: motor, ESC, servo, batteries, receiver, gyro; where they sit, wiring, sources |
 | `scripts/` | the Python code that generates everything; all dimensions are in `scripts/params.py` |
@@ -228,6 +233,7 @@ python3 scripts/build.py out                # front section: STEP, STL, DXF and 
 python3 scripts/build_centre.py out_centre  # centre section
 python3 scripts/build_rear.py out_rear      # rear section
 python3 scripts/build_car.py out_car        # whole car: plates, battery tray, assembly, checks
+python3 scripts/build_drawing.py out_car    # technical drawing of the car: PDF and PNG (~2 min)
 bash scripts/render_all.sh                  # the 16 pictures in renders/ (~16 min)
 python3 scripts/render.py out_car/stl renders/car/7_electronics.png electronics 1920x1280 80   # with electronics
 ```

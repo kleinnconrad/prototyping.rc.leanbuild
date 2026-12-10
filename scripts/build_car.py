@@ -8,7 +8,7 @@ usage: python3 scripts/build_car.py [outdir]
 """
 import sys, json, math
 import cadquery as cq
-from cqkit import solid, T, R, cyl, sphere, union
+from cqkit import R
 import params as P
 import assembly as A, chassis as C, steering as S, context as CX
 
@@ -19,28 +19,9 @@ ok, rows = A.export_parts(PARTS, OUT)
 C.write_dxf(f"{OUT}/dxf/top_brace.dxf", C.brace_2d(), [(x, y, P.SCREW_D) for x, y in C.brace_holes()])
 C.write_dxf(f"{OUT}/dxf/chassis_plate.dxf", C.plate_2d(), [(x, y, P.SCREW_D) for x, y in C.plate_holes()])
 
-FRONT, REAR = T(0, P.FRONT_Y, 0), T(0, P.REAR_Y, 0) * A.TURN
-front = A.front_instances(A.front_parts(), plates=False)
-centre = A.centre_instances(A.centre_parts(), plates=False)
-rear = A.rear_instances(A.rear_parts(), plates=False)
-
-# centre dogbones (ARRMA ARAC4032): from the cups of the spool to the input cups of the two diffs
-yr, yf = P.SPOOL_JOINT                                           # joint centres in the cups of the spool
-df, dr = P.FRONT_Y + P.DIFF_IN_Y, P.REAR_Y - P.DIFF_IN_Y         # ... in the input cups of the diffs
-c, (_l, bd, bb) = (0, P.Z_AX), P.BONE_C
-dogbones = union(cyl("y", c, bd / 2, yf, df), cyl("y", c, bd / 2, dr, yr),
-                 *[CX.ball((0, y, P.Z_AX), (0, 1, 0), bb) for y in (yf, df, yr, dr)])     # balls with cross pins
-
-
-def car(front_shapes=None):
-    """every instance of the car in car coordinates; front_shapes = {name: shape} poses the front section"""
-    inst = [("top_brace", "carbon", PARTS["top_brace"][0], True), ("chassis_plate", "carbon", PARTS["chassis_plate"][0], True),
-            ("centre_dogbones", "steel", solid(dogbones), False), *A.battery_instances(PARTS)]
-    inst += [("front_" + n, g, (front_shapes or {}).get(n, s).moved(FRONT), d) for n, g, s, d in front]
-    inst += [(n, g, s, d) for n, g, s, d in centre]
-    inst += [("rear_" + n, g, s.moved(REAR), d) for n, g, s, d in rear]
-    return inst
-
+front = A.car_modules()[0]
+yr, yf, df, dr = A.centre_joints()                               # joint centres of the centre dogbones
+car = A.car_instances
 
 INST = car()
 CHECK = A.battery_check()                     # batteries and straps: in the checks only, not exported or rendered

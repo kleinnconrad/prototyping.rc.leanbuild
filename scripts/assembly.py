@@ -8,7 +8,7 @@ An instance is (name, render group, shape, designed). Module coordinates:
 """
 import os, math, itertools, functools
 import cadquery as cq
-from cqkit import solid, R, T, edge_kinds
+from cqkit import solid, R, T, cyl, union, edge_kinds
 import params as P
 import bulkhead as B, wishbones as W, knuckle as K, hub_carrier as H, centre as M, steering as S, chassis as C
 import splitter as SP, bodypost as BP, battery as BT
@@ -291,6 +291,43 @@ def rear_instances(parts, plates=True):
                        ("shock_body", "shock", body), ("shock_spring", "spring", spring), ("shock_rod", "steel", rod),
                        ("tyre", "tyre", toe(tyre)), ("rim", "rim", toe(rim))):         # axle and wheel: toed in
         inst += [(nm + "_L", grp, solid(w), False), (nm + "_R", grp, MIR(w), False)]
+    return inst
+
+
+# ---------------------------------------------------------------- whole car (car coordinates)
+@functools.lru_cache(maxsize=None)
+def car_modules():
+    """(front, centre, rear) instances without their pieces of the two plates, each in its module coordinates"""
+    return (front_instances(front_parts(), plates=False), centre_instances(centre_parts(), plates=False),
+            rear_instances(rear_parts(), plates=False))
+
+
+def centre_joints():
+    """y of the joint centres of the centre dogbones: (rear cup of the spool, front cup of the spool, input cup of
+    the front diff, input cup of the rear diff)"""
+    yr, yf = P.SPOOL_JOINT
+    return yr, yf, P.FRONT_Y + P.DIFF_IN_Y, P.REAR_Y - P.DIFF_IN_Y
+
+
+@functools.lru_cache(maxsize=None)
+def centre_dogbones():
+    """centre dogbones (ARRMA ARAC4032): from the cups of the spool to the input cups of the two diffs"""
+    yr, yf, df, dr = centre_joints()
+    c, (_l, bd, bb) = (0, P.Z_AX), P.BONE_C
+    return solid(union(cyl("y", c, bd / 2, yf, df), cyl("y", c, bd / 2, dr, yr),
+                       *[CX.ball((0, y, P.Z_AX), (0, 1, 0), bb) for y in (yf, df, yr, dr)]))     # balls with cross pins
+
+
+def car_instances(front_shapes=None):
+    """every instance of the car in car coordinates; front_shapes = {name: shape} poses the front section"""
+    parts = car_parts()
+    front, centre, rear = car_modules()
+    at_front, at_rear = T(0, P.FRONT_Y, 0), T(0, P.REAR_Y, 0) * TURN
+    inst = [("top_brace", "carbon", parts["top_brace"][0], True), ("chassis_plate", "carbon", parts["chassis_plate"][0], True),
+            ("centre_dogbones", "steel", centre_dogbones(), False), *battery_instances(parts)]
+    inst += [("front_" + n, g, (front_shapes or {}).get(n, s).moved(at_front), d) for n, g, s, d in front]
+    inst += list(centre)
+    inst += [("rear_" + n, g, s.moved(at_rear), d) for n, g, s, d in rear]
     return inst
 
 

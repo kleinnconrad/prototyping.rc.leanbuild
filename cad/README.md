@@ -25,7 +25,7 @@ every dimension is in [`scripts/params.py`](../scripts/params.py), the ARRMA par
 
 | folder | holds |
 |---|---|
-| `car/` | chassis plate, top brace, battery tray; the assembly of the whole car |
+| `car/` | chassis plate, top brace, battery tray; the assembly of the whole car; its technical drawing |
 | `front_bulkhead/` | front section: diff housing, wishbones, knuckles, steering, splitter, body post plate |
 | `centre_section/` | spool housing with motor plate |
 | `rear_section/` | rear section: diff housing, wishbones, hub carriers, splitter, body post plate |
@@ -36,6 +36,9 @@ the checks). A part that is used in two modules is in both folders under the sam
 
 - **The whole car assembled:** `car/step/car_assembly.step` holds every designed part in its place, each as its
   own named solid.
+- **The technical drawing of the car:** `car/drawing/car_drawing.pdf` (one sheet A3, 1:3), the same sheet as
+  `car_drawing.png` and its main dimensions as `car_drawing.json`
+  (see [Technical drawing](#technical-drawing)).
 - **DXF files** hold the outline, the openings and every bore as a circle. Countersinks are not in the DXF; they
   are in the STEP and STL files.
 - **Coordinates:** x to the right, y forward, z up; z = 0 is the underside of the chassis plate. The origin is
@@ -127,6 +130,29 @@ Checks run by `scripts/build_car.py`: both plates and the battery tray are valid
 two of the 120 parts of the car, straight ahead and with the bell cranks at both ends of their travel. The two
 batteries and their straps are in this check as well, although they are not part of the car. At full lock the front tyres
 stay 22 mm away from the chassis plate. It also prints the driveshaft lengths the car needs.
+
+### Technical drawing
+
+[![technical drawing of the car](car/drawing/car_drawing.png)](car/drawing/car_drawing.pdf)
+
+One sheet A3, scale 1:3, first angle projection: side view from the left side of the car, top view below it, view
+from the front right of it. `scripts/build_drawing.py` projects the views from the model of the car build with
+hidden line removal: the 55 designed parts and the donor and bought parts that are drawn with them (driveline,
+shocks, body posts, wheels, motor, servo, screws). Batteries, speed controller, receiver and cables are not shown.
+
+- **Plate coordinates:** the chassis plate lies level on the sheet and heights are measured from its underside.
+  The ground is the line under the tyres; it shows the rake of 0.71°.
+- **Dimensioned:** overall length and height, top brace, axle heights and ground clearance at both axles, caster;
+  front overhang, wheelbase and rear overhang; the body posts and the spool from the axles; width of the chassis
+  plate, spacing of the body posts, rear toe-in; kingpin axes, track and width over the front tyres.
+- **Wheelbase and overhangs** are measured from the wheel axles at the outer joints of the driveshafts: the rear
+  wheels are toed in about these joints, so the centres of the rear tyres are 1 mm further forward.
+- **Overall width:** 313.9 mm over the rear tyres, because they are toed in; chassis plate, splitters and front
+  tyres are 310 mm wide.
+- **Every value is read from the model** (bounding boxes of the parts, axle and kingpin axes) and compared with
+  `scripts/params.py`; the build fails if one differs by more than 0.05.
+- **Date in the title block:** the date of the last commit to `scripts/`, so that a rebuild of an unchanged model
+  writes the same files; today's date while `scripts/` has uncommitted changes.
 
 ## Front section: bulkhead, wishbones, steering knuckle, steering
 

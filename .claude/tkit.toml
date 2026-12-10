@@ -61,6 +61,17 @@ timeout = 600
 "out_car/dxf/*.dxf" = "cad/car/dxf/"
 "out_car/parts.json" = "cad/car/parts.json"
 
+# The technical drawing of the whole car (root README): three projected views with the main dimensions, ~2 min.
+[targets.drawing]
+cmd = "uv run python scripts/build_drawing.py out_car"
+success = "ALL CHECKS PASSED"
+summary = ["DRAWING VALUE", "^drawing:"]
+metrics = ["out_car/drawing/car_drawing.json"]
+timeout = 900
+
+[targets.drawing.publish]
+"out_car/drawing/car_drawing.*" = "cad/car/drawing/"
+
 # ---------------------------------------------------------------- renders
 # The 16 committed pictures (~16 min): only when named, in the background: tkit run renders --detach; tkit wait
 [targets.renders]
