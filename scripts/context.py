@@ -174,51 +174,53 @@ def kingpin():
 
 
 def _nut(y, x, z, af=5.5, h=2.4):
-    """hexagon with its axis along y"""
+    """hexagon with its axis along y, from y to y + h"""
     return wp(cq.Workplane("XZ").polygon(6, af / math.cos(math.pi / 6)).extrude(-h).val()).translate((x, y, z))
 
 
-def hinge_pin(x, z, half=P.PIN_L / 2):
-    """plain hinge pin 4 x 60 (x > 0 side): from the outer face of one ear to the other; the pin plates hold it"""
-    return cyl("y", (x, z), P.PIN_D / 2 - 0.02, -half, half)
+def hinge_pin(x, z, half=P.PIN_L / 2, front=P.PIN_END):
+    """hinge pin (x > 0 side) along y: 4 mm between the outer faces of the two ears (y = +-half), an M3 end on each
+    side and on each end an M3 locknut against the ear face. front = length of the M3 end on the +y side"""
+    r, rt = P.PIN_D / 2 - 0.02, P.PIN_THREAD / 2 - 0.05
+    return union(cyl("y", (x, z), r, -half, half),
+                 cyl("y", (x, z), rt, half - 0.5, half + front), cyl("y", (x, z), rt, -half - P.PIN_END, -half + 0.5),
+                 pin_nuts(x, z, half))
+
+
+def pin_nuts(x, z, half=P.PIN_L / 2):
+    """the two locknuts of a hinge pin, against the ear faces at y = +-half"""
+    af, h = P.PIN_NUT
+    return union(_nut(half, x, z, af, h), _nut(-half - h, x, z, af, h))
 
 
 def _sleeve(x, z, y0, y1):
     return ring("y", (x, z), P.SHOCK_SLEEVE, P.PIN_THREAD + 0.2, y0, y1)
 
 
-def _plate_screw(x, z, y_face, sign=1):
-    """M3 countersunk screw of a pin plate: head in the plate (outer face at y_face), shank into the insert"""
-    t = P.PIN_PLATE[1]
-    d = P.SCREW_D * 1.9
-    head = wp(cq.Solid.makeCone(1.5, d / 2 - 0.1, (d - P.SCREW_D) / 2, Vector(x, y_face - sign * (d - P.SCREW_D) / 2, z),
-                                Vector(0, sign, 0)))
-    y_in = y_face - sign * (t + P.INSERT_L - 1.0)
-    return head.union(cyl("y", (x, z), 1.45, *sorted((y_in, y_face - sign * 0.5))))
-
-
 def pins():
-    """hinge pins of a housing (x > 0 side). Lower pin: plain 4 x 60. Upper pin: 4 x 60 with an M3 end on the
-    shock side; on it a sleeve from the pin plate to the ball of the shock, a washer and a locknut. The nut clamps
-    plate, sleeve and ball against the 4 mm shoulder of the pin (the ball itself is part of the shock)."""
+    """hinge pins of a housing with their nuts (x > 0 side). Upper pin: its M3 end on the shock side is longer; in
+    front of its nut a sleeve to the ball of the shock, a washer and a second locknut, which clamps sleeve and ball
+    against the first nut (the ball itself is part of the shock)."""
     hx, zu, oy = P.HINGE_X, P.Z_UP, P.OUT_Y
-    bw = P.SHOCK_BALL[1]
+    bw, (af, h) = P.SHOCK_BALL[1], P.PIN_NUT
     y_ball = P.SHOCK_Y + bw / 2                                 # front face of the ball
-    up = union(cyl("y", (hx, zu), P.PIN_D / 2 - 0.02, -oy, oy),
-               cyl("y", (hx, zu), P.PIN_THREAD / 2 - 0.05, oy, y_ball + 0.8 + 4.0 + 1.0),         # M3 end
-               _sleeve(hx, zu, oy + P.PIN_PLATE[1], P.SHOCK_Y - bw / 2),
+    y_nut = y_ball + 0.8 + h                                    # front face of the locknut on the ball
+    up = union(hinge_pin(hx, zu, front=y_nut + 1.5 - oy),
+               _sleeve(hx, zu, oy + h, P.SHOCK_Y - bw / 2),
                ring("y", (hx, zu), 6.0, 3.2, y_ball, y_ball + 0.8),                               # washer
-               _nut(y_ball + 0.8 + 4.0, hx, zu, h=4.0))                                           # locknut
-    plates = union(*[_plate_screw(hx, (P.Z_LO + P.Z_UP) / 2, sy * (oy + P.PIN_PLATE[1]), sy) for sy in (1, -1)])
-    return union(hinge_pin(hx, P.Z_LO), up, plates)
+               _nut(y_nut - h, hx, zu, af, h))                                                    # locknut
+    return union(hinge_pin(hx, P.Z_LO), up)
 
 
 def outer_pins():
-    """rear section: the two hinge pins of the hub carrier (x > 0 side) - plain 4 x 40 pins - and the screws of its
-    two pin plates"""
-    hy = P.HC_Y
-    plates = union(*[_plate_screw(P.RP_X, (P.Z_LO + P.Z_UP) / 2, sy * (hy + P.PIN_PLATE[1]), sy) for sy in (1, -1)])
-    return union(hinge_pin(P.RP_X, P.Z_LO, hy), hinge_pin(P.RP_X, P.Z_UP, hy), plates)
+    """rear section: the two hinge pins of the hub carrier (x > 0 side), 4 mm over the 40 mm between the outer faces
+    of its posts, with their nuts"""
+    return union(hinge_pin(P.RP_X, P.Z_LO, P.HC_Y), hinge_pin(P.RP_X, P.Z_UP, P.HC_Y))
+
+
+def outer_pin_nuts():
+    """the four locknuts of the outer pins (for the gap checks)"""
+    return union(pin_nuts(P.RP_X, P.Z_LO, P.HC_Y), pin_nuts(P.RP_X, P.Z_UP, P.HC_Y))
 
 
 def shock_ball_screw():

@@ -198,7 +198,6 @@ def lift(group, name):
             "bearing_cap_B": 150, "centre_top_brace": 200, "centre_screws": 235, "motor": 35, "motor_pinion": 35,
             "motor_bolts": 35,
             "hub_carrier_R": 35, "hub_carrier_L": 35, "outer_pins_R": 35, "outer_pins_L": 35,
-            "pin_plates": 35, "carrier_pin_plates_L": 35, "carrier_pin_plates_R": 35,
             "pins_R": 35, "pins_L": 35, "shock_ball_screw_R": 35, "shock_ball_screw_L": 35,
             "splitter": 0, "splitter_mount": 18, "body_post_plate": 215, "body_posts": 245}.get(name, 0)
 

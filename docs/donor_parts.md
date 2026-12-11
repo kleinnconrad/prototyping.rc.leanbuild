@@ -35,7 +35,7 @@ Donor: **ARRMA Limitless V2 roller** (wheelbase 406 mm). Additional ARRMA parts 
 | | composite balls of the shock ends (upper and lower shock ball, 3 mm bore; exploded view AR330483) | ARAC3029 |
 | | shock rod ends / shock caps (exploded view AR330338 / AR330337) | ARAC8971 / ARAC8970 |
 | | shock mount pin 3 × 21.5 / shock standoff (ARRMA's own mounts, not used here: the balls sit on the M3 end of the upper hinge pin and on an M3 screw) | ARAC8908 / ARAC8966 |
-| hinge pins (reference) | ARRMA plain 4 mm pins: lower 4 × 67.5, front upper 4 × 46, outer 4 × 45 (exploded view AR330381 / AR330380 / AR330194). This car uses plain 4 × 60 pins held by pin plates | ARAC5032 / ARAC5030 / ARAC5034 |
+| hinge pins (reference) | ARRMA plain 4 mm pins: lower 4 × 67.5, front upper 4 × 46, outer 4 × 45 (exploded view AR330381 / AR330380 / AR330194). This car uses 4 mm pins with M3 ends, held by M3 locknuts | ARAC5032 / ARAC5030 / ARAC5034 |
 | arms (reference only, not used) | front lower / front upper "M" arms | AR330503 / AR330215 |
 | pivot balls | pivot ball, M6 fine thread, 14 mm ball, 37 mm (in the V2 roller box; used here, screwed into the wishbone tips) | ARA330657 |
 | | older pivot ball 6 × 14 × 35 (V1 exploded view) | AR330197 |

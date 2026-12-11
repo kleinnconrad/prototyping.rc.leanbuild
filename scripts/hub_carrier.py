@@ -11,8 +11,8 @@ A slim upright, 40 mm wide:
   wheel side; each against a lip 1 mm high. Beyond the 6702 the barrel tapers to a slimmer nose. Between the
   posts its underside rises to the crossbar at 45 deg, like a mitred tube (a triangle along each post): the
   carrier is open there, for the tip of the lower wishbone and the driveshaft,
-- the pin plates are the ones of the housing (bulkhead.pin_plate): one on the outer face of each post, its screw
-  in an insert in the web, between the pins. The plate is 1 mm wider than the eyes on each side.
+- the two outer hinge pins are the pins of the housing in short: 4 mm with an M3 end on each side, held by an M3
+  locknut on the outer face of each post (context.outer_pins).
 Both hinge axes are parallel to the ones in the housing, so the carrier moves up and down without turning:
 no toe link is needed. Toe-in: the barrel and its bores are turned by REAR_TOE about the vertical through the
 centre of the dogbone joint (RJ_X); the posts stay square to the car. Camber is 0.
@@ -22,7 +22,6 @@ turned by 180 deg): the front of the wheel is at -y there. The other side is the
 import math
 from cqkit import *
 import params as P
-import bulkhead as B
 
 PX = P.RP_X                                           # the plane of the outer hinge pins
 X0, X1 = PX - P.HC_T / 2, PX + P.HC_T / 2             # inboard / wheel side of the webs
@@ -87,12 +86,4 @@ def hub_carrier():
     for zp in (P.Z_LO, P.Z_UP):                                                # hinge pins: lead-in on every eye face
         for ya, yb in ((CY, HY), (-HY, -CY)):
             cuts.append(chole("y", (PX, zp), P.PIN_D / 2, ya, yb))
-    for sy in (1, -1):                                                         # inserts for the pin plates
-        cuts.append(chole("y", (PX, B.PIN_SCREW_Z), P.INSERT_D / 2, *sorted((sy * HY, sy * (HY - P.INSERT_L))),
-                          ca=0.4 if sy < 0 else 0, cb=0.4 if sy > 0 else 0))
     return s.cut(union(*cuts))
-
-
-def pin_plate():
-    """the pin plate of the housing, in place on the front face (+y) of the carrier"""
-    return B.pin_plate(PX, HY)

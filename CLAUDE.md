@@ -37,14 +37,16 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
 - Shocks sit on the FRONT FACE of the housing. Upper end: the upper hinge pin is prolonged and has a thread.
   Lower end: a screw in the lower wishbone (no pin). No shock tower. Conrad: ball ends where the shocks are
   mounted - the ARRMA shocks have a composite ball with a 3 mm bore in each eye (ARAC3029): the M3 end of the
-  upper pin goes through the upper ball (sleeve from the pin plate, washer, locknut), an M3 screw through the
+  upper pin goes through the upper ball (sleeve from the nut of the pin, washer, locknut), an M3 screw through the
   lower ball (sleeve) into the insert of the lug (`SHOCK_BALL`, `SHOCK_EYE`, `SHOCK_SLEEVE`).
 - Housing walls thick enough for M3 screws; the housing is fixed with M3 countersunk screws from below the chassis plate.
-- Hinge pins are 4 mm and must be secured. Conrad: design a solution that holds them -> pin plates: plain 4 x 60
-  pins (standard stock); a 2 mm carbon pin plate (DXF) on the outer face of every ear covers both pin ends, one
-  M3 countersunk screw into an insert in the ear between the pins (`PIN_PLATE`, `bulkhead.pin_plate`; the hub
-  carriers carry the same plate on their posts). Only the upper pins of the housings keep an M3 end for the
-  shock: its 4 mm shoulder sits behind the front pin plate.
+- Hinge pins are 4 mm and must be secured. Conrad: hex nuts hold them (no carbon pin plates): 4 mm silver steel
+  pins, 4 mm over the 60 mm between the outer faces of the ears, an M3 end turned and threaded on each side (the
+  4 -> 3 step at the ear face); an M3 nylon insert hex locknut (DIN 985, `PIN_NUT`) on each end tightens against
+  the step (`PIN_END`; `context.hinge_pin`); the 4 mm part is as long as the ears are wide (+0.1 / 0), so the nuts
+  do not squeeze the ears onto the wishbone. The hub carriers' outer pins are the same, 40 mm between
+  their posts. The upper pins of the housings have a longer M3 end on the shock side: nut, sleeve, shock ball,
+  washer, locknut. No screws or inserts for the pins.
 - Wishbones follow the same design idea: rectangular and triangular shapes. Their dimensions are estimated from
   the ARRMA Limitless arms, track width and wheel size (derivation in `scripts/params.py` and `cad/README.md`).
 - Diff dimensions: the Carten T410R diff measured in Conrad's repo `kleinnconrad/prototyping.rc.speedrun`
@@ -124,7 +126,7 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   (`BELL_ARM`), `STEER_BELL` 21.5 -> 30.1 deg at the inner wheel, Ackermann 101-118 %.
   At full lock the long rod end at the knuckle passes between the rim (70 mm inside) and the tip of the upper
   wishbone: 1.5 mm to each - moving the ball trades one for the other; less `TIE_RUN` moves the bell cranks onto
-  the pin plates.
+  the ears of the housing.
   Conrad: the rod ends of the links are drawn black (render group `rodend`), so they stand out from the turnbuckles.
   Conrad: long rod ends for more adjustment, but the links keep their length - only the share of the rod ends
   grows (`ROD_END`: 19 mm ball -> end, 12 mm thread; servo link 48 mm, `SERVO_LINK`).
@@ -171,16 +173,16 @@ Do not design the rest of the car (electronics, body mounts, bumper, wing) until
   the rear face. Do not fork these parts for the rear.
 - Hub carrier (`scripts/hub_carrier.py`; Conrad: the plate with four ears was too big and bulky, a 60 mm wide
   frame still was - "make the rear hub carrier smaller", the rear wishbones may change for it): a slim upright,
-  40 mm wide (`HC_Y`). Two posts in the plane of the outer hinge pins (`RP_X`: the pin plates 3 mm from the tyre,
+  40 mm wide (`HC_Y`). Two posts in the plane of the outer hinge pins (`RP_X`: the pin eyes 4 mm from the tyre,
   `HC_TYRE`), each with a square pin eye at the bottom and at the top (`HC_EAR`) and a slim web (`HC_T`); a short
   crossbar between the webs; an octagonal barrel (`HC_WALL`) through them into the rim for the bearings of the
   ARRMA rear axle (6702 on the cup, 688 on the stub), its underside mitred at 45 deg between the posts. The tip
-  of a wishbone sits between the two eyes of one height; outer hinge pins: plain 4 x 40. The pin plates are the
-  housing's (8 per rear section). Do not bring back the wide carrier. Rear driveline:
+  of a wishbone sits between the two eyes of one height; outer hinge pins 4 mm over 40 mm with M3 ends and
+  locknuts, like the housing's. Do not bring back the wide carrier. Rear driveline:
   dogbone ARAC4031 91 mm, wheel axle ARAC9420, hex 16.5 mm.
 - Rear wishbones (Conrad: the front wishbones are the inspiration): the same full-width rectangles as at the front
   (`ARM_LO_RECT`, `ARM_UP_RECT`), then they narrow to a slim tip - a short hinge barrel, 23.6 mm wide
-  (`REAR_TIP_Y`, `REAR_TIP_L`) - instead of the block for the pivot ball. 63.3 mm from pin to pin (`REAR_ARM_L`);
+  (`REAR_TIP_Y`, `REAR_TIP_L`) - instead of the block for the pivot ball. 63.4 mm from pin to pin (`REAR_ARM_L`);
   the lower one keeps the shock lug at `SHOCK_RUN`.
 - Conrad: rear toe-in 2.5 deg, camber 0 deg. All hinge axes parallel, equal wishbones, no toe link: the toe-in is
   built into the hub carrier (`REAR_TOE`: bearing barrel and bores turned about the vertical through the dogbone
