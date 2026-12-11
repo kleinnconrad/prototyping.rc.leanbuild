@@ -128,14 +128,15 @@ NOSE_Y, NOSE_Z = (PIN_END_Y, -CAV_Y - 2.0), (Z_AX - NOSE_X, Z_AX + NOSE_X)
 STEP = 8.0                             # stabilising rectangle at the foot of each ear
 HINGE_X = OUT_X + STEP + 6.5           # hinge pins: clear of the stabilising rectangles
 EAR_X = HINGE_X + 7.5                  # outer edge of the ears
-PIN_D = 4.0                            # hinge pins: plain 4 mm steel pins (cut from 4 mm silver steel / hardened pin
-PIN_L = 2 * OUT_Y                      # stock), as long as the two ears are wide over their outer faces: 60 mm. The upper
-PIN_THREAD = 3.0                       # pins of the housings go on with an M3 end for the shock (the 4 -> 3 step sits at
-                                       # the outer face of the front ear)
-# Pin plates (Conrad: hold the hinge pins in place): a 2 mm carbon plate on the outer face of each ear covers the
-# ends of both pins; one M3 countersunk screw into an insert in the ear between the pins. On the shock side the
-# M3 end of the upper pin passes through it, so the plate also holds the 4 mm shoulder of that pin.
-PIN_PLATE = (7.5, 2.0, 6.0)            # half width around the pins (= the ear beside the pin), thickness, beyond the pins
+PIN_D = 4.0                            # hinge pins: 4 mm steel pins (4 mm silver steel), 4 mm thick over the length
+PIN_L = 2 * OUT_Y                      # between the outer faces of the two ears (60 mm), with an M3 end on each side
+PIN_THREAD = 3.0                       # (turned down and threaded). The 4 -> 3 step sits at the outer face of the ear.
+# Hex nuts (Conrad: they hold the hinge pins in place): an M3 locknut on each end of every hinge pin tightens against
+# the 4 -> 3 step, so the pin cannot slide out. The 4 mm part is as long as the ears are wide (tolerance +0.1 / 0):
+# the nuts touch the ear faces but do not squeeze the ears onto the wishbone. On the shock side the end of the
+# upper pin of a housing is longer: it carries the upper end of the shock in front of its nut.
+PIN_NUT = (5.5, 4.0)                   # M3 nylon insert hex locknut (DIN 985): across the flats, height
+PIN_END = PIN_NUT[1] + 1.5             # M3 end of a pin beyond the ear face: the nut, and 1.5 mm beyond the nylon insert
 
 # ---------------------------------------------------------------- wheel position (from track width and tyre size)
 WHEEL_X = CAR_WIDTH / 2 - TYRE[1] / 2      # wheel centre plane            133.5
@@ -230,10 +231,11 @@ SHOCK_RUN = 47.0                       # hinge pin -> lower shock mount. It was 
 SHOCK_L_RIDE = math.hypot(SHOCK_RUN, Z_UP - Z_LO)   # length of the shock at ride height                 63.2
                                        # (the builds print the shortest and longest length it needs - to be checked
                                        # on the donor shock)
-SHOCK_Y = OUT_Y + PIN_PLATE[1] + DONOR_SHOCK_SPRING_R + 1.0     # shock plane: the spring just clears the pin plates
+SHOCK_Y = OUT_Y + DONOR_SHOCK_SPRING_R + 3.0     # shock plane: the spring 3 mm in front of the ear faces (the shock
+                                       # body starts 8 mm from the upper pin: it clears the nut of that pin)
 # Ball ends of the shocks (Conrad): the ARRMA shocks have a composite ball with a 3 mm bore pressed into the eye of
 # the cap and of the rod end (ARAC3029; ARRMA mounts them on a 3 x 21.5 mm shock pin, ARAC8908). Upper end: the
-# ball sits on the M3 end of the upper hinge pin, on a sleeve from the pin plate, held by washer and locknut.
+# ball sits on the M3 end of the upper hinge pin, on a sleeve from the nut of the pin, held by washer and locknut.
 # Lower end: an M3 screw through the ball and a sleeve into the insert of the lug. Sizes from the photos (assumed).
 SHOCK_BALL = (6.8, 5.0, 3.0)           # ball: diameter, width over its two flats, bore
 SHOCK_EYE = (11.5, 4.5)                # eye of the shock end around the ball: outer diameter, thickness (the ball stands
@@ -262,22 +264,21 @@ CAP_SCREW_L = 40.0                     # M3 screws through top brace and bearing
 # (the Limitless runs the same 100 x 43 tyre on all four corners). The rear wheels do not steer: the hub carrier
 # hangs on two more hinge pins instead of pivot balls. It is a slim upright: the rear wishbones narrow to a tip
 # like the front ones, and the carrier holds each tip between two pin eyes.
-HC_Y = 20.0                            # hub carrier: half its width over the two posts. The outer hinge pins are plain
-                                       # 4 x 40 pins (a standard length)
-HC_T = 8.0                             # ... its posts: webs 8 x 8, they take the insert of a pin plate (hole 4 + 2 mm
-                                       # each side). The tip of a wishbone sits between the posts: 24 mm, enough for
-                                       # the 6702 (21 mm) to be pressed in between them
-HC_EAR = 6.5                           # ... its pin eyes reach this far around the hinge pin (4.5 mm of material); the
-                                       # pin plate is 1 mm wider on each side
+HC_Y = 20.0                            # hub carrier: half its width over the two posts. The outer hinge pins are 4 mm
+                                       # over these 40 mm, with M3 ends and locknuts like the pins of the housing
+HC_T = 8.0                             # ... its posts: webs 8 x 8. The tip of a wishbone sits between the posts:
+                                       # 24 mm, enough for the 6702 (21 mm) to be pressed in between them
+HC_EAR = 6.5                           # ... its pin eyes reach this far around the hinge pin (4.5 mm of material)
 HC_WALL = (3.0, 2.5)                   # ... its bearing barrel (an octagon): around the 6702; around the bore of its nose
 REAR_TOE = 2.5                         # Conrad: toe-in of the rear wheels (deg). The axle bore of the hub carrier is
                                        # set at this angle, about the vertical through the dogbone joint (RJ_X); camber 0
 HC_BRG_IN = (AXLE_END_R - AXLE_R["seat"][1], AXLE_END_R - AXLE_R["seat"][1] + HUB_BRG_IN[2])     # x: inner bearing
 HC_BRG_OUT = (HEX_IN_R - HUB_BRG_OUT[2], HEX_IN_R)                # x: outer bearing
-HC_TYRE = 3.0                          # the pin plates of the carrier keep this distance to the tyre, where the toed-in
-                                       # wheel comes closest: that sets the outer hinge pins
-RP_X = WHEEL_IN_X - (HC_Y + PIN_PLATE[1]) * math.sin(math.radians(REAR_TOE)) - HC_TYRE - PIN_PLATE[0]
-REAR_ARM_L = RP_X - HINGE_X            # rear wishbones, hinge pin -> hinge pin                    63.29
+HC_TYRE = 4.0                          # the pin eyes of the carrier keep this distance to the tyre, where the toed-in
+                                       # wheel comes closest: that sets the outer hinge pins (their nuts are slimmer
+                                       # than the eyes and stay further from the tyre)
+RP_X = WHEEL_IN_X - HC_Y * math.sin(math.radians(REAR_TOE)) - HC_TYRE - HC_EAR
+REAR_ARM_L = RP_X - HINGE_X            # rear wishbones, hinge pin -> hinge pin                    63.38
 REAR_TIP_Y = HC_Y - HC_T - 0.2         # ... half width of their tip (0.2 mm play to the pin eyes)
 REAR_TIP_L = HC_EAR + 4.5              # ... the tip is straight this far from the outer pin: the wishbone clears the
                                        # pin eyes over the whole travel. From there it widens like the front
@@ -383,7 +384,7 @@ TIE_OUT = (STEER_BALL[0], STEER_BALL[1] * math.cos(_c) - (STEER_BALL[2] - AXLE_Z
 POST_X = TIE_OUT[0] - (KP_X - HINGE_X) # steering posts, x
 TIE_RUN = 21.0                         # the tie rods run this far forward from the bell cranks to the steering arms:
                                        # about 101 % Ackermann at small angles, 118 % at full lock. Less brings the bell
-                                       # cranks closer to the pin plates of the housing (2.3 mm at full lock)
+                                       # cranks closer to the ears of the housing (4.8 mm at full lock)
 POST_Y = TIE_OUT[1] - TIE_RUN - BELL_ARM          # steering posts, y
 POST_W = 7.5                           # half size of the square posts
 POST_PROUD = 0.2                       # the pin of a post ends this far above the upper bearing: what is clamped on top

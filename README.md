@@ -47,7 +47,7 @@ All details of every part are in [`cad/README.md`](cad/README.md).
 | rear geometry | toe-in 2.5°, camber 0° (both fixed) |
 | batteries | two 3S LiPos (138 × 46 × 35 mm) in series, in trays on the outer edges of the chassis plate, toward the front |
 | body | body posts at the positions of the ARRMA Infraction 6S, so its bodies fit, e.g. PROTOform Corvette C8 (PRM157700) or Dodge Challenger SRT Demon (PRM158600) |
-| designed parts | 55 parts, about 2.0 kg |
+| designed parts | 43 parts, about 2.0 kg |
 
 ## Design principles
 
@@ -70,7 +70,7 @@ All details of every part are in [`cad/README.md`](cad/README.md).
 
 | parts | material | process | why |
 |---|---|---|---|
-| chassis plate, top brace, splitters, splitter mounts, pin plates, body post plates, post bridge | carbon plate | 2D milled | cheap |
+| chassis plate, top brace, splitters, splitter mounts, body post plates, post bridge | carbon plate | 2D milled | cheap |
 | spool housing with motor mount | aluminium 6061 | CNC milled (rounded inside corners for the end mill) | carries the hot motor; 6061 conducts heat well and is cheaper to mill than 7075; the most expensive part |
 | motor mount, cheaper alternative | [Scorched RC Roto-Lok](https://scorchedparts.co.uk/products/roto-lok-motormount-30mm-arrma-1-8th-and-1-7th-trucks-for-1-5th-scale-motors) (7075, made for the Limitless, about £99) | bought | needs small adaptations of the car; takes 64–97 teeth pinion + spool gear: from 30T on the 34T spool, from 25T on the roller's 39T |
 | all other parts: diff housings, wishbones, steering knuckles, hub carriers, battery trays, steering parts, caps | PA12 nylon | MJF 3D print | keeps the cost of the car reasonable |
@@ -83,15 +83,15 @@ a lot.
 
 | parts | online service in China | service in Europe |
 |---|---|---|
-| 21 carbon plates (4, 3 and 2 mm) | €220–380 | €600–1,000 |
+| 9 carbon plates (4 and 3 mm) | €200–350 | €550–900 |
 | spool housing with motor mount (CNC 6061) | €150–300 | €350–700 |
 | 33 MJF PA12 parts (630 cm³, half of it the two diff housings) | €160–240 | €500–800 |
-| **total** | **≈ €550–900** | **≈ €1,450–2,500** |
+| **total** | **≈ €500–900** | **≈ €1,400–2,400** |
 
 How it was estimated: the volumes, plate areas and cut lengths of the parts (part lists and DXFs in `cad/`) times
 the rates services published in 2026: MJF PA12 about $0.28 per gram in China and €0.8–1.3 per cm³ in Europe; carbon
 plate cut to shape €0.15–0.19 per cm² of sheet; a one-off milled aluminium part of medium complexity $180–420.
-Bought parts (roller, screws, bearings, inserts, rod ends, electronics) are not included.
+Bought parts (roller, screws, nuts, bearings, inserts, rod ends, electronics) are not included.
 
 ## How the car is built
 
@@ -102,9 +102,9 @@ Bought parts (roller, screws, bearings, inserts, rod ends, electronics) are not 
 
 | module | what it holds | mass of the designed parts |
 |---|---|---|
-| **Front section** | diff housing, upper and lower wishbones, steering knuckles on pivot balls inside the rims, shocks on the front face of the housing (no shock tower), steering | 555 g |
+| **Front section** | diff housing, upper and lower wishbones, steering knuckles on pivot balls inside the rims, shocks on the front face of the housing (no shock tower), steering | 545 g |
 | **Centre section** | spool housing with the ARRMA spool turned end for end; its rear wall continues sideways as the motor plate, with slots for the sliding motor | 112 g |
-| **Rear section** | the front diff housing turned by 180°, wishbones, hub carriers on hinge pins, shocks on the rear face | 524 g |
+| **Rear section** | the front diff housing turned by 180°, wishbones, hub carriers on hinge pins, shocks on the rear face | 506 g |
 | **Chassis plate and top brace** | 4 mm and 3 mm carbon. With the three housings they form a closed box from axle to axle | 767 g |
 | **Battery trays** | one on each outer edge of the chassis plate, behind the front wheel arches | 48 g |
 
@@ -117,8 +117,9 @@ Front and rear section each include a **splitter** (4 mm carbon, in the plane of
 | ![](renders/front_bulkhead/2_exploded.png) | ![](renders/centre_section/2_exploded.png) | ![](renders/rear_section/2_exploded.png) |
 
 **What is special**
-- **The hinge pins are plain 4 × 60 mm pins** (4 × 40 mm at the hub carriers), held by small carbon pin plates on the ears. The upper pins of the
-  housings end in an M3 thread that carries the upper end of the shock.
+- **Hex nuts hold the hinge pins:** the 4 mm pins (60 mm between the outer faces of the ears, 40 mm at the hub
+  carriers) have an M3 end on each side with an M3 locknut on it. The upper pins of the housings have a longer M3
+  end that carries the upper end of the shock.
 - **The steering knuckle sits inside the rim,** as on the Limitless: the outer joint of the ARRMA CVD is the
   kingpin. The retainer caps of the pivot balls have a window, so the camber can be set with the caps in place.
 - **The steering bridge passes above the centre driveshaft** on tall steering posts; a carbon post bridge ties

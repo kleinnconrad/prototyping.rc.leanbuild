@@ -110,7 +110,7 @@ The DXF files hold the outline, the openings and every bore as a 3.3 mm circle. 
 of the chassis plate are not in the DXF; they are in the STEP and STL files.
 
 All designed parts together weigh about 2.0 kg
-(front 555 g and rear 524 g, each with 214 g of splitter and mount and 22 g of body post plate; centre 112 g; the
+(front 545 g and rear 506 g, each with 214 g of splitter and mount and 22 g of body post plate; centre 112 g; the
 two plates 767 g, the two battery trays 48 g). Over both splitters the car is 730 mm long, as long as the
 Limitless.
 
@@ -127,7 +127,7 @@ Limitless.
 - Not designed yet: electronics (speed controller, receiver), bumper, wing.
 
 Checks run by `scripts/build_car.py`: both plates and the battery tray are valid solids; no overlap between any
-two of the 120 parts of the car, straight ahead and with the bell cranks at both ends of their travel. The two
+two of the 116 parts of the car, straight ahead and with the bell cranks at both ends of their travel. The two
 batteries and their straps are in this check as well, although they are not part of the car. At full lock the front tyres
 stay 22 mm away from the chassis plate. It also prints the driveshaft lengths the car needs.
 
@@ -137,7 +137,7 @@ stay 22 mm away from the chassis plate. It also prints the driveshaft lengths th
 
 One sheet A3, scale 1:3, first angle projection: side view from the left side of the car, top view below it, view
 from the front right of it. `scripts/build_drawing.py` projects the views from the model of the car build with
-hidden line removal: the 55 designed parts and the donor and bought parts that are drawn with them (driveline,
+hidden line removal: the 43 designed parts and the donor and bought parts that are drawn with them (driveline,
 shocks, body posts, wheels, motor, servo, screws). Batteries, speed controller, receiver and cables are not shown.
 
 - **Plate coordinates:** the chassis plate lies level on the sheet and heights are measured from its underside.
@@ -187,17 +187,17 @@ cup joints are drawn as ARRMA builds them (below).
   inserts in the side walls. Side walls are 10 mm, front and rear walls 8 mm thick.
 - **Ears:** the front and rear walls continue sideways as four rectangular ears with a stabilising rectangle at
   the foot. Each ear carries the lower and the upper hinge pin.
-- **Hinge pins: plain 4 × 60 mm steel pins,** as long as the two ears are wide over their outer faces (cut from
-  4 mm silver steel or hardened pin stock). No head, no thread.
-- **Pin plates hold them** (2 mm carbon, DXF): a plate on the outer face of each ear covers the ends of both
-  pins, the lower and the upper one. One M3 countersunk screw holds it, into an insert in the ear between the two
-  pins. Four plates per housing, all the same part, four screws.
-- **Only the upper pins have an M3 end** for the shock (a turned part, 4 × 60 + M3 × 22). The step from 4 to 3 mm
-  sits at the outer face of the front ear, behind the pin plate: the plate holds that pin as well.
+- **Hinge pins: 4 mm steel pins with an M3 end on each side** (turned from 4 mm silver steel). They are 4 mm
+  over the 60 mm between the outer faces of the two ears; there they step down to M3. Lower pins 4 × 60 with
+  M3 × 5.5 at each end; upper pins 4 × 60 with M3 × 5.5 at the rear and M3 × 23 at the front, for the shock.
+- **Hex nuts hold them:** an M3 nylon insert locknut (DIN 985) on each end tightens against the step from 4 to
+  3 mm, so the pin cannot slide out. The 4 mm part is as long as the ears are wide (tolerance +0.1 / 0): the nuts
+  sit on the ear faces but do not squeeze the ears onto the wishbone. Eight nuts per housing; no screws or inserts
+  for the pins.
 - **Shocks on the front face, on their own ball ends.** The ARRMA shocks have a composite ball with a 3 mm bore
-  in the eye of the cap and of the rod end (ARAC3029). Upper end: the M3 end of the upper hinge pin goes through
-  a 6 mm sleeve from the pin plate, through the ball, a washer and a locknut. The nut clamps pin plate, sleeve and
-  ball against the shoulder of the pin. Lower end: an M3 screw with a washer through the ball and a 2 mm sleeve
+  in the eye of the cap and of the rod end (ARAC3029). Upper end: the long M3 end of the upper hinge pin goes
+  through a 6 mm sleeve from the nut of the pin, through the ball, a washer and a second locknut. That nut clamps
+  sleeve and ball against the first nut. Lower end: an M3 screw with a washer through the ball and a 2 mm sleeve
   into the insert in the lug of the lower wishbone. No shock tower.
 - **Wishbones** (MJF PA12): flat 8 mm plates made of rectangles and triangles. Each ends in a block with an M6
   thread; the pivot ball is screwed in horizontally, as on the ARRMA arms. Each is the same part left and right.
@@ -373,7 +373,6 @@ adjusted to this build.
 | step/bell_crank.step (×2) | bell crank | MJF PA12 | 23 × 49 × 11 | 10 g |
 | step/steering_bridge.step | steering bridge | MJF PA12 | 85 × 14 × 4.5 | 3 g |
 | step/post_bridge.step, dxf/post_bridge.dxf | post bridge | 3 mm carbon | 85 × 12 | 5 g |
-| step/pin_plate.step, dxf/pin_plate.dxf (×4) | pin plate: holds both hinge pins of one ear | 2 mm carbon | 15 × 54 | 2.5 g |
 | step/servo_mount.step (×2) | servo mount | MJF PA12 | 7 × 16 × 23 | 2 g |
 | step/splitter.step, dxf/splitter.dxf | splitter (see Splitters) | 4 mm carbon | 310 × 101 | 175 g |
 | step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount (see Splitters) | 4 mm carbon | 180 × 56 | 39 g |
@@ -426,15 +425,15 @@ Derived from that (Conrad: 10 mm ground clearance at the front):
 |---|---|---|
 | M3 × 10 countersunk | 4 | chassis plate → housing |
 | M3 × 40 / M3 × 45 | 2 / 2 | top brace + bearing cap → side wall; the two outer ones also through the body post plate |
-| M3 heat-set insert | 28 | 4 bottom, 4 under the bearing caps, 4 in the ears for the pin plates, 2 in the shock lugs, 8 in the knuckles, 6 in the servo mounts |
+| M3 heat-set insert | 24 | 4 bottom, 4 under the bearing caps, 2 in the shock lugs, 8 in the knuckles, 6 in the servo mounts |
 | ARRMA CVD ARAC3983 (94 mm), CVD axle ARAC3980, CVD rebuild set ARAC3990, hex ARA311035, wheel nut ARAC9763 | 2 each | from the roller |
 | M3 × 10 button head | 8 | retainer caps → knuckles (button heads: the caps are too small for a sunk head) |
-| hinge pin Ø4 × 60, plain | 2 | lower pins (4 mm silver steel or hardened pin stock, cut to length) |
-| hinge pin Ø4 × 60 with an M3 × 22 end | 2 | upper pins: turned part; the ball of the shock sits on the M3 end |
-| M3 × 8 countersunk | 4 | pin plates → ears |
+| hinge pin Ø4 × 60 with an M3 × 5.5 end on each side | 2 | lower pins: turned from 4 mm silver steel |
+| hinge pin Ø4 × 60 with an M3 × 5.5 and an M3 × 23 end | 2 | upper pins: turned part; the ball of the shock sits on the long M3 end |
+| M3 locknut, nylon insert (DIN 985) | 8 | on both ends of the four hinge pins, against the ear faces |
 | M3 × 12 countersunk + M3 locknut | 4 | chassis plate (2) and splitter (2) → through the splitter mount |
 | ARRMA body posts with platforms (ARAC3476), body clips | 2 | front body posts, on the body post plate |
-| sleeve Ø6 × 9.5 for M3 (steel spacer) + washer + M3 locknut | 2 each | upper shock mounts |
+| sleeve Ø6 × 7.5 for M3 (steel spacer) + washer + M3 locknut | 2 each | upper shock mounts, in front of the nut of the pin |
 | M3 × 14 button head + washer + sleeve Ø6 × 2 | 2 each | lower shock mounts, into the insert of the lug |
 | pivot ball Ø14, M6 fine thread, 37 mm (ARRMA ARA330657, from the roller) | 4 | screwed into the wishbone tips |
 | servo Savöx SB-2292SG | 1 | standard size, 25T spline |
@@ -468,10 +467,12 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
   knuckle and the wheels.
 - **The shock balls are drawn from the photos** (Ø6.8, 5 mm over the flats, 3 mm bore); measure them on the
   donor shocks: the bore sets the M3 end of the upper pin and the sleeves.
-- **The upper shock ball sits 14 mm in front of the ear,** because the shock spring has to clear the pin plate.
+- **The upper shock ball sits 14 mm in front of the ear,** because the shock spring stays 3 mm in front of the ear.
   The M3 end carries the shock load over that distance; the clamped steel sleeve takes most of the bending. Use a
   steel sleeve, not an aluminium one.
-- **The pin plates are clamped by the shock nut on the front face.** On the rear face they only cover the pins.
+- **The hinge pins are turned parts.** Turn the ends from 4 mm to M3 and cut the thread with a die; the 4 mm part
+  between the two steps is 60.0 to 60.1 mm long (40.0 to 40.1 at the hub carriers). Shorter, and the nuts squeeze
+  the ears onto the wishbone; longer, and the pin has end play.
 - **The pivot balls are ARRMA ARA330657** (M6 fine thread, 14 mm ball, 37 mm overall). How the 37 mm divide into
   thread and neck is assumed (6 mm neck, 16 mm of thread; drawn 35 mm overall): measure it. A thicker neck needs a
   wider bore, which leaves less socket to hold the ball. The fine thread is tapped directly into the wishbone tip,
@@ -501,7 +502,7 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
   down into the chassis plate.
 - **Ackermann rises toward full lock:** 101 % at small angles, 109 % at 21° of the inner wheel, 118 % at full
   lock, because the ball of the steering arm sits inboard of the kingpin (the room the 70 mm rim leaves).
-  Less is possible only by moving the bell cranks forward onto the pin plates (2.3 mm left at full lock, `TIE_RUN`).
+  Less is possible only by moving the bell cranks forward onto the ears of the housing (4.8 mm left at full lock, `TIE_RUN`).
 - **How the ball is held:** toward the wishbone the socket is closed all round the bore. The bore is 9 mm wide
   and 8 mm tall at the ball centre, the ball is 14 mm. Above and below the bore the socket overlaps the ball by
   about 1.5 mm, at the sides by 0.5 mm. That needs a test print or a metal knuckle.
@@ -519,7 +520,7 @@ The hinge pins are not a catalogue part as drawn (4 mm shank, M3 end); they are 
   steering bridge 5.5 mm. At full lock a corner of a bell crank comes within 2.7 mm of the rod end of the servo link. The
   steering link passes **1.5 mm from the rim** at full lock and full droop and **1.5 mm from the upper wishbone**
   at full lock and full compression - the tightest spots, both at the long rod end at the knuckle. It stays
-  2.8 mm from the pin plates.
+  4.7 mm from the housing and its hinge pins and nuts.
 - **The rod ends are drawn black,** so they stand out from the turnbuckles in the renders.
 - **Measure the servo before printing the mounts.** Case size and ear height are published. The hole pattern
   (48 × 10 mm), the ear thickness (2 mm) and the shaft position (10 mm from the case end) are measured in the
@@ -691,9 +692,8 @@ The front bulkhead turned by 180°, with a hub carrier instead of the steering k
   them, the 6702 is 21 mm), and a 688 on its stub, pressed in from the wheel side; each against a lip 1 mm high.
   Because of the toe-in, left and right are mirrored parts.
 - **Hinge pins instead of pivot balls:** the tip of each wishbone sits between the two pin eyes of one height. The
-  outer pins are plain 4 × 40 mm pins (a standard length). The pin plate of the housing (`pin_plate`) is used
-  here too: one on the outer face of each post, covering both pins; one M3 countersunk screw each, into an insert
-  in the web of the post, between the pins. The plate is 1 mm wider than the pin eyes on each side.
+  outer pins are made like the pins of the housing: 4 mm over the 40 mm between the outer faces of the posts, an
+  M3 × 5.5 end on each side, an M3 locknut on each end.
 - **No toe link:** all four hinge axes of one side are parallel. The wishbones are equally long and parallel, so
   the carrier moves up and down without tilting or turning.
 - **Toe-in 2.5°, camber 0°.** The toe-in is built into the hub carrier: the barrel and its bores are turned by
@@ -719,7 +719,6 @@ The front bulkhead turned by 180°, with a hub carrier instead of the steering k
 | step/rear_lower_wishbone.step (×2) | rear lower wishbone with shock lug | MJF PA12 | 74 × 61 × 11 | 19 g |
 | step/rear_upper_wishbone.step (×2) | rear upper wishbone | MJF PA12 | 74 × 44 × 11 | 14 g |
 | step/hub_carrier_L.step, _R.step | hub carrier, left and mirrored right | MJF PA12 or metal print | 36 × 40 × 55 | 17 g |
-| step/pin_plate.step, dxf/pin_plate.dxf (×8) | pin plate of the housing and of the hub carriers – same part as at the front | 2 mm carbon | 15 × 54 | 2.5 g |
 | step/splitter.step, dxf/splitter.dxf | splitter – same part as at the front | 4 mm carbon | 310 × 101 | 175 g |
 | step/splitter_mount.step, dxf/splitter_mount.dxf | splitter mount – same part as at the front | 4 mm carbon | 180 × 56 | 39 g |
 | step/body_post_plate.step, dxf/body_post_plate.dxf | body post plate – same part as at the front | 3 mm carbon | 164 × 57 | 22 g |
@@ -733,8 +732,8 @@ in the car (pinion forward).
 |---|---|---|
 | toe-in / camber | 2.5° / 0° | Conrad |
 | ride height | 15 mm under the chassis plate (front: 10 mm); rear axle 35 mm above the plate underside | Conrad |
-| outer hinge pins | plain 4 × 40 mm pins, 101.5 mm from the centre, at the heights of the inner pins (19.0 and 61.0 mm) | the pin plates of the carrier keep 3 mm to the toed-in tyre |
-| rear wishbones | 63.3 mm from hinge pin to hinge pin | from the two pin positions |
+| outer hinge pins | 4 × 40 mm pins with M3 ends and locknuts, 101.6 mm from the centre, at the heights of the inner pins (19.0 and 61.0 mm) | the pin eyes of the carrier keep 4 mm to the toed-in tyre |
+| rear wishbones | 63.4 mm from hinge pin to hinge pin | from the two pin positions |
 | hub carrier | 36 × 40 × 55 mm; octagonal barrel 27 mm across the flats, to 131 mm from the centre, its axis 35 mm above the plate underside (5 mm below the middle between the pins) | posts 40 mm over their outer faces |
 | wheel bearings | 6702 at 116.4–120.4 mm, 688 at 126.5–131.5 mm from the centre | the ARRMA rear axle (photo, ±1 mm) |
 | dogbone | 85.9 mm between the joints at ride height | from the outdrive cup of the diff to the cup of the ARRMA axle |
@@ -745,7 +744,7 @@ in the car (pinion forward).
 
 ### Notes
 - **What the toe-in does:** the front of each rear tyre stands 2.2 mm closer to the hub carrier than a straight
-  wheel would; the pin plates of the carrier end 3 mm before it. The rear edges of the rear tyres stand 2.2 mm further
+  wheel would; the pin eyes of the carrier end 4 mm before it. The rear edges of the rear tyres stand 2.2 mm further
   out: the car is 314 mm wide over the tyres there, the chassis plate 310 mm.
 - **The toe-in is fixed.** Another angle needs other hub carriers (one number in `scripts/params.py`).
 - **Camber is fixed at 0°** as well: nothing on the rear axle is adjustable.
@@ -762,14 +761,15 @@ in the car (pinion forward).
   The dogbone runs 3 mm down from the diff to the wheel at ride height.
 - **Small play:** the wishbones have 0.2 mm of play between the ears of the housing and between the pin eyes of the carrier.
 - **Sharp edges left on the hub carrier:** 0 straight ones over 2 mm; 18 short ones (under 2 mm) where the
-  triangles around the barrel and along its mitre end; 22 round ones (shoulders of the bearing seats, the mouth of
+  triangles around the barrel and along its mitre end; 20 round ones (shoulders of the bearing seats, the mouth of
   the mitre, mouths of holes). Rear wishbones: 0 straight, 4 / 2 round ones (mouths of the pin holes).
 - Not designed yet: a wing mount.
 
 Checks run by `scripts/build_rear.py`: every part is one valid solid; the sharp edges left are counted; no overlap
 between any two parts at ride height, at full compression, at full droop and with the wheel 20 mm up (more than
 the ground allows), with shock and driveshaft following the wheel. It also prints the smallest gaps around the
-hub carrier: tyre 4.1 mm (its pin plates 3.0 mm), shock spring 21.4 mm, driveshaft 4.4 mm; pin plate of the carrier to the shock lug 3.8 mm at ride height, 3.0 mm at full travel; tyre to lower wishbone 16.0 mm, to upper wishbone 8.9 mm.
+hub carrier: tyre 4.0 mm, shock spring 21.5 mm, driveshaft 4.4 mm; nuts of the outer pins to the lower wishbone 8.0 mm, to
+the tyre 7.4 mm, over the whole travel; tyre to lower wishbone 16.0 mm, to upper wishbone 8.8 mm.
 
 ## Splitters: front and rear
 

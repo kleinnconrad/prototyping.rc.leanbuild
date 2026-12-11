@@ -4,7 +4,7 @@
    "part": "diff_housing",
    "qty": 1,
    "process": "MJF PA12",
-   "volume_cm3": 155.1,
+   "volume_cm3": 155.5,
    "mass_g": 157,
    "size_mm": [
     92,
@@ -15,7 +15,7 @@
    "sharp_edges": {
     "straight_over_2mm": 4,
     "straight_short": 44,
-    "round": 33
+    "round": 25
    }
   },
   {
@@ -214,24 +214,6 @@
     "straight_over_2mm": 0,
     "straight_short": 0,
     "round": 3
-   }
-  },
-  {
-   "part": "pin_plate",
-   "qty": 4,
-   "process": "2 mm carbon plate, 2D cut",
-   "volume_cm3": 1.5,
-   "mass_g": 2,
-   "size_mm": [
-    15,
-    2,
-    54
-   ],
-   "valid_single_solid": true,
-   "sharp_edges": {
-    "straight_over_2mm": 0,
-    "straight_short": 0,
-    "round": 0
    }
   },
   {

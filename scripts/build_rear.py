@@ -11,18 +11,17 @@ usage: python3 scripts/build_rear.py [outdir]
 import sys, json, math
 from cqkit import solid, R, T
 import params as P
-import assembly as A, context as CX, chassis as C, bulkhead as B, splitter as SP, bodypost as BP
+import assembly as A, context as CX, chassis as C, splitter as SP, bodypost as BP
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out_rear"
 A.prepare(OUT, ("step", "stl_parts", "dxf", "stl", "stl_bump", "stl_droop"))
 PARTS = A.rear_parts()
 INST = A.rear_instances(PARTS)
 TURN, overlaps = A.TURN, A.overlaps
-WITH_CARRIER = ("hub_carrier_L", "carrier_pin_plates_L", "outer_pins_L", "axle_L", "hub_bearings_L", "tyre_L", "rim_L")   # move with the wheel
+WITH_CARRIER = ("hub_carrier_L", "outer_pins_L", "axle_L", "hub_bearings_L", "tyre_L", "rim_L")   # move with the wheel
 WITH_ARM = {"lower_wishbone_L": P.Z_LO, "shock_ball_screw_L": P.Z_LO, "upper_wishbone_L": P.Z_UP}
 ok, rows = A.export_parts(PARTS, OUT)
-C.write_dxf(f"{OUT}/dxf/pin_plate.dxf", B.pin_plate_2d(), B.pin_plate_holes())               # the flat carbon parts
-C.write_dxf(f"{OUT}/dxf/splitter.dxf", SP.splitter_2d(), [(x, y, P.SCREW_D) for x, y in SP.splitter_holes()])
+C.write_dxf(f"{OUT}/dxf/splitter.dxf", SP.splitter_2d(), [(x, y, P.SCREW_D) for x, y in SP.splitter_holes()])          # the flat carbon parts
 C.write_dxf(f"{OUT}/dxf/splitter_mount.dxf", SP.mount_2d(), [(x, y, P.SCREW_D) for x, y in SP.mount_holes()])
 C.write_dxf(f"{OUT}/dxf/body_post_plate.dxf", BP.plate_2d(), BP.holes_dxf())
 A.export_assembly(INST, f"{OUT}/step/rear_section_assembly.step", "rear_section", TURN)
@@ -60,15 +59,20 @@ def posed(bump):
     return out, dx
 
 
-def gaps(inst):
-    """smallest distances around the hub carrier and the wheel"""
+NUTS = solid(CX.outer_pin_nuts())
+
+
+def gaps(inst, dx=0.0, bump=0.0):
+    """smallest distances around the hub carrier and the wheel (dx, bump: how far the carrier moved)"""
     d = {n: s for n, _g, s, _d in inst}
     pairs = (("hub_carrier_L", "lower_wishbone_L"), ("hub_carrier_L", "upper_wishbone_L"), ("hub_carrier_L", "tyre_L"),
              ("hub_carrier_L", "shock_spring_L"), ("hub_carrier_L", "driveshaft_L"), ("outer_pins_L", "shock_rod_L"),
-             ("carrier_pin_plates_L", "lower_wishbone_L"),
              ("tyre_L", "lower_wishbone_L"), ("tyre_L", "upper_wishbone_L"))
     g = {f"{a[:-2]} - {b[:-2]}": round(d[a].distance(d[b]), 1) for a, b in pairs}
     g["tyre - splitter"] = round(d["tyre_L"].distance(d["splitter"]), 1)
+    nuts = NUTS.moved(T(dx, 0, bump))
+    for b in ("lower_wishbone_L", "upper_wishbone_L", "tyre_L"):
+        g[f"outer pin nuts - {b[:-2]}"] = round(nuts.distance(d[b]), 1)
     return g
 
 
@@ -80,7 +84,7 @@ len0 = math.dist(p0, p1)
 for bump, label, folder in ((P.REAR_TRAVEL_BUMP, "full compression", "stl_bump"), (-P.REAR_TRAVEL_DROOP, "full droop", "stl_droop")):
     inst, dx = posed(bump)
     bad = overlaps(inst)
-    g = gaps(inst)
+    g = gaps(inst, dx, bump)
     plunge = math.dist(p0, (P.RJ_X + dx, 0, P.AXLE_Z_R + bump)) - len0
     print(f"{label} ({bump:+.1f} mm): {len(bad)} overlapping pairs {bad or ''}; driveshaft length {plunge:+.2f} mm; gaps {g}")
     ok &= not bad
