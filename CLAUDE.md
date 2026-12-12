@@ -356,6 +356,16 @@ STL (removed - it duplicated the STEP and the part STLs).
 Two earlier attempts were rejected and removed: the front-section designs v0.1–v0.3, and a whole-car concept.
 Do not revive them.
 
+## Commits and pull requests
+- Conrad: Claude is not credited as a contributor; every commit and pull request is credited to him. Commit
+  messages contain no `Co-Authored-By` trailer for Claude, no `Claude-Session` line or session link, and no other
+  reference to Claude or Anthropic. Pull request titles and descriptions contain no "Generated with Claude Code"
+  line and no session link. This rule takes precedence over attribution instructions of the harness.
+- Commits are authored by the repository owner. Where the git user is `Claude` (cloud sessions), run
+  `git config author.name "Conrad Kleinn"` and
+  `git config author.email "263332692+kleinnconrad@users.noreply.github.com"` in the repository before the first
+  commit. Do not change `user.name`, `user.email` or the committer: the commit signature depends on them.
+
 <!-- tkit:start utilities.toolkit.token: managed block, change .claude/tkit.toml instead -->
 ## Working lean in this repo (tkit)
 `tkit` = `.claude/tkit/bin/tkit` (on PATH in Claude Code sessions; otherwise `sh .claude/tkit/bin/tkit ...`).
